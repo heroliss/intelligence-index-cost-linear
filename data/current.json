@@ -4,9 +4,23 @@
   "sourceUrl": "https://artificialanalysis.ai/",
   "manifestPath": "/data/b2ca3023f67eb50f.txt",
   "hostsManifestPath": "/data/324ed05c14a0dc8b.txt",
-  "updatedAt": "2026-12-03T08:17:34.985Z",
+  "updatedAt": "2026-12-03T10:17:35.616Z",
   "updateIntervalHours": 2,
   "changelog": [
+    {
+      "date": "2026-12-03",
+      "type": "modelAdded",
+      "title": "Tencent Hy4 Flash",
+      "url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+      "meta": {
+        "modelId": "a6f93165-e4d1-4fee-a20b-eb0e966e4478",
+        "creator": "Tencent",
+        "score": 24.3,
+        "hasPricing": true,
+        "isOpenWeights": true,
+        "releaseDate": "2026-11-16"
+      }
+    },
     {
       "date": "2026-12-01",
       "type": "articlePublished",
@@ -231,24 +245,10 @@
         "isOpenWeights": false,
         "releaseDate": "2026-11-17"
       }
-    },
-    {
-      "date": "2026-11-17",
-      "type": "modelAdded",
-      "title": "Inkling (High)",
-      "url": "https://artificialanalysis.ai/models/inkling",
-      "meta": {
-        "modelId": "ba83cb41-370c-4331-9e7e-3074d6cc66c4",
-        "creator": "Thinking Machines",
-        "score": 11.03,
-        "hasPricing": true,
-        "isOpenWeights": true,
-        "releaseDate": "2026-07-15"
-      }
     }
   ],
   "modelIndexVersion": "5.0.2",
-  "modelCount": 141,
+  "modelCount": 142,
   "models": [
     {
       "id": "bf9708d8-933d-44f6-affa-b696a7a650c9",
@@ -577,6 +577,90 @@
         "healthcare": 24.84,
         "engineering": 26.85,
         "economics": 28.58
+      }
+    },
+    {
+      "id": "a6f93165-e4d1-4fee-a20b-eb0e966e4478",
+      "slug": "tencent-hy4-flash",
+      "name": "Tencent Hy4 Flash",
+      "shortName": "Tencent Hy4 Flash",
+      "intelligenceIndex": 24.3039032635036,
+      "cost": 0.05620102992965146,
+      "creator": {
+        "name": "Tencent",
+        "color": "#5CB9FF"
+      },
+      "isReasoning": true,
+      "isOpenWeights": true,
+      "deprecated": false,
+      "releaseDate": "2026-11-16",
+      "openLicense": "commercial-license",
+      "parametersB": 220,
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "tencent-hy4-flash",
+        "name": "Tencent Hy4 Flash"
+      },
+      "effort": {
+        "slug": "high",
+        "label": "high",
+        "level": 40
+      },
+      "costBreakdown": {
+        "input": 0.04455,
+        "nonCacheInput": 0.00047,
+        "cacheRead": 0.01689,
+        "cacheWrite": 0.02718,
+        "reasoning": 0.00704,
+        "answer": 0.00462
+      },
+      "outTokens": {
+        "reasoning": 25038,
+        "answer": 16440,
+        "total": 41477
+      },
+      "subscores": {
+        "frontierCode": 19.96,
+        "terminalBench": 17.17,
+        "hleDiamond": 17.9,
+        "critptAgentic": 31,
+        "science": 4.29,
+        "omniscience": 35.2,
+        "hallucination": 92.39,
+        "mlcr": null,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 17.8,
+        "frontierCode": 19.96,
+        "terminal4": 17.17,
+        "critptAgent": 31,
+        "automation": 60.97,
+        "hleDiamond": 17.9,
+        "science": 4.29,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "expertElo": {
+        "gdpval": null,
+        "briefcase": 1328.8,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 30.22,
+        "strategy": 41.83,
+        "legal": 25.3,
+        "healthcare": null,
+        "engineering": 29.86,
+        "economics": 28.65
       }
     },
     {
@@ -4575,7 +4659,7 @@
       "deprecated": false,
       "releaseDate": "2026-08-26",
       "openLicense": "commercial-license",
-      "parametersB": 180,
+      "parametersB": 176,
       "modalities": [
         "image",
         "video"
@@ -13820,7 +13904,7 @@
     }
   ],
   "frontierMethodologyUrl": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
-  "frontierModelCount": 141,
+  "frontierModelCount": 142,
   "frontierModels": [
     {
       "id": "bf9708d8-933d-44f6-affa-b696a7a650c9",
@@ -13869,8 +13953,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 129,
-      "frontierRank": 126,
+      "aaRank": 130,
+      "frontierRank": 127,
       "rankDelta": 3
     },
     {
@@ -13917,8 +14001,8 @@
         "analystAgent": 1.25,
         "healthPro": null
       },
-      "aaRank": 138,
-      "frontierRank": 140,
+      "aaRank": 139,
+      "frontierRank": 141,
       "rankDelta": -2
     },
     {
@@ -13968,8 +14052,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 114,
-      "frontierRank": 109,
+      "aaRank": 115,
+      "frontierRank": 110,
       "rankDelta": 5
     },
     {
@@ -14019,9 +14103,61 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 112,
-      "frontierRank": 116,
+      "aaRank": 113,
+      "frontierRank": 117,
       "rankDelta": -4
+    },
+    {
+      "id": "a6f93165-e4d1-4fee-a20b-eb0e966e4478",
+      "slug": "tencent-hy4-flash",
+      "name": "Tencent Hy4 Flash",
+      "shortName": "Tencent Hy4 Flash",
+      "cost": 0.05620102992965146,
+      "creator": {
+        "name": "Tencent",
+        "color": "#5CB9FF"
+      },
+      "isReasoning": true,
+      "isOpenWeights": true,
+      "deprecated": false,
+      "releaseDate": "2026-11-16",
+      "openLicense": "commercial-license",
+      "parametersB": 220,
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "tencent-hy4-flash",
+        "name": "Tencent Hy4 Flash"
+      },
+      "effort": {
+        "slug": "high",
+        "label": "high",
+        "level": 40
+      },
+      "frontierIndex": 27.47,
+      "intelligenceIndex": 27.47,
+      "aaIndex": 24.3,
+      "indexDelta": 3.17,
+      "coreCount": 6,
+      "frontierScores": {
+        "gdpPdf": 17.8,
+        "frontierCode": 19.96,
+        "terminal4": 17.17,
+        "critptAgent": 31,
+        "automation": 60.97,
+        "hleDiamond": 17.9,
+        "science": 4.29,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "aaRank": 100,
+      "frontierRank": 92,
+      "rankDelta": 8
     },
     {
       "id": "f586801a-2cff-4e77-8322-577cd57bbdd1",
@@ -14073,8 +14209,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 130,
-      "frontierRank": 130,
+      "aaRank": 131,
+      "frontierRank": 131,
       "rankDelta": 0
     },
     {
@@ -14170,8 +14306,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 131,
-      "frontierRank": 131,
+      "aaRank": 132,
+      "frontierRank": 132,
       "rankDelta": 0
     },
     {
@@ -14221,8 +14357,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 107,
-      "frontierRank": 105,
+      "aaRank": 108,
+      "frontierRank": 106,
       "rankDelta": 2
     },
     {
@@ -14273,8 +14409,8 @@
         "healthPro": null
       },
       "aaRank": 99,
-      "frontierRank": 108,
-      "rankDelta": -9
+      "frontierRank": 109,
+      "rankDelta": -10
     },
     {
       "id": "19813eb2-460a-475c-af65-810bb8660fec",
@@ -14323,8 +14459,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 102,
-      "frontierRank": 98,
+      "aaRank": 103,
+      "frontierRank": 99,
       "rankDelta": 4
     },
     {
@@ -14423,8 +14559,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 141,
-      "frontierRank": 141,
+      "aaRank": 142,
+      "frontierRank": 142,
       "rankDelta": 0
     },
     {
@@ -14472,8 +14608,8 @@
         "healthPro": null
       },
       "aaRank": 94,
-      "frontierRank": 94,
-      "rankDelta": 0
+      "frontierRank": 95,
+      "rankDelta": -1
     },
     {
       "id": "178d9aca-b55a-441d-89f7-aec7f9ad3fda",
@@ -14520,8 +14656,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 104,
-      "frontierRank": 100,
+      "aaRank": 105,
+      "frontierRank": 101,
       "rankDelta": 4
     },
     {
@@ -14624,8 +14760,8 @@
         "analystAgent": 20,
         "healthPro": null
       },
-      "aaRank": 133,
-      "frontierRank": 128,
+      "aaRank": 134,
+      "frontierRank": 129,
       "rankDelta": 5
     },
     {
@@ -14736,8 +14872,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 139,
-      "frontierRank": 134,
+      "aaRank": 140,
+      "frontierRank": 135,
       "rankDelta": 5
     },
     {
@@ -14788,8 +14924,8 @@
         "healthPro": null
       },
       "aaRank": 83,
-      "frontierRank": 93,
-      "rankDelta": -10
+      "frontierRank": 94,
+      "rankDelta": -11
     },
     {
       "id": "e76e0fe5-93ca-4272-9359-2eb1740467d1",
@@ -14934,8 +15070,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 135,
-      "frontierRank": 138,
+      "aaRank": 136,
+      "frontierRank": 139,
       "rankDelta": -3
     },
     {
@@ -15034,8 +15170,8 @@
         "analystAgent": 27.5,
         "healthPro": null
       },
-      "aaRank": 122,
-      "frontierRank": 122,
+      "aaRank": 123,
+      "frontierRank": 123,
       "rankDelta": 0
     },
     {
@@ -15087,8 +15223,8 @@
         "analystAgent": 8.75,
         "healthPro": null
       },
-      "aaRank": 134,
-      "frontierRank": 132,
+      "aaRank": 135,
+      "frontierRank": 133,
       "rankDelta": 2
     },
     {
@@ -15178,8 +15314,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 136,
-      "frontierRank": 139,
+      "aaRank": 137,
+      "frontierRank": 140,
       "rankDelta": -3
     },
     {
@@ -15387,8 +15523,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 115,
-      "frontierRank": 112,
+      "aaRank": 116,
+      "frontierRank": 113,
       "rankDelta": 3
     },
     {
@@ -15438,8 +15574,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 101,
-      "frontierRank": 97,
+      "aaRank": 102,
+      "frontierRank": 98,
       "rankDelta": 4
     },
     {
@@ -15488,8 +15624,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 140,
-      "frontierRank": 137,
+      "aaRank": 141,
+      "frontierRank": 138,
       "rankDelta": 3
     },
     {
@@ -15805,8 +15941,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 113,
-      "frontierRank": 117,
+      "aaRank": 114,
+      "frontierRank": 118,
       "rankDelta": -4
     },
     {
@@ -15851,8 +15987,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 100,
-      "frontierRank": 106,
+      "aaRank": 101,
+      "frontierRank": 107,
       "rankDelta": -6
     },
     {
@@ -16022,8 +16158,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 121,
-      "frontierRank": 124,
+      "aaRank": 122,
+      "frontierRank": 125,
       "rankDelta": -3,
       "livebench": {
         "overall": 47.01,
@@ -16086,8 +16222,8 @@
         "healthPro": null
       },
       "aaRank": 96,
-      "frontierRank": 103,
-      "rankDelta": -7
+      "frontierRank": 104,
+      "rankDelta": -8
     },
     {
       "id": "a6340098-d7ae-462d-b372-0a0a67fc44b4",
@@ -16131,8 +16267,8 @@
         "analystAgent": 15,
         "healthPro": null
       },
-      "aaRank": 132,
-      "frontierRank": 136,
+      "aaRank": 133,
+      "frontierRank": 137,
       "rankDelta": -4
     },
     {
@@ -16201,7 +16337,7 @@
       "deprecated": false,
       "releaseDate": "2026-08-26",
       "openLicense": "commercial-license",
-      "parametersB": 180,
+      "parametersB": 176,
       "modalities": [
         "image",
         "video"
@@ -16232,8 +16368,8 @@
         "healthPro": null
       },
       "aaRank": 90,
-      "frontierRank": 92,
-      "rankDelta": -2
+      "frontierRank": 93,
+      "rankDelta": -3
     },
     {
       "id": "19496b81-9f41-4214-a77a-1df803b3c5ae",
@@ -16344,8 +16480,8 @@
         "analystAgent": 46.25,
         "healthPro": null
       },
-      "aaRank": 109,
-      "frontierRank": 110,
+      "aaRank": 110,
+      "frontierRank": 111,
       "rankDelta": -1,
       "livebench": {
         "overall": 54.93,
@@ -16526,8 +16662,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 127,
-      "frontierRank": 127,
+      "aaRank": 128,
+      "frontierRank": 128,
       "rankDelta": 0
     },
     {
@@ -16681,8 +16817,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 126,
-      "frontierRank": 121,
+      "aaRank": 127,
+      "frontierRank": 122,
       "rankDelta": 5
     },
     {
@@ -16778,8 +16914,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 120,
-      "frontierRank": 118,
+      "aaRank": 121,
+      "frontierRank": 119,
       "rankDelta": 2
     },
     {
@@ -16932,8 +17068,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 108,
-      "frontierRank": 107,
+      "aaRank": 109,
+      "frontierRank": 108,
       "rankDelta": 1
     },
     {
@@ -17144,8 +17280,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 123,
-      "frontierRank": 120,
+      "aaRank": 124,
+      "frontierRank": 121,
       "rankDelta": 3
     },
     {
@@ -17308,8 +17444,8 @@
         "analystAgent": 12.5,
         "healthPro": null
       },
-      "aaRank": 137,
-      "frontierRank": 135,
+      "aaRank": 138,
+      "frontierRank": 136,
       "rankDelta": 2
     },
     {
@@ -17530,8 +17666,8 @@
         "analystAgent": 10,
         "healthPro": null
       },
-      "aaRank": 111,
-      "frontierRank": 114,
+      "aaRank": 112,
+      "frontierRank": 115,
       "rankDelta": -3
     },
     {
@@ -17573,8 +17709,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 119,
-      "frontierRank": 125,
+      "aaRank": 120,
+      "frontierRank": 126,
       "rankDelta": -6
     },
     {
@@ -17627,8 +17763,8 @@
         "analystAgent": 23.75,
         "healthPro": null
       },
-      "aaRank": 124,
-      "frontierRank": 123,
+      "aaRank": 125,
+      "frontierRank": 124,
       "rankDelta": 1,
       "livebench": {
         "overall": 44.32,
@@ -17692,8 +17828,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 105,
-      "frontierRank": 101,
+      "aaRank": 106,
+      "frontierRank": 102,
       "rankDelta": 4
     },
     {
@@ -17852,8 +17988,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 103,
-      "frontierRank": 99,
+      "aaRank": 104,
+      "frontierRank": 100,
       "rankDelta": 4
     },
     {
@@ -18055,8 +18191,8 @@
         "healthPro": null
       },
       "aaRank": 98,
-      "frontierRank": 104,
-      "rankDelta": -6,
+      "frontierRank": 105,
+      "rankDelta": -7,
       "livebench": {
         "overall": 48.53,
         "rank": 37,
@@ -18116,8 +18252,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 106,
-      "frontierRank": 102,
+      "aaRank": 107,
+      "frontierRank": 103,
       "rankDelta": 4
     },
     {
@@ -18276,8 +18412,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 118,
-      "frontierRank": 119,
+      "aaRank": 119,
+      "frontierRank": 120,
       "rankDelta": -1
     },
     {
@@ -18330,8 +18466,8 @@
         "healthPro": null
       },
       "aaRank": 95,
-      "frontierRank": 95,
-      "rankDelta": 0,
+      "frontierRank": 96,
+      "rankDelta": -1,
       "livebench": {
         "overall": 60.27,
         "rank": 32,
@@ -18445,8 +18581,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 117,
-      "frontierRank": 111,
+      "aaRank": 118,
+      "frontierRank": 112,
       "rankDelta": 6
     },
     {
@@ -18656,8 +18792,8 @@
         "analystAgent": 6.25,
         "healthPro": null
       },
-      "aaRank": 125,
-      "frontierRank": 129,
+      "aaRank": 126,
+      "frontierRank": 130,
       "rankDelta": -4
     },
     {
@@ -18710,8 +18846,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 116,
-      "frontierRank": 115,
+      "aaRank": 117,
+      "frontierRank": 116,
       "rankDelta": 1
     },
     {
@@ -19361,8 +19497,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 110,
-      "frontierRank": 113,
+      "aaRank": 111,
+      "frontierRank": 114,
       "rankDelta": -3,
       "livebench": {
         "overall": 54.05,
@@ -19866,8 +20002,8 @@
         "healthPro": null
       },
       "aaRank": 97,
-      "frontierRank": 96,
-      "rankDelta": 1
+      "frontierRank": 97,
+      "rankDelta": 0
     },
     {
       "id": "05776db7-f5c0-40f7-b824-079160f8cfa8",
@@ -20018,8 +20154,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 128,
-      "frontierRank": 133,
+      "aaRank": 129,
+      "frontierRank": 134,
       "rankDelta": -5
     },
     {
@@ -29002,6 +29138,11 @@
         "slug": "Pi:gpt-6-luna",
         "name": "Pi - GPT-6 Luna"
       },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
       "timeSec": 1136.04,
       "agentStats": {
         "steps": 58.6,
@@ -29058,6 +29199,11 @@
       "family": {
         "slug": "GitHub Copilot CLI:gpt-6-luna",
         "name": "GitHub Copilot - GPT-6 Luna"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
       },
       "timeSec": 1597.45,
       "agentStats": {
@@ -29116,6 +29262,11 @@
         "slug": "mini-swe-agent:gpt-6-luna",
         "name": "mini-swe-agent - GPT-6 Luna"
       },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
       "timeSec": 1434.08,
       "agentStats": {
         "steps": 71.8,
@@ -29172,6 +29323,11 @@
       "family": {
         "slug": "OpenCode:gpt-6-luna",
         "name": "OpenCode - GPT-6 Luna"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
       },
       "timeSec": 1221.8,
       "agentStats": {
@@ -29230,6 +29386,11 @@
         "slug": "Qwen Code:gpt-6-luna",
         "name": "Qwen Code - GPT-6 Luna"
       },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
       "timeSec": 1839.36,
       "agentStats": {
         "steps": 61,
@@ -29287,6 +29448,11 @@
         "slug": "Claude Code:gpt-6-luna",
         "name": "Claude Code - GPT-6 Luna"
       },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
       "timeSec": 1381.37,
       "agentStats": {
         "steps": 83.8,
@@ -29343,6 +29509,11 @@
       "family": {
         "slug": "Codex:gpt-6-luna",
         "name": "Codex - GPT-6 Luna"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
       },
       "timeSec": 1411.63,
       "agentStats": {
@@ -29515,6 +29686,11 @@
       "family": {
         "slug": "Mistral Vibe:gpt-6-luna",
         "name": "Mistral Vibe - GPT-6 Luna"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
       },
       "timeSec": 1956.62,
       "agentStats": {
@@ -29816,6 +29992,11 @@
         "slug": "Kimi Code CLI:gpt-6-luna",
         "name": "Kimi Code CLI - GPT-6 Luna"
       },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
       "timeSec": 2674.25,
       "agentStats": {
         "steps": 183.8,
@@ -29872,6 +30053,11 @@
       "family": {
         "slug": "DeepSeek Harness:gpt-6-luna",
         "name": "DeepSeek Harness - GPT-6 Luna"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
       },
       "timeSec": 1502.43,
       "agentStats": {
@@ -29930,6 +30116,11 @@
         "slug": "Mistral Vibe:glm-5-3-flash",
         "name": "Mistral Vibe - GLM-5.3-Flash"
       },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
       "timeSec": 6029.18,
       "agentStats": {
         "steps": 103.6,
@@ -29986,6 +30177,11 @@
       "family": {
         "slug": "Pi:glm-5-3-flash",
         "name": "Pi - GLM-5.3-Flash"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
       },
       "timeSec": 3450.3,
       "agentStats": {
@@ -30044,6 +30240,11 @@
         "slug": "GitHub Copilot CLI:glm-5-3-flash",
         "name": "GitHub Copilot - GLM-5.3-Flash"
       },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
       "timeSec": 4762.47,
       "agentStats": {
         "steps": 229.2,
@@ -30101,6 +30302,11 @@
         "slug": "Qwen Code:glm-5-3-flash",
         "name": "Qwen Code - GLM-5.3-Flash"
       },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
       "timeSec": 5269.12,
       "agentStats": {
         "steps": 107.8,
@@ -30157,6 +30363,11 @@
       "family": {
         "slug": "ZCode:glm-5-3-flash",
         "name": "ZCode - GLM-5.3-Flash"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
       },
       "timeSec": 2733.92,
       "agentStats": {
@@ -30401,6 +30612,11 @@
         "slug": "Grok Build:glm-5-3-flash",
         "name": "Grok Build - GLM-5.3-Flash"
       },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
       "timeSec": 7134.62,
       "agentStats": {
         "steps": 142.6,
@@ -30457,6 +30673,11 @@
       "family": {
         "slug": "Codex:glm-5-3-flash",
         "name": "Codex - GLM-5.3-Flash"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
       },
       "timeSec": 5505.01,
       "agentStats": {
@@ -30515,6 +30736,11 @@
         "slug": "OpenCode:glm-5-3-flash",
         "name": "OpenCode - GLM-5.3-Flash"
       },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
       "timeSec": 4355.3,
       "agentStats": {
         "steps": 116.9,
@@ -30571,6 +30797,11 @@
       "family": {
         "slug": "Muse Code:gpt-6-luna",
         "name": "Muse Code - GPT-6 Luna"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
       },
       "timeSec": 4237.9,
       "agentStats": {
@@ -30629,6 +30860,11 @@
         "slug": "mini-swe-agent:glm-5-3-flash",
         "name": "mini-swe-agent - GLM-5.3-Flash"
       },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
       "timeSec": 5733.68,
       "agentStats": {
         "steps": 136,
@@ -30685,6 +30921,11 @@
       "family": {
         "slug": "DeepSeek Harness:glm-5-3-flash",
         "name": "DeepSeek Harness - GLM-5.3-Flash"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
       },
       "timeSec": 3849.7,
       "agentStats": {
@@ -30867,6 +31108,11 @@
         "slug": "Muse Code:glm-5-3-flash",
         "name": "Muse Code - GLM-5.3-Flash"
       },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
       "timeSec": 5142.71,
       "agentStats": {
         "steps": 246.3,
@@ -31038,6 +31284,11 @@
       "family": {
         "slug": "ZCode:gpt-6-luna",
         "name": "ZCode - GPT-6 Luna"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
       },
       "timeSec": 4540.43,
       "agentStats": {
@@ -43742,6 +43993,17 @@
   "diffEvents": [
     {
       "date": "2026-12-03",
+      "releaseDate": "2026-11-16",
+      "kind": "new",
+      "tab": "models",
+      "id": "a6f93165-e4d1-4fee-a20b-eb0e966e4478",
+      "name": "Tencent Hy4 Flash",
+      "creator": "Tencent",
+      "score": 24.3,
+      "cost": 0.0562
+    },
+    {
+      "date": "2026-12-03",
       "kind": "price-drop",
       "tab": "models",
       "id": "17822bbd-acfc-4d8f-8a6a-2fdd8296c259",
@@ -43952,17 +44214,6 @@
       "creator": "Baidu",
       "score": 31.3,
       "cost": 1.1432
-    },
-    {
-      "date": "2026-11-27",
-      "releaseDate": "2026-10-07",
-      "kind": "new",
-      "tab": "models",
-      "id": "178d9aca-b55a-441d-89f7-aec7f9ad3fda",
-      "name": "Quasar 1.2 358B (max)",
-      "creator": "Multiverse Computing",
-      "score": 23.1,
-      "cost": 0.131
     }
   ]
 }
