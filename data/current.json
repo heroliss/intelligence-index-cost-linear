@@ -4,9 +4,23 @@
   "sourceUrl": "https://artificialanalysis.ai/",
   "manifestPath": "/data/b2ca3023f67eb50f.txt",
   "hostsManifestPath": "/data/324ed05c14a0dc8b.txt",
-  "updatedAt": "2026-12-04T04:17:20.553Z",
+  "updatedAt": "2026-12-04T06:17:13.021Z",
   "updateIntervalHours": 2,
   "changelog": [
+    {
+      "date": "2026-12-03",
+      "type": "modelAdded",
+      "title": "GLM-5.4 (Max)",
+      "url": "https://artificialanalysis.ai/models/glm-5-4",
+      "meta": {
+        "modelId": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
+        "creator": "Z AI",
+        "score": 41.68,
+        "hasPricing": true,
+        "isOpenWeights": false,
+        "releaseDate": "2026-12-02"
+      }
+    },
     {
       "date": "2026-12-03",
       "type": "modelAdded",
@@ -231,24 +245,10 @@
         "isOpenWeights": false,
         "releaseDate": "2026-11-18"
       }
-    },
-    {
-      "date": "2026-11-18",
-      "type": "modelAdded",
-      "title": "Gemini 4 Neon (Xhigh)",
-      "url": "https://artificialanalysis.ai/models/gemini-4-neon",
-      "meta": {
-        "modelId": "7c667f2d-0149-4eb1-864c-7e66c166ad88",
-        "creator": "Google",
-        "score": 61.55,
-        "hasPricing": true,
-        "isOpenWeights": false,
-        "releaseDate": "2026-11-18"
-      }
     }
   ],
   "modelIndexVersion": "5.0.2",
-  "modelCount": 143,
+  "modelCount": 144,
   "models": [
     {
       "id": "bf9708d8-933d-44f6-affa-b696a7a650c9",
@@ -11855,6 +11855,101 @@
       ]
     },
     {
+      "id": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
+      "slug": "glm-5-4",
+      "name": "GLM-5.4 (Max)",
+      "shortName": "GLM-5.4 (max)",
+      "intelligenceIndex": 41.6819477980116,
+      "cost": 5.082486405093092,
+      "creator": {
+        "name": "Z AI",
+        "color": "#1c7ff8"
+      },
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "deprecated": false,
+      "releaseDate": "2026-12-02",
+      "modalities": [
+        "image",
+        "video"
+      ],
+      "family": {
+        "slug": "glm-5-4",
+        "name": "GLM-5.4"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
+      "costBreakdown": {
+        "input": 4.73325,
+        "nonCacheInput": 0.01101,
+        "cacheRead": 4.36195,
+        "cacheWrite": 0.36029,
+        "reasoning": 0.20821,
+        "answer": 0.14103
+      },
+      "outTokens": {
+        "reasoning": 47321,
+        "answer": 32052,
+        "total": 79373
+      },
+      "subscores": {
+        "frontierCode": 28.24,
+        "terminalBench": null,
+        "hleDiamond": 36.9,
+        "critptAgentic": 52,
+        "science": 24.76,
+        "omniscience": 26.03,
+        "hallucination": 11.94,
+        "mlcr": null,
+        "mmmuPro": 79.42,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 21.6,
+        "frontierCode": 28.24,
+        "terminal4": null,
+        "critptAgent": 52,
+        "automation": 69.37,
+        "hleDiamond": 36.9,
+        "science": 24.76,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "expertElo": {
+        "gdpval": null,
+        "briefcase": 1651.8,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 50.62,
+        "strategy": 52.27,
+        "legal": 43.47,
+        "healthcare": null,
+        "engineering": 48.47,
+        "economics": 47.18
+      },
+      "livebench": {
+        "overall": 68.17,
+        "rank": 21,
+        "lbCost": 1.2061,
+        "longAgentic": 41.3,
+        "reasoning": 85.2,
+        "coding": 74.5,
+        "browser": 64.5,
+        "dataAnalysis": 72.2,
+        "research": 86,
+        "design": 74.2
+      }
+    },
+    {
       "id": "3b7de71c-e034-4591-8ca6-6b6be2fa471f",
       "slug": "claude-fable-5-1-medium",
       "name": "Claude Fable 5.1 (Medium, Default Fallback)",
@@ -14003,7 +14098,7 @@
     }
   ],
   "frontierMethodologyUrl": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
-  "frontierModelCount": 143,
+  "frontierModelCount": 144,
   "frontierModels": [
     {
       "id": "bf9708d8-933d-44f6-affa-b696a7a650c9",
@@ -14052,8 +14147,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 131,
-      "frontierRank": 128,
+      "aaRank": 132,
+      "frontierRank": 129,
       "rankDelta": 3
     },
     {
@@ -14100,8 +14195,8 @@
         "analystAgent": 1.25,
         "healthPro": null
       },
-      "aaRank": 140,
-      "frontierRank": 142,
+      "aaRank": 141,
+      "frontierRank": 143,
       "rankDelta": -2
     },
     {
@@ -14151,8 +14246,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 116,
-      "frontierRank": 111,
+      "aaRank": 117,
+      "frontierRank": 112,
       "rankDelta": 5
     },
     {
@@ -14202,8 +14297,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 114,
-      "frontierRank": 118,
+      "aaRank": 115,
+      "frontierRank": 119,
       "rankDelta": -4
     },
     {
@@ -14255,8 +14350,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 101,
-      "frontierRank": 92,
+      "aaRank": 102,
+      "frontierRank": 93,
       "rankDelta": 9
     },
     {
@@ -14309,8 +14404,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 132,
-      "frontierRank": 132,
+      "aaRank": 133,
+      "frontierRank": 133,
       "rankDelta": 0
     },
     {
@@ -14360,8 +14455,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 86,
-      "frontierRank": 72,
+      "aaRank": 87,
+      "frontierRank": 73,
       "rankDelta": 14
     },
     {
@@ -14406,8 +14501,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 133,
-      "frontierRank": 133,
+      "aaRank": 134,
+      "frontierRank": 134,
       "rankDelta": 0
     },
     {
@@ -14457,8 +14552,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 109,
-      "frontierRank": 107,
+      "aaRank": 110,
+      "frontierRank": 108,
       "rankDelta": 2
     },
     {
@@ -14508,8 +14603,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 100,
-      "frontierRank": 110,
+      "aaRank": 101,
+      "frontierRank": 111,
       "rankDelta": -10
     },
     {
@@ -14559,8 +14654,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 104,
-      "frontierRank": 99,
+      "aaRank": 105,
+      "frontierRank": 100,
       "rankDelta": 5
     },
     {
@@ -14610,8 +14705,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 70,
-      "frontierRank": 65,
+      "aaRank": 71,
+      "frontierRank": 66,
       "rankDelta": 5
     },
     {
@@ -14659,8 +14754,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 143,
-      "frontierRank": 143,
+      "aaRank": 144,
+      "frontierRank": 144,
       "rankDelta": 0
     },
     {
@@ -14707,8 +14802,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 94,
-      "frontierRank": 95,
+      "aaRank": 95,
+      "frontierRank": 96,
       "rankDelta": -1
     },
     {
@@ -14756,8 +14851,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 106,
-      "frontierRank": 101,
+      "aaRank": 107,
+      "frontierRank": 102,
       "rankDelta": 5
     },
     {
@@ -14807,8 +14902,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 63,
-      "frontierRank": 62,
+      "aaRank": 64,
+      "frontierRank": 63,
       "rankDelta": 1
     },
     {
@@ -14860,8 +14955,8 @@
         "analystAgent": 20,
         "healthPro": null
       },
-      "aaRank": 135,
-      "frontierRank": 130,
+      "aaRank": 136,
+      "frontierRank": 131,
       "rankDelta": 5
     },
     {
@@ -14911,8 +15006,8 @@
         "analystAgent": 43.75,
         "healthPro": 61.89
       },
-      "aaRank": 91,
-      "frontierRank": 85,
+      "aaRank": 92,
+      "frontierRank": 86,
       "rankDelta": 6,
       "livebench": {
         "overall": 60.42,
@@ -14972,8 +15067,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 141,
-      "frontierRank": 136,
+      "aaRank": 142,
+      "frontierRank": 137,
       "rankDelta": 5
     },
     {
@@ -15023,8 +15118,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 83,
-      "frontierRank": 94,
+      "aaRank": 84,
+      "frontierRank": 95,
       "rankDelta": -11
     },
     {
@@ -15074,8 +15169,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 66,
-      "frontierRank": 59,
+      "aaRank": 67,
+      "frontierRank": 60,
       "rankDelta": 7
     },
     {
@@ -15125,8 +15220,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 59,
-      "frontierRank": 56,
+      "aaRank": 60,
+      "frontierRank": 57,
       "rankDelta": 3
     },
     {
@@ -15170,8 +15265,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 137,
-      "frontierRank": 140,
+      "aaRank": 138,
+      "frontierRank": 141,
       "rankDelta": -3
     },
     {
@@ -15221,9 +15316,9 @@
         "analystAgent": 38.75,
         "healthPro": 62.27
       },
-      "aaRank": 55,
+      "aaRank": 56,
       "frontierRank": 53,
-      "rankDelta": 2
+      "rankDelta": 3
     },
     {
       "id": "7261504e-503c-4a66-a9d3-a3272cdf9ad6",
@@ -15270,8 +15365,8 @@
         "analystAgent": 27.5,
         "healthPro": null
       },
-      "aaRank": 124,
-      "frontierRank": 124,
+      "aaRank": 125,
+      "frontierRank": 125,
       "rankDelta": 0
     },
     {
@@ -15323,8 +15418,8 @@
         "analystAgent": 8.75,
         "healthPro": null
       },
-      "aaRank": 136,
-      "frontierRank": 134,
+      "aaRank": 137,
+      "frontierRank": 135,
       "rankDelta": 2
     },
     {
@@ -15369,8 +15464,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 81,
-      "frontierRank": 84,
+      "aaRank": 82,
+      "frontierRank": 85,
       "rankDelta": -3
     },
     {
@@ -15414,8 +15509,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 138,
-      "frontierRank": 141,
+      "aaRank": 139,
+      "frontierRank": 142,
       "rankDelta": -3
     },
     {
@@ -15465,8 +15560,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 68,
-      "frontierRank": 77,
+      "aaRank": 69,
+      "frontierRank": 78,
       "rankDelta": -9
     },
     {
@@ -15515,8 +15610,8 @@
         "analystAgent": 37.5,
         "healthPro": null
       },
-      "aaRank": 84,
-      "frontierRank": 80,
+      "aaRank": 85,
+      "frontierRank": 81,
       "rankDelta": 4,
       "livebench": {
         "overall": 66.11,
@@ -15623,8 +15718,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 117,
-      "frontierRank": 114,
+      "aaRank": 118,
+      "frontierRank": 115,
       "rankDelta": 3
     },
     {
@@ -15674,8 +15769,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 103,
-      "frontierRank": 98,
+      "aaRank": 104,
+      "frontierRank": 99,
       "rankDelta": 5
     },
     {
@@ -15724,8 +15819,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 142,
-      "frontierRank": 139,
+      "aaRank": 143,
+      "frontierRank": 140,
       "rankDelta": 3
     },
     {
@@ -15828,8 +15923,8 @@
         "analystAgent": null,
         "healthPro": 50.12
       },
-      "aaRank": 93,
-      "frontierRank": 82,
+      "aaRank": 94,
+      "frontierRank": 83,
       "rankDelta": 11
     },
     {
@@ -15981,8 +16076,8 @@
         "analystAgent": 53.75,
         "healthPro": 58.36
       },
-      "aaRank": 62,
-      "frontierRank": 71,
+      "aaRank": 63,
+      "frontierRank": 72,
       "rankDelta": -9,
       "livebench": {
         "overall": 68.94,
@@ -16041,8 +16136,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 115,
-      "frontierRank": 119,
+      "aaRank": 116,
+      "frontierRank": 120,
       "rankDelta": -4
     },
     {
@@ -16087,8 +16182,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 102,
-      "frontierRank": 108,
+      "aaRank": 103,
+      "frontierRank": 109,
       "rankDelta": -6
     },
     {
@@ -16140,8 +16235,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 88,
-      "frontierRank": 87,
+      "aaRank": 89,
+      "frontierRank": 88,
       "rankDelta": 1
     },
     {
@@ -16193,8 +16288,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 87,
-      "frontierRank": 68,
+      "aaRank": 88,
+      "frontierRank": 69,
       "rankDelta": 19,
       "livebench": {
         "overall": 63.67,
@@ -16258,8 +16353,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 123,
-      "frontierRank": 126,
+      "aaRank": 124,
+      "frontierRank": 127,
       "rankDelta": -3,
       "livebench": {
         "overall": 47.01,
@@ -16321,8 +16416,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 96,
-      "frontierRank": 104,
+      "aaRank": 97,
+      "frontierRank": 105,
       "rankDelta": -8
     },
     {
@@ -16367,8 +16462,8 @@
         "analystAgent": 15,
         "healthPro": null
       },
-      "aaRank": 134,
-      "frontierRank": 138,
+      "aaRank": 135,
+      "frontierRank": 139,
       "rankDelta": -4
     },
     {
@@ -16421,8 +16516,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 99,
-      "frontierRank": 106,
+      "aaRank": 100,
+      "frontierRank": 107,
       "rankDelta": -7
     },
     {
@@ -16521,8 +16616,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 90,
-      "frontierRank": 93,
+      "aaRank": 91,
+      "frontierRank": 94,
       "rankDelta": -3
     },
     {
@@ -16574,8 +16669,8 @@
         "analystAgent": 25,
         "healthPro": null
       },
-      "aaRank": 92,
-      "frontierRank": 90,
+      "aaRank": 93,
+      "frontierRank": 91,
       "rankDelta": 2,
       "livebench": {
         "overall": 60.67,
@@ -16634,8 +16729,8 @@
         "analystAgent": 46.25,
         "healthPro": null
       },
-      "aaRank": 111,
-      "frontierRank": 112,
+      "aaRank": 112,
+      "frontierRank": 113,
       "rankDelta": -1,
       "livebench": {
         "overall": 54.93,
@@ -16750,8 +16845,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 72,
-      "frontierRank": 74,
+      "aaRank": 73,
+      "frontierRank": 75,
       "rankDelta": -2,
       "livebench": {
         "overall": 70.26,
@@ -16816,8 +16911,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 129,
-      "frontierRank": 129,
+      "aaRank": 130,
+      "frontierRank": 130,
       "rankDelta": 0
     },
     {
@@ -16971,8 +17066,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 128,
-      "frontierRank": 123,
+      "aaRank": 129,
+      "frontierRank": 124,
       "rankDelta": 5
     },
     {
@@ -17068,8 +17163,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 122,
-      "frontierRank": 120,
+      "aaRank": 123,
+      "frontierRank": 121,
       "rankDelta": 2
     },
     {
@@ -17119,8 +17214,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 78,
-      "frontierRank": 88,
+      "aaRank": 79,
+      "frontierRank": 89,
       "rankDelta": -10
     },
     {
@@ -17172,9 +17267,9 @@
         "analystAgent": null,
         "healthPro": 56.47
       },
-      "aaRank": 54,
+      "aaRank": 55,
       "frontierRank": 46,
-      "rankDelta": 8
+      "rankDelta": 9
     },
     {
       "id": "e94c7595-a320-4c88-8f07-d9fd50fc4595",
@@ -17222,8 +17317,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 110,
-      "frontierRank": 109,
+      "aaRank": 111,
+      "frontierRank": 110,
       "rankDelta": 1
     },
     {
@@ -17389,8 +17484,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 67,
-      "frontierRank": 67,
+      "aaRank": 68,
+      "frontierRank": 68,
       "rankDelta": 0
     },
     {
@@ -17434,8 +17529,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 125,
-      "frontierRank": 122,
+      "aaRank": 126,
+      "frontierRank": 123,
       "rankDelta": 3
     },
     {
@@ -17545,8 +17640,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 69,
-      "frontierRank": 61,
+      "aaRank": 70,
+      "frontierRank": 62,
       "rankDelta": 8
     },
     {
@@ -17598,8 +17693,8 @@
         "analystAgent": 12.5,
         "healthPro": null
       },
-      "aaRank": 139,
-      "frontierRank": 137,
+      "aaRank": 140,
+      "frontierRank": 138,
       "rankDelta": 2
     },
     {
@@ -17648,8 +17743,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 75,
-      "frontierRank": 81,
+      "aaRank": 76,
+      "frontierRank": 82,
       "rankDelta": -6
     },
     {
@@ -17696,8 +17791,8 @@
         "analystAgent": 51.25,
         "healthPro": null
       },
-      "aaRank": 80,
-      "frontierRank": 89,
+      "aaRank": 81,
+      "frontierRank": 90,
       "rankDelta": -9,
       "livebench": {
         "overall": 62.82,
@@ -17820,8 +17915,8 @@
         "analystAgent": 10,
         "healthPro": null
       },
-      "aaRank": 113,
-      "frontierRank": 116,
+      "aaRank": 114,
+      "frontierRank": 117,
       "rankDelta": -3
     },
     {
@@ -17863,8 +17958,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 121,
-      "frontierRank": 127,
+      "aaRank": 122,
+      "frontierRank": 128,
       "rankDelta": -6
     },
     {
@@ -17917,8 +18012,8 @@
         "analystAgent": 23.75,
         "healthPro": null
       },
-      "aaRank": 126,
-      "frontierRank": 125,
+      "aaRank": 127,
+      "frontierRank": 126,
       "rankDelta": 1,
       "livebench": {
         "overall": 44.32,
@@ -17982,8 +18077,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 107,
-      "frontierRank": 102,
+      "aaRank": 108,
+      "frontierRank": 103,
       "rankDelta": 5
     },
     {
@@ -18080,8 +18175,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 57,
-      "frontierRank": 58,
+      "aaRank": 58,
+      "frontierRank": 59,
       "rankDelta": -1,
       "livebench": {
         "overall": 54.89,
@@ -18142,8 +18237,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 105,
-      "frontierRank": 100,
+      "aaRank": 106,
+      "frontierRank": 101,
       "rankDelta": 5
     },
     {
@@ -18244,8 +18339,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 53,
-      "frontierRank": 57,
+      "aaRank": 54,
+      "frontierRank": 58,
       "rankDelta": -4
     },
     {
@@ -18289,8 +18384,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 60,
-      "frontierRank": 66,
+      "aaRank": 61,
+      "frontierRank": 67,
       "rankDelta": -6
     },
     {
@@ -18344,8 +18439,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 98,
-      "frontierRank": 105,
+      "aaRank": 99,
+      "frontierRank": 106,
       "rankDelta": -7,
       "livebench": {
         "overall": 48.53,
@@ -18406,8 +18501,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 108,
-      "frontierRank": 103,
+      "aaRank": 109,
+      "frontierRank": 104,
       "rankDelta": 5
     },
     {
@@ -18566,8 +18661,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 120,
-      "frontierRank": 121,
+      "aaRank": 121,
+      "frontierRank": 122,
       "rankDelta": -1
     },
     {
@@ -18619,8 +18714,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 95,
-      "frontierRank": 96,
+      "aaRank": 96,
+      "frontierRank": 97,
       "rankDelta": -1,
       "livebench": {
         "overall": 60.27,
@@ -18735,8 +18830,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 119,
-      "frontierRank": 113,
+      "aaRank": 120,
+      "frontierRank": 114,
       "rankDelta": 6
     },
     {
@@ -18787,8 +18882,8 @@
         "analystAgent": 37.5,
         "healthPro": null
       },
-      "aaRank": 61,
-      "frontierRank": 63,
+      "aaRank": 62,
+      "frontierRank": 64,
       "rankDelta": -2,
       "livebench": {
         "overall": 68.59,
@@ -18946,8 +19041,8 @@
         "analystAgent": 6.25,
         "healthPro": null
       },
-      "aaRank": 127,
-      "frontierRank": 131,
+      "aaRank": 128,
+      "frontierRank": 132,
       "rankDelta": -4
     },
     {
@@ -19000,8 +19095,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 118,
-      "frontierRank": 117,
+      "aaRank": 119,
+      "frontierRank": 118,
       "rankDelta": 1
     },
     {
@@ -19104,8 +19199,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 82,
-      "frontierRank": 76,
+      "aaRank": 83,
+      "frontierRank": 77,
       "rankDelta": 6
     },
     {
@@ -19206,8 +19301,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 76,
-      "frontierRank": 86,
+      "aaRank": 77,
+      "frontierRank": 87,
       "rankDelta": -10
     },
     {
@@ -19259,8 +19354,8 @@
         "analystAgent": 46.25,
         "healthPro": 51.69
       },
-      "aaRank": 79,
-      "frontierRank": 70,
+      "aaRank": 80,
+      "frontierRank": 71,
       "rankDelta": 9,
       "livebench": {
         "overall": 57.26,
@@ -19431,8 +19526,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 85,
-      "frontierRank": 79,
+      "aaRank": 86,
+      "frontierRank": 80,
       "rankDelta": 6
     },
     {
@@ -19651,8 +19746,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 112,
-      "frontierRank": 115,
+      "aaRank": 113,
+      "frontierRank": 116,
       "rankDelta": -3,
       "livebench": {
         "overall": 54.05,
@@ -19830,8 +19925,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 73,
-      "frontierRank": 64,
+      "aaRank": 74,
+      "frontierRank": 65,
       "rankDelta": 9,
       "livebench": {
         "overall": 67.15,
@@ -19994,8 +20089,8 @@
         "analystAgent": 35,
         "healthPro": null
       },
-      "aaRank": 89,
-      "frontierRank": 91,
+      "aaRank": 90,
+      "frontierRank": 92,
       "rankDelta": -2
     },
     {
@@ -20155,8 +20250,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 97,
-      "frontierRank": 97,
+      "aaRank": 98,
+      "frontierRank": 98,
       "rankDelta": 0
     },
     {
@@ -20206,8 +20301,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 58,
-      "frontierRank": 60,
+      "aaRank": 59,
+      "frontierRank": 61,
       "rankDelta": -2
     },
     {
@@ -20259,8 +20354,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 56,
-      "frontierRank": 55,
+      "aaRank": 57,
+      "frontierRank": 56,
       "rankDelta": 1
     },
     {
@@ -20308,8 +20403,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 130,
-      "frontierRank": 135,
+      "aaRank": 131,
+      "frontierRank": 136,
       "rankDelta": -5
     },
     {
@@ -20359,8 +20454,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 77,
-      "frontierRank": 83,
+      "aaRank": 78,
+      "frontierRank": 84,
       "rankDelta": -6,
       "livebench": {
         "overall": 63.51,
@@ -20421,9 +20516,72 @@
         "analystAgent": 38.75,
         "healthPro": 52.8
       },
-      "aaRank": 74,
-      "frontierRank": 78,
+      "aaRank": 75,
+      "frontierRank": 79,
       "rankDelta": -4
+    },
+    {
+      "id": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
+      "slug": "glm-5-4",
+      "name": "GLM-5.4 (Max)",
+      "shortName": "GLM-5.4 (max)",
+      "cost": 5.082486405093092,
+      "creator": {
+        "name": "Z AI",
+        "color": "#1c7ff8"
+      },
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "deprecated": false,
+      "releaseDate": "2026-12-02",
+      "modalities": [
+        "image",
+        "video"
+      ],
+      "family": {
+        "slug": "glm-5-4",
+        "name": "GLM-5.4"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
+      "frontierIndex": 41.62,
+      "intelligenceIndex": 41.62,
+      "aaIndex": 41.68,
+      "indexDelta": -0.06,
+      "coreCount": 5,
+      "frontierScores": {
+        "gdpPdf": 21.6,
+        "frontierCode": 28.24,
+        "terminal4": null,
+        "critptAgent": 52,
+        "automation": 69.37,
+        "hleDiamond": 36.9,
+        "science": 24.76,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "aaRank": 53,
+      "frontierRank": 55,
+      "rankDelta": -2,
+      "livebench": {
+        "overall": 68.17,
+        "rank": 21,
+        "lbCost": 1.2061,
+        "longAgentic": 41.3,
+        "reasoning": 85.2,
+        "coding": 74.5,
+        "browser": 64.5,
+        "dataAnalysis": 72.2,
+        "research": 86,
+        "design": 74.2
+      }
     },
     {
       "id": "3b7de71c-e034-4591-8ca6-6b6be2fa471f",
@@ -20574,8 +20732,8 @@
         "analystAgent": 55,
         "healthPro": null
       },
-      "aaRank": 65,
-      "frontierRank": 69,
+      "aaRank": 66,
+      "frontierRank": 70,
       "rankDelta": -4
     },
     {
@@ -21103,8 +21261,8 @@
         "analystAgent": 52.5,
         "healthPro": 55.78
       },
-      "aaRank": 64,
-      "frontierRank": 73,
+      "aaRank": 65,
+      "frontierRank": 74,
       "rankDelta": -9,
       "livebench": {
         "overall": 67.91,
@@ -21331,8 +21489,8 @@
         "analystAgent": 45,
         "healthPro": null
       },
-      "aaRank": 71,
-      "frontierRank": 75,
+      "aaRank": 72,
+      "frontierRank": 76,
       "rankDelta": -4,
       "livebench": {
         "overall": 60.92,
@@ -21693,7 +21851,7 @@
   "lmArenaSourceUrl": "https://arena.ai/leaderboard",
   "designArenaSourceUrl": "https://www.designarena.ai/leaderboard",
   "lmArenaPublishDate": "2026-11-22",
-  "humanArenaCount": 59,
+  "humanArenaCount": 60,
   "humanArenaModels": [
     {
       "id": "a6f93165-e4d1-4fee-a20b-eb0e966e4478",
@@ -25474,6 +25632,86 @@
       }
     },
     {
+      "id": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
+      "slug": "glm-5-4",
+      "name": "GLM-5.4 (Max)",
+      "shortName": "GLM-5.4 (max)",
+      "cost": 5.082486405093092,
+      "creator": {
+        "name": "Z AI",
+        "color": "#1c7ff8"
+      },
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "deprecated": false,
+      "releaseDate": "2026-12-02",
+      "modalities": [
+        "image",
+        "video"
+      ],
+      "family": {
+        "slug": "glm-5-4",
+        "name": "GLM-5.4"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
+      "humanIndex": 61.19,
+      "intelligenceIndex": 61.19,
+      "aaIndex": 41.68,
+      "indexDelta": 19.51,
+      "humanScores": {
+        "chatVibe": null,
+        "rawChatVibe": null,
+        "docCraft": null,
+        "webdev": 60.65,
+        "designWeb": null,
+        "designUi": null,
+        "creativeCraft": null,
+        "deliverable": 69.68,
+        "pureVisual": null,
+        "spatialMotion": null,
+        "antiSlop": null
+      },
+      "designSub": {
+        "website": null,
+        "uicomponent": null,
+        "dataviz": null,
+        "gamedev": null,
+        "svg": null
+      },
+      "arenaRaw": {
+        "chatElo": null,
+        "chatVotes": null,
+        "docElo": null,
+        "docVotes": null,
+        "webdevElo": 1689.7,
+        "webdevVotes": 1585,
+        "designWebElo": null,
+        "designWebWinRate": null,
+        "designWebBattles": null,
+        "designAvgCostUsd": null,
+        "designUiElo": null,
+        "designUiWinRate": null,
+        "designUiBattles": null,
+        "designDatavizElo": null,
+        "designGameElo": null,
+        "designSvgElo": null,
+        "gdpvalElo": null,
+        "briefcaseElo": 1651.8,
+        "aa3dElo": null,
+        "code2videoElo": null,
+        "slop": null,
+        "dimensionCount": 2,
+        "sources": [
+          "lmarena",
+          "aa-expert"
+        ]
+      }
+    },
+    {
       "id": "2f339a97-9a0d-499a-9cb5-e0db665bfa25",
       "slug": "gpt-6-astra",
       "name": "GPT-6 Astra (Max)",
@@ -26458,7 +26696,7 @@
       "date": "2026-11-06",
       "sourceUrl": "https://livebench.ai/",
       "totalCount": 44,
-      "matchedCount": 38,
+      "matchedCount": 39,
       "rows": [
         {
           "rank": 1,
@@ -26840,9 +27078,12 @@
         {
           "rank": 21,
           "rawName": "glm-5.4",
-          "name": "glm-5.4",
+          "name": "GLM-5.4 (max)",
+          "creator": "Z AI",
+          "modelId": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
           "score": 68.17,
           "lbCost": 1.2061,
+          "cost": 5.082486405093092,
           "suites": {
             "longAgentic": 41.3,
             "reasoning": 85.2,
@@ -27818,7 +28059,7 @@
       "date": "2026-11-22",
       "sourceUrl": "https://arena.ai/leaderboard",
       "totalCount": 60,
-      "matchedCount": 45,
+      "matchedCount": 46,
       "rows": [
         {
           "rank": 1,
@@ -27983,8 +28224,10 @@
         {
           "rank": 17,
           "rawName": "GLM-5.4 (Max)",
-          "name": "GLM-5.4 (Max)",
-          "creator": "zai",
+          "name": "GLM-5.4 (max)",
+          "creator": "Z AI",
+          "modelId": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
+          "cost": 5.082486405093092,
           "score": 1689.7,
           "votes": 1585
         },
@@ -29386,6 +29629,11 @@
         "slug": "Pi:gpt-6-luna",
         "name": "Pi - GPT-6 Luna"
       },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
       "timeSec": 1136.04,
       "agentStats": {
         "steps": 58.6,
@@ -29442,6 +29690,11 @@
       "family": {
         "slug": "GitHub Copilot CLI:gpt-6-luna",
         "name": "GitHub Copilot - GPT-6 Luna"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
       },
       "timeSec": 1597.45,
       "agentStats": {
@@ -29500,6 +29753,11 @@
         "slug": "mini-swe-agent:gpt-6-luna",
         "name": "mini-swe-agent - GPT-6 Luna"
       },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
       "timeSec": 1434.08,
       "agentStats": {
         "steps": 71.8,
@@ -29556,6 +29814,11 @@
       "family": {
         "slug": "OpenCode:gpt-6-luna",
         "name": "OpenCode - GPT-6 Luna"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
       },
       "timeSec": 1221.8,
       "agentStats": {
@@ -29614,6 +29877,11 @@
         "slug": "Qwen Code:gpt-6-luna",
         "name": "Qwen Code - GPT-6 Luna"
       },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
       "timeSec": 1839.36,
       "agentStats": {
         "steps": 61,
@@ -29671,6 +29939,11 @@
         "slug": "Claude Code:gpt-6-luna",
         "name": "Claude Code - GPT-6 Luna"
       },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
       "timeSec": 1381.37,
       "agentStats": {
         "steps": 83.8,
@@ -29727,6 +30000,11 @@
       "family": {
         "slug": "Codex:gpt-6-luna",
         "name": "Codex - GPT-6 Luna"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
       },
       "timeSec": 1411.63,
       "agentStats": {
@@ -29900,6 +30178,11 @@
         "slug": "Mistral Vibe:gpt-6-luna",
         "name": "Mistral Vibe - GPT-6 Luna"
       },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
       "timeSec": 1956.62,
       "agentStats": {
         "steps": 96.3,
@@ -29956,6 +30239,11 @@
       "family": {
         "slug": "Grok Build:gpt-6-luna",
         "name": "Grok Build - GPT-6 Luna"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
       },
       "timeSec": 1588.93,
       "agentStats": {
@@ -30257,6 +30545,11 @@
         "slug": "DeepSeek Harness:gpt-6-luna",
         "name": "DeepSeek Harness - GPT-6 Luna"
       },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
       "timeSec": 1502.43,
       "agentStats": {
         "steps": 104.5,
@@ -30313,6 +30606,11 @@
       "family": {
         "slug": "Mistral Vibe:glm-5-3-flash",
         "name": "Mistral Vibe - GLM-5.3-Flash"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
       },
       "timeSec": 6029.18,
       "agentStats": {
@@ -30371,6 +30669,11 @@
         "slug": "Pi:glm-5-3-flash",
         "name": "Pi - GLM-5.3-Flash"
       },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
       "timeSec": 3450.3,
       "agentStats": {
         "steps": 106,
@@ -30427,6 +30730,11 @@
       "family": {
         "slug": "GitHub Copilot CLI:glm-5-3-flash",
         "name": "GitHub Copilot - GLM-5.3-Flash"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
       },
       "timeSec": 4762.47,
       "agentStats": {
@@ -30546,6 +30854,11 @@
       "family": {
         "slug": "ZCode:glm-5-3-flash",
         "name": "ZCode - GLM-5.3-Flash"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
       },
       "timeSec": 2733.92,
       "agentStats": {
@@ -30728,6 +31041,11 @@
         "slug": "Claude Code:glm-5-3-flash",
         "name": "Claude Code - GLM-5.3-Flash"
       },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
       "timeSec": 4068.26,
       "agentStats": {
         "steps": 170.3,
@@ -30784,6 +31102,11 @@
       "family": {
         "slug": "Grok Build:glm-5-3-flash",
         "name": "Grok Build - GLM-5.3-Flash"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
       },
       "timeSec": 7134.62,
       "agentStats": {
@@ -30842,6 +31165,11 @@
         "slug": "Codex:glm-5-3-flash",
         "name": "Codex - GLM-5.3-Flash"
       },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
       "timeSec": 5505.01,
       "agentStats": {
         "steps": 133.9,
@@ -30898,6 +31226,11 @@
       "family": {
         "slug": "OpenCode:glm-5-3-flash",
         "name": "OpenCode - GLM-5.3-Flash"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
       },
       "timeSec": 4355.3,
       "agentStats": {
@@ -30956,6 +31289,11 @@
         "slug": "Muse Code:gpt-6-luna",
         "name": "Muse Code - GPT-6 Luna"
       },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
       "timeSec": 4237.9,
       "agentStats": {
         "steps": 259.3,
@@ -31013,6 +31351,11 @@
         "slug": "mini-swe-agent:glm-5-3-flash",
         "name": "mini-swe-agent - GLM-5.3-Flash"
       },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
       "timeSec": 5733.68,
       "agentStats": {
         "steps": 136,
@@ -31069,6 +31412,11 @@
       "family": {
         "slug": "DeepSeek Harness:glm-5-3-flash",
         "name": "DeepSeek Harness - GLM-5.3-Flash"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
       },
       "timeSec": 3849.7,
       "agentStats": {
@@ -31251,6 +31599,11 @@
         "slug": "Muse Code:glm-5-3-flash",
         "name": "Muse Code - GLM-5.3-Flash"
       },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
       "timeSec": 5142.71,
       "agentStats": {
         "steps": 246.3,
@@ -31422,6 +31775,11 @@
       "family": {
         "slug": "ZCode:gpt-6-luna",
         "name": "ZCode - GPT-6 Luna"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
       },
       "timeSec": 4540.43,
       "agentStats": {
@@ -35608,7 +35966,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 13.71,
+      "timeSec": 13.46,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -35624,7 +35982,7 @@
         "ttsElo": 1059.8,
         "pricePer1mChars": 0.65,
         "ttfaMs": 1633,
-        "cps": 231.9
+        "cps": 228.6
       },
       "releaseDate": "2025-01-27"
     },
@@ -35642,7 +36000,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 0.14,
+      "timeSec": 0.16,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -35658,7 +36016,7 @@
         "ttsElo": 886.8,
         "pricePer1mChars": 2.82,
         "ttfaMs": null,
-        "cps": 1.8
+        "cps": 2
       },
       "releaseDate": "2023-06-13"
     },
@@ -35803,7 +36161,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 28.17,
+      "timeSec": 25.47,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -35819,7 +36177,7 @@
         "ttsElo": 887.1,
         "pricePer1mChars": 4,
         "ttfaMs": 723,
-        "cps": 446.8
+        "cps": 417.1
       },
       "releaseDate": "2018-08-28"
     },
@@ -36026,7 +36384,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 10.86,
+      "timeSec": 11.85,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -36042,7 +36400,7 @@
         "ttsElo": 1296.5,
         "pricePer1mChars": 6.58,
         "ttfaMs": 94,
-        "cps": 180.2
+        "cps": 192.3
       },
       "releaseDate": "2026-11-03"
     },
@@ -36060,7 +36418,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.69,
+      "timeSec": 7.82,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -36076,7 +36434,7 @@
         "ttsElo": 1257,
         "pricePer1mChars": 6.58,
         "ttfaMs": 92,
-        "cps": 121.2
+        "cps": 123.1
       },
       "releaseDate": "2026-07-01"
     },
@@ -36110,7 +36468,7 @@
         "ttsElo": 1113.4,
         "pricePer1mChars": 6.58,
         "ttfaMs": 110,
-        "cps": 138.2
+        "cps": 132.8
       },
       "releaseDate": "2026-02-19"
     },
@@ -36415,7 +36773,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.56,
+      "timeSec": 7.41,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -36431,7 +36789,7 @@
         "ttsElo": 1158.8,
         "pricePer1mChars": 10,
         "ttfaMs": 121,
-        "cps": 130.4
+        "cps": 120.3
       },
       "releaseDate": "2026-07-21"
     },
@@ -36449,7 +36807,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.59,
+      "timeSec": 6.95,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -36465,7 +36823,7 @@
         "ttsElo": 1152.8,
         "pricePer1mChars": 10,
         "ttfaMs": 160,
-        "cps": 109.6
+        "cps": 113.5
       },
       "releaseDate": "2026-10-28"
     },
@@ -36607,7 +36965,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 5.91,
+      "timeSec": 5.99,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -36623,7 +36981,7 @@
         "ttsElo": 1139.2,
         "pricePer1mChars": 10.1,
         "ttfaMs": 475,
-        "cps": 103.6
+        "cps": 107.7
       },
       "releaseDate": "2026-05-25"
     },
@@ -36641,7 +36999,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.82,
+      "timeSec": 7.28,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -36657,7 +37015,7 @@
         "ttsElo": 1043.9,
         "pricePer1mChars": 10.1,
         "ttfaMs": 353,
-        "cps": 114.1
+        "cps": 121.4
       },
       "releaseDate": "2025-07-08"
     },
@@ -36707,7 +37065,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 13.22,
+      "timeSec": 13.3,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -36850,7 +37208,7 @@
         "ttsElo": 1266.5,
         "pricePer1mChars": 11.03,
         "ttfaMs": 298,
-        "cps": 123.6
+        "cps": 122.3
       },
       "releaseDate": "2026-09-23"
     },
@@ -36868,7 +37226,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.62,
+      "timeSec": 3.6,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -37000,7 +37358,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.41,
+      "timeSec": 2.37,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -37016,7 +37374,7 @@
         "ttsElo": 1310.3,
         "pricePer1mChars": 14,
         "ttfaMs": 3832,
-        "cps": 39.8
+        "cps": 39.3
       },
       "releaseDate": "2026-11-19"
     },
@@ -37133,7 +37491,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 6.18,
+      "timeSec": 6.28,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -37149,7 +37507,7 @@
         "ttsElo": 1281.7,
         "pricePer1mChars": 15,
         "ttfaMs": 248,
-        "cps": 79
+        "cps": 81.5
       },
       "releaseDate": "2026-10-29"
     },
@@ -37199,7 +37557,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 4.24,
+      "timeSec": 4.29,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -37249,7 +37607,7 @@
         "ttsElo": 1207.5,
         "pricePer1mChars": 15,
         "ttfaMs": 211,
-        "cps": 168.1
+        "cps": 164.5
       },
       "releaseDate": "2026-10-28"
     },
@@ -37267,7 +37625,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 10.44,
+      "timeSec": 10.3,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -37434,7 +37792,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.67,
+      "timeSec": 3.71,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -37499,7 +37857,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 9.95,
+      "timeSec": 9.27,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -37515,7 +37873,7 @@
         "ttsElo": 1088.7,
         "pricePer1mChars": 15,
         "ttfaMs": 1475,
-        "cps": 159.3
+        "cps": 148.4
       },
       "releaseDate": "2023-11-06"
     },
@@ -37598,7 +37956,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 4.7,
+      "timeSec": 4.72,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -37614,7 +37972,7 @@
         "ttsElo": 1033.6,
         "pricePer1mChars": 15,
         "ttfaMs": null,
-        "cps": 67.7
+        "cps": 68.6
       },
       "releaseDate": "2026-06-04"
     },
@@ -37663,7 +38021,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 6.5,
+      "timeSec": 6.68,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -37679,7 +38037,7 @@
         "ttsElo": 1094.4,
         "pricePer1mChars": 16,
         "ttfaMs": 615,
-        "cps": 100.4
+        "cps": 102
       },
       "releaseDate": "2026-03-26"
     },
@@ -37731,7 +38089,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 33.14,
+      "timeSec": 32.49,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -37747,7 +38105,7 @@
         "ttsElo": 892,
         "pricePer1mChars": 16,
         "ttfaMs": 485,
-        "cps": 584.5
+        "cps": 566.8
       },
       "releaseDate": "2022-06-27"
     },
@@ -37765,7 +38123,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.79,
+      "timeSec": 3.85,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -37781,7 +38139,7 @@
         "ttsElo": 1284.9,
         "pricePer1mChars": 16.49,
         "ttfaMs": 599,
-        "cps": 64.1
+        "cps": 65.3
       },
       "releaseDate": "2026-09-23"
     },
@@ -37911,7 +38269,7 @@
         "ttsElo": 1038.1,
         "pricePer1mChars": 18.31,
         "ttfaMs": 7624,
-        "cps": 20.1
+        "cps": 19.3
       },
       "releaseDate": "2025-12-10"
     },
@@ -38361,7 +38719,7 @@
         "ttsElo": 1272.1,
         "pricePer1mChars": 20.83,
         "ttfaMs": 189,
-        "cps": 83.3
+        "cps": 82.2
       },
       "releaseDate": "2026-08-31"
     },
@@ -38410,7 +38768,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.4,
+      "timeSec": 4.37,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -38426,7 +38784,7 @@
         "ttsElo": 1153.3,
         "pricePer1mChars": 22,
         "ttfaMs": 183,
-        "cps": 73.3
+        "cps": 72.8
       },
       "releaseDate": "2026-03-30"
     },
@@ -38475,7 +38833,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.57,
+      "timeSec": 4.49,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39191,7 +39549,7 @@
         "ttsElo": 1062.3,
         "pricePer1mChars": 30,
         "ttfaMs": 1470,
-        "cps": 129.1
+        "cps": 127.5
       },
       "releaseDate": "2025-03-12"
     },
@@ -39271,7 +39629,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.4,
+      "timeSec": 6.58,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39287,7 +39645,7 @@
         "ttsElo": 1026.5,
         "pricePer1mChars": 30,
         "ttfaMs": 568,
-        "cps": 101.4
+        "cps": 104
       },
       "releaseDate": "2025-01-20"
     },
@@ -39429,7 +39787,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 26.38,
+      "timeSec": 25.16,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39445,7 +39803,7 @@
         "ttsElo": 905.6,
         "pricePer1mChars": 31.13,
         "ttfaMs": 456,
-        "cps": 535.2
+        "cps": 527.2
       },
       "releaseDate": "2025-03-06"
     },
@@ -40157,7 +40515,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.88,
+      "timeSec": 3.74,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -40173,7 +40531,7 @@
         "ttsElo": 1036.8,
         "pricePer1mChars": 40,
         "ttfaMs": 1440,
-        "cps": 64.6
+        "cps": 63
       },
       "releaseDate": "2026-08-05"
     },
@@ -40346,7 +40704,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 2.11,
+      "timeSec": 2.14,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -40362,7 +40720,7 @@
         "ttsElo": 917,
         "pricePer1mChars": 40.44,
         "ttfaMs": null,
-        "cps": 31.2
+        "cps": 31.6
       },
       "releaseDate": "2023-11-08"
     },
@@ -40430,7 +40788,7 @@
         "ttsElo": 1175,
         "pricePer1mChars": 47.78,
         "ttfaMs": 69,
-        "cps": 63.3
+        "cps": 63.1
       },
       "releaseDate": "2026-09-30"
     },
@@ -40464,7 +40822,7 @@
         "ttsElo": 1173.8,
         "pricePer1mChars": 47.78,
         "ttfaMs": 69,
-        "cps": 61.3
+        "cps": 61.5
       },
       "releaseDate": "2026-09-22"
     },
@@ -40578,7 +40936,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 11.31,
+      "timeSec": 11.72,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -40594,7 +40952,7 @@
         "ttsElo": 1296.9,
         "pricePer1mChars": 49,
         "ttfaMs": 285,
-        "cps": 187.7
+        "cps": 190.7
       },
       "releaseDate": "2026-08-17"
     },
@@ -40612,7 +40970,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 10,
+      "timeSec": 10.31,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -40628,7 +40986,7 @@
         "ttsElo": 1196.8,
         "pricePer1mChars": 49,
         "ttfaMs": 277,
-        "cps": 168.8
+        "cps": 169.9
       },
       "releaseDate": "2026-05-04"
     },
@@ -40646,7 +41004,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.39,
+      "timeSec": 7.37,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -40761,7 +41119,7 @@
         "ttsElo": 1119.8,
         "pricePer1mChars": 50,
         "ttfaMs": 140,
-        "cps": 76.3
+        "cps": 74.8
       },
       "releaseDate": "2026-10-22"
     },
@@ -40795,7 +41153,7 @@
         "ttsElo": 1096.2,
         "pricePer1mChars": 50,
         "ttfaMs": 230,
-        "cps": 662.7
+        "cps": 652.2
       },
       "releaseDate": "2024-07-19"
     },
@@ -40813,7 +41171,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 39.27,
+      "timeSec": 41.65,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -40829,7 +41187,7 @@
         "ttsElo": 1074.9,
         "pricePer1mChars": 50,
         "ttfaMs": 148,
-        "cps": 615.6
+        "cps": 635.6
       },
       "releaseDate": "2024-12-18"
     },
@@ -40977,7 +41335,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.7,
+      "timeSec": 6.77,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -41042,7 +41400,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.95,
+      "timeSec": 7.25,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -41058,7 +41416,7 @@
         "ttsElo": 1126.5,
         "pricePer1mChars": 60,
         "ttfaMs": 425,
-        "cps": 106.5
+        "cps": 108
       },
       "releaseDate": "2025-10-30"
     },
@@ -41138,7 +41496,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.53,
+      "timeSec": 6.67,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -41576,7 +41934,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.73,
+      "timeSec": 4.79,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -41592,7 +41950,7 @@
         "ttsElo": 1340.1,
         "pricePer1mChars": 80,
         "ttfaMs": 600,
-        "cps": 73
+        "cps": 74.6
       },
       "releaseDate": "2026-09-28"
     },
@@ -41719,7 +42077,7 @@
         "ttsElo": 1215.5,
         "pricePer1mChars": 85,
         "ttfaMs": 3586,
-        "cps": 42
+        "cps": 41.6
       },
       "releaseDate": "2026-08-26"
     },
@@ -41737,7 +42095,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.37,
+      "timeSec": 2.34,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -41753,7 +42111,7 @@
         "ttsElo": 1181.2,
         "pricePer1mChars": 85,
         "ttfaMs": 3657,
-        "cps": 40.5
+        "cps": 40.1
       },
       "releaseDate": "2026-04-30"
     },
@@ -41930,7 +42288,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.63,
+      "timeSec": 3.76,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -41946,7 +42304,7 @@
         "ttsElo": 1194.3,
         "pricePer1mChars": 100,
         "ttfaMs": 464,
-        "cps": 59.1
+        "cps": 60.6
       },
       "releaseDate": "2026-02-02"
     },
@@ -42190,7 +42548,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 18.09,
+      "timeSec": 18.32,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -42206,7 +42564,7 @@
         "ttsElo": 1090.8,
         "pricePer1mChars": 100,
         "ttfaMs": 648,
-        "cps": 287.8
+        "cps": 294.2
       },
       "releaseDate": "2023-08-22"
     },
@@ -42224,7 +42582,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.13,
+      "timeSec": 4.78,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -42240,7 +42598,7 @@
         "ttsElo": 1030.3,
         "pricePer1mChars": 100,
         "ttfaMs": 1661,
-        "cps": 66.4
+        "cps": 73.6
       },
       "releaseDate": "2023-11-16"
     },
@@ -42258,7 +42616,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.66,
+      "timeSec": 8.48,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -42274,7 +42632,7 @@
         "ttsElo": 987.8,
         "pricePer1mChars": 100,
         "ttfaMs": 132,
-        "cps": 100.2
+        "cps": 126.1
       },
       "releaseDate": "2024-07-23"
     },
@@ -42512,7 +42870,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 16.8,
+      "timeSec": 16.66,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -42528,7 +42886,7 @@
         "ttsElo": 1075.1,
         "pricePer1mChars": 160,
         "ttfaMs": 1585,
-        "cps": 281.3
+        "cps": 279.9
       },
       "releaseDate": "2023-02-08"
     },
@@ -42546,7 +42904,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.36,
+      "timeSec": 4.22,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -42562,7 +42920,7 @@
         "ttsElo": 1068.8,
         "pricePer1mChars": 160,
         "ttfaMs": 1934,
-        "cps": 75.4
+        "cps": 73.9
       },
       "releaseDate": "2023-12-23"
     },
@@ -42603,7 +42961,7 @@
       "name": "Pika H3 Flex",
       "shortName": "Pika H3 Flex",
       "mediaKind": "video",
-      "intelligenceIndex": 64.39,
+      "intelligenceIndex": 64.35,
       "cost": 0.175,
       "creator": {
         "name": "Pika Art",
@@ -42614,7 +42972,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 69.08,
+        "t2v": 68.97,
         "i2v": 67.57,
         "vidEdit": 56.51,
         "tts": null
@@ -42623,7 +42981,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1123.31,
+        "t2vElo": 1122.84,
         "i2vElo": 1116.94,
         "vidEditElo": 1073.89,
         "pricePerMin": 2.1
@@ -42660,7 +43018,7 @@
         "ttsElo": 1071.2,
         "pricePer1mChars": 191.56,
         "ttfaMs": 518,
-        "cps": 62.8
+        "cps": 64.1
       },
       "releaseDate": "2026-05-07"
     },
@@ -42670,7 +43028,7 @@
       "name": "HeyGen Video 1",
       "shortName": "HeyGen Video 1",
       "mediaKind": "video",
-      "intelligenceIndex": 72.03,
+      "intelligenceIndex": 71.91,
       "cost": 0.2,
       "creator": {
         "name": "HeyGen",
@@ -42681,7 +43039,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 74.96,
+        "t2v": 74.72,
         "i2v": 69.09,
         "vidEdit": null,
         "tts": null
@@ -42690,7 +43048,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1150.02,
+        "t2vElo": 1148.84,
         "i2vElo": 1123.35,
         "vidEditElo": null,
         "pricePerMin": 2.4
@@ -42703,7 +43061,7 @@
       "name": "Agnes-Video-2.5",
       "shortName": "Agnes-Video-2.5",
       "mediaKind": "video",
-      "intelligenceIndex": 59.14,
+      "intelligenceIndex": 59.06,
       "cost": 0.2,
       "creator": {
         "name": "Sapiens AI",
@@ -42714,7 +43072,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 54.97,
+        "t2v": 54.81,
         "i2v": 63.31,
         "vidEdit": null,
         "tts": null
@@ -42723,7 +43081,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1068.18,
+        "t2vElo": 1067.61,
         "i2vElo": 1099.76,
         "vidEditElo": null,
         "pricePerMin": 2.4
@@ -42959,7 +43317,7 @@
       "name": "Boreal",
       "shortName": "Boreal",
       "mediaKind": "video",
-      "intelligenceIndex": 8.16,
+      "intelligenceIndex": 8.06,
       "cost": 0.22417,
       "creator": {
         "name": "Creatify",
@@ -42970,7 +43328,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 8.16,
+        "t2v": 8.06,
         "i2v": null,
         "vidEdit": null,
         "tts": null
@@ -42979,7 +43337,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 829.17,
+        "t2vElo": 828.02,
         "i2vElo": null,
         "vidEditElo": null,
         "pricePerMin": 2.69
@@ -42991,7 +43349,7 @@
       "name": "LTX-2.3 Fast",
       "shortName": "LTX-2.3 Fast",
       "mediaKind": "video",
-      "intelligenceIndex": 8.23,
+      "intelligenceIndex": 8.19,
       "cost": 0.3,
       "creator": {
         "name": "Lightricks",
@@ -43002,7 +43360,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 8.33,
+        "t2v": 8.24,
         "i2v": 8.14,
         "vidEdit": null,
         "tts": null
@@ -43011,7 +43369,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 831.29,
+        "t2vElo": 830.2,
         "i2vElo": 829.02,
         "vidEditElo": null,
         "pricePerMin": 3.6
@@ -43023,7 +43381,7 @@
       "name": "Vidu Q3 Turbo",
       "shortName": "Vidu Q3 Turbo",
       "mediaKind": "video",
-      "intelligenceIndex": 16.69,
+      "intelligenceIndex": 16.59,
       "cost": 0.325,
       "creator": {
         "name": "Vidu",
@@ -43034,7 +43392,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 17.3,
+        "t2v": 17.1,
         "i2v": 16.08,
         "vidEdit": null,
         "tts": null
@@ -43043,7 +43401,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 907.31,
+        "t2vElo": 906.01,
         "i2vElo": 899.33,
         "vidEditElo": null,
         "pricePerMin": 3.9
@@ -43055,7 +43413,7 @@
       "name": "MAGI-2",
       "shortName": "MAGI-2",
       "mediaKind": "video",
-      "intelligenceIndex": 76.44,
+      "intelligenceIndex": 76.41,
       "cost": 0.4,
       "creator": {
         "name": "Sand.ai",
@@ -43066,7 +43424,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 75.27,
+        "t2v": 75.2,
         "i2v": 77.61,
         "vidEdit": null,
         "tts": null
@@ -43075,7 +43433,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1151.49,
+        "t2vElo": 1151.15,
         "i2vElo": 1163.37,
         "vidEditElo": null,
         "pricePerMin": 4.8
@@ -43099,7 +43457,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 77.79,
+        "t2v": 77.8,
         "i2v": 71.86,
         "vidEdit": 74.2,
         "tts": null
@@ -43108,7 +43466,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1164.3,
+        "t2vElo": 1164.36,
         "i2vElo": 1135.49,
         "vidEditElo": 1146.33,
         "pricePerMin": 4.8
@@ -43121,7 +43479,7 @@
       "name": "Veo 3.1 Lite",
       "shortName": "Veo 3.1 Lite",
       "mediaKind": "video",
-      "intelligenceIndex": 23.79,
+      "intelligenceIndex": 23.59,
       "cost": 0.4,
       "creator": {
         "name": "Google",
@@ -43132,7 +43490,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 26.14,
+        "t2v": 25.75,
         "i2v": 21.44,
         "vidEdit": null,
         "tts": null
@@ -43141,7 +43499,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 955.26,
+        "t2vElo": 953.41,
         "i2vElo": 931.56,
         "vidEditElo": null,
         "pricePerMin": 4.8
@@ -43153,7 +43511,7 @@
       "name": "LTX-2.3 Pro",
       "shortName": "LTX-2.3 Pro",
       "mediaKind": "video",
-      "intelligenceIndex": 11.44,
+      "intelligenceIndex": 11.31,
       "cost": 0.4,
       "creator": {
         "name": "Lightricks",
@@ -43164,7 +43522,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 14.12,
+        "t2v": 13.87,
         "i2v": 8.76,
         "vidEdit": null,
         "tts": null
@@ -43173,7 +43531,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 885.34,
+        "t2vElo": 883.47,
         "i2vElo": 836.26,
         "vidEditElo": null,
         "pricePerMin": 4.8
@@ -43185,7 +43543,7 @@
       "name": "P-Video-2-Pro",
       "shortName": "P-Video-2-Pro",
       "mediaKind": "video",
-      "intelligenceIndex": 69.41,
+      "intelligenceIndex": 69.33,
       "cost": 0.475,
       "creator": {
         "name": "Pruna AI",
@@ -43196,7 +43554,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 70.88,
+        "t2v": 70.71,
         "i2v": 67.95,
         "vidEdit": null,
         "tts": null
@@ -43205,7 +43563,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1131.13,
+        "t2vElo": 1130.39,
         "i2vElo": 1118.54,
         "vidEditElo": null,
         "pricePerMin": 5.7
@@ -43282,7 +43640,7 @@
       "name": "PixVerse V6",
       "shortName": "PixVerse V6",
       "mediaKind": "video",
-      "intelligenceIndex": 26.19,
+      "intelligenceIndex": 26.3,
       "cost": 0.51083,
       "creator": {
         "name": "PixVerse",
@@ -43293,7 +43651,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 30.78,
+        "t2v": 31.01,
         "i2v": 21.59,
         "vidEdit": null,
         "tts": null
@@ -43302,7 +43660,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 976.1,
+        "t2vElo": 977.09,
         "i2vElo": 932.4,
         "vidEditElo": null,
         "pricePerMin": 6.13
@@ -43314,7 +43672,7 @@
       "name": "Gemini Omni Flash 1.2",
       "shortName": "Gemini Omni Flash 1.2",
       "mediaKind": "video",
-      "intelligenceIndex": 71.77,
+      "intelligenceIndex": 71.71,
       "cost": 0.52167,
       "creator": {
         "name": "Google",
@@ -43325,7 +43683,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 75.63,
+        "t2v": 75.44,
         "i2v": 59.82,
         "vidEdit": 79.87,
         "tts": null
@@ -43334,7 +43692,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1153.3,
+        "t2vElo": 1152.34,
         "i2vElo": 1086.28,
         "vidEditElo": 1175.72,
         "pricePerMin": 6.26
@@ -43379,7 +43737,7 @@
       "name": "Veo 3.1 Fast",
       "shortName": "Veo 3.1 Fast",
       "mediaKind": "video",
-      "intelligenceIndex": 23.91,
+      "intelligenceIndex": 23.86,
       "cost": 0.6,
       "creator": {
         "name": "Google",
@@ -43390,7 +43748,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 26.17,
+        "t2v": 26.08,
         "i2v": 21.64,
         "vidEdit": null,
         "tts": null
@@ -43399,7 +43757,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 955.4,
+        "t2vElo": 954.99,
         "i2vElo": 932.62,
         "vidEditElo": null,
         "pricePerMin": 7.2
@@ -43411,7 +43769,7 @@
       "name": "Vidu Q3 Pro",
       "shortName": "Vidu Q3 Pro",
       "mediaKind": "video",
-      "intelligenceIndex": 21.32,
+      "intelligenceIndex": 21.29,
       "cost": 0.6,
       "creator": {
         "name": "Vidu",
@@ -43422,7 +43780,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 21.94,
+        "t2v": 21.89,
         "i2v": 20.69,
         "vidEdit": null,
         "tts": null
@@ -43431,7 +43789,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 934.26,
+        "t2vElo": 933.97,
         "i2vElo": 927.43,
         "vidEditElo": null,
         "pricePerMin": 7.2
@@ -43443,7 +43801,7 @@
       "name": "PixVerse V6 Max",
       "shortName": "PixVerse V6 Max",
       "mediaKind": "video",
-      "intelligenceIndex": 49.14,
+      "intelligenceIndex": 48.95,
       "cost": 0.6225,
       "creator": {
         "name": "PixVerse",
@@ -43454,7 +43812,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 48,
+        "t2v": 47.6,
         "i2v": 50.29,
         "vidEdit": null,
         "tts": null
@@ -43463,7 +43821,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1042.7,
+        "t2vElo": 1041.23,
         "i2vElo": 1051.07,
         "vidEditElo": null,
         "pricePerMin": 7.47
@@ -43475,7 +43833,7 @@
       "name": "LTX-2.5 Fast",
       "shortName": "LTX-2.5 Fast",
       "mediaKind": "video",
-      "intelligenceIndex": 20.73,
+      "intelligenceIndex": 20.79,
       "cost": 0.65,
       "creator": {
         "name": "Lightricks",
@@ -43486,7 +43844,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 22.81,
+        "t2v": 22.92,
         "i2v": 18.65,
         "vidEdit": null,
         "tts": null
@@ -43495,7 +43853,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 938.84,
+        "t2vElo": 939.37,
         "i2vElo": 915.67,
         "vidEditElo": null,
         "pricePerMin": 7.8
@@ -43507,7 +43865,7 @@
       "name": "Kling 3.0 Omni 1080p (Pro)",
       "shortName": "Kling 3.0 Omni 1080p (Pro)",
       "mediaKind": "video",
-      "intelligenceIndex": 38.41,
+      "intelligenceIndex": 38.26,
       "cost": 0.7,
       "creator": {
         "name": "KlingAI",
@@ -43518,7 +43876,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 40.9,
+        "t2v": 40.45,
         "i2v": 37.71,
         "vidEdit": 36.63,
         "tts": null
@@ -43527,7 +43885,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1016.44,
+        "t2vElo": 1014.71,
         "i2vElo": 1004.23,
         "vidEditElo": 1000,
         "pricePerMin": 8.4
@@ -43539,7 +43897,7 @@
       "name": "Grok Imagine Video 1.5 Lite",
       "shortName": "Grok Imagine Video 1.5 Lite",
       "mediaKind": "video",
-      "intelligenceIndex": 34.75,
+      "intelligenceIndex": 34.77,
       "cost": 0.7,
       "creator": {
         "name": "SpaceXAI",
@@ -43550,7 +43908,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 34.36,
+        "t2v": 34.4,
         "i2v": 35.14,
         "vidEdit": null,
         "tts": null
@@ -43559,7 +43917,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 990.97,
+        "t2vElo": 991.11,
         "i2vElo": 994.12,
         "vidEditElo": null,
         "pricePerMin": 8.4
@@ -43571,7 +43929,7 @@
       "name": "FLUX 3 Max",
       "shortName": "FLUX 3 Max",
       "mediaKind": "video",
-      "intelligenceIndex": 64.73,
+      "intelligenceIndex": 64.63,
       "cost": 0.725,
       "creator": {
         "name": "Fal",
@@ -43582,7 +43940,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 75.33,
+        "t2v": 75.11,
         "i2v": 54.14,
         "vidEdit": null,
         "tts": null
@@ -43591,7 +43949,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1151.79,
+        "t2vElo": 1150.74,
         "i2vElo": 1065.13,
         "vidEditElo": null,
         "pricePerMin": 8.7
@@ -43637,7 +43995,7 @@
       "name": "Dreamina Seedance 2.5 Flash (720p)",
       "shortName": "Dreamina Seedance 2.5 Flash (720p)",
       "mediaKind": "video",
-      "intelligenceIndex": 69.92,
+      "intelligenceIndex": 70.05,
       "cost": 0.75,
       "creator": {
         "name": "ByteDance Seed",
@@ -43648,7 +44006,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 68.91,
+        "t2v": 69.17,
         "i2v": 70.93,
         "vidEdit": null,
         "tts": null
@@ -43657,7 +44015,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1122.58,
+        "t2vElo": 1123.69,
         "i2vElo": 1131.35,
         "vidEditElo": null,
         "pricePerMin": 9
@@ -43670,7 +44028,7 @@
       "name": "Wan2.7-260612",
       "shortName": "Wan2.7-260612",
       "mediaKind": "video",
-      "intelligenceIndex": 45.44,
+      "intelligenceIndex": 45.36,
       "cost": 0.75,
       "creator": {
         "name": "Alibaba",
@@ -43681,7 +44039,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 45.44,
+        "t2v": 45.36,
         "i2v": null,
         "vidEdit": null,
         "tts": null
@@ -43690,7 +44048,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1033.33,
+        "t2vElo": 1033.04,
         "i2vElo": null,
         "vidEditElo": null,
         "pricePerMin": 9
@@ -43702,7 +44060,7 @@
       "name": "Gemini Omni Flash 1.1",
       "shortName": "Gemini Omni Flash 1.1",
       "mediaKind": "video",
-      "intelligenceIndex": 64.93,
+      "intelligenceIndex": 64.83,
       "cost": 0.76,
       "creator": {
         "name": "Google",
@@ -43713,7 +44071,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 69.52,
+        "t2v": 69.2,
         "i2v": 48.45,
         "vidEdit": 76.83,
         "tts": null
@@ -43722,7 +44080,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1125.22,
+        "t2vElo": 1123.83,
         "i2vElo": 1044.36,
         "vidEditElo": 1159.35,
         "pricePerMin": 9.12
@@ -43735,7 +44093,7 @@
       "name": "MiniMax H3 Max",
       "shortName": "MiniMax H3 Max",
       "mediaKind": "video",
-      "intelligenceIndex": 70.95,
+      "intelligenceIndex": 70.92,
       "cost": 0.8,
       "creator": {
         "name": "Fal",
@@ -43746,7 +44104,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 74.57,
+        "t2v": 74.5,
         "i2v": 67.34,
         "vidEdit": null,
         "tts": null
@@ -43755,7 +44113,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1148.11,
+        "t2vElo": 1147.79,
         "i2vElo": 1116,
         "vidEditElo": null,
         "pricePerMin": 9.6
@@ -43800,7 +44158,7 @@
       "name": "LTX-2.5 Pro",
       "shortName": "LTX-2.5 Pro",
       "mediaKind": "video",
-      "intelligenceIndex": 19.88,
+      "intelligenceIndex": 19.92,
       "cost": 0.85,
       "creator": {
         "name": "Lightricks",
@@ -43811,7 +44169,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 21.65,
+        "t2v": 21.72,
         "i2v": 18.12,
         "vidEdit": null,
         "tts": null
@@ -43820,7 +44178,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 932.71,
+        "t2vElo": 933.1,
         "i2vElo": 912.42,
         "vidEditElo": null,
         "pricePerMin": 10.2
@@ -43832,7 +44190,7 @@
       "name": "HappyHorse-1.1",
       "shortName": "HappyHorse-1.1",
       "mediaKind": "video",
-      "intelligenceIndex": 47.66,
+      "intelligenceIndex": 47.64,
       "cost": 0.9,
       "creator": {
         "name": "Alibaba-ATH",
@@ -43843,7 +44201,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 49.57,
+        "t2v": 49.55,
         "i2v": 45.74,
         "vidEdit": null,
         "tts": null
@@ -43852,7 +44210,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1048.43,
+        "t2vElo": 1048.35,
         "i2vElo": 1034.43,
         "vidEditElo": null,
         "pricePerMin": 10.8
@@ -43864,7 +44222,7 @@
       "name": "Wan 3.0",
       "shortName": "Wan 3.0",
       "mediaKind": "video",
-      "intelligenceIndex": 77.29,
+      "intelligenceIndex": 77.22,
       "cost": 1,
       "creator": {
         "name": "Alibaba",
@@ -43875,7 +44233,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 79.75,
+        "t2v": 79.56,
         "i2v": 65.99,
         "vidEdit": 86.12,
         "tts": null
@@ -43884,7 +44242,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1174.99,
+        "t2vElo": 1173.95,
         "i2vElo": 1110.46,
         "vidEditElo": 1216.44,
         "pricePerMin": 12
@@ -43897,7 +44255,7 @@
       "name": "Kling 4.0",
       "shortName": "Kling 4.0",
       "mediaKind": "video",
-      "intelligenceIndex": 73.03,
+      "intelligenceIndex": 72.94,
       "cost": 1.05,
       "creator": {
         "name": "KlingAI",
@@ -43908,7 +44266,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 74.1,
+        "t2v": 73.92,
         "i2v": 71.97,
         "vidEdit": null,
         "tts": null
@@ -43917,7 +44275,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1145.88,
+        "t2vElo": 1145.02,
         "i2vElo": 1136.01,
         "vidEditElo": null,
         "pricePerMin": 12.6
@@ -43930,7 +44288,7 @@
       "name": "FLUX 3",
       "shortName": "FLUX 3",
       "mediaKind": "video",
-      "intelligenceIndex": 63.69,
+      "intelligenceIndex": 63.59,
       "cost": 1.2,
       "creator": {
         "name": "Black Forest Labs",
@@ -43941,7 +44299,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 72.47,
+        "t2v": 72.28,
         "i2v": 54.9,
         "vidEdit": null,
         "tts": null
@@ -43950,7 +44308,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1138.28,
+        "t2vElo": 1137.42,
         "i2vElo": 1067.94,
         "vidEditElo": null,
         "pricePerMin": 14.4
@@ -43962,7 +44320,7 @@
       "name": "HappyHorse-1.0",
       "shortName": "HappyHorse-1.0",
       "mediaKind": "video",
-      "intelligenceIndex": 49.64,
+      "intelligenceIndex": 49.62,
       "cost": 1.2,
       "creator": {
         "name": "Alibaba-ATH",
@@ -43973,7 +44331,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 45.21,
+        "t2v": 45.16,
         "i2v": 40.56,
         "vidEdit": 63.15,
         "tts": null
@@ -43982,7 +44340,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1032.49,
+        "t2vElo": 1032.29,
         "i2vElo": 1015.16,
         "vidEditElo": 1099.11,
         "pricePerMin": 14.4
@@ -43995,7 +44353,7 @@
       "name": "Grok Imagine Video 1.5",
       "shortName": "Grok Imagine Video 1.5",
       "mediaKind": "video",
-      "intelligenceIndex": 50.04,
+      "intelligenceIndex": 49.92,
       "cost": 1.25,
       "creator": {
         "name": "SpaceXAI",
@@ -44006,7 +44364,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 50.63,
+        "t2v": 50.39,
         "i2v": 49.45,
         "vidEdit": null,
         "tts": null
@@ -44015,7 +44373,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1052.3,
+        "t2vElo": 1051.42,
         "i2vElo": 1048,
         "vidEditElo": null,
         "pricePerMin": 15
@@ -44092,7 +44450,7 @@
       "name": "SkyReels V4",
       "shortName": "SkyReels V4",
       "mediaKind": "video",
-      "intelligenceIndex": 70.44,
+      "intelligenceIndex": 70.34,
       "cost": 1.75,
       "creator": {
         "name": "Skywork AI",
@@ -44103,7 +44461,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 71.97,
+        "t2v": 71.75,
         "i2v": 68.92,
         "vidEdit": null,
         "tts": null
@@ -44112,7 +44470,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1135.98,
+        "t2vElo": 1135,
         "i2vElo": 1122.62,
         "vidEditElo": null,
         "pricePerMin": 21
@@ -44124,7 +44482,7 @@
       "name": "Dreamina Seedance 2.0",
       "shortName": "Dreamina Seedance 2.0",
       "mediaKind": "video",
-      "intelligenceIndex": 66.59,
+      "intelligenceIndex": 66.51,
       "cost": 1.87083,
       "creator": {
         "name": "ByteDance Seed",
@@ -44135,7 +44493,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 72.24,
+        "t2v": 72,
         "i2v": 73.11,
         "vidEdit": 54.42,
         "tts": null
@@ -44144,7 +44502,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1137.21,
+        "t2vElo": 1136.12,
         "i2vElo": 1141.23,
         "vidEditElo": 1066.17,
         "pricePerMin": 22.45
@@ -44157,7 +44515,7 @@
       "name": "Veo 3.1",
       "shortName": "Veo 3.1",
       "mediaKind": "video",
-      "intelligenceIndex": 26.69,
+      "intelligenceIndex": 26.54,
       "cost": 2,
       "creator": {
         "name": "Google",
@@ -44168,7 +44526,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 28.43,
+        "t2v": 28.14,
         "i2v": 24.94,
         "vidEdit": null,
         "tts": null
@@ -44177,7 +44535,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 965.82,
+        "t2vElo": 964.49,
         "i2vElo": 949.5,
         "vidEditElo": null,
         "pricePerMin": 24
@@ -44189,7 +44547,7 @@
       "name": "Dreamina Seedance 2.5",
       "shortName": "Dreamina Seedance 2.5",
       "mediaKind": "video",
-      "intelligenceIndex": 76.97,
+      "intelligenceIndex": 76.88,
       "cost": 2.84333,
       "creator": {
         "name": "ByteDance Seed",
@@ -44200,7 +44558,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 75.84,
+        "t2v": 75.57,
         "i2v": 77.1,
         "vidEdit": 77.96,
         "tts": null
@@ -44209,7 +44567,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1154.33,
+        "t2vElo": 1152.98,
         "i2vElo": 1160.72,
         "vidEditElo": 1165.24,
         "pricePerMin": 34.12
@@ -44218,6 +44576,17 @@
     }
   ],
   "diffEvents": [
+    {
+      "date": "2026-12-04",
+      "releaseDate": "2026-12-02",
+      "kind": "new",
+      "tab": "models",
+      "id": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
+      "name": "GLM-5.4 (max)",
+      "creator": "Z AI",
+      "score": 41.7,
+      "cost": 5.0825
+    },
     {
       "date": "2026-12-04",
       "releaseDate": "2026-12-04",
@@ -44429,18 +44798,6 @@
       "oldCost": 0.1927,
       "cost": 0.1576,
       "pct": -18
-    },
-    {
-      "date": "2026-11-30",
-      "kind": "price-up",
-      "tab": "media",
-      "id": "vid:ae5428ad-3603-4ff2-9ddc-bc4f43bdf265",
-      "name": "Vidu Q4 Preview",
-      "creator": "Vidu",
-      "mediaKind": "video",
-      "oldCost": 0.42,
-      "cost": 0.6,
-      "pct": 43
     }
   ]
 }
