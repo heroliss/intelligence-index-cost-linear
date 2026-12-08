@@ -4,7 +4,7 @@
   "sourceUrl": "https://artificialanalysis.ai/",
   "manifestPath": "/data/b2ca3023f67eb50f.txt",
   "hostsManifestPath": "/data/324ed05c14a0dc8b.txt",
-  "updatedAt": "2026-12-08T00:17:11.868Z",
+  "updatedAt": "2026-12-08T02:17:12.437Z",
   "updateIntervalHours": 2,
   "changelog": [
     {
@@ -50,8 +50,8 @@
         "modelId": "7658b3fe-bf11-42c1-a82b-05166eae1755",
         "creator": "InclusionAI",
         "score": 32.66,
-        "hasPricing": false,
-        "isOpenWeights": false,
+        "hasPricing": true,
+        "isOpenWeights": true,
         "releaseDate": "2026-12-05"
       }
     },
@@ -248,7 +248,7 @@
     }
   ],
   "modelIndexVersion": "5.0.2",
-  "modelCount": 147,
+  "modelCount": 148,
   "models": [
     {
       "id": "bf9708d8-933d-44f6-affa-b696a7a650c9",
@@ -277,7 +277,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 26.18,
+      "timeSec": 26.1,
       "costBreakdown": {
         "input": 0.00347,
         "nonCacheInput": 0.00082,
@@ -357,7 +357,7 @@
         "slug": "mistral-small-4",
         "name": "Mistral Small 4"
       },
-      "timeSec": 102.09,
+      "timeSec": 103.11,
       "costBreakdown": {
         "input": 0.03127,
         "nonCacheInput": 0.00011,
@@ -440,7 +440,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 148.02,
+      "timeSec": 147.47,
       "costBreakdown": {
         "input": 0.03229,
         "nonCacheInput": 0.00082,
@@ -523,7 +523,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 129.71,
+      "timeSec": 130.1,
       "costBreakdown": {
         "input": 0.02968,
         "nonCacheInput": 0.00089,
@@ -608,7 +608,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 271.76,
+      "timeSec": 268.76,
       "costBreakdown": {
         "input": 0.04455,
         "nonCacheInput": 0.00047,
@@ -662,24 +662,7 @@
         "healthcare": null,
         "engineering": 29.86,
         "economics": 28.65
-      },
-      "providers": [
-        {
-          "host": "DeepInfra",
-          "cost": 0.03693,
-          "timeSec": 628.2
-        },
-        {
-          "host": "Fireworks",
-          "cost": 0.04176,
-          "timeSec": 301.8
-        },
-        {
-          "host": "Tencent",
-          "cost": 0.0562,
-          "timeSec": 271.8
-        }
-      ]
+      }
     },
     {
       "id": "f586801a-2cff-4e77-8322-577cd57bbdd1",
@@ -711,7 +694,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 101.37,
+      "timeSec": 103.9,
       "costBreakdown": {
         "input": 0.04453,
         "nonCacheInput": 0.00108,
@@ -794,7 +777,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 77.43,
+      "timeSec": 72.99,
       "costBreakdown": {
         "input": 0.04923,
         "nonCacheInput": 0.00815,
@@ -872,7 +855,7 @@
         "slug": "gpt-6-luna",
         "name": "GPT-6 Luna"
       },
-      "timeSec": 88.42,
+      "timeSec": 93.48,
       "costBreakdown": {
         "input": 0.06639,
         "nonCacheInput": 0.00082,
@@ -931,12 +914,12 @@
         {
           "host": "OpenAI",
           "cost": 0.07142,
-          "timeSec": 88.4
+          "timeSec": 93.5
         },
         {
           "host": "Microsoft Azure",
           "cost": 0.07697,
-          "timeSec": 114.3
+          "timeSec": 110.4
         }
       ]
     },
@@ -967,7 +950,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 234.73,
+      "timeSec": 232.38,
       "costBreakdown": {
         "input": 0.05653,
         "nonCacheInput": 0.00082,
@@ -1050,7 +1033,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 245.62,
+      "timeSec": 246.52,
       "costBreakdown": {
         "input": 0.0651,
         "nonCacheInput": 0.00089,
@@ -1133,7 +1116,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 304.4,
+      "timeSec": 302.43,
       "costBreakdown": {
         "input": 0.08215,
         "nonCacheInput": 0.00082,
@@ -1216,7 +1199,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 222.77,
+      "timeSec": 219.53,
       "costBreakdown": {
         "input": 0.08005,
         "nonCacheInput": 0.00063,
@@ -1297,7 +1280,7 @@
         "slug": "lfm3-vl-2b",
         "name": "LFM3-VL-2B"
       },
-      "timeSec": 127.14,
+      "timeSec": 128.67,
       "costBreakdown": {
         "input": 0.10329,
         "nonCacheInput": 0.00019,
@@ -1371,7 +1354,7 @@
         "slug": "mimo-v2-6-flash",
         "name": "MiMo-V2.6-Flash"
       },
-      "timeSec": 3744.32,
+      "timeSec": 3635.67,
       "costBreakdown": {
         "input": 0.09162,
         "nonCacheInput": 0.00094,
@@ -1436,22 +1419,22 @@
         {
           "host": "GMI (BF16)",
           "cost": 0.10603,
-          "timeSec": 1915.3
+          "timeSec": 1664.2
         },
         {
           "host": "DeepInfra",
           "cost": 0.12728,
-          "timeSec": 1309.7
+          "timeSec": 1297.2
         },
         {
           "host": "Xiaomi",
           "cost": 0.12853,
-          "timeSec": 3744.3
+          "timeSec": 3635.7
         },
         {
           "host": "Makora",
           "cost": 1.29581,
-          "timeSec": 984.9
+          "timeSec": 877.2
         }
       ]
     },
@@ -1480,7 +1463,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1047.92,
+      "timeSec": 1021.55,
       "costBreakdown": {
         "input": 0.08518,
         "nonCacheInput": 0.00022,
@@ -1563,7 +1546,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 252.66,
+      "timeSec": 244.36,
       "costBreakdown": {
         "input": 0.09369,
         "nonCacheInput": 0.00063,
@@ -1654,7 +1637,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 270.46,
+      "timeSec": 303.98,
       "costBreakdown": {
         "input": 0.11813,
         "nonCacheInput": 0.00086,
@@ -1719,17 +1702,17 @@
         {
           "host": "DeepInfra",
           "cost": 0.13291,
-          "timeSec": 263.6
+          "timeSec": 304
         },
         {
           "host": "Together AI",
           "cost": 0.16295,
-          "timeSec": 270.5
+          "timeSec": 270.9
         },
         {
           "host": "Modular",
           "cost": 0.37156,
-          "timeSec": 1765.5
+          "timeSec": null
         }
       ]
     },
@@ -1760,7 +1743,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 487.57,
+      "timeSec": 481.57,
       "costBreakdown": {
         "input": 0.11431,
         "nonCacheInput": 0.00081,
@@ -1825,17 +1808,17 @@
         {
           "host": "OpenAI (Flex)",
           "cost": 0.07598,
-          "timeSec": 1389.2
+          "timeSec": 1344.6
         },
         {
           "host": "OpenAI",
           "cost": 0.15196,
-          "timeSec": 487.6
+          "timeSec": 481.6
         },
         {
           "host": "Microsoft Azure",
           "cost": 0.16077,
-          "timeSec": 760.7
+          "timeSec": 735.5
         }
       ],
       "livebench": {
@@ -1876,7 +1859,7 @@
         "slug": "gemma-4-26b-a4b",
         "name": "Gemma 4 26B A4B"
       },
-      "timeSec": 924.8,
+      "timeSec": 905.12,
       "costBreakdown": {
         "input": 0.12339,
         "nonCacheInput": 0.0002,
@@ -1941,22 +1924,22 @@
         {
           "host": "CoreWeave",
           "cost": 0.15266,
-          "timeSec": 924.8
+          "timeSec": 905.1
         },
         {
           "host": "Makora",
           "cost": 0.15283,
-          "timeSec": 271.9
+          "timeSec": 278.6
         },
         {
           "host": "DeepInfra (FP8)",
           "cost": 0.17571,
-          "timeSec": 1376.9
+          "timeSec": 1307.4
         },
         {
           "host": "Parasail",
           "cost": 0.18551,
-          "timeSec": 847.1
+          "timeSec": 817.3
         }
       ]
     },
@@ -1987,7 +1970,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 392.45,
+      "timeSec": 391.65,
       "costBreakdown": {
         "input": 0.11453,
         "nonCacheInput": 0.00089,
@@ -2070,7 +2053,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 119.82,
+      "timeSec": 117.12,
       "costBreakdown": {
         "input": 0.10309,
         "nonCacheInput": 0.0163,
@@ -2153,7 +2136,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 181.35,
+      "timeSec": 173.41,
       "costBreakdown": {
         "input": 0.11443,
         "nonCacheInput": 0.00815,
@@ -2230,7 +2213,7 @@
         "slug": "lfm3-1-7b",
         "name": "LFM3-1.7B"
       },
-      "timeSec": 296.65,
+      "timeSec": 303.89,
       "costBreakdown": {
         "input": 0.15366,
         "nonCacheInput": 0.00014,
@@ -2313,7 +2296,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 102.69,
+      "timeSec": 97.72,
       "costBreakdown": {
         "input": 0.12379,
         "nonCacheInput": 0.0163,
@@ -2400,7 +2383,7 @@
         "slug": "inkling-small",
         "name": "Inkling Small"
       },
-      "timeSec": 226.44,
+      "timeSec": 229.44,
       "costBreakdown": {
         "input": 0.1591,
         "nonCacheInput": 0.00125,
@@ -2459,12 +2442,12 @@
         {
           "host": "Thinking Machines",
           "cost": 0.20316,
-          "timeSec": 226.4
+          "timeSec": 229.4
         },
         {
           "host": "DeepInfra",
           "cost": 0.29443,
-          "timeSec": 204
+          "timeSec": 196
         }
       ]
     },
@@ -2497,7 +2480,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 48.14,
+      "timeSec": 49.45,
       "costBreakdown": {
         "input": 0.18259,
         "nonCacheInput": 0.00111,
@@ -2575,7 +2558,7 @@
         "slug": "gpt-6-1-terra",
         "name": "GPT-6.1 Terra"
       },
-      "timeSec": 159.38,
+      "timeSec": 151.89,
       "costBreakdown": {
         "input": 0.17846,
         "nonCacheInput": 0.00815,
@@ -2652,7 +2635,7 @@
         "slug": "nemotron-3-5-lightning",
         "name": "Nemotron 3.5 Lightning"
       },
-      "timeSec": 269.27,
+      "timeSec": 263.58,
       "costBreakdown": {
         "input": 0.22472,
         "nonCacheInput": 0.00012,
@@ -2711,32 +2694,32 @@
         {
           "host": "Modular",
           "cost": 0.16527,
-          "timeSec": 531.3
+          "timeSec": null
         },
         {
           "host": "Crusoe (BF16)",
           "cost": 0.17683,
-          "timeSec": 237
+          "timeSec": 232
         },
         {
           "host": "CoreWeave (BF16)",
           "cost": 0.23969,
-          "timeSec": 204.7
+          "timeSec": 202.1
         },
         {
           "host": "DeepInfra (NVFP4)",
           "cost": 0.31185,
-          "timeSec": 311.7
+          "timeSec": 305.1
         },
         {
           "host": "Nebius (BF16)",
           "cost": 0.31705,
-          "timeSec": 423.6
+          "timeSec": 407.4
         },
         {
           "host": "PrimaLabs (NVFP4)",
           "cost": 0.54954,
-          "timeSec": 161.6
+          "timeSec": 166
         }
       ]
     },
@@ -2767,7 +2750,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 574.21,
+      "timeSec": 573.14,
       "costBreakdown": {
         "input": 0.18027,
         "nonCacheInput": 0.00089,
@@ -2849,7 +2832,7 @@
         "slug": "mimo-v2-6-pro",
         "name": "MiMo-V2.6-Pro"
       },
-      "timeSec": 2186.67,
+      "timeSec": 2188.32,
       "costBreakdown": {
         "input": 0.15185,
         "nonCacheInput": 0.00083,
@@ -2914,22 +2897,22 @@
         {
           "host": "GMI (BF16)",
           "cost": 0.18829,
-          "timeSec": 1490.7
+          "timeSec": 1319.3
         },
         {
           "host": "DeepInfra",
           "cost": 0.23481,
-          "timeSec": 1396.8
+          "timeSec": 1396.7
         },
         {
           "host": "Xiaomi",
           "cost": 0.25718,
-          "timeSec": 2186.7
+          "timeSec": 2188.3
         },
         {
           "host": "PrimaLabs",
           "cost": 1.69343,
-          "timeSec": 590.2
+          "timeSec": 583.1
         }
       ],
       "livebench": {
@@ -2972,7 +2955,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 290.96,
+      "timeSec": 269.77,
       "costBreakdown": {
         "input": 0.17555,
         "nonCacheInput": 0.00815,
@@ -3049,7 +3032,7 @@
         "slug": "reflection-beam",
         "name": "Beam 1.0"
       },
-      "timeSec": 92.91,
+      "timeSec": 94.06,
       "costBreakdown": {
         "input": 0.24332,
         "nonCacheInput": 0.00076,
@@ -3114,27 +3097,27 @@
         {
           "host": "CoreWeave (NVFP4)",
           "cost": 0.26546,
-          "timeSec": 79.4
+          "timeSec": 81.4
         },
         {
           "host": "DigitalOcean",
           "cost": 0.27761,
-          "timeSec": 175.5
+          "timeSec": 176.9
         },
         {
           "host": "Together AI (NVFP4)",
           "cost": 0.28441,
-          "timeSec": 107.6
+          "timeSec": 104.3
         },
         {
           "host": "Baseten (NVFP4)",
           "cost": 0.44863,
-          "timeSec": 76.2
+          "timeSec": 75.9
         },
         {
           "host": "Nebius (NVFP4)",
           "cost": 0.46244,
-          "timeSec": 92.9
+          "timeSec": 94.1
         }
       ]
     },
@@ -3165,7 +3148,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 549.53,
+      "timeSec": 543.22,
       "costBreakdown": {
         "input": 0.26046,
         "nonCacheInput": 0.00163,
@@ -3224,12 +3207,12 @@
         {
           "host": "OpenAI",
           "cost": 0.33126,
-          "timeSec": 549.5
+          "timeSec": 543.2
         },
         {
           "host": "Amazon Bedrock",
           "cost": 0.34502,
-          "timeSec": 271.2
+          "timeSec": 272.5
         }
       ]
     },
@@ -3259,7 +3242,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 367.36,
+      "timeSec": 360.15,
       "costBreakdown": {
         "input": 0.30127,
         "nonCacheInput": 0.00024,
@@ -3318,42 +3301,42 @@
         {
           "host": "CoreWeave",
           "cost": 0.07274,
-          "timeSec": 861.1
+          "timeSec": 812.4
         },
         {
           "host": "DeepInfra",
           "cost": 0.0868,
-          "timeSec": 1664.1
+          "timeSec": 1684.2
         },
         {
           "host": "Crusoe",
           "cost": 0.11879,
-          "timeSec": 309.5
+          "timeSec": 297.2
         },
         {
           "host": "Parasail",
           "cost": 0.16969,
-          "timeSec": 513.2
+          "timeSec": 510.7
         },
         {
           "host": "Google (Vertex)",
           "cost": 0.20721,
-          "timeSec": 365.5
+          "timeSec": 363.8
         },
         {
           "host": "Baseten",
           "cost": 0.23757,
-          "timeSec": 308.1
+          "timeSec": 304.9
         },
         {
           "host": "Microsoft Azure",
           "cost": 0.34534,
-          "timeSec": 231
+          "timeSec": 225.7
         },
         {
           "host": "Together AI",
           "cost": 0.34534,
-          "timeSec": 645.1
+          "timeSec": 606.7
         }
       ]
     },
@@ -3384,7 +3367,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 277.38,
+      "timeSec": 273.03,
       "costBreakdown": {
         "input": 0.22421,
         "nonCacheInput": 0.0163,
@@ -3469,7 +3452,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 91.77,
+      "timeSec": 92.44,
       "costBreakdown": {
         "input": 0.26182,
         "nonCacheInput": 0.00663,
@@ -3552,7 +3535,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 438.89,
+      "timeSec": 416.32,
       "costBreakdown": {
         "input": 0.26969,
         "nonCacheInput": 0.00815,
@@ -3635,7 +3618,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 221.24,
+      "timeSec": 213.03,
       "costBreakdown": {
         "input": 0.26955,
         "nonCacheInput": 0.0163,
@@ -3724,7 +3707,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 890.83,
+      "timeSec": 893.77,
       "costBreakdown": {
         "input": 0.29802,
         "nonCacheInput": 0.00089,
@@ -3822,7 +3805,7 @@
         "slug": "deepseek-v4-1-flash-1017",
         "name": "DeepSeek V4.1 Flash 1017"
       },
-      "timeSec": 329.45,
+      "timeSec": 325.9,
       "costBreakdown": {
         "input": 0.34699,
         "nonCacheInput": 0.00115,
@@ -3881,42 +3864,42 @@
         {
           "host": "Databricks",
           "cost": 0.32276,
-          "timeSec": 422.5
+          "timeSec": 407.7
         },
         {
           "host": "Modal",
           "cost": 0.41241,
-          "timeSec": 459.3
+          "timeSec": 473.2
         },
         {
           "host": "DeepSeek",
           "cost": 0.42542,
-          "timeSec": 329.5
+          "timeSec": 325.9
         },
         {
           "host": "Inco (FAST)",
           "cost": 0.5744,
-          "timeSec": 405.5
+          "timeSec": 589.3
         },
         {
           "host": "Modular",
           "cost": 0.62564,
-          "timeSec": 248.6
+          "timeSec": 220.1
         },
         {
           "host": "CoreWeave",
           "cost": 1.42269,
-          "timeSec": 226.8
+          "timeSec": 230
         },
         {
           "host": "Verda",
           "cost": 1.42837,
-          "timeSec": 264.4
+          "timeSec": 270.9
         },
         {
           "host": "Scaleway",
           "cost": 14.06591,
-          "timeSec": 405.6
+          "timeSec": 384.9
         }
       ]
     },
@@ -3942,7 +3925,7 @@
         "slug": "agnes-2-5-pro-theta",
         "name": "Agnes 2.5 Pro Theta"
       },
-      "timeSec": 1686.88,
+      "timeSec": 1639.4,
       "costBreakdown": {
         "input": 0.36812,
         "nonCacheInput": 0.00049,
@@ -4027,7 +4010,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 535.9,
+      "timeSec": 523.39,
       "costBreakdown": {
         "input": 0.32368,
         "nonCacheInput": 0.00115,
@@ -4112,7 +4095,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 973.98,
+      "timeSec": 968.22,
       "costBreakdown": {
         "input": 0.40901,
         "nonCacheInput": 0.00121,
@@ -4177,42 +4160,42 @@
         {
           "host": "DigitalOcean",
           "cost": 0.41834,
-          "timeSec": 545.9
+          "timeSec": 524.9
         },
         {
           "host": "Modular",
           "cost": 0.43034,
-          "timeSec": 8513.5
+          "timeSec": null
         },
         {
           "host": "Novita",
           "cost": 0.43416,
-          "timeSec": 1133.7
+          "timeSec": 1061.9
         },
         {
           "host": "SiliconFlow",
           "cost": 0.43682,
-          "timeSec": 1266.2
+          "timeSec": 1257.9
         },
         {
           "host": "GMI",
           "cost": 0.44079,
-          "timeSec": 856
+          "timeSec": 803.1
         },
         {
           "host": "Parasail",
           "cost": 0.44286,
-          "timeSec": 888.4
+          "timeSec": 830.5
         },
         {
           "host": "Nebius",
           "cost": 0.44615,
-          "timeSec": 735.3
+          "timeSec": 763.8
         },
         {
           "host": "Together AI",
           "cost": 0.46452,
-          "timeSec": 796.3
+          "timeSec": 794
         }
       ],
       "livebench": {
@@ -4257,7 +4240,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 243.32,
+      "timeSec": 247.14,
       "costBreakdown": {
         "input": 0.46811,
         "nonCacheInput": 0.00063,
@@ -4322,42 +4305,42 @@
         {
           "host": "PrimaLabs (NVFP4)",
           "cost": 0.17937,
-          "timeSec": 273.4
+          "timeSec": 278
         },
         {
           "host": "CoreWeave (NVFP4)",
           "cost": 0.27228,
-          "timeSec": 187.1
+          "timeSec": 185.8
         },
         {
           "host": "Baseten",
           "cost": 0.30689,
-          "timeSec": 163.5
+          "timeSec": 166.1
         },
         {
           "host": "DeepInfra",
           "cost": 0.43586,
-          "timeSec": 243.3
+          "timeSec": 240.8
         },
         {
           "host": "Bitdeer AI",
           "cost": 0.53052,
-          "timeSec": 290.1
+          "timeSec": 288.1
         },
         {
           "host": "Crusoe",
           "cost": 0.54838,
-          "timeSec": 384.2
+          "timeSec": 393.4
         },
         {
           "host": "Together AI (NVFP4)",
           "cost": 0.60887,
-          "timeSec": 198.5
+          "timeSec": 200.6
         },
         {
           "host": "DigitalOcean",
           "cost": 0.93654,
-          "timeSec": 562.2
+          "timeSec": 565.4
         }
       ],
       "livebench": {
@@ -4400,7 +4383,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 150.54,
+      "timeSec": 152.46,
       "costBreakdown": {
         "input": 0.30278,
         "nonCacheInput": 0.01784,
@@ -4459,22 +4442,22 @@
         {
           "host": "Microsoft Azure",
           "cost": 0.47781,
-          "timeSec": 146.5
+          "timeSec": 144
         },
         {
           "host": "Amazon Bedrock",
           "cost": 0.47899,
-          "timeSec": 146.2
+          "timeSec": 147.7
         },
         {
           "host": "Anthropic",
           "cost": 0.51134,
-          "timeSec": 150.5
+          "timeSec": 152.5
         },
         {
           "host": "Google",
           "cost": 1.03258,
-          "timeSec": 148.4
+          "timeSec": 148.1
         }
       ]
     },
@@ -4500,7 +4483,7 @@
         "slug": "claude-4-5-haiku",
         "name": "Claude 4.5 Haiku"
       },
-      "timeSec": 280.93,
+      "timeSec": 280.65,
       "costBreakdown": {
         "input": 0.40549,
         "nonCacheInput": 0.00384,
@@ -4559,22 +4542,22 @@
         {
           "host": "Amazon Bedrock",
           "cost": 0.49038,
-          "timeSec": 149.3
+          "timeSec": 151.6
         },
         {
           "host": "Microsoft Azure",
           "cost": 0.49684,
-          "timeSec": 225.1
+          "timeSec": 224.3
         },
         {
           "host": "Anthropic",
           "cost": 0.53178,
-          "timeSec": 280.9
+          "timeSec": 280.6
         },
         {
           "host": "Google (Vertex)",
           "cost": 0.56581,
-          "timeSec": 225.8
+          "timeSec": 227.6
         }
       ]
     },
@@ -4709,7 +4692,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 333.28,
+      "timeSec": 317.63,
       "costBreakdown": {
         "input": 0.36204,
         "nonCacheInput": 0.0163,
@@ -4796,7 +4779,7 @@
         "slug": "qwen3-8-flash-next",
         "name": "Qwen3.8-Flash-Next"
       },
-      "timeSec": 1523.63,
+      "timeSec": 1527.21,
       "costBreakdown": {
         "input": 0.50204,
         "nonCacheInput": 0.00086,
@@ -4881,7 +4864,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2353.66,
+      "timeSec": 2321.69,
       "costBreakdown": {
         "input": 0.51621,
         "nonCacheInput": 0.00121,
@@ -4946,12 +4929,12 @@
         {
           "host": "GMI",
           "cost": 0.30306,
-          "timeSec": 895.6
+          "timeSec": 863.9
         },
         {
           "host": "Bitdeer AI",
           "cost": 0.39584,
-          "timeSec": 556
+          "timeSec": 567.5
         },
         {
           "host": "Zyphra (FP4)",
@@ -4961,27 +4944,27 @@
         {
           "host": "CoreWeave",
           "cost": 0.52583,
-          "timeSec": 536.9
+          "timeSec": 501.2
         },
         {
           "host": "Wafer",
           "cost": 0.56029,
-          "timeSec": 767.6
+          "timeSec": 777.3
         },
         {
           "host": "Zai",
           "cost": 0.58331,
-          "timeSec": 2353.7
+          "timeSec": 2321.7
         },
         {
           "host": "Databricks",
           "cost": 0.58358,
-          "timeSec": 1092.8
+          "timeSec": 1094.9
         },
         {
           "host": "LithosAI (FP4)",
           "cost": 0.58948,
-          "timeSec": 347.2
+          "timeSec": 335.6
         }
       ],
       "livebench": {
@@ -5021,7 +5004,7 @@
         "slug": "inkling-2-mini",
         "name": "Inkling 2 Mini"
       },
-      "timeSec": 881.43,
+      "timeSec": 859.09,
       "costBreakdown": {
         "input": 0.51063,
         "nonCacheInput": 0.00083,
@@ -5086,12 +5069,12 @@
         {
           "host": "DeepInfra",
           "cost": 0.50039,
-          "timeSec": 677.4
+          "timeSec": 608.7
         },
         {
           "host": "Thinking Machines",
           "cost": 0.58654,
-          "timeSec": 881.4
+          "timeSec": 859.1
         }
       ],
       "livebench": {
@@ -5134,7 +5117,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 479.97,
+      "timeSec": 463.35,
       "costBreakdown": {
         "input": 0.36492,
         "nonCacheInput": 0.0163,
@@ -5219,7 +5202,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 688.65,
+      "timeSec": 675.19,
       "costBreakdown": {
         "input": 0.43535,
         "nonCacheInput": 0.00115,
@@ -5284,42 +5267,42 @@
         {
           "host": "DeepInfra",
           "cost": 0.19424,
-          "timeSec": 948.1
+          "timeSec": 926.2
         },
         {
           "host": "SiliconFlow",
           "cost": 0.22953,
-          "timeSec": 2823.4
+          "timeSec": 2787.4
         },
         {
           "host": "Bitdeer AI",
           "cost": 0.25027,
-          "timeSec": 329.6
+          "timeSec": 324.7
         },
         {
           "host": "GMI",
           "cost": 0.29503,
-          "timeSec": 425.9
+          "timeSec": 391.8
         },
         {
           "host": "Wafer",
           "cost": 0.37588,
-          "timeSec": 891.4
+          "timeSec": 977.8
         },
         {
           "host": "LithosAI",
           "cost": 0.38764,
-          "timeSec": 431
+          "timeSec": 418.2
         },
         {
           "host": "DigitalOcean",
           "cost": 0.45182,
-          "timeSec": 641.1
+          "timeSec": 643.8
         },
         {
           "host": "Databricks",
           "cost": 0.45285,
-          "timeSec": 738.4
+          "timeSec": 687.8
         }
       ],
       "livebench": {
@@ -5365,7 +5348,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 242.65,
+      "timeSec": 238.1,
       "costBreakdown": {
         "input": 0.52033,
         "nonCacheInput": 0.00368,
@@ -5448,7 +5431,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 395.22,
+      "timeSec": 375.1,
       "costBreakdown": {
         "input": 0.40474,
         "nonCacheInput": 0.0163,
@@ -5537,7 +5520,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 141.7,
+      "timeSec": 142.68,
       "costBreakdown": {
         "input": 0.45305,
         "nonCacheInput": 0.0652,
@@ -5628,7 +5611,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 90.09,
+      "timeSec": 91.44,
       "costBreakdown": {
         "input": 0.61715,
         "nonCacheInput": 0.00133,
@@ -5685,6 +5668,86 @@
       }
     },
     {
+      "id": "7658b3fe-bf11-42c1-a82b-05166eae1755",
+      "slug": "ling-3-2-flash",
+      "name": "Ling 3.2 Flash",
+      "shortName": "Ling 3.2 Flash",
+      "intelligenceIndex": 32.6594496648168,
+      "cost": 0.7627297922641226,
+      "creator": {
+        "name": "InclusionAI",
+        "color": "#4fb5ff"
+      },
+      "isReasoning": true,
+      "isOpenWeights": true,
+      "deprecated": false,
+      "releaseDate": "2026-12-05",
+      "openLicense": "permissive",
+      "parametersB": 560,
+      "modalities": [
+        "image",
+        "video"
+      ],
+      "family": {
+        "slug": "ling-3-2-flash",
+        "name": "Ling 3.2 Flash"
+      },
+      "costBreakdown": {
+        "input": 0.72122,
+        "nonCacheInput": 0.0005,
+        "cacheRead": 0.59728,
+        "cacheWrite": 0.12344,
+        "reasoning": 0.02895,
+        "answer": 0.01256
+      },
+      "outTokens": {
+        "reasoning": 131587,
+        "answer": 57080,
+        "total": 188667
+      },
+      "subscores": {
+        "frontierCode": 17.39,
+        "terminalBench": null,
+        "hleDiamond": 18.5,
+        "critptAgentic": 31.5,
+        "science": 19.05,
+        "omniscience": 31.8,
+        "hallucination": 34.65,
+        "mlcr": 11.67,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 24.8,
+        "frontierCode": 17.39,
+        "terminal4": null,
+        "critptAgent": 31.5,
+        "automation": 64.38,
+        "hleDiamond": 18.5,
+        "science": 19.05,
+        "mlcr": 11.67,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "expertElo": {
+        "gdpval": null,
+        "briefcase": 1533.6,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 44.74,
+        "strategy": 49.15,
+        "legal": 38.44,
+        "healthcare": 38.94,
+        "engineering": 37.29,
+        "economics": 40.65
+      }
+    },
+    {
       "id": "092a3b0e-c5c8-45dc-bf1b-53673c8ff352",
       "slug": "gpt-6-1-sol-xhigh",
       "name": "GPT-6.1 Sol (Xhigh)",
@@ -5711,7 +5774,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 627.24,
+      "timeSec": 617.62,
       "costBreakdown": {
         "input": 0.46158,
         "nonCacheInput": 0.0163,
@@ -5789,7 +5852,7 @@
         "slug": "apodex-1-1",
         "name": "Apodex 1.1"
       },
-      "timeSec": 815.25,
+      "timeSec": 814.58,
       "costBreakdown": {
         "input": 0.4176,
         "nonCacheInput": 0.00085,
@@ -5872,7 +5935,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 224.58,
+      "timeSec": 225.25,
       "costBreakdown": {
         "input": 0.4732,
         "nonCacheInput": 0.01784,
@@ -5963,7 +6026,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 232.35,
+      "timeSec": 232.41,
       "costBreakdown": {
         "input": 0.50284,
         "nonCacheInput": 0.00762,
@@ -6045,7 +6108,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 786.34,
+      "timeSec": 762.44,
       "costBreakdown": {
         "input": 0.57009,
         "nonCacheInput": 0.00228,
@@ -6130,7 +6193,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 225.95,
+      "timeSec": 223.75,
       "costBreakdown": {
         "input": 0.55601,
         "nonCacheInput": 0.01328,
@@ -6213,7 +6276,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 998.31,
+      "timeSec": 944.69,
       "costBreakdown": {
         "input": 0.66169,
         "nonCacheInput": 0.00815,
@@ -6314,7 +6377,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 175.09,
+      "timeSec": 177.76,
       "costBreakdown": {
         "input": 0.59428,
         "nonCacheInput": 0.03569,
@@ -6373,22 +6436,22 @@
         {
           "host": "Anthropic",
           "cost": 0.97553,
-          "timeSec": 175.1
+          "timeSec": 177.8
         },
         {
           "host": "Amazon Bedrock",
           "cost": 0.97553,
-          "timeSec": 181.2
+          "timeSec": 181.6
         },
         {
           "host": "Microsoft Azure",
           "cost": 1.07154,
-          "timeSec": 169.5
+          "timeSec": 170.4
         },
         {
           "host": "Google",
           "cost": 2.63914,
-          "timeSec": 177.7
+          "timeSec": 178.6
         }
       ]
     },
@@ -6413,7 +6476,7 @@
         "slug": "deepseek-v4-pro",
         "name": "DeepSeek V4 Pro 0813"
       },
-      "timeSec": 787.39,
+      "timeSec": 749.8,
       "costBreakdown": {
         "input": 0.6935,
         "nonCacheInput": 0.00225,
@@ -6472,17 +6535,17 @@
         {
           "host": "Nebius",
           "cost": 0.94152,
-          "timeSec": 857.7
+          "timeSec": 812
         },
         {
           "host": "DeepSeek",
           "cost": 0.97699,
-          "timeSec": 787.4
+          "timeSec": 749.8
         },
         {
           "host": "DigitalOcean",
           "cost": 1.35735,
-          "timeSec": 448.5
+          "timeSec": 442.4
         }
       ]
     },
@@ -6513,7 +6576,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 666.93,
+      "timeSec": 641.4,
       "costBreakdown": {
         "input": 0.61078,
         "nonCacheInput": 0.0163,
@@ -6578,17 +6641,17 @@
         {
           "host": "OpenAI",
           "cost": 1.01438,
-          "timeSec": 666.9
+          "timeSec": 641.4
         },
         {
           "host": "OpenAI (Fast)",
           "cost": 1.99889,
-          "timeSec": 362.1
+          "timeSec": 360.9
         },
         {
           "host": "OpenAI (Ultrafast)",
           "cost": 6.06903,
-          "timeSec": 293.8
+          "timeSec": 288.1
         }
       ],
       "livebench": {
@@ -6628,7 +6691,7 @@
         "slug": "tencent-hy4",
         "name": "Tencent Hy4"
       },
-      "timeSec": 794.5,
+      "timeSec": 796.16,
       "costBreakdown": {
         "input": 0.83588,
         "nonCacheInput": 0.00558,
@@ -6719,7 +6782,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 281.73,
+      "timeSec": 278.2,
       "costBreakdown": {
         "input": 0.74263,
         "nonCacheInput": 0.00423,
@@ -6801,7 +6864,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 836.78,
+      "timeSec": 771.03,
       "costBreakdown": {
         "input": 0.9874,
         "nonCacheInput": 0.00047,
@@ -6887,7 +6950,7 @@
         "slug": "inkling-2-small",
         "name": "Inkling 2 Small"
       },
-      "timeSec": 1290.55,
+      "timeSec": 1237.69,
       "costBreakdown": {
         "input": 1.02865,
         "nonCacheInput": 0.00167,
@@ -6952,27 +7015,27 @@
         {
           "host": "DeepInfra",
           "cost": 1.09052,
-          "timeSec": 863.5
+          "timeSec": 812.9
         },
         {
           "host": "Thinking Machines",
           "cost": 1.17843,
-          "timeSec": 1290.6
+          "timeSec": 1237.7
         },
         {
           "host": "Together AI",
           "cost": 1.31442,
-          "timeSec": 494
+          "timeSec": 480.3
         },
         {
           "host": "Fireworks",
           "cost": 1.72755,
-          "timeSec": 1980.6
+          "timeSec": 1751.9
         },
         {
           "host": "Nebius",
           "cost": 2.01313,
-          "timeSec": 1132.3
+          "timeSec": 1131.2
         }
       ],
       "livebench": {
@@ -7015,7 +7078,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1316.11,
+      "timeSec": 1303.83,
       "costBreakdown": {
         "input": 0.59383,
         "nonCacheInput": 0.0163,
@@ -7080,27 +7143,27 @@
         {
           "host": "OpenAI (Flex)",
           "cost": 0.63603,
-          "timeSec": 1137.3
+          "timeSec": 1130.4
         },
         {
           "host": "OpenAI",
           "cost": 1.27206,
-          "timeSec": 1316.1
+          "timeSec": 1303.8
         },
         {
           "host": "Microsoft Azure",
           "cost": 1.29012,
-          "timeSec": 1505
+          "timeSec": 1473
         },
         {
           "host": "OpenAI (Fast)",
           "cost": 2.54413,
-          "timeSec": 777.3
+          "timeSec": 762.9
         },
         {
           "host": "OpenAI (Ultrafast)",
           "cost": 7.63238,
-          "timeSec": 343.2
+          "timeSec": 341
         }
       ],
       "livebench": {
@@ -7141,7 +7204,7 @@
         "slug": "minimax-m3",
         "name": "MiniMax-M3"
       },
-      "timeSec": 777.21,
+      "timeSec": 762.91,
       "costBreakdown": {
         "input": 1.18064,
         "nonCacheInput": 0.00222,
@@ -7206,42 +7269,42 @@
         {
           "host": "GMI",
           "cost": 0.91175,
-          "timeSec": 926.2
+          "timeSec": 925
         },
         {
           "host": "DeepInfra",
           "cost": 1.11197,
-          "timeSec": 2569.5
+          "timeSec": 2487
         },
         {
           "host": "SiliconFlow (FP8)",
           "cost": 1.14436,
-          "timeSec": 723.2
+          "timeSec": 680
         },
         {
           "host": "Novita",
           "cost": 1.16331,
-          "timeSec": 888.3
+          "timeSec": 812.5
         },
         {
           "host": "Fireworks",
           "cost": 1.26266,
-          "timeSec": 546.9
+          "timeSec": 539.5
         },
         {
           "host": "MiniMax",
           "cost": 1.29097,
-          "timeSec": 777.2
+          "timeSec": 762.9
         },
         {
           "host": "Nebius (FP8)",
           "cost": 1.30746,
-          "timeSec": 524.6
+          "timeSec": 454.3
         },
         {
           "host": "CoreWeave (NVFP4)",
           "cost": 1.48657,
-          "timeSec": 325.5
+          "timeSec": 307
         }
       ]
     },
@@ -7264,7 +7327,7 @@
         "slug": "solar-pro-4",
         "name": "Solar Pro 4"
       },
-      "timeSec": 2394.64,
+      "timeSec": 2192.49,
       "costBreakdown": {
         "input": 0.96098,
         "nonCacheInput": 0.00056,
@@ -7350,7 +7413,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 568.21,
+      "timeSec": 585.38,
       "costBreakdown": {
         "input": 1.14437,
         "nonCacheInput": 0.0047,
@@ -7415,17 +7478,17 @@
         {
           "host": "Thinking Machines",
           "cost": 1.35196,
-          "timeSec": 568.2
+          "timeSec": 585.4
         },
         {
           "host": "Modal (NVFP4)",
           "cost": 1.9931,
-          "timeSec": 392.4
+          "timeSec": 369.2
         },
         {
           "host": "Together AI",
           "cost": 2.73848,
-          "timeSec": 508.4
+          "timeSec": 495.5
         }
       ],
       "livebench": {
@@ -7470,7 +7533,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 527.63,
+      "timeSec": 519.55,
       "costBreakdown": {
         "input": 1.29382,
         "nonCacheInput": 0.0045,
@@ -7553,7 +7616,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 191.1,
+      "timeSec": 184.89,
       "costBreakdown": {
         "input": 0.96743,
         "nonCacheInput": 0.08252,
@@ -7612,12 +7675,12 @@
         {
           "host": "OpenAI",
           "cost": 1.42372,
-          "timeSec": 191.1
+          "timeSec": 184.9
         },
         {
           "host": "Microsoft Azure",
           "cost": 1.47411,
-          "timeSec": 174.1
+          "timeSec": 169.8
         }
       ]
     },
@@ -7644,7 +7707,7 @@
         "slug": "step-5",
         "name": "Step 5"
       },
-      "timeSec": 459.52,
+      "timeSec": 464.66,
       "costBreakdown": {
         "input": 1.33427,
         "nonCacheInput": 0.00441,
@@ -7744,7 +7807,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 720.05,
+      "timeSec": 732.05,
       "costBreakdown": {
         "input": 1.34619,
         "nonCacheInput": 0.00248,
@@ -7803,42 +7866,42 @@
         {
           "host": "Supernova (FP4)",
           "cost": 0.69761,
-          "timeSec": 373.7
+          "timeSec": 395.4
         },
         {
           "host": "Bitdeer AI",
           "cost": 0.698,
-          "timeSec": 177.5
+          "timeSec": 187.4
         },
         {
           "host": "DigitalOcean",
           "cost": 1.55,
-          "timeSec": 335.7
+          "timeSec": 355.2
         },
         {
           "host": "Modal",
           "cost": 1.55,
-          "timeSec": 419
+          "timeSec": 403.6
         },
         {
           "host": "Zai",
           "cost": 1.57493,
-          "timeSec": 720
+          "timeSec": 732
         },
         {
           "host": "Inco",
           "cost": 1.58686,
-          "timeSec": 732.8
+          "timeSec": 754.2
         },
         {
           "host": "Scaleway",
           "cost": 10.22137,
-          "timeSec": 387
+          "timeSec": 349.8
         },
         {
           "host": "SambaNova",
           "cost": 11.1873,
-          "timeSec": 744.6
+          "timeSec": 587.3
         }
       ]
     },
@@ -7869,7 +7932,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 338.56,
+      "timeSec": 340.95,
       "costBreakdown": {
         "input": 1.09111,
         "nonCacheInput": 0.0652,
@@ -7958,7 +8021,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 423.75,
+      "timeSec": 428.23,
       "costBreakdown": {
         "input": 1.05192,
         "nonCacheInput": 0.01784,
@@ -8035,7 +8098,7 @@
         "slug": "amazon-ergo",
         "name": "Amazon Ergo"
       },
-      "timeSec": 421.84,
+      "timeSec": 417.15,
       "costBreakdown": {
         "input": 1.2513,
         "nonCacheInput": 0.00188,
@@ -8078,9 +8141,15 @@
       },
       "expertElo": {
         "gdpval": null,
-        "briefcase": 1631.5,
+        "briefcase": 1630,
         "aa3d": 1005.9,
         "code2video": null
+      },
+      "personality": {
+        "slop": 28.2,
+        "warmth": 34.4,
+        "imagination": 48,
+        "expressiveness": 60.4
       },
       "domainScores": {
         "finance": 47.56,
@@ -8224,7 +8293,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 319.26,
+      "timeSec": 317.95,
       "costBreakdown": {
         "input": 1.48331,
         "nonCacheInput": 0.00796,
@@ -8289,27 +8358,27 @@
         {
           "host": "Modal",
           "cost": 1.60693,
-          "timeSec": 319.3
+          "timeSec": 318
         },
         {
           "host": "Nebius (FP4)",
           "cost": 1.61078,
-          "timeSec": 595
+          "timeSec": 602.6
         },
         {
           "host": "Baseten",
           "cost": 1.76568,
-          "timeSec": 256.5
+          "timeSec": 258.6
         },
         {
           "host": "Fireworks",
           "cost": 2.01767,
-          "timeSec": 297.9
+          "timeSec": 296.7
         },
         {
           "host": "Together AI",
           "cost": 2.01767,
-          "timeSec": 390.3
+          "timeSec": 391
         }
       ],
       "livebench": {
@@ -8351,7 +8420,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1081.31,
+      "timeSec": 1050.42,
       "costBreakdown": {
         "input": 1.37815,
         "nonCacheInput": 0.00229,
@@ -8410,42 +8479,42 @@
         {
           "host": "DeepSeek",
           "cost": 1.76913,
-          "timeSec": 1081.3
+          "timeSec": 1050.4
         },
         {
           "host": "Nebius",
           "cost": 1.85349,
-          "timeSec": 1227
+          "timeSec": 1165.7
         },
         {
           "host": "Novita",
           "cost": 1.8576,
-          "timeSec": 1250.8
+          "timeSec": 1230.4
         },
         {
           "host": "DigitalOcean",
           "cost": 2.19833,
-          "timeSec": 690.7
+          "timeSec": 618.3
         },
         {
           "host": "SiliconFlow",
           "cost": 2.5197,
-          "timeSec": 2123.6
+          "timeSec": 2088.2
         },
         {
           "host": "GMI",
           "cost": 2.65786,
-          "timeSec": 1160.3
+          "timeSec": 1113.2
         },
         {
           "host": "DeepInfra",
           "cost": 2.98391,
-          "timeSec": 1359.8
+          "timeSec": 1318
         },
         {
           "host": "Baseten",
           "cost": 4.95029,
-          "timeSec": 783.9
+          "timeSec": 795
         }
       ]
     },
@@ -8478,7 +8547,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 518.67,
+      "timeSec": 529.5,
       "costBreakdown": {
         "input": 1.23598,
         "nonCacheInput": 0.01342,
@@ -8563,7 +8632,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 494.57,
+      "timeSec": 497.17,
       "costBreakdown": {
         "input": 1.15455,
         "nonCacheInput": 0.01455,
@@ -8649,7 +8718,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 1019.52,
+      "timeSec": 985.14,
       "costBreakdown": {
         "input": 1.66538,
         "nonCacheInput": 0.00306,
@@ -8734,7 +8803,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 756.22,
+      "timeSec": 729.52,
       "costBreakdown": {
         "input": 1.88963,
         "nonCacheInput": 0.0045,
@@ -8835,7 +8904,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 469.79,
+      "timeSec": 466.57,
       "costBreakdown": {
         "input": 1.36076,
         "nonCacheInput": 0.0652,
@@ -8926,7 +8995,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 1046.84,
+      "timeSec": 1040.18,
       "costBreakdown": {
         "input": 1.77378,
         "nonCacheInput": 0.02355,
@@ -8985,32 +9054,32 @@
         {
           "host": "Nebius",
           "cost": 1.81038,
-          "timeSec": 291.3
+          "timeSec": 258.2
         },
         {
           "host": "Databricks",
           "cost": 1.86401,
-          "timeSec": 698.4
+          "timeSec": 723.8
         },
         {
           "host": "DigitalOcean",
           "cost": 1.92543,
-          "timeSec": 886.6
+          "timeSec": 921.4
         },
         {
           "host": "Fireworks",
           "cost": 1.93616,
-          "timeSec": 449.9
+          "timeSec": 449.4
         },
         {
           "host": "Baseten",
           "cost": 2.15303,
-          "timeSec": 282.9
+          "timeSec": 289.7
         },
         {
           "host": "Kimi",
           "cost": 2.36877,
-          "timeSec": 1046.8
+          "timeSec": 1040.2
         }
       ]
     },
@@ -9042,7 +9111,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 838.46,
+      "timeSec": 828.62,
       "costBreakdown": {
         "input": 1.99855,
         "nonCacheInput": 0.00792,
@@ -9143,7 +9212,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 393.1,
+      "timeSec": 395.34,
       "costBreakdown": {
         "input": 1.57467,
         "nonCacheInput": 0.03569,
@@ -9226,7 +9295,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 454.18,
+      "timeSec": 451.02,
       "costBreakdown": {
         "input": 1.9269,
         "nonCacheInput": 0.0163,
@@ -9291,12 +9360,12 @@
         {
           "host": "OpenAI",
           "cost": 2.4658,
-          "timeSec": 454.2
+          "timeSec": 451
         },
         {
           "host": "Microsoft Azure",
           "cost": 2.51741,
-          "timeSec": 441.7
+          "timeSec": 439
         }
       ]
     },
@@ -9321,7 +9390,7 @@
         "slug": "nemotron-3-ultra-550b-a55b",
         "name": "Nemotron 3 Ultra 550B A55B"
       },
-      "timeSec": 289.73,
+      "timeSec": 295.87,
       "costBreakdown": {
         "input": 2.38607,
         "nonCacheInput": 0.00107,
@@ -9386,22 +9455,22 @@
         {
           "host": "DeepInfra",
           "cost": 1.56373,
-          "timeSec": 366.7
+          "timeSec": 372.9
         },
         {
           "host": "Fireworks",
           "cost": 1.84015,
-          "timeSec": 244.5
+          "timeSec": 248.2
         },
         {
           "host": "CoreWeave",
           "cost": 3.15764,
-          "timeSec": 163.4
+          "timeSec": 164.8
         },
         {
           "host": "Nebius",
           "cost": 5.70453,
-          "timeSec": 355.4
+          "timeSec": 366.1
         }
       ]
     },
@@ -9435,7 +9504,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 1217.44,
+      "timeSec": 1210.65,
       "costBreakdown": {
         "input": 2.24282,
         "nonCacheInput": 0.00296,
@@ -9518,7 +9587,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 583.99,
+      "timeSec": 578.02,
       "costBreakdown": {
         "input": 1.63164,
         "nonCacheInput": 0.0652,
@@ -9609,7 +9678,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 815.71,
+      "timeSec": 825.88,
       "costBreakdown": {
         "input": 2.29866,
         "nonCacheInput": 0.00332,
@@ -9776,7 +9845,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 380.21,
+      "timeSec": 384.41,
       "costBreakdown": {
         "input": 1.82986,
         "nonCacheInput": 0.08252,
@@ -9859,7 +9928,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 515.1,
+      "timeSec": 522.91,
       "costBreakdown": {
         "input": 2.66618,
         "nonCacheInput": 0.01207,
@@ -9944,7 +10013,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 874.98,
+      "timeSec": 870.56,
       "costBreakdown": {
         "input": 2.6507,
         "nonCacheInput": 0.0031,
@@ -10045,7 +10114,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 328.47,
+      "timeSec": 328.08,
       "costBreakdown": {
         "input": 1.67315,
         "nonCacheInput": 0.07112,
@@ -10130,7 +10199,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 910.22,
+      "timeSec": 947.32,
       "costBreakdown": {
         "input": 2.00212,
         "nonCacheInput": 0.04581,
@@ -10307,7 +10376,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 486.64,
+      "timeSec": 487.63,
       "costBreakdown": {
         "input": 2.0819,
         "nonCacheInput": 0.08252,
@@ -10391,7 +10460,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1126.61,
+      "timeSec": 1141.74,
       "costBreakdown": {
         "input": 2.7959,
         "nonCacheInput": 0.01061,
@@ -10576,7 +10645,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 549.07,
+      "timeSec": 547.45,
       "costBreakdown": {
         "input": 2.26315,
         "nonCacheInput": 0.03569,
@@ -10662,7 +10731,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1663.93,
+      "timeSec": 1731,
       "costBreakdown": {
         "input": 3.20224,
         "nonCacheInput": 0.00317,
@@ -10727,42 +10796,42 @@
         {
           "host": "Multiverse Computing",
           "cost": 0.33537,
-          "timeSec": 418.3
+          "timeSec": 384.7
         },
         {
           "host": "DeepInfra",
           "cost": 0.92529,
-          "timeSec": 2194.4
+          "timeSec": 2136.5
         },
         {
           "host": "Wafer",
           "cost": 1.06279,
-          "timeSec": 267.4
+          "timeSec": 253.6
         },
         {
           "host": "Parasail (FP8)",
           "cost": 1.77958,
-          "timeSec": 1338.2
+          "timeSec": 1320.2
         },
         {
           "host": "Nebius (FP4)",
           "cost": 1.98004,
-          "timeSec": 303.9
+          "timeSec": 324.7
         },
         {
           "host": "Crusoe",
           "cost": 2.61559,
-          "timeSec": 417.4
+          "timeSec": 437.5
         },
         {
           "host": "CoreWeave (FP8)",
           "cost": 3.30626,
-          "timeSec": 1624.3
+          "timeSec": 1721.3
         },
         {
           "host": "Alibaba Cloud",
           "cost": 3.53229,
-          "timeSec": 1663.9
+          "timeSec": 1731
         }
       ],
       "livebench": {
@@ -10805,7 +10874,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 556.51,
+      "timeSec": 546.09,
       "costBreakdown": {
         "input": 2.32274,
         "nonCacheInput": 0.08252,
@@ -10890,7 +10959,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2197.9,
+      "timeSec": 2184.82,
       "costBreakdown": {
         "input": 2.95881,
         "nonCacheInput": 0.01675,
@@ -10955,42 +11024,42 @@
         {
           "host": "PrimaLabs",
           "cost": 2.94081,
-          "timeSec": 537.3
+          "timeSec": 544.8
         },
         {
           "host": "Fireworks",
           "cost": 3.18567,
-          "timeSec": 1189.6
+          "timeSec": 1139.6
         },
         {
           "host": "Modal",
           "cost": 3.18797,
-          "timeSec": 438
+          "timeSec": 425.3
         },
         {
           "host": "Inco",
           "cost": 3.19541,
-          "timeSec": 463.8
+          "timeSec": 434.2
         },
         {
           "host": "Makora",
           "cost": 3.20358,
-          "timeSec": 1193.4
+          "timeSec": 1297
         },
         {
           "host": "Baseten",
           "cost": 3.26175,
-          "timeSec": 505.7
+          "timeSec": 496.2
         },
         {
           "host": "Databricks",
           "cost": 3.29405,
-          "timeSec": 622.2
+          "timeSec": 613.8
         },
         {
           "host": "DigitalOcean",
           "cost": 3.41998,
-          "timeSec": 494.3
+          "timeSec": 522.9
         }
       ],
       "livebench": {
@@ -11033,7 +11102,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 683.77,
+      "timeSec": 679.82,
       "costBreakdown": {
         "input": 2.93991,
         "nonCacheInput": 0.0163,
@@ -11092,12 +11161,12 @@
         {
           "host": "OpenAI",
           "cost": 3.7349,
-          "timeSec": 683.8
+          "timeSec": 679.8
         },
         {
           "host": "Amazon Bedrock",
           "cost": 3.77136,
-          "timeSec": 563.3
+          "timeSec": 564.4
         }
       ],
       "livebench": {
@@ -11142,7 +11211,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 915.24,
+      "timeSec": 925.57,
       "costBreakdown": {
         "input": 2.38993,
         "nonCacheInput": 0.02278,
@@ -11225,7 +11294,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 400.6,
+      "timeSec": 400.22,
       "costBreakdown": {
         "input": 2.09237,
         "nonCacheInput": 0.07112,
@@ -11305,7 +11374,7 @@
         "slug": "step-5-preview",
         "name": "Step 5 Preview"
       },
-      "timeSec": 1269.49,
+      "timeSec": 1203.21,
       "costBreakdown": {
         "input": 3.63121,
         "nonCacheInput": 0.00438,
@@ -11394,7 +11463,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1038.6,
+      "timeSec": 1034.17,
       "costBreakdown": {
         "input": 2.35673,
         "nonCacheInput": 0.0652,
@@ -11459,17 +11528,17 @@
         {
           "host": "OpenAI",
           "cost": 3.99791,
-          "timeSec": 1038.6
+          "timeSec": 1034.2
         },
         {
           "host": "OpenAI (Fast)",
           "cost": 8.20055,
-          "timeSec": 634.4
+          "timeSec": 645.9
         },
         {
           "host": "OpenAI (Ultrafast)",
           "cost": 23.9752,
-          "timeSec": 286.8
+          "timeSec": 274.7
         }
       ],
       "livebench": {
@@ -11512,7 +11581,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 882.38,
+      "timeSec": 902.05,
       "costBreakdown": {
         "input": 2.86994,
         "nonCacheInput": 0.01784,
@@ -11591,7 +11660,7 @@
         "slug": "mistral-large-4-preview",
         "name": "Mistral Large 4 Preview"
       },
-      "timeSec": 1182.48,
+      "timeSec": 1165.87,
       "costBreakdown": {
         "input": 3.92473,
         "nonCacheInput": 0.00445,
@@ -11680,7 +11749,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 473.98,
+      "timeSec": 473.79,
       "costBreakdown": {
         "input": 2.61073,
         "nonCacheInput": 0.08763,
@@ -11765,7 +11834,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 807.29,
+      "timeSec": 829.73,
       "costBreakdown": {
         "input": 3.20201,
         "nonCacheInput": 0.02533,
@@ -11846,7 +11915,7 @@
         "slug": "qwen3-8-27b",
         "name": "Qwen3.8 27B"
       },
-      "timeSec": 841.68,
+      "timeSec": 740.64,
       "costBreakdown": {
         "input": 4.49415,
         "nonCacheInput": 0.0033,
@@ -11905,32 +11974,32 @@
         {
           "host": "Multiverse Computing",
           "cost": 0.40702,
-          "timeSec": 204.3
+          "timeSec": 199.2
         },
         {
           "host": "Wafer",
           "cost": 1.17596,
-          "timeSec": 133.5
+          "timeSec": 121.4
         },
         {
           "host": "Nebius (FP4)",
           "cost": 2.32813,
-          "timeSec": 110.7
+          "timeSec": 111.4
         },
         {
           "host": "Crusoe",
           "cost": 3.31323,
-          "timeSec": 156.4
+          "timeSec": 155.3
         },
         {
           "host": "SiliconFlow",
           "cost": 4.13271,
-          "timeSec": 2755.9
+          "timeSec": 2526.8
         },
         {
           "host": "Alibaba Cloud",
           "cost": 4.62875,
-          "timeSec": 841.7
+          "timeSec": 740.6
         }
       ]
     },
@@ -11961,7 +12030,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 762.46,
+      "timeSec": 737.55,
       "costBreakdown": {
         "input": 4.32918,
         "nonCacheInput": 0.01154,
@@ -12061,7 +12130,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1433.92,
+      "timeSec": 1487.89,
       "costBreakdown": {
         "input": 4.48572,
         "nonCacheInput": 0.00248,
@@ -12126,42 +12195,42 @@
         {
           "host": "Multiverse Computing",
           "cost": 0.45146,
-          "timeSec": 1004.3
+          "timeSec": 952.3
         },
         {
           "host": "Supernova (FP4)",
           "cost": 2.21565,
-          "timeSec": 656.5
+          "timeSec": 644.6
         },
         {
           "host": "Bitdeer AI",
           "cost": 2.21565,
-          "timeSec": 390.5
+          "timeSec": 407.1
         },
         {
           "host": "DeepInfra",
           "cost": 2.39345,
-          "timeSec": 1223.8
+          "timeSec": 1214.4
         },
         {
           "host": "GMI",
           "cost": 2.52919,
-          "timeSec": 1642.7
+          "timeSec": 1579.4
         },
         {
           "host": "Wafer",
           "cost": 3.12828,
-          "timeSec": 1032
+          "timeSec": 1004.8
         },
         {
           "host": "Baseten",
           "cost": 3.44572,
-          "timeSec": 837.7
+          "timeSec": 894.8
         },
         {
           "host": "LithosAI (FP4)",
           "cost": 3.69275,
-          "timeSec": 398.4
+          "timeSec": 412.6
         }
       ]
     },
@@ -12316,7 +12385,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 598.06,
+      "timeSec": 594.8,
       "costBreakdown": {
         "input": 3.17003,
         "nonCacheInput": 0.08761,
@@ -12399,7 +12468,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 931.55,
+      "timeSec": 934.47,
       "costBreakdown": {
         "input": 3.97917,
         "nonCacheInput": 0.03569,
@@ -12482,7 +12551,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1022.22,
+      "timeSec": 1024.32,
       "costBreakdown": {
         "input": 5.64883,
         "nonCacheInput": 0.01195,
@@ -12565,7 +12634,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1114.5,
+      "timeSec": 1119.86,
       "costBreakdown": {
         "input": 3.64601,
         "nonCacheInput": 0.0815,
@@ -12630,22 +12699,22 @@
         {
           "host": "OpenAI (Flex)",
           "cost": 3.12233,
-          "timeSec": 807.3
+          "timeSec": 813.1
         },
         {
           "host": "OpenAI",
           "cost": 6.24467,
-          "timeSec": 1114.5
+          "timeSec": 1119.9
         },
         {
           "host": "Amazon Bedrock",
           "cost": 6.24563,
-          "timeSec": 662.4
+          "timeSec": 668.4
         },
         {
           "host": "Microsoft Azure",
           "cost": 6.45857,
-          "timeSec": 1068.9
+          "timeSec": 1055.5
         }
       ],
       "livebench": {
@@ -12690,7 +12759,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1551.48,
+      "timeSec": 1570.84,
       "costBreakdown": {
         "input": 4.32038,
         "nonCacheInput": 0.06443,
@@ -12793,7 +12862,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 1730.39,
+      "timeSec": 1707.01,
       "costBreakdown": {
         "input": 4.52553,
         "nonCacheInput": 0.02846,
@@ -12878,7 +12947,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1157.24,
+      "timeSec": 1184.71,
       "costBreakdown": {
         "input": 5.03077,
         "nonCacheInput": 0.02533,
@@ -12979,7 +13048,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1699.71,
+      "timeSec": 1793.55,
       "costBreakdown": {
         "input": 4.73429,
         "nonCacheInput": 0.02454,
@@ -13044,12 +13113,12 @@
         {
           "host": "Google (AI Studio)",
           "cost": 7.06165,
-          "timeSec": 1699.7
+          "timeSec": 1793.6
         },
         {
           "host": "Google (Vertex)",
           "cost": 7.68267,
-          "timeSec": 2375.7
+          "timeSec": 2403.3
         }
       ],
       "livebench": {
@@ -13094,7 +13163,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 1489.11,
+      "timeSec": 1462.7,
       "costBreakdown": {
         "input": 5.46327,
         "nonCacheInput": 0.02826,
@@ -13177,7 +13246,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 805.3,
+      "timeSec": 806.1,
       "costBreakdown": {
         "input": 4.2848,
         "nonCacheInput": 0.0875,
@@ -13262,7 +13331,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 2109.56,
+      "timeSec": 2104.65,
       "costBreakdown": {
         "input": 5.30019,
         "nonCacheInput": 0.04703,
@@ -13363,7 +13432,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1223.99,
+      "timeSec": 1237.77,
       "costBreakdown": {
         "input": 7.14435,
         "nonCacheInput": 0.01171,
@@ -13464,7 +13533,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 1631.3,
+      "timeSec": 1689.17,
       "costBreakdown": {
         "input": 6.6211,
         "nonCacheInput": 0.01765,
@@ -13523,12 +13592,12 @@
         {
           "host": "Google (AI Studio)",
           "cost": 8.62924,
-          "timeSec": 1631.3
+          "timeSec": 1689.2
         },
         {
           "host": "Google (Vertex)",
           "cost": 8.62924,
-          "timeSec": 2261.4
+          "timeSec": 2247.4
         }
       ]
     },
@@ -13559,7 +13628,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 903.82,
+      "timeSec": 911.13,
       "costBreakdown": {
         "input": 5.1901,
         "nonCacheInput": 0.07112,
@@ -13642,7 +13711,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2014.79,
+      "timeSec": 2012.53,
       "costBreakdown": {
         "input": 7.16675,
         "nonCacheInput": 0.0178,
@@ -13707,22 +13776,22 @@
         {
           "host": "Amazon Bedrock",
           "cost": 8.91292,
-          "timeSec": 1877.8
+          "timeSec": 1883.3
         },
         {
           "host": "Microsoft Azure",
           "cost": 8.91382,
-          "timeSec": 1856.2
+          "timeSec": 1862.1
         },
         {
           "host": "Anthropic",
           "cost": 10.02062,
-          "timeSec": 2014.8
+          "timeSec": 2012.5
         },
         {
           "host": "Google",
           "cost": 14.46966,
-          "timeSec": 1868.5
+          "timeSec": 1869.2
         }
       ],
       "livebench": {
@@ -13765,7 +13834,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 2858.32,
+      "timeSec": 2913.13,
       "costBreakdown": {
         "input": 9.00327,
         "nonCacheInput": 0.01342,
@@ -13866,7 +13935,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1486.83,
+      "timeSec": 1487.85,
       "costBreakdown": {
         "input": 6.56995,
         "nonCacheInput": 0.03568,
@@ -13931,22 +14000,22 @@
         {
           "host": "Anthropic",
           "cost": 10.03641,
-          "timeSec": 1486.8
+          "timeSec": 1487.9
         },
         {
           "host": "Amazon Bedrock",
           "cost": 10.03641,
-          "timeSec": 1498.2
+          "timeSec": 1492.6
         },
         {
           "host": "Microsoft Azure",
           "cost": 11.43207,
-          "timeSec": 1457.1
+          "timeSec": 1456.9
         },
         {
           "host": "Google",
           "cost": 11.79228,
-          "timeSec": 1482
+          "timeSec": 1483
         }
       ],
       "livebench": {
@@ -13989,7 +14058,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1183.98,
+      "timeSec": 1188.89,
       "costBreakdown": {
         "input": 6.07002,
         "nonCacheInput": 0.0875,
@@ -14072,7 +14141,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1534.6,
+      "timeSec": 1534.23,
       "costBreakdown": {
         "input": 8.86979,
         "nonCacheInput": 0.04455,
@@ -14137,17 +14206,17 @@
         {
           "host": "Amazon Bedrock",
           "cost": 11.8215,
-          "timeSec": 1445.2
+          "timeSec": 1451.2
         },
         {
           "host": "Anthropic",
           "cost": 11.8215,
-          "timeSec": 1534.6
+          "timeSec": 1534.2
         },
         {
           "host": "Google",
           "cost": 15.29083,
-          "timeSec": 1443
+          "timeSec": 1448.8
         }
       ]
     },
@@ -14178,7 +14247,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1381.31,
+      "timeSec": 1386.81,
       "costBreakdown": {
         "input": 7.21519,
         "nonCacheInput": 0.08806,
@@ -14279,7 +14348,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1471.59,
+      "timeSec": 1472.48,
       "costBreakdown": {
         "input": 8.39789,
         "nonCacheInput": 0.07113,
@@ -14362,7 +14431,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2476.51,
+      "timeSec": 2479.97,
       "costBreakdown": {
         "input": 15.64678,
         "nonCacheInput": 0.07111,
@@ -14438,7 +14507,7 @@
     }
   ],
   "frontierMethodologyUrl": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
-  "frontierModelCount": 147,
+  "frontierModelCount": 148,
   "frontierModels": [
     {
       "id": "bf9708d8-933d-44f6-affa-b696a7a650c9",
@@ -14466,7 +14535,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 26.18,
+      "timeSec": 26.1,
       "frontierIndex": 7.16,
       "intelligenceIndex": 7.16,
       "aaIndex": 9.67,
@@ -14487,8 +14556,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 135,
-      "frontierRank": 132,
+      "aaRank": 136,
+      "frontierRank": 133,
       "rankDelta": 3
     },
     {
@@ -14514,7 +14583,7 @@
         "slug": "mistral-small-4",
         "name": "Mistral Small 4"
       },
-      "timeSec": 102.09,
+      "timeSec": 103.11,
       "frontierIndex": 0.89,
       "intelligenceIndex": 0.89,
       "aaIndex": 4.3,
@@ -14535,8 +14604,8 @@
         "analystAgent": 1.25,
         "healthPro": null
       },
-      "aaRank": 144,
-      "frontierRank": 146,
+      "aaRank": 145,
+      "frontierRank": 147,
       "rankDelta": -2
     },
     {
@@ -14565,7 +14634,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 148.02,
+      "timeSec": 147.47,
       "frontierIndex": 18.69,
       "intelligenceIndex": 18.69,
       "aaIndex": 18.45,
@@ -14586,8 +14655,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 120,
-      "frontierRank": 115,
+      "aaRank": 121,
+      "frontierRank": 116,
       "rankDelta": 5
     },
     {
@@ -14616,7 +14685,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 129.71,
+      "timeSec": 130.1,
       "frontierIndex": 15.06,
       "intelligenceIndex": 15.06,
       "aaIndex": 18.62,
@@ -14637,8 +14706,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 118,
-      "frontierRank": 122,
+      "aaRank": 119,
+      "frontierRank": 123,
       "rankDelta": -4
     },
     {
@@ -14669,7 +14738,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 271.76,
+      "timeSec": 268.76,
       "frontierIndex": 27.47,
       "intelligenceIndex": 27.47,
       "aaIndex": 24.3,
@@ -14690,8 +14759,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 105,
-      "frontierRank": 96,
+      "aaRank": 106,
+      "frontierRank": 97,
       "rankDelta": 9
     },
     {
@@ -14723,7 +14792,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 101.37,
+      "timeSec": 103.9,
       "frontierIndex": 5.33,
       "intelligenceIndex": 5.33,
       "aaIndex": 9.58,
@@ -14744,8 +14813,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 136,
-      "frontierRank": 136,
+      "aaRank": 137,
+      "frontierRank": 137,
       "rankDelta": 0
     },
     {
@@ -14774,7 +14843,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 77.43,
+      "timeSec": 72.99,
       "frontierIndex": 32.82,
       "intelligenceIndex": 32.82,
       "aaIndex": 29.42,
@@ -14795,9 +14864,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 90,
+      "aaRank": 91,
       "frontierRank": 75,
-      "rankDelta": 15
+      "rankDelta": 16
     },
     {
       "id": "63cb48ea-0b0c-4e07-8ded-6d28dec4fa28",
@@ -14820,7 +14889,7 @@
         "slug": "gpt-6-luna",
         "name": "GPT-6 Luna"
       },
-      "timeSec": 88.42,
+      "timeSec": 93.48,
       "frontierIndex": 4.89,
       "intelligenceIndex": 4.89,
       "aaIndex": 9.44,
@@ -14841,8 +14910,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 137,
-      "frontierRank": 137,
+      "aaRank": 138,
+      "frontierRank": 138,
       "rankDelta": 0
     },
     {
@@ -14871,7 +14940,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 234.73,
+      "timeSec": 232.38,
       "frontierIndex": 22.63,
       "intelligenceIndex": 22.63,
       "aaIndex": 21.48,
@@ -14892,8 +14961,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 113,
-      "frontierRank": 111,
+      "aaRank": 114,
+      "frontierRank": 112,
       "rankDelta": 2
     },
     {
@@ -14922,7 +14991,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 245.62,
+      "timeSec": 246.52,
       "frontierIndex": 20.39,
       "intelligenceIndex": 20.39,
       "aaIndex": 24.6,
@@ -14943,8 +15012,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 104,
-      "frontierRank": 114,
+      "aaRank": 105,
+      "frontierRank": 115,
       "rankDelta": -10
     },
     {
@@ -14973,7 +15042,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 304.4,
+      "timeSec": 302.43,
       "frontierIndex": 24.8,
       "intelligenceIndex": 24.8,
       "aaIndex": 23.45,
@@ -14994,8 +15063,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 108,
-      "frontierRank": 103,
+      "aaRank": 109,
+      "frontierRank": 104,
       "rankDelta": 5
     },
     {
@@ -15024,7 +15093,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 222.77,
+      "timeSec": 219.53,
       "frontierIndex": 34.76,
       "intelligenceIndex": 34.76,
       "aaIndex": 34.17,
@@ -15073,7 +15142,7 @@
         "slug": "lfm3-vl-2b",
         "name": "LFM3-VL-2B"
       },
-      "timeSec": 127.14,
+      "timeSec": 128.67,
       "frontierIndex": 0.8,
       "intelligenceIndex": 0.8,
       "aaIndex": 1.71,
@@ -15094,8 +15163,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 147,
-      "frontierRank": 147,
+      "aaRank": 148,
+      "frontierRank": 148,
       "rankDelta": 0
     },
     {
@@ -15121,7 +15190,7 @@
         "slug": "mimo-v2-6-flash",
         "name": "MiMo-V2.6-Flash"
       },
-      "timeSec": 3744.32,
+      "timeSec": 3635.67,
       "frontierIndex": 26.77,
       "intelligenceIndex": 26.77,
       "aaIndex": 26.83,
@@ -15142,8 +15211,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 98,
-      "frontierRank": 99,
+      "aaRank": 99,
+      "frontierRank": 100,
       "rankDelta": -1
     },
     {
@@ -15170,7 +15239,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1047.92,
+      "timeSec": 1021.55,
       "frontierIndex": 24.46,
       "intelligenceIndex": 24.46,
       "aaIndex": 23.08,
@@ -15191,8 +15260,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 110,
-      "frontierRank": 105,
+      "aaRank": 111,
+      "frontierRank": 106,
       "rankDelta": 5
     },
     {
@@ -15221,7 +15290,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 252.66,
+      "timeSec": 244.36,
       "frontierIndex": 37.14,
       "intelligenceIndex": 37.14,
       "aaIndex": 36.09,
@@ -15274,7 +15343,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 270.46,
+      "timeSec": 303.98,
       "frontierIndex": 5.79,
       "intelligenceIndex": 5.79,
       "aaIndex": 6.31,
@@ -15295,8 +15364,8 @@
         "analystAgent": 20,
         "healthPro": null
       },
-      "aaRank": 139,
-      "frontierRank": 134,
+      "aaRank": 140,
+      "frontierRank": 135,
       "rankDelta": 5
     },
     {
@@ -15325,7 +15394,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 487.57,
+      "timeSec": 481.57,
       "frontierIndex": 29.74,
       "intelligenceIndex": 29.74,
       "aaIndex": 27.86,
@@ -15346,8 +15415,8 @@
         "analystAgent": 43.75,
         "healthPro": 61.89
       },
-      "aaRank": 95,
-      "frontierRank": 89,
+      "aaRank": 96,
+      "frontierRank": 90,
       "rankDelta": 6,
       "livebench": {
         "overall": 60.42,
@@ -15386,7 +15455,7 @@
         "slug": "gemma-4-26b-a4b",
         "name": "Gemma 4 26B A4B"
       },
-      "timeSec": 924.8,
+      "timeSec": 905.12,
       "frontierIndex": 2.79,
       "intelligenceIndex": 2.79,
       "aaIndex": 3.97,
@@ -15407,8 +15476,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 145,
-      "frontierRank": 140,
+      "aaRank": 146,
+      "frontierRank": 141,
       "rankDelta": 5
     },
     {
@@ -15437,7 +15506,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 392.45,
+      "timeSec": 391.65,
       "frontierIndex": 27.42,
       "intelligenceIndex": 27.42,
       "aaIndex": 29.98,
@@ -15458,8 +15527,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 87,
-      "frontierRank": 98,
+      "aaRank": 88,
+      "frontierRank": 99,
       "rankDelta": -11
     },
     {
@@ -15488,7 +15557,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 119.82,
+      "timeSec": 117.12,
       "frontierIndex": 38.54,
       "intelligenceIndex": 38.54,
       "aaIndex": 34.8,
@@ -15539,7 +15608,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 181.35,
+      "timeSec": 173.41,
       "frontierIndex": 40.14,
       "intelligenceIndex": 40.14,
       "aaIndex": 38.11,
@@ -15584,7 +15653,7 @@
         "slug": "lfm3-1-7b",
         "name": "LFM3-1.7B"
       },
-      "timeSec": 296.65,
+      "timeSec": 303.89,
       "frontierIndex": 1.87,
       "intelligenceIndex": 1.87,
       "aaIndex": 5.99,
@@ -15605,8 +15674,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 141,
-      "frontierRank": 144,
+      "aaRank": 142,
+      "frontierRank": 145,
       "rankDelta": -3
     },
     {
@@ -15635,7 +15704,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 102.69,
+      "timeSec": 97.72,
       "frontierIndex": 42.26,
       "intelligenceIndex": 42.26,
       "aaIndex": 40.55,
@@ -15684,7 +15753,7 @@
         "slug": "inkling-small",
         "name": "Inkling Small"
       },
-      "timeSec": 226.44,
+      "timeSec": 229.44,
       "frontierIndex": 8.73,
       "intelligenceIndex": 8.73,
       "aaIndex": 12.91,
@@ -15705,8 +15774,8 @@
         "analystAgent": 27.5,
         "healthPro": null
       },
-      "aaRank": 128,
-      "frontierRank": 128,
+      "aaRank": 129,
+      "frontierRank": 129,
       "rankDelta": 0
     },
     {
@@ -15737,7 +15806,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 48.14,
+      "timeSec": 49.45,
       "frontierIndex": 4.62,
       "intelligenceIndex": 4.62,
       "aaIndex": 6.16,
@@ -15758,8 +15827,8 @@
         "analystAgent": 8.75,
         "healthPro": null
       },
-      "aaRank": 140,
-      "frontierRank": 138,
+      "aaRank": 141,
+      "frontierRank": 139,
       "rankDelta": 2
     },
     {
@@ -15783,7 +15852,7 @@
         "slug": "gpt-6-1-terra",
         "name": "GPT-6.1 Terra"
       },
-      "timeSec": 159.38,
+      "timeSec": 151.89,
       "frontierIndex": 30.39,
       "intelligenceIndex": 30.39,
       "aaIndex": 30.47,
@@ -15804,8 +15873,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 85,
-      "frontierRank": 88,
+      "aaRank": 86,
+      "frontierRank": 89,
       "rankDelta": -3
     },
     {
@@ -15828,7 +15897,7 @@
         "slug": "nemotron-3-5-lightning",
         "name": "Nemotron 3.5 Lightning"
       },
-      "timeSec": 269.27,
+      "timeSec": 263.58,
       "frontierIndex": 1.72,
       "intelligenceIndex": 1.72,
       "aaIndex": 5.53,
@@ -15849,8 +15918,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 142,
-      "frontierRank": 145,
+      "aaRank": 143,
+      "frontierRank": 146,
       "rankDelta": -3
     },
     {
@@ -15879,7 +15948,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 574.21,
+      "timeSec": 573.14,
       "frontierIndex": 31.61,
       "intelligenceIndex": 31.61,
       "aaIndex": 34.59,
@@ -15929,7 +15998,7 @@
         "slug": "mimo-v2-6-pro",
         "name": "MiMo-V2.6-Pro"
       },
-      "timeSec": 2186.67,
+      "timeSec": 2188.32,
       "frontierIndex": 30.97,
       "intelligenceIndex": 30.97,
       "aaIndex": 29.94,
@@ -15950,8 +16019,8 @@
         "analystAgent": 37.5,
         "healthPro": null
       },
-      "aaRank": 88,
-      "frontierRank": 83,
+      "aaRank": 89,
+      "frontierRank": 84,
       "rankDelta": 5,
       "livebench": {
         "overall": 66.11,
@@ -15992,7 +16061,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 290.96,
+      "timeSec": 269.77,
       "frontierIndex": 43.79,
       "intelligenceIndex": 43.79,
       "aaIndex": 42.54,
@@ -16037,7 +16106,7 @@
         "slug": "reflection-beam",
         "name": "Beam 1.0"
       },
-      "timeSec": 92.91,
+      "timeSec": 94.06,
       "frontierIndex": 17.91,
       "intelligenceIndex": 17.91,
       "aaIndex": 17.66,
@@ -16058,8 +16127,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 121,
-      "frontierRank": 118,
+      "aaRank": 122,
+      "frontierRank": 119,
       "rankDelta": 3
     },
     {
@@ -16088,7 +16157,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 549.53,
+      "timeSec": 543.22,
       "frontierIndex": 25.8,
       "intelligenceIndex": 25.8,
       "aaIndex": 23.79,
@@ -16109,8 +16178,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 107,
-      "frontierRank": 102,
+      "aaRank": 108,
+      "frontierRank": 103,
       "rankDelta": 5
     },
     {
@@ -16138,7 +16207,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 367.36,
+      "timeSec": 360.15,
       "frontierIndex": 2.03,
       "intelligenceIndex": 2.03,
       "aaIndex": 3.82,
@@ -16159,8 +16228,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 146,
-      "frontierRank": 143,
+      "aaRank": 147,
+      "frontierRank": 144,
       "rankDelta": 3
     },
     {
@@ -16189,7 +16258,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 277.38,
+      "timeSec": 273.03,
       "frontierIndex": 47.82,
       "intelligenceIndex": 47.82,
       "aaIndex": 46.35,
@@ -16242,7 +16311,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 91.77,
+      "timeSec": 92.44,
       "frontierIndex": 30.79,
       "intelligenceIndex": 30.79,
       "aaIndex": 26.89,
@@ -16263,8 +16332,8 @@
         "analystAgent": null,
         "healthPro": 50.12
       },
-      "aaRank": 97,
-      "frontierRank": 85,
+      "aaRank": 98,
+      "frontierRank": 86,
       "rankDelta": 12
     },
     {
@@ -16293,7 +16362,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 438.89,
+      "timeSec": 416.32,
       "frontierIndex": 45.44,
       "intelligenceIndex": 45.44,
       "aaIndex": 45.25,
@@ -16344,7 +16413,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 221.24,
+      "timeSec": 213.03,
       "frontierIndex": 51.94,
       "intelligenceIndex": 51.94,
       "aaIndex": 52.43,
@@ -16395,7 +16464,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 890.83,
+      "timeSec": 893.77,
       "frontierIndex": 32.84,
       "intelligenceIndex": 32.84,
       "aaIndex": 36.54,
@@ -16455,7 +16524,7 @@
         "slug": "deepseek-v4-1-flash-1017",
         "name": "DeepSeek V4.1 Flash 1017"
       },
-      "timeSec": 329.45,
+      "timeSec": 325.9,
       "frontierIndex": 12.74,
       "intelligenceIndex": 12.74,
       "aaIndex": 18.51,
@@ -16476,8 +16545,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 119,
-      "frontierRank": 123,
+      "aaRank": 120,
+      "frontierRank": 124,
       "rankDelta": -4
     },
     {
@@ -16501,7 +16570,7 @@
         "slug": "agnes-2-5-pro-theta",
         "name": "Agnes 2.5 Pro Theta"
       },
-      "timeSec": 1686.88,
+      "timeSec": 1639.4,
       "frontierIndex": 22.08,
       "intelligenceIndex": 22.08,
       "aaIndex": 24.08,
@@ -16522,8 +16591,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 106,
-      "frontierRank": 112,
+      "aaRank": 107,
+      "frontierRank": 113,
       "rankDelta": -6
     },
     {
@@ -16554,7 +16623,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 535.9,
+      "timeSec": 523.39,
       "frontierIndex": 29.44,
       "intelligenceIndex": 29.44,
       "aaIndex": 28.74,
@@ -16575,8 +16644,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 92,
-      "frontierRank": 91,
+      "aaRank": 93,
+      "frontierRank": 92,
       "rankDelta": 1
     },
     {
@@ -16607,7 +16676,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 973.98,
+      "timeSec": 968.22,
       "frontierIndex": 33.42,
       "intelligenceIndex": 33.42,
       "aaIndex": 29.06,
@@ -16628,9 +16697,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 91,
+      "aaRank": 92,
       "frontierRank": 71,
-      "rankDelta": 20,
+      "rankDelta": 21,
       "livebench": {
         "overall": 63.67,
         "rank": 26,
@@ -16672,7 +16741,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 243.32,
+      "timeSec": 247.14,
       "frontierIndex": 8.54,
       "intelligenceIndex": 8.54,
       "aaIndex": 13.62,
@@ -16693,8 +16762,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 127,
-      "frontierRank": 130,
+      "aaRank": 128,
+      "frontierRank": 131,
       "rankDelta": -3,
       "livebench": {
         "overall": 47.01,
@@ -16735,7 +16804,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 150.54,
+      "timeSec": 152.46,
       "frontierIndex": 23.31,
       "intelligenceIndex": 23.31,
       "aaIndex": 25.6,
@@ -16756,8 +16825,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 100,
-      "frontierRank": 108,
+      "aaRank": 101,
+      "frontierRank": 109,
       "rankDelta": -8
     },
     {
@@ -16781,7 +16850,7 @@
         "slug": "claude-4-5-haiku",
         "name": "Claude 4.5 Haiku"
       },
-      "timeSec": 280.93,
+      "timeSec": 280.65,
       "frontierIndex": 2.25,
       "intelligenceIndex": 2.25,
       "aaIndex": 7.43,
@@ -16802,8 +16871,8 @@
         "analystAgent": 15,
         "healthPro": null
       },
-      "aaRank": 138,
-      "frontierRank": 142,
+      "aaRank": 139,
+      "frontierRank": 143,
       "rankDelta": -4
     },
     {
@@ -16856,8 +16925,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 103,
-      "frontierRank": 110,
+      "aaRank": 104,
+      "frontierRank": 111,
       "rankDelta": -7,
       "livebench": {
         "overall": 61.13,
@@ -16898,7 +16967,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 333.28,
+      "timeSec": 317.63,
       "frontierIndex": 52.88,
       "intelligenceIndex": 52.88,
       "aaIndex": 54.84,
@@ -16947,7 +17016,7 @@
         "slug": "qwen3-8-flash-next",
         "name": "Qwen3.8-Flash-Next"
       },
-      "timeSec": 1523.63,
+      "timeSec": 1527.21,
       "frontierIndex": 27.45,
       "intelligenceIndex": 27.45,
       "aaIndex": 28.47,
@@ -16968,8 +17037,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 94,
-      "frontierRank": 97,
+      "aaRank": 95,
+      "frontierRank": 98,
       "rankDelta": -3
     },
     {
@@ -17000,7 +17069,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2353.66,
+      "timeSec": 2321.69,
       "frontierIndex": 28.08,
       "intelligenceIndex": 28.08,
       "aaIndex": 27.74,
@@ -17021,8 +17090,8 @@
         "analystAgent": 25,
         "healthPro": null
       },
-      "aaRank": 96,
-      "frontierRank": 94,
+      "aaRank": 97,
+      "frontierRank": 95,
       "rankDelta": 2,
       "livebench": {
         "overall": 60.67,
@@ -17060,7 +17129,7 @@
         "slug": "inkling-2-mini",
         "name": "Inkling 2 Mini"
       },
-      "timeSec": 881.43,
+      "timeSec": 859.09,
       "frontierIndex": 18.58,
       "intelligenceIndex": 18.58,
       "aaIndex": 20.13,
@@ -17081,8 +17150,8 @@
         "analystAgent": 46.25,
         "healthPro": null
       },
-      "aaRank": 115,
-      "frontierRank": 116,
+      "aaRank": 116,
+      "frontierRank": 117,
       "rankDelta": -1,
       "livebench": {
         "overall": 54.93,
@@ -17123,7 +17192,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 479.97,
+      "timeSec": 463.35,
       "frontierIndex": 50.86,
       "intelligenceIndex": 50.86,
       "aaIndex": 50.28,
@@ -17176,7 +17245,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 688.65,
+      "timeSec": 675.19,
       "frontierIndex": 32.7,
       "intelligenceIndex": 32.7,
       "aaIndex": 32.4,
@@ -17197,9 +17266,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 75,
+      "aaRank": 76,
       "frontierRank": 77,
-      "rankDelta": -2,
+      "rankDelta": -1,
       "livebench": {
         "overall": 70.26,
         "rank": 17,
@@ -17242,7 +17311,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 242.65,
+      "timeSec": 238.1,
       "frontierIndex": 6.62,
       "intelligenceIndex": 6.62,
       "aaIndex": 11.03,
@@ -17263,8 +17332,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 133,
-      "frontierRank": 133,
+      "aaRank": 134,
+      "frontierRank": 134,
       "rankDelta": 0
     },
     {
@@ -17293,7 +17362,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 395.22,
+      "timeSec": 375.1,
       "frontierIndex": 53.68,
       "intelligenceIndex": 53.68,
       "aaIndex": 55.63,
@@ -17344,7 +17413,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 141.7,
+      "timeSec": 142.68,
       "frontierIndex": 48.16,
       "intelligenceIndex": 48.16,
       "aaIndex": 45.65,
@@ -17397,7 +17466,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 90.09,
+      "timeSec": 91.44,
       "frontierIndex": 9.84,
       "intelligenceIndex": 9.84,
       "aaIndex": 11.66,
@@ -17418,9 +17487,57 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 132,
-      "frontierRank": 127,
+      "aaRank": 133,
+      "frontierRank": 128,
       "rankDelta": 5
+    },
+    {
+      "id": "7658b3fe-bf11-42c1-a82b-05166eae1755",
+      "slug": "ling-3-2-flash",
+      "name": "Ling 3.2 Flash",
+      "shortName": "Ling 3.2 Flash",
+      "cost": 0.7627297922641226,
+      "creator": {
+        "name": "InclusionAI",
+        "color": "#4fb5ff"
+      },
+      "isReasoning": true,
+      "isOpenWeights": true,
+      "deprecated": false,
+      "releaseDate": "2026-12-05",
+      "openLicense": "permissive",
+      "parametersB": 560,
+      "modalities": [
+        "image",
+        "video"
+      ],
+      "family": {
+        "slug": "ling-3-2-flash",
+        "name": "Ling 3.2 Flash"
+      },
+      "frontierIndex": 31.31,
+      "intelligenceIndex": 31.31,
+      "aaIndex": 32.66,
+      "indexDelta": -1.35,
+      "coreCount": 5,
+      "frontierScores": {
+        "gdpPdf": 24.8,
+        "frontierCode": 17.39,
+        "terminal4": null,
+        "critptAgent": 31.5,
+        "automation": 64.38,
+        "hleDiamond": 18.5,
+        "science": 19.05,
+        "mlcr": 11.67,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "aaRank": 75,
+      "frontierRank": 82,
+      "rankDelta": -7
     },
     {
       "id": "092a3b0e-c5c8-45dc-bf1b-53673c8ff352",
@@ -17448,7 +17565,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 627.24,
+      "timeSec": 617.62,
       "frontierIndex": 52.71,
       "intelligenceIndex": 52.71,
       "aaIndex": 52.41,
@@ -17494,7 +17611,7 @@
         "slug": "apodex-1-1",
         "name": "Apodex 1.1"
       },
-      "timeSec": 815.25,
+      "timeSec": 814.58,
       "frontierIndex": 12.49,
       "intelligenceIndex": 12.49,
       "aaIndex": 13.72,
@@ -17515,8 +17632,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 126,
-      "frontierRank": 124,
+      "aaRank": 127,
+      "frontierRank": 125,
       "rankDelta": 2
     },
     {
@@ -17545,7 +17662,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 224.58,
+      "timeSec": 225.25,
       "frontierIndex": 28.86,
       "intelligenceIndex": 28.86,
       "aaIndex": 30.87,
@@ -17566,8 +17683,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 82,
-      "frontierRank": 92,
+      "aaRank": 83,
+      "frontierRank": 93,
       "rankDelta": -10
     },
     {
@@ -17598,7 +17715,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 232.35,
+      "timeSec": 232.41,
       "frontierIndex": 45.72,
       "intelligenceIndex": 45.72,
       "aaIndex": 41.13,
@@ -17648,7 +17765,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 786.34,
+      "timeSec": 762.44,
       "frontierIndex": 21.39,
       "intelligenceIndex": 21.39,
       "aaIndex": 20.8,
@@ -17669,8 +17786,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 114,
-      "frontierRank": 113,
+      "aaRank": 115,
+      "frontierRank": 114,
       "rankDelta": 1
     },
     {
@@ -17701,7 +17818,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 225.95,
+      "timeSec": 223.75,
       "frontierIndex": 47.23,
       "intelligenceIndex": 47.23,
       "aaIndex": 44.08,
@@ -17752,7 +17869,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 998.31,
+      "timeSec": 944.69,
       "frontierIndex": 50.29,
       "intelligenceIndex": 50.29,
       "aaIndex": 51.39,
@@ -17815,7 +17932,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 175.09,
+      "timeSec": 177.76,
       "frontierIndex": 33.9,
       "intelligenceIndex": 33.9,
       "aaIndex": 34.75,
@@ -17860,7 +17977,7 @@
         "slug": "deepseek-v4-pro",
         "name": "DeepSeek V4 Pro 0813"
       },
-      "timeSec": 787.39,
+      "timeSec": 749.8,
       "frontierIndex": 11.01,
       "intelligenceIndex": 11.01,
       "aaIndex": 12.57,
@@ -17881,8 +17998,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 129,
-      "frontierRank": 126,
+      "aaRank": 130,
+      "frontierRank": 127,
       "rankDelta": 3
     },
     {
@@ -17911,7 +18028,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 666.93,
+      "timeSec": 641.4,
       "frontierIndex": 55.38,
       "intelligenceIndex": 55.38,
       "aaIndex": 57.26,
@@ -17971,7 +18088,7 @@
         "slug": "tencent-hy4",
         "name": "Tencent Hy4"
       },
-      "timeSec": 794.5,
+      "timeSec": 796.16,
       "frontierIndex": 37.92,
       "intelligenceIndex": 37.92,
       "aaIndex": 34.57,
@@ -18024,7 +18141,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 281.73,
+      "timeSec": 278.2,
       "frontierIndex": 2.68,
       "intelligenceIndex": 2.68,
       "aaIndex": 4.65,
@@ -18045,8 +18162,8 @@
         "analystAgent": 12.5,
         "healthPro": null
       },
-      "aaRank": 143,
-      "frontierRank": 141,
+      "aaRank": 144,
+      "frontierRank": 142,
       "rankDelta": 2
     },
     {
@@ -18074,7 +18191,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 836.78,
+      "timeSec": 771.03,
       "frontierIndex": 30.95,
       "intelligenceIndex": 30.95,
       "aaIndex": 31.29,
@@ -18095,8 +18212,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 78,
-      "frontierRank": 84,
+      "aaRank": 79,
+      "frontierRank": 85,
       "rankDelta": -6
     },
     {
@@ -18122,7 +18239,7 @@
         "slug": "inkling-2-small",
         "name": "Inkling 2 Small"
       },
-      "timeSec": 1290.55,
+      "timeSec": 1237.69,
       "frontierIndex": 28.83,
       "intelligenceIndex": 28.83,
       "aaIndex": 30.68,
@@ -18143,8 +18260,8 @@
         "analystAgent": 51.25,
         "healthPro": null
       },
-      "aaRank": 84,
-      "frontierRank": 93,
+      "aaRank": 85,
+      "frontierRank": 94,
       "rankDelta": -9,
       "livebench": {
         "overall": 62.82,
@@ -18185,7 +18302,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1316.11,
+      "timeSec": 1303.83,
       "frontierIndex": 53.48,
       "intelligenceIndex": 53.48,
       "aaIndex": 54.66,
@@ -18246,7 +18363,7 @@
         "slug": "minimax-m3",
         "name": "MiniMax-M3"
       },
-      "timeSec": 777.21,
+      "timeSec": 762.91,
       "frontierIndex": 16.68,
       "intelligenceIndex": 16.68,
       "aaIndex": 19.05,
@@ -18267,8 +18384,8 @@
         "analystAgent": 10,
         "healthPro": null
       },
-      "aaRank": 117,
-      "frontierRank": 120,
+      "aaRank": 118,
+      "frontierRank": 121,
       "rankDelta": -3
     },
     {
@@ -18289,7 +18406,7 @@
         "slug": "solar-pro-4",
         "name": "Solar Pro 4"
       },
-      "timeSec": 2394.64,
+      "timeSec": 2192.49,
       "frontierIndex": 7.9,
       "intelligenceIndex": 7.9,
       "aaIndex": 14.16,
@@ -18310,8 +18427,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 125,
-      "frontierRank": 131,
+      "aaRank": 126,
+      "frontierRank": 132,
       "rankDelta": -6
     },
     {
@@ -18343,7 +18460,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 568.21,
+      "timeSec": 585.38,
       "frontierIndex": 8.55,
       "intelligenceIndex": 8.55,
       "aaIndex": 12.53,
@@ -18364,8 +18481,8 @@
         "analystAgent": 23.75,
         "healthPro": null
       },
-      "aaRank": 130,
-      "frontierRank": 129,
+      "aaRank": 131,
+      "frontierRank": 130,
       "rankDelta": 1,
       "livebench": {
         "overall": 44.32,
@@ -18408,7 +18525,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 527.63,
+      "timeSec": 519.55,
       "frontierIndex": 23.76,
       "intelligenceIndex": 23.76,
       "aaIndex": 23.08,
@@ -18429,8 +18546,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 111,
-      "frontierRank": 106,
+      "aaRank": 112,
+      "frontierRank": 107,
       "rankDelta": 5
     },
     {
@@ -18459,7 +18576,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 191.1,
+      "timeSec": 184.89,
       "frontierIndex": 44.29,
       "intelligenceIndex": 44.29,
       "aaIndex": 43.49,
@@ -18506,7 +18623,7 @@
         "slug": "step-5",
         "name": "Step 5"
       },
-      "timeSec": 459.52,
+      "timeSec": 464.66,
       "frontierIndex": 39.77,
       "intelligenceIndex": 39.77,
       "aaIndex": 40.4,
@@ -18568,7 +18685,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 720.05,
+      "timeSec": 732.05,
       "frontierIndex": 24.56,
       "intelligenceIndex": 24.56,
       "aaIndex": 23.11,
@@ -18589,8 +18706,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 109,
-      "frontierRank": 104,
+      "aaRank": 110,
+      "frontierRank": 105,
       "rankDelta": 5
     },
     {
@@ -18619,7 +18736,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 338.56,
+      "timeSec": 340.95,
       "frontierIndex": 54.98,
       "intelligenceIndex": 54.98,
       "aaIndex": 57.05,
@@ -18670,7 +18787,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 423.75,
+      "timeSec": 428.23,
       "frontierIndex": 39.9,
       "intelligenceIndex": 39.9,
       "aaIndex": 41.48,
@@ -18715,7 +18832,7 @@
         "slug": "amazon-ergo",
         "name": "Amazon Ergo"
       },
-      "timeSec": 421.84,
+      "timeSec": 417.15,
       "frontierIndex": 34.5,
       "intelligenceIndex": 34.5,
       "aaIndex": 38.02,
@@ -18834,7 +18951,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 319.26,
+      "timeSec": 317.95,
       "frontierIndex": 23.3,
       "intelligenceIndex": 23.3,
       "aaIndex": 24.88,
@@ -18855,8 +18972,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 102,
-      "frontierRank": 109,
+      "aaRank": 103,
+      "frontierRank": 110,
       "rankDelta": -7,
       "livebench": {
         "overall": 48.53,
@@ -18896,7 +19013,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1081.31,
+      "timeSec": 1050.42,
       "frontierIndex": 23.72,
       "intelligenceIndex": 23.72,
       "aaIndex": 23.06,
@@ -18917,8 +19034,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 112,
-      "frontierRank": 107,
+      "aaRank": 113,
+      "frontierRank": 108,
       "rankDelta": 5
     },
     {
@@ -18949,7 +19066,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 518.67,
+      "timeSec": 529.5,
       "frontierIndex": 51.87,
       "intelligenceIndex": 51.87,
       "aaIndex": 50.99,
@@ -19002,7 +19119,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 494.57,
+      "timeSec": 497.17,
       "frontierIndex": 54.53,
       "intelligenceIndex": 54.53,
       "aaIndex": 54.91,
@@ -19056,7 +19173,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 1019.52,
+      "timeSec": 985.14,
       "frontierIndex": 11.28,
       "intelligenceIndex": 11.28,
       "aaIndex": 15.69,
@@ -19077,8 +19194,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 124,
-      "frontierRank": 125,
+      "aaRank": 125,
+      "frontierRank": 126,
       "rankDelta": -1
     },
     {
@@ -19109,7 +19226,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 756.22,
+      "timeSec": 729.52,
       "frontierIndex": 26.57,
       "intelligenceIndex": 26.57,
       "aaIndex": 26.12,
@@ -19130,8 +19247,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 99,
-      "frontierRank": 100,
+      "aaRank": 100,
+      "frontierRank": 101,
       "rankDelta": -1,
       "livebench": {
         "overall": 60.27,
@@ -19172,7 +19289,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 469.79,
+      "timeSec": 466.57,
       "frontierIndex": 58.21,
       "intelligenceIndex": 58.21,
       "aaIndex": 60.29,
@@ -19225,7 +19342,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 1046.84,
+      "timeSec": 1040.18,
       "frontierIndex": 18.48,
       "intelligenceIndex": 18.48,
       "aaIndex": 17.42,
@@ -19246,8 +19363,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 123,
-      "frontierRank": 117,
+      "aaRank": 124,
+      "frontierRank": 118,
       "rankDelta": 6
     },
     {
@@ -19277,7 +19394,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 838.46,
+      "timeSec": 828.62,
       "frontierIndex": 37.1,
       "intelligenceIndex": 37.1,
       "aaIndex": 36.62,
@@ -19340,7 +19457,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 393.1,
+      "timeSec": 395.34,
       "frontierIndex": 46.3,
       "intelligenceIndex": 46.3,
       "aaIndex": 48.26,
@@ -19391,7 +19508,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 454.18,
+      "timeSec": 451.02,
       "frontierIndex": 46.34,
       "intelligenceIndex": 46.34,
       "aaIndex": 44.1,
@@ -19436,7 +19553,7 @@
         "slug": "nemotron-3-ultra-550b-a55b",
         "name": "Nemotron 3 Ultra 550B A55B"
       },
-      "timeSec": 289.73,
+      "timeSec": 295.87,
       "frontierIndex": 5.52,
       "intelligenceIndex": 5.52,
       "aaIndex": 11.76,
@@ -19457,8 +19574,8 @@
         "analystAgent": 6.25,
         "healthPro": null
       },
-      "aaRank": 131,
-      "frontierRank": 135,
+      "aaRank": 132,
+      "frontierRank": 136,
       "rankDelta": -4
     },
     {
@@ -19490,7 +19607,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 1217.44,
+      "timeSec": 1210.65,
       "frontierIndex": 15.43,
       "intelligenceIndex": 15.43,
       "aaIndex": 17.5,
@@ -19511,8 +19628,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 122,
-      "frontierRank": 121,
+      "aaRank": 123,
+      "frontierRank": 122,
       "rankDelta": 1
     },
     {
@@ -19541,7 +19658,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 583.99,
+      "timeSec": 578.02,
       "frontierIndex": 59.16,
       "intelligenceIndex": 59.16,
       "aaIndex": 61.76,
@@ -19594,7 +19711,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 815.71,
+      "timeSec": 825.88,
       "frontierIndex": 32.33,
       "intelligenceIndex": 32.33,
       "aaIndex": 30.08,
@@ -19615,9 +19732,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 86,
+      "aaRank": 87,
       "frontierRank": 79,
-      "rankDelta": 7
+      "rankDelta": 8
     },
     {
       "id": "2a3c5c25-033f-441e-aa6b-6c0b6154b3f7",
@@ -19667,8 +19784,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 81,
-      "frontierRank": 86,
+      "aaRank": 82,
+      "frontierRank": 87,
       "rankDelta": -5
     },
     {
@@ -19697,7 +19814,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 380.21,
+      "timeSec": 384.41,
       "frontierIndex": 50.96,
       "intelligenceIndex": 50.96,
       "aaIndex": 51.71,
@@ -19748,7 +19865,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 515.1,
+      "timeSec": 522.91,
       "frontierIndex": 29.69,
       "intelligenceIndex": 29.69,
       "aaIndex": 31.13,
@@ -19769,8 +19886,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 79,
-      "frontierRank": 90,
+      "aaRank": 80,
+      "frontierRank": 91,
       "rankDelta": -11
     },
     {
@@ -19801,7 +19918,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 874.98,
+      "timeSec": 870.56,
       "frontierIndex": 33.16,
       "intelligenceIndex": 33.16,
       "aaIndex": 30.7,
@@ -19822,9 +19939,9 @@
         "analystAgent": 46.25,
         "healthPro": 51.69
       },
-      "aaRank": 83,
+      "aaRank": 84,
       "frontierRank": 73,
-      "rankDelta": 10,
+      "rankDelta": 11,
       "livebench": {
         "overall": 57.26,
         "rank": 35,
@@ -19864,7 +19981,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 328.47,
+      "timeSec": 328.08,
       "frontierIndex": 51.43,
       "intelligenceIndex": 51.43,
       "aaIndex": 53.89,
@@ -19917,7 +20034,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 910.22,
+      "timeSec": 947.32,
       "frontierIndex": 53.51,
       "intelligenceIndex": 53.51,
       "aaIndex": 54.07,
@@ -19994,8 +20111,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 89,
-      "frontierRank": 82,
+      "aaRank": 90,
+      "frontierRank": 83,
       "rankDelta": 7
     },
     {
@@ -20024,7 +20141,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 486.64,
+      "timeSec": 487.63,
       "frontierIndex": 53.77,
       "intelligenceIndex": 53.77,
       "aaIndex": 54.9,
@@ -20076,7 +20193,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1126.61,
+      "timeSec": 1141.74,
       "frontierIndex": 43.6,
       "intelligenceIndex": 43.6,
       "aaIndex": 42.79,
@@ -20191,7 +20308,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 549.07,
+      "timeSec": 547.45,
       "frontierIndex": 49.94,
       "intelligenceIndex": 49.94,
       "aaIndex": 51.79,
@@ -20245,7 +20362,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1663.93,
+      "timeSec": 1731,
       "frontierIndex": 17.4,
       "intelligenceIndex": 17.4,
       "aaIndex": 20.11,
@@ -20266,8 +20383,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 116,
-      "frontierRank": 119,
+      "aaRank": 117,
+      "frontierRank": 120,
       "rankDelta": -3,
       "livebench": {
         "overall": 54.05,
@@ -20308,7 +20425,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 556.51,
+      "timeSec": 546.09,
       "frontierIndex": 55.48,
       "intelligenceIndex": 55.48,
       "aaIndex": 55.36,
@@ -20361,7 +20478,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2197.9,
+      "timeSec": 2184.82,
       "frontierIndex": 47.35,
       "intelligenceIndex": 47.35,
       "aaIndex": 46.55,
@@ -20424,7 +20541,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 683.77,
+      "timeSec": 679.82,
       "frontierIndex": 37.03,
       "intelligenceIndex": 37.03,
       "aaIndex": 32.24,
@@ -20445,9 +20562,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 76,
+      "aaRank": 77,
       "frontierRank": 66,
-      "rankDelta": 10,
+      "rankDelta": 11,
       "livebench": {
         "overall": 67.15,
         "rank": 23,
@@ -20489,7 +20606,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 915.24,
+      "timeSec": 925.57,
       "frontierIndex": 57.49,
       "intelligenceIndex": 57.49,
       "aaIndex": 59.82,
@@ -20540,7 +20657,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 400.6,
+      "timeSec": 400.22,
       "frontierIndex": 52.79,
       "intelligenceIndex": 52.79,
       "aaIndex": 56.32,
@@ -20588,7 +20705,7 @@
         "slug": "step-5-preview",
         "name": "Step 5 Preview"
       },
-      "timeSec": 1269.49,
+      "timeSec": 1203.21,
       "frontierIndex": 27.91,
       "intelligenceIndex": 27.91,
       "aaIndex": 28.52,
@@ -20609,8 +20726,8 @@
         "analystAgent": 35,
         "healthPro": null
       },
-      "aaRank": 93,
-      "frontierRank": 95,
+      "aaRank": 94,
+      "frontierRank": 96,
       "rankDelta": -2
     },
     {
@@ -20639,7 +20756,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1038.6,
+      "timeSec": 1034.17,
       "frontierIndex": 60.04,
       "intelligenceIndex": 60.04,
       "aaIndex": 62.19,
@@ -20702,7 +20819,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 882.38,
+      "timeSec": 902.05,
       "frontierIndex": 47.41,
       "intelligenceIndex": 47.41,
       "aaIndex": 49.87,
@@ -20749,7 +20866,7 @@
         "slug": "mistral-large-4-preview",
         "name": "Mistral Large 4 Preview"
       },
-      "timeSec": 1182.48,
+      "timeSec": 1165.87,
       "frontierIndex": 26.41,
       "intelligenceIndex": 26.41,
       "aaIndex": 25.24,
@@ -20770,8 +20887,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 101,
-      "frontierRank": 101,
+      "aaRank": 102,
+      "frontierRank": 102,
       "rankDelta": 0
     },
     {
@@ -20800,7 +20917,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 473.98,
+      "timeSec": 473.79,
       "frontierIndex": 38.4,
       "intelligenceIndex": 38.4,
       "aaIndex": 38.68,
@@ -20853,7 +20970,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 807.29,
+      "timeSec": 829.73,
       "frontierIndex": 41.16,
       "intelligenceIndex": 41.16,
       "aaIndex": 40.53,
@@ -20902,7 +21019,7 @@
         "slug": "qwen3-8-27b",
         "name": "Qwen3.8 27B"
       },
-      "timeSec": 841.68,
+      "timeSec": 740.64,
       "frontierIndex": 4.59,
       "intelligenceIndex": 4.59,
       "aaIndex": 10.03,
@@ -20923,8 +21040,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 134,
-      "frontierRank": 139,
+      "aaRank": 135,
+      "frontierRank": 140,
       "rankDelta": -5
     },
     {
@@ -20953,7 +21070,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 762.46,
+      "timeSec": 737.55,
       "frontierIndex": 30.44,
       "intelligenceIndex": 30.44,
       "aaIndex": 31.03,
@@ -20974,8 +21091,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 80,
-      "frontierRank": 87,
+      "aaRank": 81,
+      "frontierRank": 88,
       "rankDelta": -7,
       "livebench": {
         "overall": 63.51,
@@ -21015,7 +21132,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1433.92,
+      "timeSec": 1487.89,
       "frontierIndex": 31.39,
       "intelligenceIndex": 31.39,
       "aaIndex": 31.55,
@@ -21036,9 +21153,9 @@
         "analystAgent": 38.75,
         "healthPro": 52.8
       },
-      "aaRank": 77,
+      "aaRank": 78,
       "frontierRank": 81,
-      "rankDelta": -4
+      "rankDelta": -3
     },
     {
       "id": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
@@ -21130,7 +21247,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 598.06,
+      "timeSec": 594.8,
       "frontierIndex": 43.11,
       "intelligenceIndex": 43.11,
       "aaIndex": 43.22,
@@ -21181,7 +21298,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 931.55,
+      "timeSec": 934.47,
       "frontierIndex": 54.48,
       "intelligenceIndex": 54.48,
       "aaIndex": 57.52,
@@ -21232,7 +21349,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1022.22,
+      "timeSec": 1024.32,
       "frontierIndex": 33.27,
       "intelligenceIndex": 33.27,
       "aaIndex": 35.18,
@@ -21283,7 +21400,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1114.5,
+      "timeSec": 1119.86,
       "frontierIndex": 55.88,
       "intelligenceIndex": 55.88,
       "aaIndex": 56.85,
@@ -21348,7 +21465,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1551.48,
+      "timeSec": 1570.84,
       "frontierIndex": 57.87,
       "intelligenceIndex": 57.87,
       "aaIndex": 61.55,
@@ -21413,7 +21530,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 1730.39,
+      "timeSec": 1707.01,
       "frontierIndex": 57.28,
       "intelligenceIndex": 57.28,
       "aaIndex": 58.36,
@@ -21466,7 +21583,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1157.24,
+      "timeSec": 1184.71,
       "frontierIndex": 44.68,
       "intelligenceIndex": 44.68,
       "aaIndex": 43.73,
@@ -21529,7 +21646,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1699.71,
+      "timeSec": 1793.55,
       "frontierIndex": 48.55,
       "intelligenceIndex": 48.55,
       "aaIndex": 50.51,
@@ -21594,7 +21711,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 1489.11,
+      "timeSec": 1462.7,
       "frontierIndex": 51.87,
       "intelligenceIndex": 51.87,
       "aaIndex": 54.17,
@@ -21645,7 +21762,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 805.3,
+      "timeSec": 806.1,
       "frontierIndex": 46.14,
       "intelligenceIndex": 46.14,
       "aaIndex": 47.17,
@@ -21698,7 +21815,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 2109.56,
+      "timeSec": 2104.65,
       "frontierIndex": 58.34,
       "intelligenceIndex": 58.34,
       "aaIndex": 60.13,
@@ -21761,7 +21878,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1223.99,
+      "timeSec": 1237.77,
       "frontierIndex": 32.82,
       "intelligenceIndex": 32.82,
       "aaIndex": 35.37,
@@ -21824,7 +21941,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 1631.3,
+      "timeSec": 1689.17,
       "frontierIndex": 46.25,
       "intelligenceIndex": 46.25,
       "aaIndex": 47.71,
@@ -21875,7 +21992,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 903.82,
+      "timeSec": 911.13,
       "frontierIndex": 58.12,
       "intelligenceIndex": 58.12,
       "aaIndex": 61.87,
@@ -21926,7 +22043,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2014.79,
+      "timeSec": 2012.53,
       "frontierIndex": 52.57,
       "intelligenceIndex": 52.57,
       "aaIndex": 54.73,
@@ -21989,7 +22106,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 2858.32,
+      "timeSec": 2913.13,
       "frontierIndex": 32.5,
       "intelligenceIndex": 32.5,
       "aaIndex": 33.69,
@@ -22052,7 +22169,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1486.83,
+      "timeSec": 1487.85,
       "frontierIndex": 56.36,
       "intelligenceIndex": 56.36,
       "aaIndex": 59.12,
@@ -22115,7 +22232,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1183.98,
+      "timeSec": 1188.89,
       "frontierIndex": 48.89,
       "intelligenceIndex": 48.89,
       "aaIndex": 50.04,
@@ -22166,7 +22283,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1534.6,
+      "timeSec": 1534.23,
       "frontierIndex": 42.19,
       "intelligenceIndex": 42.19,
       "aaIndex": 44.16,
@@ -22217,7 +22334,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1381.31,
+      "timeSec": 1386.81,
       "frontierIndex": 46.93,
       "intelligenceIndex": 46.93,
       "aaIndex": 49.28,
@@ -22280,7 +22397,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1471.59,
+      "timeSec": 1472.48,
       "frontierIndex": 59.01,
       "intelligenceIndex": 59.01,
       "aaIndex": 62.22,
@@ -22331,7 +22448,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2476.51,
+      "timeSec": 2479.97,
       "frontierIndex": 60.95,
       "intelligenceIndex": 60.95,
       "aaIndex": 64.77,
@@ -22402,7 +22519,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 271.76,
+      "timeSec": 268.76,
       "humanIndex": 37.79,
       "intelligenceIndex": 37.79,
       "aaIndex": 24.3,
@@ -22479,7 +22596,7 @@
         "slug": "mimo-v2-6-flash",
         "name": "MiMo-V2.6-Flash"
       },
-      "timeSec": 3744.32,
+      "timeSec": 3635.67,
       "humanIndex": 49.25,
       "intelligenceIndex": 49.25,
       "aaIndex": 26.83,
@@ -22559,7 +22676,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 252.66,
+      "timeSec": 244.36,
       "humanIndex": 43.88,
       "intelligenceIndex": 43.88,
       "aaIndex": 36.09,
@@ -22641,7 +22758,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 270.46,
+      "timeSec": 303.98,
       "humanIndex": 26.05,
       "intelligenceIndex": 26.05,
       "aaIndex": 6.31,
@@ -22721,7 +22838,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 487.57,
+      "timeSec": 481.57,
       "humanIndex": 44.66,
       "intelligenceIndex": 44.66,
       "aaIndex": 27.86,
@@ -22800,7 +22917,7 @@
         "slug": "gemma-4-26b-a4b",
         "name": "Gemma 4 26B A4B"
       },
-      "timeSec": 924.8,
+      "timeSec": 905.12,
       "humanIndex": 26.18,
       "intelligenceIndex": 26.18,
       "aaIndex": 3.97,
@@ -22878,7 +22995,7 @@
         "slug": "inkling-small",
         "name": "Inkling Small"
       },
-      "timeSec": 226.44,
+      "timeSec": 229.44,
       "humanIndex": 26.19,
       "intelligenceIndex": 26.19,
       "aaIndex": 12.91,
@@ -22960,7 +23077,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 48.14,
+      "timeSec": 49.45,
       "humanIndex": 18.11,
       "intelligenceIndex": 18.11,
       "aaIndex": 6.16,
@@ -23040,7 +23157,7 @@
         "slug": "mimo-v2-6-pro",
         "name": "MiMo-V2.6-Pro"
       },
-      "timeSec": 2186.67,
+      "timeSec": 2188.32,
       "humanIndex": 53.17,
       "intelligenceIndex": 53.17,
       "aaIndex": 29.94,
@@ -23120,7 +23237,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 549.53,
+      "timeSec": 543.22,
       "humanIndex": 38.87,
       "intelligenceIndex": 38.87,
       "aaIndex": 23.79,
@@ -23154,7 +23271,7 @@
         "webdevVotes": 12048,
         "designWebElo": 1296,
         "designWebWinRate": 49,
-        "designWebBattles": 13274,
+        "designWebBattles": 13278,
         "designAvgCostUsd": 0.0091,
         "designUiElo": 1229,
         "designUiWinRate": 47.8,
@@ -23200,7 +23317,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 367.36,
+      "timeSec": 360.15,
       "humanIndex": 9.4,
       "intelligenceIndex": 9.4,
       "aaIndex": 3.82,
@@ -23281,7 +23398,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 890.83,
+      "timeSec": 893.77,
       "humanIndex": 50.61,
       "intelligenceIndex": 50.61,
       "aaIndex": 36.54,
@@ -23364,7 +23481,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 973.98,
+      "timeSec": 968.22,
       "humanIndex": 45.18,
       "intelligenceIndex": 45.18,
       "aaIndex": 29.06,
@@ -23446,7 +23563,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 243.32,
+      "timeSec": 247.14,
       "humanIndex": 21.63,
       "intelligenceIndex": 21.63,
       "aaIndex": 13.62,
@@ -23530,25 +23647,25 @@
         "level": 50
       },
       "timeSec": 949.63,
-      "humanIndex": 45.98,
-      "intelligenceIndex": 45.98,
+      "humanIndex": 46.06,
+      "intelligenceIndex": 46.06,
       "aaIndex": 24.71,
-      "indexDelta": 21.27,
+      "indexDelta": 21.35,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": 34.4,
-        "designWeb": 43.86,
+        "designWeb": 44.27,
         "designUi": 48.87,
         "creativeCraft": 37.89,
         "deliverable": 47.96,
-        "pureVisual": 44.49,
+        "pureVisual": 44.76,
         "spatialMotion": null,
         "antiSlop": 66
       },
       "designSub": {
-        "website": 43.86,
+        "website": 44.27,
         "uicomponent": 48.87,
         "dataviz": null,
         "gamedev": 37.89,
@@ -23561,9 +23678,9 @@
         "docVotes": null,
         "webdevElo": 1563.2,
         "webdevVotes": 1017,
-        "designWebElo": 1270,
-        "designWebWinRate": 43.5,
-        "designWebBattles": 822,
+        "designWebElo": 1271,
+        "designWebWinRate": 43.7,
+        "designWebBattles": 831,
         "designAvgCostUsd": 0.0052,
         "designUiElo": 1291,
         "designUiWinRate": 50.9,
@@ -23608,7 +23725,7 @@
         "slug": "qwen3-8-flash-next",
         "name": "Qwen3.8-Flash-Next"
       },
-      "timeSec": 1523.63,
+      "timeSec": 1527.21,
       "humanIndex": 52.45,
       "intelligenceIndex": 52.45,
       "aaIndex": 28.47,
@@ -23690,7 +23807,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2353.66,
+      "timeSec": 2321.69,
       "humanIndex": 50.77,
       "intelligenceIndex": 50.77,
       "aaIndex": 27.74,
@@ -23767,7 +23884,7 @@
         "slug": "inkling-2-mini",
         "name": "Inkling 2 Mini"
       },
-      "timeSec": 881.43,
+      "timeSec": 859.09,
       "humanIndex": 33.75,
       "intelligenceIndex": 33.75,
       "aaIndex": 20.13,
@@ -23850,7 +23967,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 688.65,
+      "timeSec": 675.19,
       "humanIndex": 60.23,
       "intelligenceIndex": 60.23,
       "aaIndex": 32.4,
@@ -23933,7 +24050,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 90.09,
+      "timeSec": 91.44,
       "humanIndex": 32.81,
       "intelligenceIndex": 32.81,
       "aaIndex": 11.66,
@@ -24012,7 +24129,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 786.34,
+      "timeSec": 762.44,
       "humanIndex": 37.64,
       "intelligenceIndex": 37.64,
       "aaIndex": 20.8,
@@ -24092,7 +24209,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 998.31,
+      "timeSec": 944.69,
       "humanIndex": 55.96,
       "intelligenceIndex": 55.96,
       "aaIndex": 51.39,
@@ -24173,7 +24290,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 666.93,
+      "timeSec": 641.4,
       "humanIndex": 69.04,
       "intelligenceIndex": 69.04,
       "aaIndex": 57.26,
@@ -24251,7 +24368,7 @@
         "slug": "tencent-hy4",
         "name": "Tencent Hy4"
       },
-      "timeSec": 794.5,
+      "timeSec": 796.16,
       "humanIndex": 47.03,
       "intelligenceIndex": 47.03,
       "aaIndex": 34.57,
@@ -24334,7 +24451,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 281.73,
+      "timeSec": 278.2,
       "humanIndex": 19.2,
       "intelligenceIndex": 19.2,
       "aaIndex": 4.65,
@@ -24414,7 +24531,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 836.78,
+      "timeSec": 771.03,
       "humanIndex": 47.43,
       "intelligenceIndex": 47.43,
       "aaIndex": 31.29,
@@ -24492,7 +24609,7 @@
         "slug": "inkling-2-small",
         "name": "Inkling 2 Small"
       },
-      "timeSec": 1290.55,
+      "timeSec": 1237.69,
       "humanIndex": 48.87,
       "intelligenceIndex": 48.87,
       "aaIndex": 30.68,
@@ -24572,7 +24689,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1316.11,
+      "timeSec": 1303.83,
       "humanIndex": 67.07,
       "intelligenceIndex": 67.07,
       "aaIndex": 54.66,
@@ -24651,7 +24768,7 @@
         "slug": "minimax-m3",
         "name": "MiniMax-M3"
       },
-      "timeSec": 777.21,
+      "timeSec": 762.91,
       "humanIndex": 28.24,
       "intelligenceIndex": 28.24,
       "aaIndex": 19.05,
@@ -24724,7 +24841,7 @@
         "slug": "solar-pro-4",
         "name": "Solar Pro 4"
       },
-      "timeSec": 2394.64,
+      "timeSec": 2192.49,
       "humanIndex": 24.83,
       "intelligenceIndex": 24.83,
       "aaIndex": 14.16,
@@ -24807,7 +24924,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 568.21,
+      "timeSec": 585.38,
       "humanIndex": 25.68,
       "intelligenceIndex": 25.68,
       "aaIndex": 12.53,
@@ -24884,7 +25001,7 @@
         "slug": "step-5",
         "name": "Step 5"
       },
-      "timeSec": 459.52,
+      "timeSec": 464.66,
       "humanIndex": 49.77,
       "intelligenceIndex": 49.77,
       "aaIndex": 40.4,
@@ -24964,7 +25081,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 423.75,
+      "timeSec": 428.23,
       "humanIndex": 57.73,
       "intelligenceIndex": 57.73,
       "aaIndex": 41.48,
@@ -25048,7 +25165,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 319.26,
+      "timeSec": 317.95,
       "humanIndex": 36.92,
       "intelligenceIndex": 36.92,
       "aaIndex": 24.88,
@@ -25081,8 +25198,8 @@
         "webdevElo": 1522.1,
         "webdevVotes": 2181,
         "designWebElo": 1357,
-        "designWebWinRate": 52.1,
-        "designWebBattles": 5230,
+        "designWebWinRate": 52,
+        "designWebBattles": 5233,
         "designAvgCostUsd": 0.0799,
         "designUiElo": 1289,
         "designUiWinRate": 49.2,
@@ -25128,7 +25245,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1081.31,
+      "timeSec": 1050.42,
       "humanIndex": 33.56,
       "intelligenceIndex": 33.56,
       "aaIndex": 23.06,
@@ -25211,7 +25328,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 756.22,
+      "timeSec": 729.52,
       "humanIndex": 39.93,
       "intelligenceIndex": 39.93,
       "aaIndex": 26.12,
@@ -25293,7 +25410,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 838.46,
+      "timeSec": 828.62,
       "humanIndex": 60.96,
       "intelligenceIndex": 60.96,
       "aaIndex": 36.62,
@@ -25327,7 +25444,7 @@
         "webdevVotes": 14450,
         "designWebElo": 1408,
         "designWebWinRate": 59.2,
-        "designWebBattles": 24991,
+        "designWebBattles": 24993,
         "designAvgCostUsd": 0.1491,
         "designUiElo": 1340,
         "designUiWinRate": 58.2,
@@ -25374,7 +25491,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 454.18,
+      "timeSec": 451.02,
       "humanIndex": 56.98,
       "intelligenceIndex": 56.98,
       "aaIndex": 44.1,
@@ -25407,8 +25524,8 @@
         "webdevElo": 1674,
         "webdevVotes": 9279,
         "designWebElo": 1337,
-        "designWebWinRate": 51.6,
-        "designWebBattles": 4871,
+        "designWebWinRate": 51.7,
+        "designWebBattles": 4874,
         "designAvgCostUsd": 0.148,
         "designUiElo": 1278,
         "designUiWinRate": 52,
@@ -25449,7 +25566,7 @@
         "slug": "nemotron-3-ultra-550b-a55b",
         "name": "Nemotron 3 Ultra 550B A55B"
       },
-      "timeSec": 289.73,
+      "timeSec": 295.87,
       "humanIndex": 13.68,
       "intelligenceIndex": 13.68,
       "aaIndex": 11.76,
@@ -25531,7 +25648,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 874.98,
+      "timeSec": 870.56,
       "humanIndex": 43.93,
       "intelligenceIndex": 43.93,
       "aaIndex": 30.7,
@@ -25614,11 +25731,11 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 910.22,
-      "humanIndex": 63.13,
-      "intelligenceIndex": 63.13,
+      "timeSec": 947.32,
+      "humanIndex": 63.12,
+      "intelligenceIndex": 63.12,
       "aaIndex": 54.07,
-      "indexDelta": 9.06,
+      "indexDelta": 9.05,
       "humanScores": {
         "chatVibe": 70.64,
         "rawChatVibe": 70.64,
@@ -25626,9 +25743,9 @@
         "webdev": 63.26,
         "designWeb": 76.72,
         "designUi": 57.38,
-        "creativeCraft": 55.81,
+        "creativeCraft": 55.6,
         "deliverable": 58.96,
-        "pureVisual": 68.93,
+        "pureVisual": 68.92,
         "spatialMotion": 73.22,
         "antiSlop": 33
       },
@@ -25636,7 +25753,7 @@
         "website": 76.72,
         "uicomponent": 58.46,
         "dataviz": 56.3,
-        "gamedev": 55.81,
+        "gamedev": 55.6,
         "svg": null
       },
       "arenaRaw": {
@@ -25648,13 +25765,13 @@
         "webdevVotes": 3358,
         "designWebElo": 1356,
         "designWebWinRate": 53.9,
-        "designWebBattles": 2398,
-        "designAvgCostUsd": 0.1565,
+        "designWebBattles": 2399,
+        "designAvgCostUsd": 0.1564,
         "designUiElo": 1320,
         "designUiWinRate": 53.6,
         "designUiBattles": 412,
         "designDatavizElo": 1293,
-        "designGameElo": 1332,
+        "designGameElo": 1331,
         "designSvgElo": null,
         "gdpvalElo": null,
         "briefcaseElo": 1566.1,
@@ -25696,7 +25813,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1126.61,
+      "timeSec": 1141.74,
       "humanIndex": 68.66,
       "intelligenceIndex": 68.66,
       "aaIndex": 42.79,
@@ -25779,7 +25896,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1663.93,
+      "timeSec": 1731,
       "humanIndex": 36.72,
       "intelligenceIndex": 36.72,
       "aaIndex": 20.11,
@@ -25861,7 +25978,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2197.9,
+      "timeSec": 2184.82,
       "humanIndex": 69.14,
       "intelligenceIndex": 69.14,
       "aaIndex": 46.55,
@@ -25873,9 +25990,9 @@
         "webdev": 59.14,
         "designWeb": 81.57,
         "designUi": 63.35,
-        "creativeCraft": 69.36,
+        "creativeCraft": 69.45,
         "deliverable": 77.81,
-        "pureVisual": 74.68,
+        "pureVisual": 74.69,
         "spatialMotion": 62.19,
         "antiSlop": 67.3
       },
@@ -25883,7 +26000,7 @@
         "website": 81.57,
         "uicomponent": 66.47,
         "dataviz": 60.23,
-        "gamedev": 65.14,
+        "gamedev": 65.33,
         "svg": 73.58
       },
       "arenaRaw": {
@@ -25901,7 +26018,7 @@
         "designUiWinRate": 59.7,
         "designUiBattles": 447,
         "designDatavizElo": 1303,
-        "designGameElo": 1377,
+        "designGameElo": 1378,
         "designSvgElo": 1367,
         "gdpvalElo": 1858.3,
         "briefcaseElo": 1670.7,
@@ -25942,7 +26059,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 683.77,
+      "timeSec": 679.82,
       "humanIndex": 41.77,
       "intelligenceIndex": 41.77,
       "aaIndex": 32.24,
@@ -25976,7 +26093,7 @@
         "webdevVotes": 15221,
         "designWebElo": 1309,
         "designWebWinRate": 51.8,
-        "designWebBattles": 33083,
+        "designWebBattles": 33085,
         "designAvgCostUsd": 0.1081,
         "designUiElo": 1238,
         "designUiWinRate": 50.8,
@@ -26023,11 +26140,11 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1038.6,
-      "humanIndex": 70.47,
-      "intelligenceIndex": 70.47,
+      "timeSec": 1034.17,
+      "humanIndex": 70.46,
+      "intelligenceIndex": 70.46,
       "aaIndex": 62.19,
-      "indexDelta": 8.28,
+      "indexDelta": 8.27,
       "humanScores": {
         "chatVibe": 60.45,
         "rawChatVibe": 60.45,
@@ -26035,9 +26152,9 @@
         "webdev": 76.27,
         "designWeb": 81.81,
         "designUi": 59.93,
-        "creativeCraft": 82.58,
+        "creativeCraft": 82.47,
         "deliverable": 57.97,
-        "pureVisual": 76.61,
+        "pureVisual": 76.6,
         "spatialMotion": 85.1,
         "antiSlop": 93.7
       },
@@ -26045,7 +26162,7 @@
         "website": 81.81,
         "uicomponent": 59.93,
         "dataviz": null,
-        "gamedev": 82.58,
+        "gamedev": 82.47,
         "svg": null
       },
       "arenaRaw": {
@@ -26063,7 +26180,7 @@
         "designUiWinRate": 56.4,
         "designUiBattles": 252,
         "designDatavizElo": null,
-        "designGameElo": 1494,
+        "designGameElo": 1493,
         "designSvgElo": null,
         "gdpvalElo": 1563.1,
         "briefcaseElo": 1641.2,
@@ -26104,7 +26221,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 762.46,
+      "timeSec": 737.55,
       "humanIndex": 52.91,
       "intelligenceIndex": 52.91,
       "aaIndex": 31.03,
@@ -26183,7 +26300,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1433.92,
+      "timeSec": 1487.89,
       "humanIndex": 52.18,
       "intelligenceIndex": 52.18,
       "aaIndex": 31.55,
@@ -26265,25 +26382,25 @@
         "level": 60
       },
       "timeSec": 813.29,
-      "humanIndex": 61.07,
-      "intelligenceIndex": 61.07,
+      "humanIndex": 60.91,
+      "intelligenceIndex": 60.91,
       "aaIndex": 41.68,
-      "indexDelta": 19.39,
+      "indexDelta": 19.23,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": 60.94,
-        "designWeb": 58.16,
+        "designWeb": 57.36,
         "designUi": 54.63,
         "creativeCraft": 49.19,
         "deliverable": 69.8,
-        "pureVisual": 56.44,
+        "pureVisual": 55.91,
         "spatialMotion": null,
         "antiSlop": 56.4
       },
       "designSub": {
-        "website": 58.16,
+        "website": 57.36,
         "uicomponent": 54.63,
         "dataviz": null,
         "gamedev": 49.19,
@@ -26296,10 +26413,10 @@
         "docVotes": null,
         "webdevElo": 1691.1,
         "webdevVotes": 1601,
-        "designWebElo": 1305,
-        "designWebWinRate": 46.8,
-        "designWebBattles": 831,
-        "designAvgCostUsd": 0.1868,
+        "designWebElo": 1303,
+        "designWebWinRate": 46.5,
+        "designWebBattles": 841,
+        "designAvgCostUsd": 0.1871,
         "designUiElo": 1311,
         "designUiWinRate": 51.2,
         "designUiBattles": 127,
@@ -26345,7 +26462,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1114.5,
+      "timeSec": 1119.86,
       "humanIndex": 69.13,
       "intelligenceIndex": 69.13,
       "aaIndex": 56.85,
@@ -26379,8 +26496,8 @@
         "webdevVotes": 10294,
         "designWebElo": 1389,
         "designWebWinRate": 58,
-        "designWebBattles": 3729,
-        "designAvgCostUsd": 2.8437,
+        "designWebBattles": 3730,
+        "designAvgCostUsd": 2.8447,
         "designUiElo": 1370,
         "designUiWinRate": 64.6,
         "designUiBattles": 726,
@@ -26428,7 +26545,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1551.48,
+      "timeSec": 1570.84,
       "humanIndex": 72.57,
       "intelligenceIndex": 72.57,
       "aaIndex": 61.55,
@@ -26462,8 +26579,8 @@
         "webdevVotes": 3678,
         "designWebElo": 1382,
         "designWebWinRate": 56.6,
-        "designWebBattles": 2342,
-        "designAvgCostUsd": 0.3938,
+        "designWebBattles": 2345,
+        "designAvgCostUsd": 0.3943,
         "designUiElo": 1352,
         "designUiWinRate": 60.8,
         "designUiBattles": 255,
@@ -26511,7 +26628,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1157.24,
+      "timeSec": 1184.71,
       "humanIndex": 69.07,
       "intelligenceIndex": 69.07,
       "aaIndex": 43.73,
@@ -26592,7 +26709,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1699.71,
+      "timeSec": 1793.55,
       "humanIndex": 62.37,
       "intelligenceIndex": 62.37,
       "aaIndex": 50.51,
@@ -26675,7 +26792,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 2109.56,
+      "timeSec": 2104.65,
       "humanIndex": 71.36,
       "intelligenceIndex": 71.36,
       "aaIndex": 60.13,
@@ -26709,8 +26826,8 @@
         "webdevVotes": 3931,
         "designWebElo": 1383,
         "designWebWinRate": 57.5,
-        "designWebBattles": 2150,
-        "designAvgCostUsd": 0.2816,
+        "designWebBattles": 2155,
+        "designAvgCostUsd": 0.2825,
         "designUiElo": 1366,
         "designUiWinRate": 63.4,
         "designUiBattles": 279,
@@ -26756,7 +26873,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1223.99,
+      "timeSec": 1237.77,
       "humanIndex": 56.39,
       "intelligenceIndex": 56.39,
       "aaIndex": 35.37,
@@ -26837,7 +26954,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2014.79,
+      "timeSec": 2012.53,
       "humanIndex": 74.95,
       "intelligenceIndex": 74.95,
       "aaIndex": 54.73,
@@ -26918,7 +27035,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 2858.32,
+      "timeSec": 2913.13,
       "humanIndex": 57.29,
       "intelligenceIndex": 57.29,
       "aaIndex": 33.69,
@@ -26999,7 +27116,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1486.83,
+      "timeSec": 1487.85,
       "humanIndex": 79.4,
       "intelligenceIndex": 79.4,
       "aaIndex": 59.12,
@@ -27080,7 +27197,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1534.6,
+      "timeSec": 1534.23,
       "humanIndex": 68.41,
       "intelligenceIndex": 68.41,
       "aaIndex": 44.16,
@@ -27161,7 +27278,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1381.31,
+      "timeSec": 1386.81,
       "humanIndex": 71.3,
       "intelligenceIndex": 71.3,
       "aaIndex": 49.28,
@@ -27242,7 +27359,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2476.51,
+      "timeSec": 2479.97,
       "humanIndex": 80.88,
       "intelligenceIndex": 80.88,
       "aaIndex": 64.77,
@@ -27254,9 +27371,9 @@
         "webdev": 82.65,
         "designWeb": 88.63,
         "designUi": 76.29,
-        "creativeCraft": 84.43,
+        "creativeCraft": 84.53,
         "deliverable": 81.8,
-        "pureVisual": 85.25,
+        "pureVisual": 85.26,
         "spatialMotion": 81.2,
         "antiSlop": 81.8
       },
@@ -27264,7 +27381,7 @@
         "website": 88.63,
         "uicomponent": 76.29,
         "dataviz": null,
-        "gamedev": 84.43,
+        "gamedev": 84.53,
         "svg": null
       },
       "arenaRaw": {
@@ -27275,14 +27392,14 @@
         "webdevElo": 1817.9,
         "webdevVotes": 2712,
         "designWebElo": 1408,
-        "designWebWinRate": 60,
-        "designWebBattles": 2634,
-        "designAvgCostUsd": 3.202,
+        "designWebWinRate": 59.9,
+        "designWebBattles": 2636,
+        "designAvgCostUsd": 3.2033,
         "designUiElo": 1387,
         "designUiWinRate": 65.3,
         "designUiBattles": 271,
         "designDatavizElo": null,
-        "designGameElo": 1518,
+        "designGameElo": 1519,
         "designSvgElo": null,
         "gdpvalElo": 1829.9,
         "briefcaseElo": 1779.1,
@@ -29285,7 +29402,7 @@
             "website": 1430,
             "uicomponent": 1316,
             "dataviz": 1300,
-            "gamedev": 1420
+            "gamedev": 1419
           }
         },
         {
@@ -29314,12 +29431,12 @@
           "modelId": "593f2d23-247b-41c9-a679-cebd225f0a9a",
           "cost": 26.53855780398091,
           "score": 1408,
-          "winRate": 60,
-          "battles": 2634,
+          "winRate": 59.9,
+          "battles": 2636,
           "suites": {
             "website": 1408,
             "uicomponent": 1387,
-            "gamedev": 1518
+            "gamedev": 1519
           }
         },
         {
@@ -29331,7 +29448,7 @@
           "cost": 2.3857813858107244,
           "score": 1408,
           "winRate": 59.2,
-          "battles": 24991,
+          "battles": 24993,
           "suites": {
             "website": 1408,
             "uicomponent": 1334,
@@ -29380,7 +29497,7 @@
           "name": "arbela",
           "score": 1396,
           "winRate": 55.3,
-          "battles": 2837,
+          "battles": 2840,
           "suites": {
             "website": 1396,
             "uicomponent": 1400,
@@ -29397,7 +29514,7 @@
           "suites": {
             "website": 1396,
             "uicomponent": 1341,
-            "gamedev": 1386
+            "gamedev": 1388
           }
         },
         {
@@ -29438,7 +29555,7 @@
           "cost": 6.244666943602518,
           "score": 1389,
           "winRate": 58,
-          "battles": 3729,
+          "battles": 3730,
           "suites": {
             "website": 1389,
             "uicomponent": 1361,
@@ -29486,7 +29603,7 @@
           "cost": 7.755545745286556,
           "score": 1383,
           "winRate": 57.5,
-          "battles": 2150,
+          "battles": 2155,
           "suites": {
             "website": 1383,
             "uicomponent": 1366,
@@ -29504,7 +29621,7 @@
           "cost": 6.444838101104699,
           "score": 1382,
           "winRate": 56.6,
-          "battles": 2342,
+          "battles": 2345,
           "suites": {
             "website": 1382,
             "uicomponent": 1352,
@@ -29525,7 +29642,7 @@
           "suites": {
             "website": 1375,
             "uicomponent": 1326,
-            "gamedev": 1494
+            "gamedev": 1493
           }
         },
         {
@@ -29560,7 +29677,7 @@
             "website": 1373,
             "uicomponent": 1345,
             "dataviz": 1303,
-            "gamedev": 1377,
+            "gamedev": 1378,
             "svg": 1367
           }
         },
@@ -29684,8 +29801,8 @@
           "modelId": "3661c8fb-caf7-4118-aa18-65b84fea8e44",
           "cost": 1.7656761794720652,
           "score": 1357,
-          "winRate": 52.1,
-          "battles": 5230,
+          "winRate": 52,
+          "battles": 5233,
           "suites": {
             "website": 1357,
             "uicomponent": 1289,
@@ -29702,12 +29819,12 @@
           "cost": 3.1601590757006157,
           "score": 1356,
           "winRate": 53.9,
-          "battles": 2398,
+          "battles": 2399,
           "suites": {
             "website": 1356,
             "uicomponent": 1320,
             "dataviz": 1293,
-            "gamedev": 1332
+            "gamedev": 1331
           }
         },
         {
@@ -29815,7 +29932,7 @@
           "name": "gemini-3.6-flash",
           "score": 1338,
           "winRate": 53.7,
-          "battles": 18492,
+          "battles": 18494,
           "suites": {
             "website": 1338,
             "uicomponent": 1276,
@@ -29867,8 +29984,8 @@
           "modelId": "c50ea08c-88c0-4eb7-85b8-27f2bbf6d527",
           "cost": 2.465800491412395,
           "score": 1337,
-          "winRate": 51.6,
-          "battles": 4871,
+          "winRate": 51.7,
+          "battles": 4874,
           "suites": {
             "website": 1337,
             "uicomponent": 1278,
@@ -30019,7 +30136,7 @@
           "name": "grogu",
           "score": 1324,
           "winRate": 51,
-          "battles": 13070,
+          "battles": 13073,
           "suites": {
             "website": 1324,
             "uicomponent": 1271,
@@ -31718,7 +31835,7 @@
       "shortName": "Grok Build - GLM-5.3-Flash (max)",
       "codingAgentIndex": 35.428769957640895,
       "intelligenceIndex": 35.428769957640895,
-      "cost": 0.5886568752202856,
+      "cost": 0.5886568752202975,
       "creator": {
         "name": "Z AI",
         "color": "#1c7ff8"
@@ -34435,7 +34552,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 487.57,
+      "timeSec": 481.57,
       "subscores": {
         "frontierCode": 25.17,
         "terminalBench": 12.63,
@@ -34481,17 +34598,17 @@
         {
           "host": "OpenAI (Flex)",
           "cost": 0.07598,
-          "timeSec": 1389.2
+          "timeSec": 1344.6
         },
         {
           "host": "OpenAI",
           "cost": 0.15196,
-          "timeSec": 487.6
+          "timeSec": 481.6
         },
         {
           "host": "Microsoft Azure",
           "cost": 0.16077,
-          "timeSec": 760.7
+          "timeSec": 735.5
         }
       ]
     },
@@ -34523,7 +34640,7 @@
         "slug": "mimo-v2-6-pro",
         "name": "MiMo-V2.6-Pro"
       },
-      "timeSec": 2186.67,
+      "timeSec": 2188.32,
       "subscores": {
         "frontierCode": 23.97,
         "terminalBench": 34.85,
@@ -34569,22 +34686,22 @@
         {
           "host": "GMI (BF16)",
           "cost": 0.18829,
-          "timeSec": 1490.7
+          "timeSec": 1319.3
         },
         {
           "host": "DeepInfra",
           "cost": 0.23481,
-          "timeSec": 1396.8
+          "timeSec": 1396.7
         },
         {
           "host": "Xiaomi",
           "cost": 0.25718,
-          "timeSec": 2186.7
+          "timeSec": 2188.3
         },
         {
           "host": "PrimaLabs",
           "cost": 1.69343,
-          "timeSec": 590.2
+          "timeSec": 583.1
         }
       ]
     },
@@ -34611,7 +34728,7 @@
         "slug": "reflection-beam",
         "name": "Beam 1.0"
       },
-      "timeSec": 92.91,
+      "timeSec": 94.06,
       "subscores": {
         "frontierCode": 5.08,
         "terminalBench": 3.03,
@@ -34657,27 +34774,27 @@
         {
           "host": "CoreWeave (NVFP4)",
           "cost": 0.26546,
-          "timeSec": 79.4
+          "timeSec": 81.4
         },
         {
           "host": "DigitalOcean",
           "cost": 0.27761,
-          "timeSec": 175.5
+          "timeSec": 176.9
         },
         {
           "host": "Together AI (NVFP4)",
           "cost": 0.28441,
-          "timeSec": 107.6
+          "timeSec": 104.3
         },
         {
           "host": "Baseten (NVFP4)",
           "cost": 0.44863,
-          "timeSec": 76.2
+          "timeSec": 75.9
         },
         {
           "host": "Nebius (NVFP4)",
           "cost": 0.46244,
-          "timeSec": 92.9
+          "timeSec": 94.1
         }
       ]
     },
@@ -34712,7 +34829,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2353.66,
+      "timeSec": 2321.69,
       "subscores": {
         "frontierCode": 17.2,
         "terminalBench": 32.83,
@@ -34758,12 +34875,12 @@
         {
           "host": "GMI",
           "cost": 0.30306,
-          "timeSec": 895.6
+          "timeSec": 863.9
         },
         {
           "host": "Bitdeer AI",
           "cost": 0.39584,
-          "timeSec": 556
+          "timeSec": 567.5
         },
         {
           "host": "Zyphra (FP4)",
@@ -34773,27 +34890,27 @@
         {
           "host": "CoreWeave",
           "cost": 0.52583,
-          "timeSec": 536.9
+          "timeSec": 501.2
         },
         {
           "host": "Wafer",
           "cost": 0.56029,
-          "timeSec": 767.6
+          "timeSec": 777.3
         },
         {
           "host": "Zai",
           "cost": 0.58331,
-          "timeSec": 2353.7
+          "timeSec": 2321.7
         },
         {
           "host": "Databricks",
           "cost": 0.58358,
-          "timeSec": 1092.8
+          "timeSec": 1094.9
         },
         {
           "host": "LithosAI (FP4)",
           "cost": 0.58948,
-          "timeSec": 347.2
+          "timeSec": 335.6
         }
       ]
     },
@@ -34828,7 +34945,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 688.65,
+      "timeSec": 675.19,
       "subscores": {
         "frontierCode": 28.24,
         "terminalBench": 33.84,
@@ -34874,42 +34991,42 @@
         {
           "host": "DeepInfra",
           "cost": 0.19424,
-          "timeSec": 948.1
+          "timeSec": 926.2
         },
         {
           "host": "SiliconFlow",
           "cost": 0.22953,
-          "timeSec": 2823.4
+          "timeSec": 2787.4
         },
         {
           "host": "Bitdeer AI",
           "cost": 0.25027,
-          "timeSec": 329.6
+          "timeSec": 324.7
         },
         {
           "host": "GMI",
           "cost": 0.29503,
-          "timeSec": 425.9
+          "timeSec": 391.8
         },
         {
           "host": "Wafer",
           "cost": 0.37588,
-          "timeSec": 891.4
+          "timeSec": 977.8
         },
         {
           "host": "LithosAI",
           "cost": 0.38764,
-          "timeSec": 431
+          "timeSec": 418.2
         },
         {
           "host": "DigitalOcean",
           "cost": 0.45182,
-          "timeSec": 641.1
+          "timeSec": 643.8
         },
         {
           "host": "Databricks",
           "cost": 0.45285,
-          "timeSec": 738.4
+          "timeSec": 687.8
         }
       ]
     },
@@ -35009,7 +35126,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 527.63,
+      "timeSec": 519.55,
       "subscores": {
         "frontierCode": 13.32,
         "terminalBench": 23.23,
@@ -35078,7 +35195,7 @@
         "slug": "tencent-hy4",
         "name": "Tencent Hy4"
       },
-      "timeSec": 794.5,
+      "timeSec": 796.16,
       "subscores": {
         "frontierCode": 31.22,
         "terminalBench": 37.37,
@@ -35146,7 +35263,7 @@
         "slug": "step-5",
         "name": "Step 5"
       },
-      "timeSec": 459.52,
+      "timeSec": 464.66,
       "subscores": {
         "frontierCode": 25.05,
         "terminalBench": null,
@@ -35216,7 +35333,7 @@
         "slug": "minimax-m3",
         "name": "MiniMax-M3"
       },
-      "timeSec": 777.21,
+      "timeSec": 762.91,
       "subscores": {
         "frontierCode": 23.03,
         "terminalBench": 2.02,
@@ -35262,42 +35379,42 @@
         {
           "host": "GMI",
           "cost": 0.91175,
-          "timeSec": 926.2
+          "timeSec": 925
         },
         {
           "host": "DeepInfra",
           "cost": 1.11197,
-          "timeSec": 2569.5
+          "timeSec": 2487
         },
         {
           "host": "SiliconFlow (FP8)",
           "cost": 1.14436,
-          "timeSec": 723.2
+          "timeSec": 680
         },
         {
           "host": "Novita",
           "cost": 1.16331,
-          "timeSec": 888.3
+          "timeSec": 812.5
         },
         {
           "host": "Fireworks",
           "cost": 1.26266,
-          "timeSec": 546.9
+          "timeSec": 539.5
         },
         {
           "host": "MiniMax",
           "cost": 1.29097,
-          "timeSec": 777.2
+          "timeSec": 762.9
         },
         {
           "host": "Nebius (FP8)",
           "cost": 1.30746,
-          "timeSec": 524.6
+          "timeSec": 454.3
         },
         {
           "host": "CoreWeave (NVFP4)",
           "cost": 1.48657,
-          "timeSec": 325.5
+          "timeSec": 307
         }
       ]
     },
@@ -35332,7 +35449,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 756.22,
+      "timeSec": 729.52,
       "subscores": {
         "frontierCode": 14.96,
         "terminalBench": 24.75,
@@ -35404,7 +35521,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 454.18,
+      "timeSec": 451.02,
       "subscores": {
         "frontierCode": 35.58,
         "terminalBench": 43.94,
@@ -35450,12 +35567,12 @@
         {
           "host": "OpenAI",
           "cost": 2.4658,
-          "timeSec": 454.2
+          "timeSec": 451
         },
         {
           "host": "Microsoft Azure",
           "cost": 2.51741,
-          "timeSec": 441.7
+          "timeSec": 439
         }
       ]
     },
@@ -35491,7 +35608,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1663.93,
+      "timeSec": 1731,
       "subscores": {
         "frontierCode": 14.91,
         "terminalBench": 5.56,
@@ -35537,42 +35654,42 @@
         {
           "host": "Multiverse Computing",
           "cost": 0.33537,
-          "timeSec": 418.3
+          "timeSec": 384.7
         },
         {
           "host": "DeepInfra",
           "cost": 0.92529,
-          "timeSec": 2194.4
+          "timeSec": 2136.5
         },
         {
           "host": "Wafer",
           "cost": 1.06279,
-          "timeSec": 267.4
+          "timeSec": 253.6
         },
         {
           "host": "Parasail (FP8)",
           "cost": 1.77958,
-          "timeSec": 1338.2
+          "timeSec": 1320.2
         },
         {
           "host": "Nebius (FP4)",
           "cost": 1.98004,
-          "timeSec": 303.9
+          "timeSec": 324.7
         },
         {
           "host": "Crusoe",
           "cost": 2.61559,
-          "timeSec": 417.4
+          "timeSec": 437.5
         },
         {
           "host": "CoreWeave (FP8)",
           "cost": 3.30626,
-          "timeSec": 1624.3
+          "timeSec": 1721.3
         },
         {
           "host": "Alibaba Cloud",
           "cost": 3.53229,
-          "timeSec": 1663.9
+          "timeSec": 1731
         }
       ]
     },
@@ -35604,7 +35721,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1433.92,
+      "timeSec": 1487.89,
       "subscores": {
         "frontierCode": 21.59,
         "terminalBench": 41.92,
@@ -35650,42 +35767,42 @@
         {
           "host": "Multiverse Computing",
           "cost": 0.45146,
-          "timeSec": 1004.3
+          "timeSec": 952.3
         },
         {
           "host": "Supernova (FP4)",
           "cost": 2.21565,
-          "timeSec": 656.5
+          "timeSec": 644.6
         },
         {
           "host": "Bitdeer AI",
           "cost": 2.21565,
-          "timeSec": 390.5
+          "timeSec": 407.1
         },
         {
           "host": "DeepInfra",
           "cost": 2.39345,
-          "timeSec": 1223.8
+          "timeSec": 1214.4
         },
         {
           "host": "GMI",
           "cost": 2.52919,
-          "timeSec": 1642.7
+          "timeSec": 1579.4
         },
         {
           "host": "Wafer",
           "cost": 3.12828,
-          "timeSec": 1032
+          "timeSec": 1004.8
         },
         {
           "host": "Baseten",
           "cost": 3.44572,
-          "timeSec": 837.7
+          "timeSec": 894.8
         },
         {
           "host": "LithosAI (FP4)",
           "cost": 3.69275,
-          "timeSec": 398.4
+          "timeSec": 412.6
         }
       ]
     },
@@ -35922,7 +36039,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2197.9,
+      "timeSec": 2184.82,
       "subscores": {
         "frontierCode": 25.45,
         "terminalBench": 67.17,
@@ -35968,42 +36085,42 @@
         {
           "host": "PrimaLabs",
           "cost": 2.94081,
-          "timeSec": 537.3
+          "timeSec": 544.8
         },
         {
           "host": "Fireworks",
           "cost": 3.18567,
-          "timeSec": 1189.6
+          "timeSec": 1139.6
         },
         {
           "host": "Modal",
           "cost": 3.18797,
-          "timeSec": 438
+          "timeSec": 425.3
         },
         {
           "host": "Inco",
           "cost": 3.19541,
-          "timeSec": 463.8
+          "timeSec": 434.2
         },
         {
           "host": "Makora",
           "cost": 3.20358,
-          "timeSec": 1193.4
+          "timeSec": 1297
         },
         {
           "host": "Baseten",
           "cost": 3.26175,
-          "timeSec": 505.7
+          "timeSec": 496.2
         },
         {
           "host": "Databricks",
           "cost": 3.29405,
-          "timeSec": 622.2
+          "timeSec": 613.8
         },
         {
           "host": "DigitalOcean",
           "cost": 3.41998,
-          "timeSec": 494.3
+          "timeSec": 522.9
         }
       ]
     },
@@ -36033,7 +36150,7 @@
         "slug": "step-5-preview",
         "name": "Step 5 Preview"
       },
-      "timeSec": 1269.49,
+      "timeSec": 1203.21,
       "subscores": {
         "frontierCode": 11.58,
         "terminalBench": 33.33,
@@ -36101,7 +36218,7 @@
         "slug": "mistral-large-4-preview",
         "name": "Mistral Large 4 Preview"
       },
-      "timeSec": 1182.48,
+      "timeSec": 1165.87,
       "subscores": {
         "frontierCode": 13.58,
         "terminalBench": 26.77,
@@ -36175,7 +36292,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 874.98,
+      "timeSec": 870.56,
       "subscores": {
         "frontierCode": 18.74,
         "terminalBench": 19.7,
@@ -36241,7 +36358,7 @@
         "slug": "nemotron-3-ultra-550b-a55b",
         "name": "Nemotron 3 Ultra 550B A55B"
       },
-      "timeSec": 289.73,
+      "timeSec": 295.87,
       "subscores": {
         "frontierCode": 1.09,
         "terminalBench": 0.51,
@@ -36287,22 +36404,22 @@
         {
           "host": "DeepInfra",
           "cost": 1.56373,
-          "timeSec": 366.7
+          "timeSec": 372.9
         },
         {
           "host": "Fireworks",
           "cost": 1.84015,
-          "timeSec": 244.5
+          "timeSec": 248.2
         },
         {
           "host": "CoreWeave",
           "cost": 3.15764,
-          "timeSec": 163.4
+          "timeSec": 164.8
         },
         {
           "host": "Nebius",
           "cost": 5.70453,
-          "timeSec": 355.4
+          "timeSec": 366.1
         }
       ]
     },
@@ -36335,7 +36452,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1114.5,
+      "timeSec": 1119.86,
       "subscores": {
         "frontierCode": 42.37,
         "terminalBench": 59.09,
@@ -36381,22 +36498,22 @@
         {
           "host": "OpenAI (Flex)",
           "cost": 3.12233,
-          "timeSec": 807.3
+          "timeSec": 813.1
         },
         {
           "host": "OpenAI",
           "cost": 6.24467,
-          "timeSec": 1114.5
+          "timeSec": 1119.9
         },
         {
           "host": "Amazon Bedrock",
           "cost": 6.24563,
-          "timeSec": 662.4
+          "timeSec": 668.4
         },
         {
           "host": "Microsoft Azure",
           "cost": 6.45857,
-          "timeSec": 1068.9
+          "timeSec": 1055.5
         }
       ]
     },
@@ -36429,7 +36546,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1381.31,
+      "timeSec": 1386.81,
       "subscores": {
         "frontierCode": 31.4,
         "terminalBench": 52.02,
@@ -36501,7 +36618,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1486.83,
+      "timeSec": 1487.85,
       "subscores": {
         "frontierCode": 46.9,
         "terminalBench": 59.6,
@@ -36547,22 +36664,22 @@
         {
           "host": "Anthropic",
           "cost": 10.03641,
-          "timeSec": 1486.8
+          "timeSec": 1487.9
         },
         {
           "host": "Amazon Bedrock",
           "cost": 10.03641,
-          "timeSec": 1498.2
+          "timeSec": 1492.6
         },
         {
           "host": "Microsoft Azure",
           "cost": 11.43207,
-          "timeSec": 1457.1
+          "timeSec": 1456.9
         },
         {
           "host": "Google",
           "cost": 11.79228,
-          "timeSec": 1482
+          "timeSec": 1483
         }
       ]
     },
@@ -36595,7 +36712,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1223.99,
+      "timeSec": 1237.77,
       "subscores": {
         "frontierCode": 28.88,
         "terminalBench": 25.76,
@@ -45267,6 +45384,17 @@
   ],
   "diffEvents": [
     {
+      "date": "2026-12-08",
+      "releaseDate": "2026-12-05",
+      "kind": "new",
+      "tab": "models",
+      "id": "7658b3fe-bf11-42c1-a82b-05166eae1755",
+      "name": "Ling 3.2 Flash",
+      "creator": "InclusionAI",
+      "score": 32.7,
+      "cost": 0.7627
+    },
+    {
       "date": "2026-12-07",
       "releaseDate": "2026-12-02",
       "kind": "new",
@@ -45478,16 +45606,6 @@
       "creator": "Z AI",
       "score": 36.8,
       "cost": 0.5437
-    },
-    {
-      "date": "2026-12-01",
-      "kind": "new",
-      "tab": "coding-agents",
-      "id": "850219a44de5b013a6c14881408a5e46",
-      "name": "ZCode - GPT-6 Luna (max)",
-      "creator": "OpenAI",
-      "score": 21.1,
-      "cost": 0.9702
     }
   ]
 }
