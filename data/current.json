@@ -4,9 +4,15 @@
   "sourceUrl": "https://artificialanalysis.ai/",
   "manifestPath": "/data/b2ca3023f67eb50f.txt",
   "hostsManifestPath": "/data/324ed05c14a0dc8b.txt",
-  "updatedAt": "2026-12-08T22:17:11.371Z",
+  "updatedAt": "2026-12-09T00:17:16.736Z",
   "updateIntervalHours": 2,
   "changelog": [
+    {
+      "date": "2026-12-08",
+      "type": "articlePublished",
+      "title": "Meta's Muse Ember 1.1 scores 41 on the Intelligence Index, up 5 points at about 1.75x lower Cost per Task",
+      "url": "https://artificialanalysis.ai/articles/muse-ember-1-1"
+    },
     {
       "date": "2026-12-08",
       "type": "modelAdded",
@@ -239,19 +245,6 @@
         "hasPricing": false,
         "isOpenWeights": true,
         "releaseDate": "2026-11-23"
-      }
-    },
-    {
-      "date": "2026-11-22",
-      "type": "modelAdded",
-      "title": "LingSante-3.1-flash",
-      "url": "https://artificialanalysis.ai/models/lingsante-3-1-flash-1119",
-      "meta": {
-        "modelId": "313e14b6-909f-43d2-b795-49c825dc1e21",
-        "creator": "InclusionAI",
-        "hasPricing": false,
-        "isOpenWeights": true,
-        "releaseDate": "2026-11-22"
       }
     }
   ],
@@ -1112,6 +1105,18 @@
         "healthcare": null,
         "engineering": 45.54,
         "economics": 43.6
+      },
+      "livebench": {
+        "overall": 69.88,
+        "rank": 18,
+        "lbCost": 0.0254,
+        "longAgentic": 40.1,
+        "reasoning": 90.6,
+        "coding": 78.2,
+        "browser": 63.7,
+        "dataAnalysis": 80,
+        "research": 90.9,
+        "design": 70.8
       }
     },
     {
@@ -1931,7 +1936,7 @@
       ],
       "livebench": {
         "overall": 60.42,
-        "rank": 33,
+        "rank": 34,
         "lbCost": 0.0795,
         "longAgentic": 24.7,
         "reasoning": 81.8,
@@ -3025,7 +3030,7 @@
       ],
       "livebench": {
         "overall": 66.11,
-        "rank": 24,
+        "rank": 25,
         "lbCost": 0.116,
         "longAgentic": 36.4,
         "reasoning": 79.6,
@@ -3878,7 +3883,7 @@
       },
       "livebench": {
         "overall": 68.94,
-        "rank": 18,
+        "rank": 19,
         "lbCost": 0.8716,
         "longAgentic": 47.9,
         "reasoning": 82.4,
@@ -4308,7 +4313,7 @@
       ],
       "livebench": {
         "overall": 63.67,
-        "rank": 26,
+        "rank": 27,
         "lbCost": 0.11,
         "longAgentic": 25.7,
         "reasoning": 82.9,
@@ -4453,7 +4458,7 @@
       ],
       "livebench": {
         "overall": 47.01,
-        "rank": 41,
+        "rank": 42,
         "lbCost": 0.1448,
         "longAgentic": 12,
         "reasoning": 74.6,
@@ -4762,7 +4767,7 @@
       },
       "livebench": {
         "overall": 61.13,
-        "rank": 30,
+        "rank": 31,
         "lbCost": 0.0318,
         "longAgentic": 24.7,
         "reasoning": 75.8,
@@ -5077,7 +5082,7 @@
       ],
       "livebench": {
         "overall": 60.67,
-        "rank": 32,
+        "rank": 33,
         "lbCost": 0.1059,
         "longAgentic": 20.7,
         "reasoning": 77.6,
@@ -5187,7 +5192,7 @@
       ],
       "livebench": {
         "overall": 54.93,
-        "rank": 36,
+        "rank": 37,
         "lbCost": 0.0868,
         "longAgentic": 18.9,
         "reasoning": 78.9,
@@ -7149,7 +7154,7 @@
       ],
       "livebench": {
         "overall": 62.82,
-        "rank": 29,
+        "rank": 30,
         "lbCost": 0.1851,
         "longAgentic": 28.8,
         "reasoning": 87.1,
@@ -7602,7 +7607,7 @@
       ],
       "livebench": {
         "overall": 44.32,
-        "rank": 42,
+        "rank": 43,
         "lbCost": 0.8621,
         "longAgentic": 9.8,
         "reasoning": 78.3,
@@ -7879,7 +7884,7 @@
       },
       "livebench": {
         "overall": 54.89,
-        "rank": 37,
+        "rank": 38,
         "lbCost": 0.7462,
         "longAgentic": 19.4,
         "reasoning": 83.8,
@@ -8509,7 +8514,7 @@
       ],
       "livebench": {
         "overall": 48.53,
-        "rank": 39,
+        "rank": 40,
         "lbCost": 0.5525,
         "longAgentic": 12.1,
         "reasoning": 73.7,
@@ -8992,7 +8997,7 @@
       },
       "livebench": {
         "overall": 60.27,
-        "rank": 34,
+        "rank": 35,
         "lbCost": 0.3637,
         "longAgentic": 24.7,
         "reasoning": 85.2,
@@ -9300,7 +9305,7 @@
       },
       "livebench": {
         "overall": 68.59,
-        "rank": 20,
+        "rank": 21,
         "lbCost": 0.9711,
         "longAgentic": 47.9,
         "reasoning": 89.7,
@@ -10202,7 +10207,7 @@
       },
       "livebench": {
         "overall": 57.26,
-        "rank": 35,
+        "rank": 36,
         "lbCost": 0.9165,
         "longAgentic": 16.5,
         "reasoning": 89.3,
@@ -10962,7 +10967,7 @@
       ],
       "livebench": {
         "overall": 54.05,
-        "rank": 38,
+        "rank": 39,
         "lbCost": 0.5711,
         "longAgentic": 15.9,
         "reasoning": 80,
@@ -11190,7 +11195,7 @@
       ],
       "livebench": {
         "overall": 68.65,
-        "rank": 19,
+        "rank": 20,
         "lbCost": 0.737,
         "longAgentic": 38.7,
         "reasoning": 91.1,
@@ -11297,7 +11302,7 @@
       ],
       "livebench": {
         "overall": 67.15,
-        "rank": 23,
+        "rank": 24,
         "lbCost": 1.4021,
         "longAgentic": 25.9,
         "reasoning": 90.6,
@@ -12219,7 +12224,7 @@
       },
       "livebench": {
         "overall": 63.51,
-        "rank": 27,
+        "rank": 28,
         "lbCost": 1.2209,
         "longAgentic": 18.7,
         "reasoning": 91.2,
@@ -12493,7 +12498,7 @@
       ],
       "livebench": {
         "overall": 68.17,
-        "rank": 21,
+        "rank": 22,
         "lbCost": 1.2061,
         "longAgentic": 41.3,
         "reasoning": 85.2,
@@ -13641,7 +13646,7 @@
       },
       "livebench": {
         "overall": 67.91,
-        "rank": 22,
+        "rank": 23,
         "lbCost": 2.835,
         "longAgentic": 45.3,
         "reasoning": 82.7,
@@ -14043,7 +14048,7 @@
       },
       "livebench": {
         "overall": 60.92,
-        "rank": 31,
+        "rank": 32,
         "lbCost": 1.2276,
         "longAgentic": 26.6,
         "reasoning": 88.2,
@@ -15160,7 +15165,19 @@
       },
       "aaRank": 57,
       "frontierRank": 58,
-      "rankDelta": -1
+      "rankDelta": -1,
+      "livebench": {
+        "overall": 69.88,
+        "rank": 18,
+        "lbCost": 0.0254,
+        "longAgentic": 40.1,
+        "reasoning": 90.6,
+        "coding": 78.2,
+        "browser": 63.7,
+        "dataAnalysis": 80,
+        "research": 90.9,
+        "design": 70.8
+      }
     },
     {
       "id": "af26fff4-8120-41be-a5f0-86aaea023f20",
@@ -15617,7 +15634,7 @@
       "rankDelta": 6,
       "livebench": {
         "overall": 60.42,
-        "rank": 33,
+        "rank": 34,
         "lbCost": 0.0795,
         "longAgentic": 24.7,
         "reasoning": 81.8,
@@ -16221,7 +16238,7 @@
       "rankDelta": 5,
       "livebench": {
         "overall": 66.11,
-        "rank": 24,
+        "rank": 25,
         "lbCost": 0.116,
         "longAgentic": 36.4,
         "reasoning": 79.6,
@@ -16687,7 +16704,7 @@
       "rankDelta": -10,
       "livebench": {
         "overall": 68.94,
-        "rank": 18,
+        "rank": 19,
         "lbCost": 0.8716,
         "longAgentic": 47.9,
         "reasoning": 82.4,
@@ -16899,7 +16916,7 @@
       "rankDelta": 21,
       "livebench": {
         "overall": 63.67,
-        "rank": 26,
+        "rank": 27,
         "lbCost": 0.11,
         "longAgentic": 25.7,
         "reasoning": 82.9,
@@ -16964,7 +16981,7 @@
       "rankDelta": -3,
       "livebench": {
         "overall": 47.01,
-        "rank": 41,
+        "rank": 42,
         "lbCost": 0.1448,
         "longAgentic": 12,
         "reasoning": 74.6,
@@ -17127,7 +17144,7 @@
       "rankDelta": -7,
       "livebench": {
         "overall": 61.13,
-        "rank": 30,
+        "rank": 31,
         "lbCost": 0.0318,
         "longAgentic": 24.7,
         "reasoning": 75.8,
@@ -17292,7 +17309,7 @@
       "rankDelta": 2,
       "livebench": {
         "overall": 60.67,
-        "rank": 32,
+        "rank": 33,
         "lbCost": 0.1059,
         "longAgentic": 20.7,
         "reasoning": 77.6,
@@ -17352,7 +17369,7 @@
       "rankDelta": -1,
       "livebench": {
         "overall": 54.93,
-        "rank": 36,
+        "rank": 37,
         "lbCost": 0.0868,
         "longAgentic": 18.9,
         "reasoning": 78.9,
@@ -18463,7 +18480,7 @@
       "rankDelta": -9,
       "livebench": {
         "overall": 62.82,
-        "rank": 29,
+        "rank": 30,
         "lbCost": 0.1851,
         "longAgentic": 28.8,
         "reasoning": 87.1,
@@ -18684,7 +18701,7 @@
       "rankDelta": 1,
       "livebench": {
         "overall": 44.32,
-        "rank": 42,
+        "rank": 43,
         "lbCost": 0.8621,
         "longAgentic": 9.8,
         "reasoning": 78.3,
@@ -18847,7 +18864,7 @@
       "rankDelta": -1,
       "livebench": {
         "overall": 54.89,
-        "rank": 37,
+        "rank": 38,
         "lbCost": 0.7462,
         "longAgentic": 19.4,
         "reasoning": 83.8,
@@ -19175,7 +19192,7 @@
       "rankDelta": -7,
       "livebench": {
         "overall": 48.53,
-        "rank": 39,
+        "rank": 40,
         "lbCost": 0.5525,
         "longAgentic": 12.1,
         "reasoning": 73.7,
@@ -19450,7 +19467,7 @@
       "rankDelta": -1,
       "livebench": {
         "overall": 60.27,
-        "rank": 34,
+        "rank": 35,
         "lbCost": 0.3637,
         "longAgentic": 24.7,
         "reasoning": 85.2,
@@ -19618,7 +19635,7 @@
       "rankDelta": -2,
       "livebench": {
         "overall": 68.59,
-        "rank": 20,
+        "rank": 21,
         "lbCost": 0.9711,
         "longAgentic": 47.9,
         "reasoning": 89.7,
@@ -20142,7 +20159,7 @@
       "rankDelta": 11,
       "livebench": {
         "overall": 57.26,
-        "rank": 35,
+        "rank": 36,
         "lbCost": 0.9165,
         "longAgentic": 16.5,
         "reasoning": 89.3,
@@ -20586,7 +20603,7 @@
       "rankDelta": -3,
       "livebench": {
         "overall": 54.05,
-        "rank": 38,
+        "rank": 39,
         "lbCost": 0.5711,
         "longAgentic": 15.9,
         "reasoning": 80,
@@ -20702,7 +20719,7 @@
       "rankDelta": 3,
       "livebench": {
         "overall": 68.65,
-        "rank": 19,
+        "rank": 20,
         "lbCost": 0.737,
         "longAgentic": 38.7,
         "reasoning": 91.1,
@@ -20765,7 +20782,7 @@
       "rankDelta": 11,
       "livebench": {
         "overall": 67.15,
-        "rank": 23,
+        "rank": 24,
         "lbCost": 1.4021,
         "longAgentic": 25.9,
         "reasoning": 90.6,
@@ -21294,7 +21311,7 @@
       "rankDelta": -7,
       "livebench": {
         "overall": 63.51,
-        "rank": 27,
+        "rank": 28,
         "lbCost": 1.2209,
         "longAgentic": 18.7,
         "reasoning": 91.2,
@@ -21408,7 +21425,7 @@
       "rankDelta": -2,
       "livebench": {
         "overall": 68.17,
-        "rank": 21,
+        "rank": 22,
         "lbCost": 1.2061,
         "longAgentic": 41.3,
         "reasoning": 85.2,
@@ -22102,7 +22119,7 @@
       "rankDelta": -9,
       "livebench": {
         "overall": 67.91,
-        "rank": 22,
+        "rank": 23,
         "lbCost": 2.835,
         "longAgentic": 45.3,
         "reasoning": 82.7,
@@ -22330,7 +22347,7 @@
       "rankDelta": -4,
       "livebench": {
         "overall": 60.92,
-        "rank": 31,
+        "rank": 32,
         "lbCost": 1.2276,
         "longAgentic": 26.6,
         "reasoning": 88.2,
@@ -22718,25 +22735,25 @@
         "level": 40
       },
       "timeSec": 274.35,
-      "humanIndex": 37.89,
-      "intelligenceIndex": 37.89,
+      "humanIndex": 37.78,
+      "intelligenceIndex": 37.78,
       "aaIndex": 24.3,
-      "indexDelta": 13.59,
+      "indexDelta": 13.48,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": null,
-        "designWeb": 44.99,
+        "designWeb": 44.58,
         "designUi": 31.24,
         "creativeCraft": 27.55,
         "deliverable": 28.14,
-        "pureVisual": 40,
+        "pureVisual": 39.72,
         "spatialMotion": null,
         "antiSlop": null
       },
       "designSub": {
-        "website": 44.99,
+        "website": 44.58,
         "uicomponent": 31.24,
         "dataviz": null,
         "gamedev": 27.55,
@@ -22749,9 +22766,9 @@
         "docVotes": null,
         "webdevElo": null,
         "webdevVotes": null,
-        "designWebElo": 1273,
-        "designWebWinRate": 43.7,
-        "designWebBattles": 1692,
+        "designWebElo": 1272,
+        "designWebWinRate": 43.6,
+        "designWebBattles": 1696,
         "designAvgCostUsd": 0.0033,
         "designUiElo": 1231,
         "designUiWinRate": 44.6,
@@ -23070,7 +23087,7 @@
         "webdevVotes": 33725,
         "designWebElo": 1316,
         "designWebWinRate": 48.9,
-        "designWebBattles": 5056,
+        "designWebBattles": 5057,
         "designAvgCostUsd": 0.0069,
         "designUiElo": 1282,
         "designUiWinRate": 53.3,
@@ -23276,10 +23293,10 @@
         "level": 40
       },
       "timeSec": 49.02,
-      "humanIndex": 18.12,
-      "intelligenceIndex": 18.12,
+      "humanIndex": 18.11,
+      "intelligenceIndex": 18.11,
       "aaIndex": 6.16,
-      "indexDelta": 11.96,
+      "indexDelta": 11.95,
       "humanScores": {
         "chatVibe": 44.08,
         "rawChatVibe": 44.08,
@@ -23287,9 +23304,9 @@
         "webdev": null,
         "designWeb": 5.94,
         "designUi": 5.21,
-        "creativeCraft": 10.52,
+        "creativeCraft": 10.46,
         "deliverable": 0.1,
-        "pureVisual": 6.29,
+        "pureVisual": 6.28,
         "spatialMotion": null,
         "antiSlop": null
       },
@@ -23298,7 +23315,7 @@
         "uicomponent": 3.64,
         "dataviz": 6.79,
         "gamedev": 6.7,
-        "svg": 14.34
+        "svg": 14.21
       },
       "arenaRaw": {
         "chatElo": 1433.1,
@@ -23316,7 +23333,7 @@
         "designUiBattles": 1504,
         "designDatavizElo": 1037,
         "designGameElo": 995,
-        "designSvgElo": 1094,
+        "designSvgElo": 1093,
         "gdpvalElo": 440.7,
         "briefcaseElo": 216.8,
         "aa3dElo": null,
@@ -23469,7 +23486,7 @@
         "webdevVotes": 12048,
         "designWebElo": 1296,
         "designWebWinRate": 49,
-        "designWebBattles": 13316,
+        "designWebBattles": 13319,
         "designAvgCostUsd": 0.0091,
         "designUiElo": 1229,
         "designUiWinRate": 47.8,
@@ -23845,28 +23862,28 @@
         "level": 50
       },
       "timeSec": 1034.12,
-      "humanIndex": 46.67,
-      "intelligenceIndex": 46.67,
+      "humanIndex": 46.76,
+      "intelligenceIndex": 46.76,
       "aaIndex": 24.71,
-      "indexDelta": 21.96,
+      "indexDelta": 22.05,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": 34.4,
-        "designWeb": 47.5,
+        "designWeb": 47.92,
         "designUi": 48.6,
-        "creativeCraft": 37.89,
+        "creativeCraft": 37.88,
         "deliverable": 47.96,
-        "pureVisual": 46.84,
+        "pureVisual": 47.12,
         "spatialMotion": null,
         "antiSlop": 66
       },
       "designSub": {
-        "website": 47.5,
+        "website": 47.92,
         "uicomponent": 48.6,
         "dataviz": null,
-        "gamedev": 37.89,
+        "gamedev": 37.88,
         "svg": null
       },
       "arenaRaw": {
@@ -23876,9 +23893,9 @@
         "docVotes": null,
         "webdevElo": 1563.2,
         "webdevVotes": 1017,
-        "designWebElo": 1279,
-        "designWebWinRate": 44.8,
-        "designWebBattles": 1280,
+        "designWebElo": 1280,
+        "designWebWinRate": 45,
+        "designWebBattles": 1295,
         "designAvgCostUsd": 0.0054,
         "designUiElo": 1290,
         "designUiWinRate": 50.9,
@@ -24408,29 +24425,29 @@
         "level": 60
       },
       "timeSec": 968.49,
-      "humanIndex": 56.02,
-      "intelligenceIndex": 56.02,
+      "humanIndex": 56.01,
+      "intelligenceIndex": 56.01,
       "aaIndex": 51.39,
-      "indexDelta": 4.63,
+      "indexDelta": 4.62,
       "humanScores": {
         "chatVibe": 63.9,
         "rawChatVibe": 63.9,
         "docCraft": null,
         "webdev": 61.26,
         "designWeb": 70.69,
-        "designUi": 37.25,
-        "creativeCraft": 62.25,
+        "designUi": 37.16,
+        "creativeCraft": 62.26,
         "deliverable": 35.67,
-        "pureVisual": 60.27,
+        "pureVisual": 60.25,
         "spatialMotion": null,
         "antiSlop": 84.5
       },
       "designSub": {
         "website": 70.69,
         "uicomponent": 42.94,
-        "dataviz": 31.56,
+        "dataviz": 31.37,
         "gamedev": 51.97,
-        "svg": 72.53
+        "svg": 72.54
       },
       "arenaRaw": {
         "chatElo": 1473.9,
@@ -24446,7 +24463,7 @@
         "designUiElo": 1274,
         "designUiWinRate": 50.5,
         "designUiBattles": 366,
-        "designDatavizElo": 1183,
+        "designDatavizElo": 1182,
         "designGameElo": 1314,
         "designSvgElo": 1361,
         "gdpvalElo": 1475.5,
@@ -24888,29 +24905,29 @@
         "level": 60
       },
       "timeSec": 1328.2,
-      "humanIndex": 67.07,
-      "intelligenceIndex": 67.07,
+      "humanIndex": 67.06,
+      "intelligenceIndex": 67.06,
       "aaIndex": 54.66,
-      "indexDelta": 12.41,
+      "indexDelta": 12.4,
       "humanScores": {
         "chatVibe": 67.54,
         "rawChatVibe": 67.54,
         "docCraft": null,
         "webdev": 72.54,
         "designWeb": 78.65,
-        "designUi": 57.94,
-        "creativeCraft": 74.16,
+        "designUi": 57.78,
+        "creativeCraft": 74.24,
         "deliverable": 56.19,
-        "pureVisual": 72.66,
+        "pureVisual": 72.61,
         "spatialMotion": 70.75,
         "antiSlop": 73.9
       },
       "designSub": {
         "website": 78.65,
-        "uicomponent": 64.6,
+        "uicomponent": 64.28,
         "dataviz": 51.27,
         "gamedev": 67.57,
-        "svg": 80.75
+        "svg": 80.91
       },
       "arenaRaw": {
         "chatElo": 1481.9,
@@ -24923,12 +24940,12 @@
         "designWebWinRate": 53.2,
         "designWebBattles": 5437,
         "designAvgCostUsd": 0.1587,
-        "designUiElo": 1338,
-        "designUiWinRate": 56.4,
-        "designUiBattles": 603,
+        "designUiElo": 1337,
+        "designUiWinRate": 56.2,
+        "designUiBattles": 605,
         "designDatavizElo": 1270,
         "designGameElo": 1389,
-        "designSvgElo": 1410,
+        "designSvgElo": 1411,
         "gdpvalElo": 1611.4,
         "briefcaseElo": 1557.1,
         "aa3dElo": 1121.1,
@@ -25000,7 +25017,7 @@
         "webdevVotes": 20785,
         "designWebElo": 1296,
         "designWebWinRate": 51.3,
-        "designWebBattles": 16739,
+        "designWebBattles": 16741,
         "designAvgCostUsd": 0.0168,
         "designUiElo": 1223,
         "designUiWinRate": 49.9,
@@ -25364,28 +25381,28 @@
         "level": 50
       },
       "timeSec": 316.13,
-      "humanIndex": 36.92,
-      "intelligenceIndex": 36.92,
+      "humanIndex": 36.9,
+      "intelligenceIndex": 36.9,
       "aaIndex": 24.88,
-      "indexDelta": 12.04,
+      "indexDelta": 12.02,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": 26.22,
         "designWeb": 77.2,
-        "designUi": 56.57,
-        "creativeCraft": 35.94,
+        "designUi": 56.39,
+        "creativeCraft": 36.15,
         "deliverable": 24.5,
-        "pureVisual": 66.07,
+        "pureVisual": 66.01,
         "spatialMotion": null,
         "antiSlop": 13.2
       },
       "designSub": {
         "website": 77.2,
-        "uicomponent": 47.87,
+        "uicomponent": 47.52,
         "dataviz": 65.27,
-        "gamedev": 35.94,
+        "gamedev": 36.15,
         "svg": null
       },
       "arenaRaw": {
@@ -25397,13 +25414,13 @@
         "webdevVotes": 2181,
         "designWebElo": 1357,
         "designWebWinRate": 52.1,
-        "designWebBattles": 5267,
+        "designWebBattles": 5272,
         "designAvgCostUsd": 0.0799,
-        "designUiElo": 1289,
+        "designUiElo": 1288,
         "designUiWinRate": 49.2,
         "designUiBattles": 754,
         "designDatavizElo": 1339,
-        "designGameElo": 1237,
+        "designGameElo": 1238,
         "designSvgElo": null,
         "gdpvalElo": 1401.1,
         "briefcaseElo": 1281.6,
@@ -25620,7 +25637,7 @@
         "webdev": 52.56,
         "designWeb": 89.02,
         "designUi": 68.76,
-        "creativeCraft": 63.45,
+        "creativeCraft": 63.46,
         "deliverable": 62.72,
         "pureVisual": 78.75,
         "spatialMotion": 48.57,
@@ -25631,7 +25648,7 @@
         "uicomponent": 66.02,
         "dataviz": 71.5,
         "gamedev": 53.96,
-        "svg": 72.95
+        "svg": 72.96
       },
       "arenaRaw": {
         "chatElo": 1497.8,
@@ -25642,7 +25659,7 @@
         "webdevVotes": 14450,
         "designWebElo": 1408,
         "designWebWinRate": 59.2,
-        "designWebBattles": 25018,
+        "designWebBattles": 25021,
         "designAvgCostUsd": 0.1491,
         "designUiElo": 1341,
         "designUiWinRate": 58.2,
@@ -25723,7 +25740,7 @@
         "webdevVotes": 9279,
         "designWebElo": 1337,
         "designWebWinRate": 51.7,
-        "designWebBattles": 4909,
+        "designWebBattles": 4912,
         "designAvgCostUsd": 0.148,
         "designUiElo": 1278,
         "designUiWinRate": 51.9,
@@ -25880,7 +25897,7 @@
         "webdevVotes": 16189,
         "designWebElo": 1338,
         "designWebWinRate": 49.3,
-        "designWebBattles": 26327,
+        "designWebBattles": 26329,
         "designAvgCostUsd": 0.0852,
         "designUiElo": 1292,
         "designUiWinRate": 52.2,
@@ -25930,10 +25947,10 @@
         "level": 50
       },
       "timeSec": 875.34,
-      "humanIndex": 63.05,
-      "intelligenceIndex": 63.05,
+      "humanIndex": 63.04,
+      "intelligenceIndex": 63.04,
       "aaIndex": 54.07,
-      "indexDelta": 8.98,
+      "indexDelta": 8.97,
       "humanScores": {
         "chatVibe": 70.64,
         "rawChatVibe": 70.64,
@@ -25941,9 +25958,9 @@
         "webdev": 63.26,
         "designWeb": 76.41,
         "designUi": 56.79,
-        "creativeCraft": 55.39,
+        "creativeCraft": 55.18,
         "deliverable": 58.96,
-        "pureVisual": 68.56,
+        "pureVisual": 68.54,
         "spatialMotion": 73.22,
         "antiSlop": 33
       },
@@ -25951,7 +25968,7 @@
         "website": 76.41,
         "uicomponent": 58.13,
         "dataviz": 55.45,
-        "gamedev": 55.39,
+        "gamedev": 55.18,
         "svg": null
       },
       "arenaRaw": {
@@ -25969,7 +25986,7 @@
         "designUiWinRate": 53.6,
         "designUiBattles": 412,
         "designDatavizElo": 1289,
-        "designGameElo": 1330,
+        "designGameElo": 1329,
         "designSvgElo": null,
         "gdpvalElo": null,
         "briefcaseElo": 1566.1,
@@ -26177,26 +26194,26 @@
         "level": 60
       },
       "timeSec": 2174.27,
-      "humanIndex": 69.09,
-      "intelligenceIndex": 69.09,
+      "humanIndex": 69.11,
+      "intelligenceIndex": 69.11,
       "aaIndex": 46.55,
-      "indexDelta": 22.54,
+      "indexDelta": 22.56,
       "humanScores": {
         "chatVibe": 67.91,
         "rawChatVibe": 67.91,
         "docCraft": null,
         "webdev": 59.14,
         "designWeb": 81.57,
-        "designUi": 62.78,
+        "designUi": 63.09,
         "creativeCraft": 69.37,
         "deliverable": 77.81,
-        "pureVisual": 74.45,
+        "pureVisual": 74.57,
         "spatialMotion": 62.19,
         "antiSlop": 67.3
       },
       "designSub": {
         "website": 81.57,
-        "uicomponent": 65.33,
+        "uicomponent": 65.95,
         "dataviz": 60.23,
         "gamedev": 65.15,
         "svg": 73.58
@@ -26210,11 +26227,11 @@
         "webdevVotes": 6921,
         "designWebElo": 1373,
         "designWebWinRate": 57.1,
-        "designWebBattles": 4770,
+        "designWebBattles": 4775,
         "designAvgCostUsd": 0.4756,
-        "designUiElo": 1341,
-        "designUiWinRate": 58.8,
-        "designUiBattles": 480,
+        "designUiElo": 1343,
+        "designUiWinRate": 58.9,
+        "designUiBattles": 482,
         "designDatavizElo": 1303,
         "designGameElo": 1377,
         "designSvgElo": 1367,
@@ -26291,7 +26308,7 @@
         "webdevVotes": 15221,
         "designWebElo": 1309,
         "designWebWinRate": 51.8,
-        "designWebBattles": 33118,
+        "designWebBattles": 33120,
         "designAvgCostUsd": 0.108,
         "designUiElo": 1238,
         "designUiWinRate": 50.8,
@@ -26612,9 +26629,9 @@
         "webdevElo": 1691.1,
         "webdevVotes": 1601,
         "designWebElo": 1309,
-        "designWebWinRate": 47.8,
-        "designWebBattles": 1181,
-        "designAvgCostUsd": 0.1898,
+        "designWebWinRate": 47.9,
+        "designWebBattles": 1202,
+        "designAvgCostUsd": 0.1905,
         "designUiElo": 1306,
         "designUiWinRate": 50.4,
         "designUiBattles": 129,
@@ -26661,26 +26678,26 @@
         "level": 60
       },
       "timeSec": 1111.76,
-      "humanIndex": 69.17,
-      "intelligenceIndex": 69.17,
+      "humanIndex": 69.16,
+      "intelligenceIndex": 69.16,
       "aaIndex": 56.85,
-      "indexDelta": 12.32,
+      "indexDelta": 12.31,
       "humanScores": {
         "chatVibe": 64.28,
         "rawChatVibe": 64.68,
         "docCraft": 63.34,
         "webdev": 75.45,
         "designWeb": 85.42,
-        "designUi": 70.74,
+        "designUi": 70.61,
         "creativeCraft": 83.68,
         "deliverable": 55.59,
-        "pureVisual": 81.29,
+        "pureVisual": 81.23,
         "spatialMotion": 75.76,
         "antiSlop": 72.6
       },
       "designSub": {
         "website": 85.42,
-        "uicomponent": 74.39,
+        "uicomponent": 74.13,
         "dataviz": 67.09,
         "gamedev": 78.95,
         "svg": 88.41
@@ -26696,9 +26713,9 @@
         "designWebWinRate": 58.1,
         "designWebBattles": 3759,
         "designAvgCostUsd": 2.8493,
-        "designUiElo": 1371,
-        "designUiWinRate": 64.6,
-        "designUiBattles": 726,
+        "designUiElo": 1370,
+        "designUiWinRate": 64.5,
+        "designUiBattles": 729,
         "designDatavizElo": 1332,
         "designGameElo": 1461,
         "designSvgElo": 1465,
@@ -26744,27 +26761,27 @@
         "level": 50
       },
       "timeSec": 1524.58,
-      "humanIndex": 72.57,
-      "intelligenceIndex": 72.57,
+      "humanIndex": 72.56,
+      "intelligenceIndex": 72.56,
       "aaIndex": 61.55,
-      "indexDelta": 11.02,
+      "indexDelta": 11.01,
       "humanScores": {
         "chatVibe": 78.73,
         "rawChatVibe": 78.73,
         "docCraft": null,
         "webdev": 74.29,
         "designWeb": 83.53,
-        "designUi": 67.16,
+        "designUi": 67.07,
         "creativeCraft": 70.31,
         "deliverable": 74.61,
-        "pureVisual": 77.27,
+        "pureVisual": 77.25,
         "spatialMotion": 78.78,
         "antiSlop": 29
       },
       "designSub": {
         "website": 83.53,
         "uicomponent": 67.58,
-        "dataviz": 66.75,
+        "dataviz": 66.56,
         "gamedev": 70.31,
         "svg": null
       },
@@ -26782,7 +26799,7 @@
         "designUiElo": 1352,
         "designUiWinRate": 60.8,
         "designUiBattles": 255,
-        "designDatavizElo": 1339,
+        "designDatavizElo": 1338,
         "designGameElo": 1406,
         "designSvgElo": null,
         "gdpvalElo": null,
@@ -26860,7 +26877,7 @@
         "webdevVotes": 2019,
         "designWebElo": 1427,
         "designWebWinRate": 63.8,
-        "designWebBattles": 5455,
+        "designWebBattles": 5457,
         "designAvgCostUsd": 0.4263,
         "designUiElo": 1340,
         "designUiWinRate": 59.8,
@@ -26919,9 +26936,9 @@
         "webdev": 59.17,
         "designWeb": 79.56,
         "designUi": 61.47,
-        "creativeCraft": 69,
+        "creativeCraft": 68.93,
         "deliverable": 52.95,
-        "pureVisual": 72.26,
+        "pureVisual": 72.25,
         "spatialMotion": 68.32,
         "antiSlop": 25.1
       },
@@ -26930,7 +26947,7 @@
         "uicomponent": 58.14,
         "dataviz": 64.79,
         "gamedev": 58.45,
-        "svg": 79.56
+        "svg": 79.41
       },
       "arenaRaw": {
         "chatElo": 1519.8,
@@ -26948,7 +26965,7 @@
         "designUiBattles": 886,
         "designDatavizElo": 1318,
         "designGameElo": 1344,
-        "designSvgElo": 1401,
+        "designSvgElo": 1400,
         "gdpvalElo": 1636.3,
         "briefcaseElo": 1483,
         "aa3dElo": 1146.7,
@@ -27094,7 +27111,7 @@
         "uicomponent": 42.92,
         "dataviz": 38.56,
         "gamedev": 46.36,
-        "svg": 59.92
+        "svg": 59.93
       },
       "arenaRaw": {
         "chatElo": 1443.8,
@@ -27186,7 +27203,7 @@
         "webdevVotes": 7715,
         "designWebElo": 1359,
         "designWebWinRate": 53,
-        "designWebBattles": 4532,
+        "designWebBattles": 4534,
         "designAvgCostUsd": 0.3814,
         "designUiElo": 1366,
         "designUiWinRate": 61.4,
@@ -27348,7 +27365,7 @@
         "webdevVotes": 5737,
         "designWebElo": 1373,
         "designWebWinRate": 54.9,
-        "designWebBattles": 5191,
+        "designWebBattles": 5194,
         "designAvgCostUsd": 0.6688,
         "designUiElo": 1359,
         "designUiWinRate": 62.2,
@@ -27488,9 +27505,9 @@
         "webdev": 71.73,
         "designWeb": 75.98,
         "designUi": 64.61,
-        "creativeCraft": 63.6,
+        "creativeCraft": 63.7,
         "deliverable": 73.41,
-        "pureVisual": 70.09,
+        "pureVisual": 70.1,
         "spatialMotion": 70.41,
         "antiSlop": 66
       },
@@ -27498,7 +27515,7 @@
         "website": 75.98,
         "uicomponent": 59.02,
         "dataviz": 70.2,
-        "gamedev": 58.5,
+        "gamedev": 58.71,
         "svg": 68.7
       },
       "arenaRaw": {
@@ -27516,7 +27533,7 @@
         "designUiWinRate": 59.9,
         "designUiBattles": 606,
         "designDatavizElo": 1340,
-        "designGameElo": 1345,
+        "designGameElo": 1346,
         "designSvgElo": 1342,
         "gdpvalElo": 1768.4,
         "briefcaseElo": 1668.3,
@@ -27591,8 +27608,8 @@
         "webdevVotes": 2712,
         "designWebElo": 1409,
         "designWebWinRate": 60.1,
-        "designWebBattles": 2649,
-        "designAvgCostUsd": 3.2037,
+        "designWebBattles": 2652,
+        "designAvgCostUsd": 3.2067,
         "designUiElo": 1387,
         "designUiWinRate": 65.3,
         "designUiBattles": 271,
@@ -27618,8 +27635,8 @@
       "releaseId": "20261106",
       "date": "2026-11-06",
       "sourceUrl": "https://livebench.ai/",
-      "totalCount": 45,
-      "matchedCount": 41,
+      "totalCount": 46,
+      "matchedCount": 42,
       "rows": [
         {
           "rank": 1,
@@ -27946,6 +27963,25 @@
         },
         {
           "rank": 18,
+          "rawName": "muse-ember-1.1",
+          "name": "Muse Ember 1.1 (max)",
+          "creator": "Meta",
+          "modelId": "77d3633a-0341-4326-965b-6dd3fc23cb55",
+          "score": 69.88,
+          "lbCost": 0.0254,
+          "cost": 0.07727297309507805,
+          "suites": {
+            "longAgentic": 40.1,
+            "reasoning": 90.6,
+            "coding": 78.2,
+            "browser": 63.7,
+            "dataAnalysis": 80,
+            "research": 90.9,
+            "design": 70.8
+          }
+        },
+        {
+          "rank": 19,
           "rawName": "claude-haiku-5.5",
           "name": "Claude Haiku 5.5 (max)",
           "creator": "Anthropic",
@@ -27964,7 +28000,7 @@
           }
         },
         {
-          "rank": 19,
+          "rank": 20,
           "rawName": "kimi-k3.1-pro",
           "name": "Kimi K3.1 Pro",
           "creator": "Kimi",
@@ -27983,7 +28019,7 @@
           }
         },
         {
-          "rank": 20,
+          "rank": 21,
           "rawName": "muse-spark-1.3",
           "name": "Muse Spark 1.3 (max)",
           "creator": "Meta",
@@ -28002,7 +28038,7 @@
           }
         },
         {
-          "rank": 21,
+          "rank": 22,
           "rawName": "glm-5.4",
           "name": "GLM-5.4 (max)",
           "creator": "Z AI",
@@ -28021,7 +28057,7 @@
           }
         },
         {
-          "rank": 22,
+          "rank": 23,
           "rawName": "grok-4.7",
           "name": "Grok 4.7 (xhigh)",
           "creator": "SpaceXAI",
@@ -28040,7 +28076,7 @@
           }
         },
         {
-          "rank": 23,
+          "rank": 24,
           "rawName": "gpt-5.6-terra",
           "name": "GPT-5.6 Terra (max)",
           "creator": "OpenAI",
@@ -28059,7 +28095,7 @@
           }
         },
         {
-          "rank": 24,
+          "rank": 25,
           "rawName": "mimo-v2.6-pro",
           "name": "MiMo-V2.6-Pro",
           "creator": "Xiaomi",
@@ -28078,7 +28114,7 @@
           }
         },
         {
-          "rank": 25,
+          "rank": 26,
           "rawName": "kimi-k3",
           "name": "kimi-k3",
           "score": 64.98,
@@ -28094,7 +28130,7 @@
           }
         },
         {
-          "rank": 26,
+          "rank": 27,
           "rawName": "minimax-m3.1-flash",
           "name": "MiniMax-M3.1-Flash",
           "creator": "MiniMax",
@@ -28113,7 +28149,7 @@
           }
         },
         {
-          "rank": 27,
+          "rank": 28,
           "rawName": "grok-4.6",
           "name": "Grok 4.6 (xhigh)",
           "creator": "SpaceXAI",
@@ -28132,7 +28168,7 @@
           }
         },
         {
-          "rank": 28,
+          "rank": 29,
           "rawName": "ergo-1.0",
           "name": "ergo-1.0",
           "score": 63.13,
@@ -28148,7 +28184,7 @@
           }
         },
         {
-          "rank": 29,
+          "rank": 30,
           "rawName": "inkling-2-small",
           "name": "Inkling 2 Small",
           "creator": "Thinking Machines",
@@ -28167,7 +28203,7 @@
           }
         },
         {
-          "rank": 30,
+          "rank": 31,
           "rawName": "qwen4-35b-a3b",
           "name": "Qwen4 35B A3B (xhigh)",
           "creator": "Alibaba",
@@ -28186,7 +28222,7 @@
           }
         },
         {
-          "rank": 31,
+          "rank": 32,
           "rawName": "qwen3.8-max",
           "name": "Qwen3.8 Max (0902)",
           "creator": "Alibaba",
@@ -28205,7 +28241,7 @@
           }
         },
         {
-          "rank": 32,
+          "rank": 33,
           "rawName": "glm-5.3-flash",
           "name": "GLM-5.3-Flash (max)",
           "creator": "Z AI",
@@ -28224,7 +28260,7 @@
           }
         },
         {
-          "rank": 33,
+          "rank": 34,
           "rawName": "gpt-6-luna",
           "name": "GPT-6 Luna (max)",
           "creator": "OpenAI",
@@ -28243,7 +28279,7 @@
           }
         },
         {
-          "rank": 34,
+          "rank": 35,
           "rawName": "mistral-large-4-0",
           "name": "Mistral Large 4 (high)",
           "creator": "Mistral",
@@ -28262,7 +28298,7 @@
           }
         },
         {
-          "rank": 35,
+          "rank": 36,
           "rawName": "gemini-3.8-flash",
           "name": "Gemini 3.8 Flash (high)",
           "creator": "Google",
@@ -28281,7 +28317,7 @@
           }
         },
         {
-          "rank": 36,
+          "rank": 37,
           "rawName": "inkling-2-mini",
           "name": "Inkling 2 Mini",
           "creator": "Thinking Machines",
@@ -28300,7 +28336,7 @@
           }
         },
         {
-          "rank": 37,
+          "rank": 38,
           "rawName": "step-5-preview",
           "name": "Step 5",
           "creator": "StepFun",
@@ -28319,7 +28355,7 @@
           }
         },
         {
-          "rank": 38,
+          "rank": 39,
           "rawName": "qwen3.8-27b",
           "name": "Qwen3.8 27B (xhigh)",
           "creator": "Alibaba",
@@ -28338,7 +28374,7 @@
           }
         },
         {
-          "rank": 39,
+          "rank": 40,
           "rawName": "muse-spark-open",
           "name": "Muse Spark Open (xhigh)",
           "creator": "Meta",
@@ -28357,7 +28393,7 @@
           }
         },
         {
-          "rank": 40,
+          "rank": 41,
           "rawName": "smaug-nemotron-3.5-nvfp4",
           "name": "smaug-nemotron-3.5-nvfp4",
           "score": 47.04,
@@ -28373,7 +28409,7 @@
           }
         },
         {
-          "rank": 41,
+          "rank": 42,
           "rawName": "nemotron-super-vl-3.5",
           "name": "Nemotron 3.5 Super VL",
           "creator": "NVIDIA",
@@ -28392,7 +28428,7 @@
           }
         },
         {
-          "rank": 42,
+          "rank": 43,
           "rawName": "inkling",
           "name": "Inkling (xhigh)",
           "creator": "Thinking Machines",
@@ -28411,7 +28447,7 @@
           }
         },
         {
-          "rank": 43,
+          "rank": 44,
           "rawName": "nemotron-super-vl-3.5-nvfp4",
           "name": "Nemotron 3.5 Super VL",
           "creator": "NVIDIA",
@@ -28430,7 +28466,7 @@
           }
         },
         {
-          "rank": 44,
+          "rank": 45,
           "rawName": "mistral-large-4",
           "name": "Mistral Large 4 (high)",
           "creator": "Mistral",
@@ -28449,7 +28485,7 @@
           }
         },
         {
-          "rank": 45,
+          "rank": 46,
           "rawName": "gemma-4-31b",
           "name": "gemma-4-31b",
           "score": 32.43,
@@ -29612,7 +29648,7 @@
           "cost": 6.9520364786062245,
           "score": 1427,
           "winRate": 63.8,
-          "battles": 5455,
+          "battles": 5457,
           "suites": {
             "website": 1427,
             "uicomponent": 1340,
@@ -29630,7 +29666,7 @@
           "cost": 26.53855780398091,
           "score": 1409,
           "winRate": 60.1,
-          "battles": 2649,
+          "battles": 2652,
           "suites": {
             "website": 1409,
             "uicomponent": 1387,
@@ -29646,7 +29682,7 @@
           "cost": 2.3857813858107244,
           "score": 1408,
           "winRate": 59.2,
-          "battles": 25018,
+          "battles": 25021,
           "suites": {
             "website": 1408,
             "uicomponent": 1334,
@@ -29668,7 +29704,7 @@
           "suites": {
             "website": 1401,
             "uicomponent": 1341,
-            "dataviz": 1302,
+            "dataviz": 1303,
             "gamedev": 1323,
             "svg": 1361
           }
@@ -29698,7 +29734,7 @@
           "battles": 2859,
           "suites": {
             "website": 1396,
-            "uicomponent": 1382,
+            "uicomponent": 1384,
             "gamedev": 1313
           }
         },
@@ -29741,7 +29777,7 @@
           "suites": {
             "website": 1391,
             "uicomponent": 1360,
-            "gamedev": 1389
+            "gamedev": 1388
           }
         },
         {
@@ -29774,7 +29810,7 @@
           "battles": 6307,
           "suites": {
             "website": 1388,
-            "uicomponent": 1371,
+            "uicomponent": 1370,
             "dataviz": 1310,
             "gamedev": 1449,
             "svg": 1465
@@ -29823,7 +29859,7 @@
           "suites": {
             "website": 1382,
             "uicomponent": 1352,
-            "dataviz": 1339,
+            "dataviz": 1338,
             "gamedev": 1406
           }
         },
@@ -29853,7 +29889,7 @@
           "cost": 10.036409719512749,
           "score": 1373,
           "winRate": 54.9,
-          "battles": 5191,
+          "battles": 5194,
           "suites": {
             "website": 1373,
             "uicomponent": 1359,
@@ -29871,10 +29907,10 @@
           "cost": 3.6812002895742055,
           "score": 1373,
           "winRate": 57.1,
-          "battles": 4770,
+          "battles": 4775,
           "suites": {
             "website": 1373,
-            "uicomponent": 1341,
+            "uicomponent": 1343,
             "dataviz": 1303,
             "gamedev": 1377,
             "svg": 1367
@@ -29910,7 +29946,7 @@
             "uicomponent": 1318,
             "dataviz": 1318,
             "gamedev": 1344,
-            "svg": 1401
+            "svg": 1400
           }
         },
         {
@@ -29925,10 +29961,10 @@
           "battles": 5437,
           "suites": {
             "website": 1362,
-            "uicomponent": 1338,
+            "uicomponent": 1337,
             "dataviz": 1270,
             "gamedev": 1389,
-            "svg": 1410
+            "svg": 1411
           }
         },
         {
@@ -29955,7 +29991,7 @@
           "cost": 10.020621343395753,
           "score": 1359,
           "winRate": 53,
-          "battles": 4532,
+          "battles": 4534,
           "suites": {
             "website": 1359,
             "uicomponent": 1366,
@@ -29970,7 +30006,7 @@
           "name": "ergo-1.0",
           "score": 1357,
           "winRate": 50.7,
-          "battles": 2358,
+          "battles": 2362,
           "suites": {
             "website": 1357,
             "uicomponent": 1301,
@@ -30001,12 +30037,12 @@
           "cost": 1.7656761794720652,
           "score": 1357,
           "winRate": 52.1,
-          "battles": 5267,
+          "battles": 5272,
           "suites": {
             "website": 1357,
-            "uicomponent": 1289,
+            "uicomponent": 1288,
             "dataviz": 1339,
-            "gamedev": 1237
+            "gamedev": 1238
           }
         },
         {
@@ -30023,7 +30059,7 @@
             "website": 1355,
             "uicomponent": 1319,
             "dataviz": 1289,
-            "gamedev": 1330
+            "gamedev": 1329
           }
         },
         {
@@ -30032,7 +30068,7 @@
           "name": "gpt-5.6-sol",
           "score": 1354,
           "winRate": 56.6,
-          "battles": 13346,
+          "battles": 13349,
           "suites": {
             "website": 1354,
             "uicomponent": 1302,
@@ -30055,7 +30091,7 @@
             "website": 1353,
             "uicomponent": 1321,
             "dataviz": 1340,
-            "gamedev": 1345,
+            "gamedev": 1346,
             "svg": 1342
           }
         },
@@ -30101,7 +30137,7 @@
           "name": "gemini-3.7-flash",
           "score": 1343,
           "winRate": 53.5,
-          "battles": 47954,
+          "battles": 47957,
           "suites": {
             "website": 1343,
             "uicomponent": 1278,
@@ -30131,7 +30167,7 @@
           "name": "gemini-3.6-flash",
           "score": 1338,
           "winRate": 53.7,
-          "battles": 18537,
+          "battles": 18544,
           "suites": {
             "website": 1338,
             "uicomponent": 1276,
@@ -30148,7 +30184,7 @@
           "cost": 3.021722891154753,
           "score": 1338,
           "winRate": 49.3,
-          "battles": 26327,
+          "battles": 26329,
           "suites": {
             "website": 1338,
             "uicomponent": 1292,
@@ -30166,7 +30202,7 @@
           "cost": 0.60210514783598,
           "score": 1337,
           "winRate": 50.4,
-          "battles": 4432,
+          "battles": 4435,
           "suites": {
             "website": 1337,
             "uicomponent": 1267,
@@ -30184,7 +30220,7 @@
           "cost": 2.465800491412395,
           "score": 1337,
           "winRate": 51.7,
-          "battles": 4909,
+          "battles": 4912,
           "suites": {
             "website": 1337,
             "uicomponent": 1278,
@@ -30206,7 +30242,7 @@
           "suites": {
             "website": 1337,
             "uicomponent": 1274,
-            "dataviz": 1183,
+            "dataviz": 1182,
             "gamedev": 1314,
             "svg": 1361
           }
@@ -30259,11 +30295,11 @@
           "rank": 42,
           "rawName": "cortado",
           "name": "cortado",
-          "score": 1328,
+          "score": 1327,
           "winRate": 52.2,
-          "battles": 11530,
+          "battles": 11534,
           "suites": {
-            "website": 1328,
+            "website": 1327,
             "uicomponent": 1275,
             "dataviz": 1246,
             "gamedev": 1268,
@@ -30320,7 +30356,7 @@
           "name": "grogu",
           "score": 1324,
           "winRate": 51.1,
-          "battles": 13116,
+          "battles": 13119,
           "suites": {
             "website": 1324,
             "uicomponent": 1271,
@@ -30446,7 +30482,7 @@
           "cost": 0.15195575732105837,
           "score": 1316,
           "winRate": 48.9,
-          "battles": 5056,
+          "battles": 5057,
           "suites": {
             "website": 1316,
             "uicomponent": 1282,
@@ -30461,7 +30497,7 @@
           "name": "qwen3.7-max",
           "score": 1314,
           "winRate": 54.3,
-          "battles": 18625,
+          "battles": 18627,
           "suites": {
             "website": 1314,
             "uicomponent": 1252,
@@ -30535,7 +30571,7 @@
           "name": "coconut",
           "score": 1309,
           "winRate": 52.4,
-          "battles": 14368,
+          "battles": 14374,
           "suites": {
             "website": 1309,
             "uicomponent": 1248,
@@ -30550,7 +30586,7 @@
   "codingAgentSourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
   "codingAgentMethodologyUrl": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
   "codingAgentIndexVersion": "2.1",
-  "codingAgentCount": 69,
+  "codingAgentCount": 41,
   "codingAgentExcludedCount": 1,
   "codingAgents": [
     {
@@ -30616,493 +30652,6 @@
       ]
     },
     {
-      "id": "9a8c4acd21727620f6c6ce0a4d6bb514",
-      "slug": "pi",
-      "name": "Pi - GPT-6 Luna (Max)",
-      "shortName": "Pi - GPT-6 Luna (max)",
-      "codingAgentIndex": 21.2053853046595,
-      "intelligenceIndex": 21.2053853046595,
-      "cost": 0.11366298978026668,
-      "creator": {
-        "name": "OpenAI",
-        "color": "#1f1f1f"
-      },
-      "agentCreator": {
-        "name": "Earendil",
-        "color": "#F09082"
-      },
-      "agentName": "Pi",
-      "agentSlug": "pi",
-      "modelName": "GPT-6 Luna (Max)",
-      "isReasoning": true,
-      "isOpenWeights": false,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "Pi:gpt-6-luna",
-        "name": "Pi - GPT-6 Luna"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 1136.04,
-      "agentStats": {
-        "steps": 58.6,
-        "totalTokens": 5594172,
-        "cacheHitRate": 94.37
-      },
-      "costPercentiles": {
-        "p05": 0.0298,
-        "p25": 0.0552,
-        "p50": 0.0902,
-        "p75": 0.1497,
-        "p95": 0.2476
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 19.25
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 36.29
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 8.08
-        }
-      ]
-    },
-    {
-      "id": "dfd188afcae3249e8cbe71d4aa258568",
-      "slug": "copilot-cli",
-      "name": "GitHub Copilot - GPT-6 Luna (Max)",
-      "shortName": "GitHub Copilot - GPT-6 Luna (max)",
-      "codingAgentIndex": 21.1120022808732,
-      "intelligenceIndex": 21.1120022808732,
-      "cost": 0.1572089555512118,
-      "creator": {
-        "name": "OpenAI",
-        "color": "#1f1f1f"
-      },
-      "agentCreator": {
-        "name": "GitHub",
-        "color": "#181717"
-      },
-      "agentName": "GitHub Copilot CLI",
-      "agentSlug": "copilot-cli",
-      "modelName": "GPT-6 Luna (Max)",
-      "isReasoning": true,
-      "isOpenWeights": false,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "GitHub Copilot CLI:gpt-6-luna",
-        "name": "GitHub Copilot - GPT-6 Luna"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 1597.45,
-      "agentStats": {
-        "steps": 220.4,
-        "totalTokens": 7179606,
-        "cacheHitRate": 93.74
-      },
-      "costPercentiles": {
-        "p05": 0.028,
-        "p25": 0.0525,
-        "p50": 0.0936,
-        "p75": 0.1559,
-        "p95": 0.3822
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 20.77
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 31.45
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 11.11
-        }
-      ]
-    },
-    {
-      "id": "b2557f69840e380290b64385d1fb71dd",
-      "slug": "mini-swe-agent",
-      "name": "mini-swe-agent - GPT-6 Luna (Max)",
-      "shortName": "mini-swe-agent - GPT-6 Luna (max)",
-      "codingAgentIndex": 25.0539668187249,
-      "intelligenceIndex": 25.0539668187249,
-      "cost": 0.16017974401548615,
-      "creator": {
-        "name": "OpenAI",
-        "color": "#1f1f1f"
-      },
-      "agentCreator": {
-        "name": "SWE-agent",
-        "color": "#0F9D7A"
-      },
-      "agentName": "mini-swe-agent",
-      "agentSlug": "mini-swe-agent",
-      "modelName": "GPT-6 Luna (Max)",
-      "isReasoning": true,
-      "isOpenWeights": false,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "mini-swe-agent:gpt-6-luna",
-        "name": "mini-swe-agent - GPT-6 Luna"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 1434.08,
-      "agentStats": {
-        "steps": 71.8,
-        "totalTokens": 7925331,
-        "cacheHitRate": 93.92
-      },
-      "costPercentiles": {
-        "p05": 0.0292,
-        "p25": 0.0533,
-        "p50": 0.0948,
-        "p75": 0.1699,
-        "p95": 0.433
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 23.92
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 37.1
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 14.14
-        }
-      ]
-    },
-    {
-      "id": "9dcfa6581ac43bf4b2143d9fcaed8caa",
-      "slug": "opencode",
-      "name": "OpenCode - GPT-6 Luna (Max)",
-      "shortName": "OpenCode - GPT-6 Luna (max)",
-      "codingAgentIndex": 22.8707168458781,
-      "intelligenceIndex": 22.8707168458781,
-      "cost": 0.16358884704784749,
-      "creator": {
-        "name": "OpenAI",
-        "color": "#1f1f1f"
-      },
-      "agentCreator": {
-        "name": "OpenCode",
-        "color": "#2D2828"
-      },
-      "agentName": "OpenCode",
-      "agentSlug": "opencode",
-      "modelName": "GPT-6 Luna (Max)",
-      "isReasoning": true,
-      "isOpenWeights": false,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "OpenCode:gpt-6-luna",
-        "name": "OpenCode - GPT-6 Luna"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 1221.8,
-      "agentStats": {
-        "steps": 65.3,
-        "totalTokens": 7307253,
-        "cacheHitRate": 93.72
-      },
-      "costPercentiles": {
-        "p05": 0.0274,
-        "p25": 0.0525,
-        "p50": 0.0996,
-        "p75": 0.1834,
-        "p95": 0.4041
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 22.38
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 33.6
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 12.63
-        }
-      ]
-    },
-    {
-      "id": "9cb2ff4cbf2f3b86ad32c066a7ef0e86",
-      "slug": "qwen-code",
-      "name": "Qwen Code - GPT-6 Luna (Max)",
-      "shortName": "Qwen Code - GPT-6 Luna (max)",
-      "codingAgentIndex": 17.150238948626,
-      "intelligenceIndex": 17.150238948626,
-      "cost": 0.16936169040922974,
-      "creator": {
-        "name": "OpenAI",
-        "color": "#1f1f1f"
-      },
-      "agentCreator": {
-        "name": "Alibaba",
-        "color": "#ff7018"
-      },
-      "agentName": "Qwen Code",
-      "agentSlug": "qwen-code",
-      "modelName": "GPT-6 Luna (Max)",
-      "isReasoning": true,
-      "isOpenWeights": false,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "Qwen Code:gpt-6-luna",
-        "name": "Qwen Code - GPT-6 Luna"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 1839.36,
-      "agentStats": {
-        "steps": 61,
-        "totalTokens": 7368000,
-        "cacheHitRate": 92.09
-      },
-      "costPercentiles": {
-        "p05": 0.031,
-        "p25": 0.054,
-        "p50": 0.0937,
-        "p75": 0.1776,
-        "p95": 0.4542
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 17.52
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 22.31
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 11.62
-        }
-      ]
-    },
-    {
-      "id": "3a3258eaf545a337b6138a06e5e7f743",
-      "slug": "claude-code",
-      "name": "Claude Code - GPT-6 Luna (Max)",
-      "shortName": "Claude Code - GPT-6 Luna (max)",
-      "codingAgentIndex": 22.215931356576498,
-      "intelligenceIndex": 22.215931356576498,
-      "cost": 0.17850353848202455,
-      "creator": {
-        "name": "OpenAI",
-        "color": "#1f1f1f"
-      },
-      "agentCreator": {
-        "name": "Anthropic",
-        "color": "#cc785c"
-      },
-      "agentName": "Claude Code",
-      "agentSlug": "claude-code",
-      "modelName": "GPT-6 Luna (Max)",
-      "isReasoning": true,
-      "isOpenWeights": false,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "Claude Code:gpt-6-luna",
-        "name": "Claude Code - GPT-6 Luna"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 1381.37,
-      "agentStats": {
-        "steps": 83.8,
-        "totalTokens": 9203352,
-        "cacheHitRate": 94.72
-      },
-      "costPercentiles": {
-        "p05": 0.0271,
-        "p25": 0.057,
-        "p50": 0.1082,
-        "p75": 0.2038,
-        "p95": 0.4384
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 22.14
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 34.41
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 10.1
-        }
-      ]
-    },
-    {
-      "id": "44059b1749b7773326c3ee04acbfaba2",
-      "slug": "codex",
-      "name": "Codex - GPT-6 Luna (Max)",
-      "shortName": "Codex - GPT-6 Luna (max)",
-      "codingAgentIndex": 25.893788421853,
-      "intelligenceIndex": 25.893788421853,
-      "cost": 0.19217143913195675,
-      "creator": {
-        "name": "OpenAI",
-        "color": "#1f1f1f"
-      },
-      "agentCreator": {
-        "name": "OpenAI",
-        "color": "#1f1f1f"
-      },
-      "agentName": "Codex",
-      "agentSlug": "codex",
-      "modelName": "GPT-6 Luna (Max)",
-      "isReasoning": true,
-      "isOpenWeights": false,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "Codex:gpt-6-luna",
-        "name": "Codex - GPT-6 Luna"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 1411.63,
-      "agentStats": {
-        "steps": 88.8,
-        "totalTokens": 10141374,
-        "cacheHitRate": 95.69
-      },
-      "costPercentiles": {
-        "p05": 0.0314,
-        "p25": 0.0598,
-        "p50": 0.1125,
-        "p75": 0.2073,
-        "p95": 0.5224
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 24.09
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 38.44
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 15.15
-        }
-      ]
-    },
-    {
-      "id": "8722627839efa6fb2bcdad00c61243aa",
-      "slug": "devin-cli",
-      "name": "Devin CLI - GPT-6 Luna (Max)",
-      "shortName": "Devin CLI - GPT-6 Luna (Max)",
-      "codingAgentIndex": 17.9859435755403,
-      "intelligenceIndex": 17.9859435755403,
-      "cost": 0.19802414326478046,
-      "creator": {
-        "name": "OpenAI",
-        "color": "#1f1f1f"
-      },
-      "agentCreator": {
-        "name": "Cognition",
-        "color": "#2200FF"
-      },
-      "agentName": "Devin CLI",
-      "agentSlug": "devin-cli",
-      "modelName": "GPT-6 Luna (Max)",
-      "isReasoning": false,
-      "isOpenWeights": false,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "timeSec": 1334.94,
-      "agentStats": {
-        "steps": 62.6,
-        "totalTokens": 11042161,
-        "cacheHitRate": 94.71
-      },
-      "costPercentiles": {
-        "p05": 0.0206,
-        "p25": 0.0453,
-        "p50": 0.0787,
-        "p75": 0.1683,
-        "p95": 0.5845
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 20.67
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 20.16
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 13.13
-        }
-      ]
-    },
-    {
       "id": "ab4f6cb89f990484067eca06109875b3",
       "slug": "muse-code",
       "name": "Muse Code - Muse Ember (Max)",
@@ -31161,130 +30710,6 @@
         {
           "name": "Terminal-Bench v4",
           "score": 43.43
-        }
-      ]
-    },
-    {
-      "id": "1c8122baf8cdaeecb765871a36701037",
-      "slug": "mistral-vibe",
-      "name": "Mistral Vibe - GPT-6 Luna (Max)",
-      "shortName": "Mistral Vibe - GPT-6 Luna (max)",
-      "codingAgentIndex": 21.3530167264038,
-      "intelligenceIndex": 21.3530167264038,
-      "cost": 0.2264507848656755,
-      "creator": {
-        "name": "OpenAI",
-        "color": "#1f1f1f"
-      },
-      "agentCreator": {
-        "name": "Mistral",
-        "color": "#f32e02"
-      },
-      "agentName": "Mistral Vibe",
-      "agentSlug": "mistral-vibe",
-      "modelName": "GPT-6 Luna (Max)",
-      "isReasoning": true,
-      "isOpenWeights": false,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "Mistral Vibe:gpt-6-luna",
-        "name": "Mistral Vibe - GPT-6 Luna"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 1956.62,
-      "agentStats": {
-        "steps": 96.3,
-        "totalTokens": 10257674,
-        "cacheHitRate": 95.78
-      },
-      "costPercentiles": {
-        "p05": 0.0392,
-        "p25": 0.0741,
-        "p50": 0.128,
-        "p75": 0.2355,
-        "p95": 0.6048
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 17.76
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 30.65
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 15.66
-        }
-      ]
-    },
-    {
-      "id": "580ca1c6ed3818b292db409a5422192b",
-      "slug": "grok-build",
-      "name": "Grok Build - GPT-6 Luna (Max)",
-      "shortName": "Grok Build - GPT-6 Luna (max)",
-      "codingAgentIndex": 24.7643105789074,
-      "intelligenceIndex": 24.7643105789074,
-      "cost": 0.27782708582886734,
-      "creator": {
-        "name": "OpenAI",
-        "color": "#1f1f1f"
-      },
-      "agentCreator": {
-        "name": "SpaceXAI",
-        "color": "#736cd3"
-      },
-      "agentName": "Grok Build",
-      "agentSlug": "grok-build",
-      "modelName": "GPT-6 Luna (Max)",
-      "isReasoning": true,
-      "isOpenWeights": false,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "Grok Build:gpt-6-luna",
-        "name": "Grok Build - GPT-6 Luna"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 1588.93,
-      "agentStats": {
-        "steps": 195,
-        "totalTokens": 13553016,
-        "cacheHitRate": 95.81
-      },
-      "costPercentiles": {
-        "p05": 0.0362,
-        "p25": 0.0895,
-        "p50": 0.1509,
-        "p75": 0.2833,
-        "p95": 0.7471
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 20.8
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 36.83
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 16.67
         }
       ]
     },
@@ -31470,502 +30895,6 @@
       ]
     },
     {
-      "id": "6c628b1c977e8577c72675a117254587",
-      "slug": "kimi-code-cli",
-      "name": "Kimi Code CLI - GPT-6 Luna (Max)",
-      "shortName": "Kimi Code CLI - GPT-6 Luna (max)",
-      "codingAgentIndex": 20.383876398392502,
-      "intelligenceIndex": 20.383876398392502,
-      "cost": 0.3360543932423373,
-      "creator": {
-        "name": "OpenAI",
-        "color": "#1f1f1f"
-      },
-      "agentCreator": {
-        "name": "Kimi",
-        "color": "#047AFE"
-      },
-      "agentName": "Kimi Code CLI",
-      "agentSlug": "kimi-code-cli",
-      "modelName": "GPT-6 Luna (Max)",
-      "isReasoning": true,
-      "isOpenWeights": false,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "Kimi Code CLI:gpt-6-luna",
-        "name": "Kimi Code CLI - GPT-6 Luna"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 2674.25,
-      "agentStats": {
-        "steps": 183.8,
-        "totalTokens": 14247707,
-        "cacheHitRate": 93.02
-      },
-      "costPercentiles": {
-        "p05": 0.0528,
-        "p25": 0.097,
-        "p50": 0.1661,
-        "p75": 0.3426,
-        "p95": 0.9477
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 22.31
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 24.19
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 14.65
-        }
-      ]
-    },
-    {
-      "id": "3f41f2dc009ca8115d3ac2793a0aa4c5",
-      "slug": "deepseek-harness",
-      "name": "DeepSeek Harness - GPT-6 Luna (Max)",
-      "shortName": "DeepSeek Harness - GPT-6 Luna (max)",
-      "codingAgentIndex": 21.9135635929184,
-      "intelligenceIndex": 21.9135635929184,
-      "cost": 0.35488863115074776,
-      "creator": {
-        "name": "OpenAI",
-        "color": "#1f1f1f"
-      },
-      "agentCreator": {
-        "name": "DeepSeek",
-        "color": "#2243e6"
-      },
-      "agentName": "DeepSeek Harness",
-      "agentSlug": "deepseek-harness",
-      "modelName": "GPT-6 Luna (Max)",
-      "isReasoning": true,
-      "isOpenWeights": false,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "DeepSeek Harness:gpt-6-luna",
-        "name": "DeepSeek Harness - GPT-6 Luna"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 1502.43,
-      "agentStats": {
-        "steps": 104.5,
-        "totalTokens": 18082676,
-        "cacheHitRate": 95.54
-      },
-      "costPercentiles": {
-        "p05": 0.0404,
-        "p25": 0.1217,
-        "p50": 0.2097,
-        "p75": 0.4017,
-        "p95": 0.8878
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 22.37
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 32.26
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 11.11
-        }
-      ]
-    },
-    {
-      "id": "53505a729c3f149f67bdea5edc344694",
-      "slug": "mistral-vibe",
-      "name": "Mistral Vibe - GLM-5.3-Flash (Max)",
-      "shortName": "Mistral Vibe - GLM-5.3-Flash (max)",
-      "codingAgentIndex": 36.8038918757467,
-      "intelligenceIndex": 36.8038918757467,
-      "cost": 0.3810125286528952,
-      "creator": {
-        "name": "Z AI",
-        "color": "#1c7ff8"
-      },
-      "agentCreator": {
-        "name": "Mistral",
-        "color": "#f32e02"
-      },
-      "agentName": "Mistral Vibe",
-      "agentSlug": "mistral-vibe",
-      "modelName": "GLM-5.3-Flash (Max)",
-      "isReasoning": true,
-      "isOpenWeights": true,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "Mistral Vibe:glm-5-3-flash",
-        "name": "Mistral Vibe - GLM-5.3-Flash"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 6029.18,
-      "agentStats": {
-        "steps": 103.6,
-        "totalTokens": 9976236,
-        "cacheHitRate": 84.23
-      },
-      "costPercentiles": {
-        "p05": 0.0593,
-        "p25": 0.1447,
-        "p50": 0.2424,
-        "p75": 0.4745,
-        "p95": 0.9661
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 18.81
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 57.26
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 34.34
-        }
-      ]
-    },
-    {
-      "id": "8af1e279b720966f0d7d0edb8de49b56",
-      "slug": "pi",
-      "name": "Pi - GLM-5.3-Flash (Max)",
-      "shortName": "Pi - GLM-5.3-Flash (max)",
-      "codingAgentIndex": 29.843260834148,
-      "intelligenceIndex": 29.843260834148,
-      "cost": 0.41095167960326157,
-      "creator": {
-        "name": "Z AI",
-        "color": "#1c7ff8"
-      },
-      "agentCreator": {
-        "name": "Earendil",
-        "color": "#F09082"
-      },
-      "agentName": "Pi",
-      "agentSlug": "pi",
-      "modelName": "GLM-5.3-Flash (Max)",
-      "isReasoning": true,
-      "isOpenWeights": true,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "Pi:glm-5-3-flash",
-        "name": "Pi - GLM-5.3-Flash"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 3450.3,
-      "agentStats": {
-        "steps": 106,
-        "totalTokens": 11417700,
-        "cacheHitRate": 95
-      },
-      "costPercentiles": {
-        "p05": 0.0373,
-        "p25": 0.0972,
-        "p50": 0.1937,
-        "p75": 0.4366,
-        "p95": 1.2403
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 15.45
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 47.31
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 26.77
-        }
-      ]
-    },
-    {
-      "id": "1a01cc82b1cc49d878a39abd10332271",
-      "slug": "copilot-cli",
-      "name": "GitHub Copilot - GLM-5.3-Flash (Max)",
-      "shortName": "GitHub Copilot - GLM-5.3-Flash (max)",
-      "codingAgentIndex": 35.1931796459216,
-      "intelligenceIndex": 35.1931796459216,
-      "cost": 0.4690539285249199,
-      "creator": {
-        "name": "Z AI",
-        "color": "#1c7ff8"
-      },
-      "agentCreator": {
-        "name": "GitHub",
-        "color": "#181717"
-      },
-      "agentName": "GitHub Copilot CLI",
-      "agentSlug": "copilot-cli",
-      "modelName": "GLM-5.3-Flash (Max)",
-      "isReasoning": true,
-      "isOpenWeights": true,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "GitHub Copilot CLI:glm-5-3-flash",
-        "name": "GitHub Copilot - GLM-5.3-Flash"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 4762.47,
-      "agentStats": {
-        "steps": 229.2,
-        "totalTokens": 13206330,
-        "cacheHitRate": 95
-      },
-      "costPercentiles": {
-        "p05": 0.0507,
-        "p25": 0.1144,
-        "p50": 0.2282,
-        "p75": 0.5212,
-        "p95": 1.6234
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 15.15
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 54.57
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 35.86
-        }
-      ]
-    },
-    {
-      "id": "bee6601c0f98dfc96670b3f571896461",
-      "slug": "qwen-code",
-      "name": "Qwen Code - GLM-5.3-Flash (Max)",
-      "shortName": "Qwen Code - GLM-5.3-Flash (max)",
-      "codingAgentIndex": 34.749955740197706,
-      "intelligenceIndex": 34.749955740197706,
-      "cost": 0.5425005568270269,
-      "creator": {
-        "name": "Z AI",
-        "color": "#1c7ff8"
-      },
-      "agentCreator": {
-        "name": "Alibaba",
-        "color": "#ff7018"
-      },
-      "agentName": "Qwen Code",
-      "agentSlug": "qwen-code",
-      "modelName": "GLM-5.3-Flash (Max)",
-      "isReasoning": true,
-      "isOpenWeights": true,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "Qwen Code:glm-5-3-flash",
-        "name": "Qwen Code - GLM-5.3-Flash"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 5269.12,
-      "agentStats": {
-        "steps": 107.8,
-        "totalTokens": 15351990,
-        "cacheHitRate": 87.84
-      },
-      "costPercentiles": {
-        "p05": 0.0587,
-        "p25": 0.1557,
-        "p50": 0.2727,
-        "p75": 0.5826,
-        "p95": 1.8806
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 16.85
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 54.57
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 32.83
-        }
-      ]
-    },
-    {
-      "id": "d04b23380964b9c6f01543ad9c6ae5cf",
-      "slug": "zcode",
-      "name": "ZCode - GLM-5.3-Flash (Max)",
-      "shortName": "ZCode - GLM-5.3-Flash (max)",
-      "codingAgentIndex": 36.8214624742044,
-      "intelligenceIndex": 36.8214624742044,
-      "cost": 0.5437107267431323,
-      "creator": {
-        "name": "Z AI",
-        "color": "#1c7ff8"
-      },
-      "agentCreator": {
-        "name": "Z AI",
-        "color": "#1c7ff8"
-      },
-      "agentName": "ZCode",
-      "agentSlug": "zcode",
-      "modelName": "GLM-5.3-Flash (Max)",
-      "isReasoning": true,
-      "isOpenWeights": true,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "ZCode:glm-5-3-flash",
-        "name": "ZCode - GLM-5.3-Flash"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 2733.92,
-      "agentStats": {
-        "steps": 105.1,
-        "totalTokens": 15223140,
-        "cacheHitRate": 96.31
-      },
-      "costPercentiles": {
-        "p05": 0.0521,
-        "p25": 0.134,
-        "p50": 0.2519,
-        "p75": 0.5513,
-        "p95": 1.7349
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 17.51
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 54.57
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 38.38
-        }
-      ]
-    },
-    {
-      "id": "028d3cd51f559101d7c9850e48d97c20",
-      "slug": "kimi-code-cli",
-      "name": "Kimi Code CLI - GLM-5.3-Flash (Max)",
-      "shortName": "Kimi Code CLI - GLM-5.3-Flash (max)",
-      "codingAgentIndex": 37.4553918214402,
-      "intelligenceIndex": 37.4553918214402,
-      "cost": 0.5555915282249497,
-      "creator": {
-        "name": "Z AI",
-        "color": "#1c7ff8"
-      },
-      "agentCreator": {
-        "name": "Kimi",
-        "color": "#047AFE"
-      },
-      "agentName": "Kimi Code CLI",
-      "agentSlug": "kimi-code-cli",
-      "modelName": "GLM-5.3-Flash (Max)",
-      "isReasoning": true,
-      "isOpenWeights": true,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "Kimi Code CLI:glm-5-3-flash",
-        "name": "Kimi Code CLI - GLM-5.3-Flash"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 4469.19,
-      "agentStats": {
-        "steps": 264.8,
-        "totalTokens": 14561689,
-        "cacheHitRate": 95
-      },
-      "costPercentiles": {
-        "p05": 0.0806,
-        "p25": 0.1867,
-        "p50": 0.3406,
-        "p75": 0.6256,
-        "p95": 1.3601
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 18.57
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 55.91
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 37.88
-        }
-      ]
-    },
-    {
       "id": "2827f8a25558cdb94dfada79c70b0d8c",
       "slug": "codex",
       "name": "Codex - GPT-6.2 Sol (Medium)",
@@ -32024,440 +30953,6 @@
         {
           "name": "Terminal-Bench v4",
           "score": 49.49
-        }
-      ]
-    },
-    {
-      "id": "a4291647f76dc1a9477ff2298d9ed924",
-      "slug": "claude-code",
-      "name": "Claude Code - GLM-5.3-Flash (Max)",
-      "shortName": "Claude Code - GLM-5.3-Flash (max)",
-      "codingAgentIndex": 38.947292820679905,
-      "intelligenceIndex": 38.947292820679905,
-      "cost": 0.5847214803437868,
-      "creator": {
-        "name": "Z AI",
-        "color": "#1c7ff8"
-      },
-      "agentCreator": {
-        "name": "Anthropic",
-        "color": "#cc785c"
-      },
-      "agentName": "Claude Code",
-      "agentSlug": "claude-code",
-      "modelName": "GLM-5.3-Flash (Max)",
-      "isReasoning": true,
-      "isOpenWeights": true,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "Claude Code:glm-5-3-flash",
-        "name": "Claude Code - GLM-5.3-Flash"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 4068.26,
-      "agentStats": {
-        "steps": 170.3,
-        "totalTokens": 14759466,
-        "cacheHitRate": 95
-      },
-      "costPercentiles": {
-        "p05": 0.0794,
-        "p25": 0.2369,
-        "p50": 0.3979,
-        "p75": 0.6129,
-        "p95": 1.3387
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 18.77
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 55.65
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 42.42
-        }
-      ]
-    },
-    {
-      "id": "e95951bb3d47e678e458c095051a40b5",
-      "slug": "grok-build",
-      "name": "Grok Build - GLM-5.3-Flash (Max)",
-      "shortName": "Grok Build - GLM-5.3-Flash (max)",
-      "codingAgentIndex": 35.428769957640895,
-      "intelligenceIndex": 35.428769957640895,
-      "cost": 0.5886568752202975,
-      "creator": {
-        "name": "Z AI",
-        "color": "#1c7ff8"
-      },
-      "agentCreator": {
-        "name": "SpaceXAI",
-        "color": "#736cd3"
-      },
-      "agentName": "Grok Build",
-      "agentSlug": "grok-build",
-      "modelName": "GLM-5.3-Flash (Max)",
-      "isReasoning": true,
-      "isOpenWeights": true,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "Grok Build:glm-5-3-flash",
-        "name": "Grok Build - GLM-5.3-Flash"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 7134.62,
-      "agentStats": {
-        "steps": 142.6,
-        "totalTokens": 16455398,
-        "cacheHitRate": 90.95
-      },
-      "costPercentiles": {
-        "p05": 0.0544,
-        "p25": 0.1428,
-        "p50": 0.2578,
-        "p75": 0.5641,
-        "p95": 1.763
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 16.5
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 56.45
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 33.33
-        }
-      ]
-    },
-    {
-      "id": "537f87161342041f30c641448bc50d80",
-      "slug": "codex",
-      "name": "Codex - GLM-5.3-Flash (Max)",
-      "shortName": "Codex - GLM-5.3-Flash (max)",
-      "codingAgentIndex": 27.7823055827088,
-      "intelligenceIndex": 27.7823055827088,
-      "cost": 0.5920991393153732,
-      "creator": {
-        "name": "Z AI",
-        "color": "#1c7ff8"
-      },
-      "agentCreator": {
-        "name": "OpenAI",
-        "color": "#1f1f1f"
-      },
-      "agentName": "Codex",
-      "agentSlug": "codex",
-      "modelName": "GLM-5.3-Flash (Max)",
-      "isReasoning": true,
-      "isOpenWeights": true,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "Codex:glm-5-3-flash",
-        "name": "Codex - GLM-5.3-Flash"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 5505.01,
-      "agentStats": {
-        "steps": 133.9,
-        "totalTokens": 17987498,
-        "cacheHitRate": 89.39
-      },
-      "costPercentiles": {
-        "p05": 0.0515,
-        "p25": 0.1169,
-        "p50": 0.2266,
-        "p75": 0.42,
-        "p95": 1.5351
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 15.12
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 46.51
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 21.72
-        }
-      ]
-    },
-    {
-      "id": "f45d850dff25dbb0c4d04ff33c2dd83a",
-      "slug": "opencode",
-      "name": "OpenCode - GLM-5.3-Flash (Max)",
-      "shortName": "OpenCode - GLM-5.3-Flash (max)",
-      "codingAgentIndex": 38.5302460084718,
-      "intelligenceIndex": 38.5302460084718,
-      "cost": 0.6006969859793404,
-      "creator": {
-        "name": "Z AI",
-        "color": "#1c7ff8"
-      },
-      "agentCreator": {
-        "name": "OpenCode",
-        "color": "#2D2828"
-      },
-      "agentName": "OpenCode",
-      "agentSlug": "opencode",
-      "modelName": "GLM-5.3-Flash (Max)",
-      "isReasoning": true,
-      "isOpenWeights": true,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "OpenCode:glm-5-3-flash",
-        "name": "OpenCode - GLM-5.3-Flash"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 4355.3,
-      "agentStats": {
-        "steps": 116.9,
-        "totalTokens": 17161207,
-        "cacheHitRate": 95
-      },
-      "costPercentiles": {
-        "p05": 0.0551,
-        "p25": 0.134,
-        "p50": 0.2655,
-        "p75": 0.6158,
-        "p95": 1.8294
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 19.31
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 55.38
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 40.91
-        }
-      ]
-    },
-    {
-      "id": "9f43d3f7d2b5d32942a5e3409b4e8a64",
-      "slug": "muse-code",
-      "name": "Muse Code - GPT-6 Luna (Max)",
-      "shortName": "Muse Code - GPT-6 Luna (max)",
-      "codingAgentIndex": 23.2038780275877,
-      "intelligenceIndex": 23.2038780275877,
-      "cost": 0.6156687004046455,
-      "creator": {
-        "name": "OpenAI",
-        "color": "#1f1f1f"
-      },
-      "agentCreator": {
-        "name": "Meta",
-        "color": "#0089f4"
-      },
-      "agentName": "Muse Code",
-      "agentSlug": "muse-code",
-      "modelName": "GPT-6 Luna (Max)",
-      "isReasoning": true,
-      "isOpenWeights": false,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "Muse Code:gpt-6-luna",
-        "name": "Muse Code - GPT-6 Luna"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 4237.9,
-      "agentStats": {
-        "steps": 259.3,
-        "totalTokens": 26939245,
-        "cacheHitRate": 90.76
-      },
-      "costPercentiles": {
-        "p05": 0.1152,
-        "p25": 0.226,
-        "p50": 0.4167,
-        "p75": 0.7013,
-        "p95": 1.4639
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 17.47
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 39.52
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 12.63
-        }
-      ]
-    },
-    {
-      "id": "824e2e0e0a0c18bd6dd031ab569a8088",
-      "slug": "mini-swe-agent",
-      "name": "mini-swe-agent - GLM-5.3-Flash (Max)",
-      "shortName": "mini-swe-agent - GLM-5.3-Flash (max)",
-      "codingAgentIndex": 37.886279732812,
-      "intelligenceIndex": 37.886279732812,
-      "cost": 0.645735463555965,
-      "creator": {
-        "name": "Z AI",
-        "color": "#1c7ff8"
-      },
-      "agentCreator": {
-        "name": "SWE-agent",
-        "color": "#0F9D7A"
-      },
-      "agentName": "mini-swe-agent",
-      "agentSlug": "mini-swe-agent",
-      "modelName": "GLM-5.3-Flash (Max)",
-      "isReasoning": true,
-      "isOpenWeights": true,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "mini-swe-agent:glm-5-3-flash",
-        "name": "mini-swe-agent - GLM-5.3-Flash"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 5733.68,
-      "agentStats": {
-        "steps": 136,
-        "totalTokens": 18378083,
-        "cacheHitRate": 90.65
-      },
-      "costPercentiles": {
-        "p05": 0.0603,
-        "p25": 0.1797,
-        "p50": 0.3028,
-        "p75": 0.65,
-        "p95": 2.0146
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 16.03
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 56.72
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 40.91
-        }
-      ]
-    },
-    {
-      "id": "c22f4fc2ed19f3839b073eee07189cb1",
-      "slug": "deepseek-harness",
-      "name": "DeepSeek Harness - GLM-5.3-Flash (Max)",
-      "shortName": "DeepSeek Harness - GLM-5.3-Flash (max)",
-      "codingAgentIndex": 37.381265613120505,
-      "intelligenceIndex": 37.381265613120505,
-      "cost": 0.6993111427025622,
-      "creator": {
-        "name": "Z AI",
-        "color": "#1c7ff8"
-      },
-      "agentCreator": {
-        "name": "DeepSeek",
-        "color": "#2243e6"
-      },
-      "agentName": "DeepSeek Harness",
-      "agentSlug": "deepseek-harness",
-      "modelName": "GLM-5.3-Flash (Max)",
-      "isReasoning": true,
-      "isOpenWeights": true,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "DeepSeek Harness:glm-5-3-flash",
-        "name": "DeepSeek Harness - GLM-5.3-Flash"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 3849.7,
-      "agentStats": {
-        "steps": 135.1,
-        "totalTokens": 19811966,
-        "cacheHitRate": 94.8
-      },
-      "costPercentiles": {
-        "p05": 0.0661,
-        "p25": 0.1876,
-        "p50": 0.358,
-        "p75": 0.8289,
-        "p95": 2.1401
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 18.02
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 57.26
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 36.87
         }
       ]
     },
@@ -32586,68 +31081,6 @@
       ]
     },
     {
-      "id": "0f1d2103f6d103bd8a53a5b62d0c7853",
-      "slug": "muse-code",
-      "name": "Muse Code - GLM-5.3-Flash (Max)",
-      "shortName": "Muse Code - GLM-5.3-Flash (max)",
-      "codingAgentIndex": 32.4429852286304,
-      "intelligenceIndex": 32.4429852286304,
-      "cost": 0.8023375555863086,
-      "creator": {
-        "name": "Z AI",
-        "color": "#1c7ff8"
-      },
-      "agentCreator": {
-        "name": "Meta",
-        "color": "#0089f4"
-      },
-      "agentName": "Muse Code",
-      "agentSlug": "muse-code",
-      "modelName": "GLM-5.3-Flash (Max)",
-      "isReasoning": true,
-      "isOpenWeights": true,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "Muse Code:glm-5-3-flash",
-        "name": "Muse Code - GLM-5.3-Flash"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 5142.71,
-      "agentStats": {
-        "steps": 246.3,
-        "totalTokens": 22019473,
-        "cacheHitRate": 90.78
-      },
-      "costPercentiles": {
-        "p05": 0.1519,
-        "p25": 0.2933,
-        "p50": 0.4628,
-        "p75": 0.8597,
-        "p95": 2.1998
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 17.47
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 51.08
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 28.79
-        }
-      ]
-    },
-    {
       "id": "2b66aa9f8afa482977259846d9b207ba",
       "slug": "codex",
       "name": "Codex - GPT-6.2 Sol (Xhigh)",
@@ -32706,121 +31139,6 @@
         {
           "name": "Terminal-Bench v4",
           "score": 57.58
-        }
-      ]
-    },
-    {
-      "id": "ccbc84fee48d3dad8838002184be5448",
-      "slug": "devin-cli",
-      "name": "Devin CLI - GLM-5.3-Flash",
-      "shortName": "Devin CLI - GLM-5.3-Flash",
-      "codingAgentIndex": 36.3621358748778,
-      "intelligenceIndex": 36.3621358748778,
-      "cost": 0.9057324334127104,
-      "creator": {
-        "name": "Z AI",
-        "color": "#1c7ff8"
-      },
-      "agentCreator": {
-        "name": "Cognition",
-        "color": "#2200FF"
-      },
-      "agentName": "Devin CLI",
-      "agentSlug": "devin-cli",
-      "modelName": "GLM-5.3-Flash",
-      "isReasoning": false,
-      "isOpenWeights": false,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "timeSec": 2690.55,
-      "agentStats": {
-        "steps": 145.8,
-        "totalTokens": 25887696,
-        "cacheHitRate": 86.54
-      },
-      "costPercentiles": {
-        "p05": 0.0786,
-        "p25": 0.2213,
-        "p50": 0.4557,
-        "p75": 0.9966,
-        "p95": 2.8697
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 18.15
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 54.57
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 36.36
-        }
-      ]
-    },
-    {
-      "id": "850219a44de5b013a6c14881408a5e46",
-      "slug": "zcode",
-      "name": "ZCode - GPT-6 Luna (Max)",
-      "shortName": "ZCode - GPT-6 Luna (max)",
-      "codingAgentIndex": 21.0987161942001,
-      "intelligenceIndex": 21.0987161942001,
-      "cost": 0.9701703161834675,
-      "creator": {
-        "name": "OpenAI",
-        "color": "#1f1f1f"
-      },
-      "agentCreator": {
-        "name": "Z AI",
-        "color": "#1c7ff8"
-      },
-      "agentName": "ZCode",
-      "agentSlug": "zcode",
-      "modelName": "GPT-6 Luna (Max)",
-      "isReasoning": true,
-      "isOpenWeights": false,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "ZCode:gpt-6-luna",
-        "name": "ZCode - GPT-6 Luna"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 4540.43,
-      "agentStats": {
-        "steps": 210.4,
-        "totalTokens": 37384594,
-        "cacheHitRate": 96.72
-      },
-      "costPercentiles": {
-        "p05": 0.0742,
-        "p25": 0.2093,
-        "p50": 0.4733,
-        "p75": 1.0546,
-        "p95": 2.7354
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 21.08
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 34.14
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 8.08
         }
       ]
     },
@@ -33641,7 +31959,7 @@
         "name": "GitHub",
         "color": "#181717"
       },
-      "agentName": "GitHub Copilot CLI",
+      "agentName": "GitHub Copilot",
       "agentSlug": "copilot-cli",
       "modelName": "Copilot Fusion (max)",
       "isReasoning": false,
@@ -33880,7 +32198,7 @@
         "name": "OpenCode",
         "color": "#2D2828"
       },
-      "agentName": "OpenCode",
+      "agentName": "Opencode",
       "agentSlug": "opencode",
       "modelName": "GLM-5.3 (Max)",
       "isReasoning": true,
@@ -33890,7 +32208,7 @@
       "isUnavailable": false,
       "benchmarkCount": 3,
       "family": {
-        "slug": "OpenCode:glm-5-3",
+        "slug": "Opencode:glm-5-3",
         "name": "OpenCode - GLM-5.3"
       },
       "effort": {
@@ -37034,7 +35352,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 13.79,
+      "timeSec": 14.26,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -37050,7 +35368,7 @@
         "ttsElo": 1057.9,
         "pricePer1mChars": 0.65,
         "ttfaMs": 1599,
-        "cps": 232.3
+        "cps": 239.8
       },
       "releaseDate": "2025-01-27"
     },
@@ -37229,7 +35547,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 27.82,
+      "timeSec": 25.44,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -37244,8 +35562,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 885.6,
         "pricePer1mChars": 4,
-        "ttfaMs": 655,
-        "cps": 442.9
+        "ttfaMs": 647,
+        "cps": 417
       },
       "releaseDate": "2018-08-28"
     },
@@ -37263,7 +35581,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 60.26,
+      "timeSec": 68.36,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -37278,8 +35596,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 829.8,
         "pricePer1mChars": 4,
-        "ttfaMs": 78,
-        "cps": 983.4
+        "ttfaMs": 79,
+        "cps": 1047.4
       },
       "releaseDate": "2016-11-30"
     },
@@ -37452,7 +35770,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 13.63,
+      "timeSec": 13.82,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -37468,7 +35786,7 @@
         "ttsElo": 1295.4,
         "pricePer1mChars": 6.58,
         "ttfaMs": 96,
-        "cps": 237
+        "cps": 246.6
       },
       "releaseDate": "2026-11-03"
     },
@@ -37535,7 +35853,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1109.5,
         "pricePer1mChars": 6.58,
-        "ttfaMs": 105,
+        "ttfaMs": 106,
         "cps": 149
       },
       "releaseDate": "2026-02-19"
@@ -37694,7 +36012,7 @@
         "ttsElo": 954.9,
         "pricePer1mChars": 8.33,
         "ttfaMs": null,
-        "cps": 9.3
+        "cps": 9.2
       },
       "releaseDate": "2024-04-01"
     },
@@ -37776,7 +36094,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 1.55,
+      "timeSec": 1.57,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -37791,8 +36109,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1075.1,
         "pricePer1mChars": 9.15,
-        "ttfaMs": 8160,
-        "cps": 24.4
+        "ttfaMs": 9990,
+        "cps": 26.2
       },
       "releaseDate": "2025-12-10"
     },
@@ -37856,7 +36174,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1157.8,
         "pricePer1mChars": 10,
-        "ttfaMs": 132,
+        "ttfaMs": 135,
         "cps": 116.5
       },
       "releaseDate": "2026-07-21"
@@ -37875,7 +36193,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.44,
+      "timeSec": 7.52,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -37890,8 +36208,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1152.1,
         "pricePer1mChars": 10,
-        "ttfaMs": 161,
-        "cps": 116.1
+        "ttfaMs": 162,
+        "cps": 125.7
       },
       "releaseDate": "2026-10-28"
     },
@@ -38033,7 +36351,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.21,
+      "timeSec": 6.77,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -38048,8 +36366,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1136.8,
         "pricePer1mChars": 10.1,
-        "ttfaMs": 473,
-        "cps": 124.7
+        "ttfaMs": 471,
+        "cps": 113.4
       },
       "releaseDate": "2026-05-25"
     },
@@ -38067,7 +36385,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 8.92,
+      "timeSec": 8.57,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -38082,7 +36400,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1043,
         "pricePer1mChars": 10.1,
-        "ttfaMs": 374,
+        "ttfaMs": 379,
         "cps": 139.7
       },
       "releaseDate": "2025-07-08"
@@ -38148,8 +36466,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1214.9,
         "pricePer1mChars": 10.42,
-        "ttfaMs": 80,
-        "cps": 231.1
+        "ttfaMs": 81,
+        "cps": 230.9
       },
       "releaseDate": "2026-08-25"
     },
@@ -38275,8 +36593,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1268.8,
         "pricePer1mChars": 11.03,
-        "ttfaMs": 290,
-        "cps": 123.2
+        "ttfaMs": 294,
+        "cps": 122.7
       },
       "releaseDate": "2026-09-23"
     },
@@ -38294,7 +36612,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.58,
+      "timeSec": 3.55,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -38309,7 +36627,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 941.3,
         "pricePer1mChars": 11.03,
-        "ttfaMs": 643,
+        "ttfaMs": 645,
         "cps": 58.3
       },
       "releaseDate": "2025-09-22"
@@ -38359,7 +36677,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.63,
+      "timeSec": 6.43,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -38374,8 +36692,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1209.8,
         "pricePer1mChars": 13,
-        "ttfaMs": 494,
-        "cps": 108.2
+        "ttfaMs": 501,
+        "cps": 105
       },
       "releaseDate": "2026-10-20"
     },
@@ -38426,7 +36744,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.78,
+      "timeSec": 2.84,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -38441,7 +36759,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1306.5,
         "pricePer1mChars": 14,
-        "ttfaMs": 3115,
+        "ttfaMs": 2815,
         "cps": 46.3
       },
       "releaseDate": "2026-11-19"
@@ -38506,7 +36824,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1180.3,
         "pricePer1mChars": 14.23,
-        "ttfaMs": 296,
+        "ttfaMs": 295,
         "cps": 19.2
       },
       "releaseDate": "2026-08-12"
@@ -38574,7 +36892,7 @@
         "ttsElo": 1279,
         "pricePer1mChars": 15,
         "ttfaMs": 243,
-        "cps": 98.8
+        "cps": 100.8
       },
       "releaseDate": "2026-10-29"
     },
@@ -38624,7 +36942,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 4.32,
+      "timeSec": 4.49,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -38639,8 +36957,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1239.4,
         "pricePer1mChars": 15,
-        "ttfaMs": 237,
-        "cps": 72.5
+        "ttfaMs": 238,
+        "cps": 77.5
       },
       "releaseDate": "2026-10-14"
     },
@@ -38658,7 +36976,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 10.11,
+      "timeSec": 10.18,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -38674,7 +36992,7 @@
         "ttsElo": 1207.5,
         "pricePer1mChars": 15,
         "ttfaMs": 217,
-        "cps": 167.2
+        "cps": 171.6
       },
       "releaseDate": "2026-10-28"
     },
@@ -38692,7 +37010,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 10.37,
+      "timeSec": 10.14,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -38726,7 +37044,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.08,
+      "timeSec": 4.32,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -38741,8 +37059,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1176.8,
         "pricePer1mChars": 15,
-        "ttfaMs": 251,
-        "cps": 75.7
+        "ttfaMs": 255,
+        "cps": 76.2
       },
       "releaseDate": "2026-10-14"
     },
@@ -38760,7 +37078,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 15.97,
+      "timeSec": 17.26,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -38775,8 +37093,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1161.4,
         "pricePer1mChars": 15,
-        "ttfaMs": 248,
-        "cps": 261.6
+        "ttfaMs": 253,
+        "cps": 297.1
       },
       "releaseDate": "2026-03-16"
     },
@@ -38840,8 +37158,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1103.2,
         "pricePer1mChars": 15,
-        "ttfaMs": 172,
-        "cps": 124.1
+        "ttfaMs": 174,
+        "cps": 126.8
       },
       "releaseDate": "2026-03-10"
     },
@@ -38859,7 +37177,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.67,
+      "timeSec": 3.71,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -38939,7 +37257,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1087.9,
         "pricePer1mChars": 15,
-        "ttfaMs": 1474,
+        "ttfaMs": 1492,
         "cps": 167.7
       },
       "releaseDate": "2023-11-06"
@@ -39023,7 +37341,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 4.67,
+      "timeSec": 4.76,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39039,7 +37357,7 @@
         "ttsElo": 1031.8,
         "pricePer1mChars": 15,
         "ttfaMs": null,
-        "cps": 70.4
+        "cps": 71.9
       },
       "releaseDate": "2026-06-04"
     },
@@ -39088,7 +37406,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 6.92,
+      "timeSec": 7.16,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39103,8 +37421,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1096.4,
         "pricePer1mChars": 16,
-        "ttfaMs": 583,
-        "cps": 120
+        "ttfaMs": 561,
+        "cps": 123.2
       },
       "releaseDate": "2026-03-26"
     },
@@ -39137,8 +37455,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 894.5,
         "pricePer1mChars": 16,
-        "ttfaMs": 179,
-        "cps": 972.8
+        "ttfaMs": 181,
+        "cps": 974.7
       },
       "releaseDate": "2019-07-30"
     },
@@ -39156,7 +37474,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 35.88,
+      "timeSec": 34.65,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39171,8 +37489,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 890.9,
         "pricePer1mChars": 16,
-        "ttfaMs": 447,
-        "cps": 582.1
+        "ttfaMs": 450,
+        "cps": 577.2
       },
       "releaseDate": "2022-06-27"
     },
@@ -39190,7 +37508,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.85,
+      "timeSec": 3.84,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39205,8 +37523,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1284.3,
         "pricePer1mChars": 16.49,
-        "ttfaMs": 598,
-        "cps": 63.9
+        "ttfaMs": 607,
+        "cps": 64.8
       },
       "releaseDate": "2026-09-23"
     },
@@ -39286,7 +37604,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.65,
+      "timeSec": 2.69,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39301,8 +37619,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1219.1,
         "pricePer1mChars": 18.31,
-        "ttfaMs": 1001,
-        "cps": 40.9
+        "ttfaMs": 1005,
+        "cps": 41.8
       },
       "releaseDate": "2026-04-15"
     },
@@ -39335,7 +37653,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1036.6,
         "pricePer1mChars": 18.31,
-        "ttfaMs": 10576,
+        "ttfaMs": 11263,
         "cps": 12.4
       },
       "releaseDate": "2025-12-10"
@@ -39480,7 +37798,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 8.42,
+      "timeSec": 8.35,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39496,7 +37814,7 @@
         "ttsElo": 1278.8,
         "pricePer1mChars": 19.5,
         "ttfaMs": 178,
-        "cps": 148.3
+        "cps": 145.7
       },
       "releaseDate": "2026-10-28"
     },
@@ -39736,7 +38054,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.47,
+      "timeSec": 7.38,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39752,7 +38070,7 @@
         "ttsElo": 1134.1,
         "pricePer1mChars": 20.2,
         "ttfaMs": 730,
-        "cps": 125.3
+        "cps": 123.4
       },
       "releaseDate": "2026-05-25"
     },
@@ -39850,7 +38168,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1155.2,
         "pricePer1mChars": 22,
-        "ttfaMs": 182,
+        "ttfaMs": 181,
         "cps": 71
       },
       "releaseDate": "2026-03-30"
@@ -39900,7 +38218,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.35,
+      "timeSec": 4.52,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39915,7 +38233,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1029.3,
         "pricePer1mChars": 25,
-        "ttfaMs": 356,
+        "ttfaMs": 355,
         "cps": 77.3
       },
       "releaseDate": "2026-03-24"
@@ -40439,7 +38757,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.39,
+      "timeSec": 6.29,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -40454,8 +38772,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1108.5,
         "pricePer1mChars": 30,
-        "ttfaMs": 2423,
-        "cps": 103.2
+        "ttfaMs": 2384,
+        "cps": 101.9
       },
       "releaseDate": "2023-11-06"
     },
@@ -40600,7 +38918,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.43,
+      "timeSec": 6.45,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -40615,8 +38933,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1061.6,
         "pricePer1mChars": 30,
-        "ttfaMs": 242,
-        "cps": 111.4
+        "ttfaMs": 245,
+        "cps": 109.6
       },
       "releaseDate": "2024-05-08"
     },
@@ -40696,7 +39014,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.48,
+      "timeSec": 6.54,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -40712,7 +39030,7 @@
         "ttsElo": 1027.6,
         "pricePer1mChars": 30,
         "ttfaMs": 571,
-        "cps": 103.2
+        "cps": 105.2
       },
       "releaseDate": "2025-01-20"
     },
@@ -40869,7 +39187,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 904.1,
         "pricePer1mChars": 31.13,
-        "ttfaMs": 448,
+        "ttfaMs": 451,
         "cps": 518.9
       },
       "releaseDate": "2025-03-06"
@@ -41075,7 +39393,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 3.12,
+      "timeSec": 3.1,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -41091,7 +39409,7 @@
         "ttsElo": 1227.3,
         "pricePer1mChars": 34,
         "ttfaMs": 530,
-        "cps": 47.9
+        "cps": 47.7
       },
       "releaseDate": "2026-08-23"
     },
@@ -41358,7 +39676,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 9.77,
+      "timeSec": 9.41,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -41373,8 +39691,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1342.9,
         "pricePer1mChars": 40,
-        "ttfaMs": 178,
-        "cps": 151.4
+        "ttfaMs": 177,
+        "cps": 146.4
       },
       "releaseDate": "2026-09-28"
     },
@@ -41423,7 +39741,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.33,
+      "timeSec": 2.29,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -41439,7 +39757,7 @@
         "ttsElo": 1135.8,
         "pricePer1mChars": 40,
         "ttfaMs": 3485,
-        "cps": 34.6
+        "cps": 34.8
       },
       "releaseDate": "2026-02-12"
     },
@@ -41821,8 +40139,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1049.9,
         "pricePer1mChars": 45,
-        "ttfaMs": 354,
-        "cps": 21.8
+        "ttfaMs": 372,
+        "cps": 21
       },
       "releaseDate": "2026-08-12"
     },
@@ -41840,7 +40158,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.06,
+      "timeSec": 4.05,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -41855,8 +40173,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1174.8,
         "pricePer1mChars": 47.78,
-        "ttfaMs": 69,
-        "cps": 66.1
+        "ttfaMs": 68,
+        "cps": 65.7
       },
       "releaseDate": "2026-09-30"
     },
@@ -41908,7 +40226,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.09,
+      "timeSec": 4.08,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -41924,7 +40242,7 @@
         "ttsElo": 1154.6,
         "pricePer1mChars": 47.78,
         "ttfaMs": 70,
-        "cps": 67.1
+        "cps": 68
       },
       "releaseDate": "2026-08-31"
     },
@@ -42038,7 +40356,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 10.05,
+      "timeSec": 10.14,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -42053,8 +40371,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1196.7,
         "pricePer1mChars": 49,
-        "ttfaMs": 283,
-        "cps": 162
+        "ttfaMs": 292,
+        "cps": 168
       },
       "releaseDate": "2026-05-04"
     },
@@ -42072,7 +40390,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.69,
+      "timeSec": 7.88,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -42087,8 +40405,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1063,
         "pricePer1mChars": 49,
-        "ttfaMs": 417,
-        "cps": 139.2
+        "ttfaMs": 415,
+        "cps": 141.8
       },
       "releaseDate": "2025-10-29"
     },
@@ -42121,8 +40439,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1218,
         "pricePer1mChars": 50,
-        "ttfaMs": 311,
-        "cps": 72.6
+        "ttfaMs": 310,
+        "cps": 71.4
       },
       "releaseDate": "2026-08-19"
     },
@@ -42171,7 +40489,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.99,
+      "timeSec": 4.98,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -42187,7 +40505,7 @@
         "ttsElo": 1121.6,
         "pricePer1mChars": 50,
         "ttfaMs": 137,
-        "cps": 79.7
+        "cps": 80.7
       },
       "releaseDate": "2026-10-22"
     },
@@ -42220,7 +40538,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1093.4,
         "pricePer1mChars": 50,
-        "ttfaMs": 223,
+        "ttfaMs": 219,
         "cps": 702.3
       },
       "releaseDate": "2024-07-19"
@@ -42255,7 +40573,7 @@
         "ttsElo": 1073.7,
         "pricePer1mChars": 50,
         "ttfaMs": 156,
-        "cps": 709.7
+        "cps": 710.6
       },
       "releaseDate": "2024-12-18"
     },
@@ -42273,7 +40591,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.37,
+      "timeSec": 6.63,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -42288,7 +40606,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1072.8,
         "pricePer1mChars": 50,
-        "ttfaMs": 601,
+        "ttfaMs": 599,
         "cps": 100.5
       },
       "releaseDate": "2025-01-15"
@@ -42307,7 +40625,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 5.06,
+      "timeSec": 4.97,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -42322,8 +40640,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1050.3,
         "pricePer1mChars": 50,
-        "ttfaMs": 155,
-        "cps": 82.2
+        "ttfaMs": 153,
+        "cps": 79.2
       },
       "releaseDate": "2026-05-19"
     },
@@ -42418,8 +40736,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1150.2,
         "pricePer1mChars": 60,
-        "ttfaMs": 422,
-        "cps": 106.4
+        "ttfaMs": 421,
+        "cps": 101.7
       },
       "releaseDate": "2026-02-14"
     },
@@ -42483,8 +40801,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1125.7,
         "pricePer1mChars": 60,
-        "ttfaMs": 414,
-        "cps": 112.6
+        "ttfaMs": 408,
+        "cps": 111.7
       },
       "releaseDate": "2025-10-30"
     },
@@ -42579,7 +40897,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1086.4,
         "pricePer1mChars": 60,
-        "ttfaMs": 394,
+        "ttfaMs": 382,
         "cps": 108.3
       },
       "releaseDate": "2025-03-31"
@@ -43002,7 +41320,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 5.33,
+      "timeSec": 5.29,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -43017,8 +41335,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1338.1,
         "pricePer1mChars": 80,
-        "ttfaMs": 556,
-        "cps": 85.1
+        "ttfaMs": 542,
+        "cps": 84.9
       },
       "releaseDate": "2026-09-28"
     },
@@ -43129,7 +41447,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.36,
+      "timeSec": 2.32,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -43179,7 +41497,7 @@
         "ttsElo": 1180,
         "pricePer1mChars": 85,
         "ttfaMs": 2924,
-        "cps": 39
+        "cps": 40.1
       },
       "releaseDate": "2026-04-30"
     },
@@ -43356,7 +41674,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.96,
+      "timeSec": 3.98,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -43371,7 +41689,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1193.8,
         "pricePer1mChars": 100,
-        "ttfaMs": 403,
+        "ttfaMs": 397,
         "cps": 62.6
       },
       "releaseDate": "2026-02-02"
@@ -43390,7 +41708,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.4,
+      "timeSec": 7.2,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -43405,7 +41723,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1171.9,
         "pricePer1mChars": 100,
-        "ttfaMs": 450,
+        "ttfaMs": 451,
         "cps": 105.6
       },
       "releaseDate": "2026-02-14"
@@ -43501,8 +41819,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1124.4,
         "pricePer1mChars": 100,
-        "ttfaMs": 437,
-        "cps": 104.1
+        "ttfaMs": 436,
+        "cps": 103.1
       },
       "releaseDate": "2025-10-30"
     },
@@ -43582,7 +41900,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.47,
+      "timeSec": 6.35,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -43597,7 +41915,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1102.7,
         "pricePer1mChars": 100,
-        "ttfaMs": 442,
+        "ttfaMs": 445,
         "cps": 104.7
       },
       "releaseDate": "2025-03-31"
@@ -43616,7 +41934,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 13.42,
+      "timeSec": 13.35,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -43631,7 +41949,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1089.6,
         "pricePer1mChars": 100,
-        "ttfaMs": 689,
+        "ttfaMs": 700,
         "cps": 201.4
       },
       "releaseDate": "2023-08-22"
@@ -43684,7 +42002,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 8.17,
+      "timeSec": 8.99,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -43699,8 +42017,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 986.3,
         "pricePer1mChars": 100,
-        "ttfaMs": 133,
-        "cps": 131.2
+        "ttfaMs": 137,
+        "cps": 140.9
       },
       "releaseDate": "2024-07-23"
     },
@@ -43938,7 +42256,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 16.54,
+      "timeSec": 16.61,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -43987,7 +42305,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1068.8,
         "pricePer1mChars": 160,
-        "ttfaMs": 2130,
+        "ttfaMs": 2179,
         "cps": 79.5
       },
       "releaseDate": "2023-12-23"
@@ -44085,8 +42403,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1069.4,
         "pricePer1mChars": 191.56,
-        "ttfaMs": 574,
-        "cps": 66.9
+        "ttfaMs": 594,
+        "cps": 65.7
       },
       "releaseDate": "2026-05-07"
     },
