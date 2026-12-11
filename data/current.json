@@ -4,7 +4,7 @@
   "sourceUrl": "https://artificialanalysis.ai/",
   "manifestPath": "/data/b2ca3023f67eb50f.txt",
   "hostsManifestPath": "/data/324ed05c14a0dc8b.txt",
-  "updatedAt": "2026-12-11T06:17:10.466Z",
+  "updatedAt": "2026-12-11T08:17:12.923Z",
   "updateIntervalHours": 2,
   "changelog": [
     {
@@ -18,6 +18,48 @@
       "type": "articlePublished",
       "title": "Can a model run a calendar consistently: Announcing AA-CalendarBench v0.1",
       "url": "https://artificialanalysis.ai/articles/aa-calendarbench"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "modelAdded",
+      "title": "Qwen4 35B A3B (Non-reasoning)",
+      "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+      "meta": {
+        "modelId": "d3592abd-9b12-48be-abef-69e77074771c",
+        "creator": "Alibaba",
+        "score": 13.69,
+        "hasPricing": true,
+        "isOpenWeights": true,
+        "releaseDate": "2026-12-04"
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "type": "modelAdded",
+      "title": "Qwen4 35B A3B (Low)",
+      "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+      "meta": {
+        "modelId": "4151e667-9456-4c94-907f-2526f9dc88af",
+        "creator": "Alibaba",
+        "score": 22.83,
+        "hasPricing": true,
+        "isOpenWeights": true,
+        "releaseDate": "2026-12-04"
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "type": "modelAdded",
+      "title": "Qwen4 35B A3B (High)",
+      "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+      "meta": {
+        "modelId": "1a71372e-1a52-40ea-a1c2-6b67b5790700",
+        "creator": "Alibaba",
+        "score": 22.94,
+        "hasPricing": true,
+        "isOpenWeights": true,
+        "releaseDate": "2026-12-04"
+      }
     },
     {
       "date": "2026-12-10",
@@ -203,52 +245,10 @@
         "isOpenWeights": false,
         "releaseDate": "2026-12-03"
       }
-    },
-    {
-      "date": "2026-12-03",
-      "type": "modelAdded",
-      "title": "GLM-5.4 (Max)",
-      "url": "https://artificialanalysis.ai/models/glm-5-4",
-      "meta": {
-        "modelId": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
-        "creator": "Z AI",
-        "score": 41.68,
-        "hasPricing": true,
-        "isOpenWeights": false,
-        "releaseDate": "2026-12-02"
-      }
-    },
-    {
-      "date": "2026-12-03",
-      "type": "modelAdded",
-      "title": "Qwen4 35B A3B (Xhigh)",
-      "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
-      "meta": {
-        "modelId": "ddfa876f-ec7d-4b90-8d60-24b6dde38328",
-        "creator": "Alibaba",
-        "score": 24.71,
-        "hasPricing": true,
-        "isOpenWeights": true,
-        "releaseDate": "2026-12-04"
-      }
-    },
-    {
-      "date": "2026-12-03",
-      "type": "modelAdded",
-      "title": "MiniCPM5-15B-A2.5B",
-      "url": "https://artificialanalysis.ai/models/minicpm5-15b-a2-5b",
-      "meta": {
-        "modelId": "8d95d902-6b4e-476f-a3f8-3a77046385b3",
-        "creator": "OpenBMB",
-        "score": 10.85,
-        "hasPricing": false,
-        "isOpenWeights": true,
-        "releaseDate": "2026-12-03"
-      }
     }
   ],
   "modelIndexVersion": "5.0.2",
-  "modelCount": 154,
+  "modelCount": 157,
   "models": [
     {
       "id": "bf9708d8-933d-44f6-affa-b696a7a650c9",
@@ -3627,6 +3627,91 @@
       }
     },
     {
+      "id": "4151e667-9456-4c94-907f-2526f9dc88af",
+      "slug": "qwen4-35b-a3b-low",
+      "name": "Qwen4 35B A3B (Low)",
+      "shortName": "Qwen4 35B A3B (low)",
+      "intelligenceIndex": 22.8259662233738,
+      "cost": 0.38643147393294597,
+      "creator": {
+        "name": "Alibaba",
+        "color": "#ff7018"
+      },
+      "isReasoning": true,
+      "isOpenWeights": true,
+      "deprecated": false,
+      "releaseDate": "2026-12-04",
+      "openLicense": "permissive",
+      "parametersB": 35,
+      "modalities": [
+        "image",
+        "video"
+      ],
+      "family": {
+        "slug": "qwen4-35b-a3b",
+        "name": "Qwen4 35B A3B"
+      },
+      "effort": {
+        "slug": "low",
+        "label": "low",
+        "level": 20
+      },
+      "costBreakdown": {
+        "input": 0.32072,
+        "nonCacheInput": 0.00042,
+        "cacheRead": 0.03991,
+        "cacheWrite": 0.28038,
+        "reasoning": 0.05267,
+        "answer": 0.01304
+      },
+      "outTokens": {
+        "reasoning": 146301,
+        "answer": 36234,
+        "total": 182535
+      },
+      "subscores": {
+        "frontierCode": 16.94,
+        "terminalBench": null,
+        "hleDiamond": 10.2,
+        "critptAgentic": 13.5,
+        "science": 1.9,
+        "omniscience": 18.5,
+        "hallucination": 20.61,
+        "mlcr": null,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 11,
+        "frontierCode": 16.94,
+        "terminal4": null,
+        "critptAgent": 13.5,
+        "automation": 57.53,
+        "hleDiamond": 10.2,
+        "science": 1.9,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "expertElo": {
+        "gdpval": null,
+        "briefcase": 1462.8,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 38.09,
+        "strategy": 43.47,
+        "legal": 33.31,
+        "healthcare": null,
+        "engineering": 29.92,
+        "economics": 33.78
+      }
+    },
+    {
       "id": "e8d443ba-8aca-4830-a186-ae869bb9c6fe",
       "slug": "gpt-6-1-terra-xhigh",
       "name": "GPT-6.1 Terra (Xhigh)",
@@ -3897,6 +3982,91 @@
         "dataAnalysis": 53.1,
         "research": 84.3,
         "design": 79.3
+      }
+    },
+    {
+      "id": "1a71372e-1a52-40ea-a1c2-6b67b5790700",
+      "slug": "qwen4-35b-a3b-high",
+      "name": "Qwen4 35B A3B (High)",
+      "shortName": "Qwen4 35B A3B (high)",
+      "intelligenceIndex": 22.9378512379603,
+      "cost": 0.4118471887911493,
+      "creator": {
+        "name": "Alibaba",
+        "color": "#ff7018"
+      },
+      "isReasoning": true,
+      "isOpenWeights": true,
+      "deprecated": false,
+      "releaseDate": "2026-12-04",
+      "openLicense": "permissive",
+      "parametersB": 35,
+      "modalities": [
+        "image",
+        "video"
+      ],
+      "family": {
+        "slug": "qwen4-35b-a3b",
+        "name": "Qwen4 35B A3B"
+      },
+      "effort": {
+        "slug": "high",
+        "label": "high",
+        "level": 40
+      },
+      "costBreakdown": {
+        "input": 0.35665,
+        "nonCacheInput": 0.00042,
+        "cacheRead": 0.0448,
+        "cacheWrite": 0.31143,
+        "reasoning": 0.0407,
+        "answer": 0.01449
+      },
+      "outTokens": {
+        "reasoning": 113067,
+        "answer": 40256,
+        "total": 153323
+      },
+      "subscores": {
+        "frontierCode": 15.91,
+        "terminalBench": null,
+        "hleDiamond": 9.9,
+        "critptAgentic": 12.5,
+        "science": 2.38,
+        "omniscience": 19.27,
+        "hallucination": 19.94,
+        "mlcr": null,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 13.2,
+        "frontierCode": 15.91,
+        "terminal4": null,
+        "critptAgent": 12.5,
+        "automation": 56.37,
+        "hleDiamond": 9.9,
+        "science": 2.38,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "expertElo": {
+        "gdpval": null,
+        "briefcase": 1491.3,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 38.82,
+        "strategy": 43.36,
+        "legal": 34.1,
+        "healthcare": null,
+        "engineering": 30.45,
+        "economics": 34.56
       }
     },
     {
@@ -5609,6 +5779,86 @@
         "healthcare": 52.14,
         "engineering": 59.84,
         "economics": 55.44
+      }
+    },
+    {
+      "id": "d3592abd-9b12-48be-abef-69e77074771c",
+      "slug": "qwen4-35b-a3b-non-reasoning",
+      "name": "Qwen4 35B A3B (Non-reasoning)",
+      "shortName": "Qwen4 35B A3B (non-reasoning)",
+      "intelligenceIndex": 13.6945690761147,
+      "cost": 0.6499237455406723,
+      "creator": {
+        "name": "Alibaba",
+        "color": "#ff7018"
+      },
+      "isReasoning": false,
+      "isOpenWeights": true,
+      "deprecated": false,
+      "releaseDate": "2026-12-04",
+      "openLicense": "permissive",
+      "parametersB": 35,
+      "modalities": [
+        "image",
+        "video"
+      ],
+      "family": {
+        "slug": "qwen4-35b-a3b",
+        "name": "Qwen4 35B A3B"
+      },
+      "costBreakdown": {
+        "input": 0.62266,
+        "nonCacheInput": 0.00042,
+        "cacheRead": 0.07982,
+        "cacheWrite": 0.54241,
+        "reasoning": 0,
+        "answer": 0.02727
+      },
+      "outTokens": {
+        "reasoning": 0,
+        "answer": 75736,
+        "total": 75736
+      },
+      "subscores": {
+        "frontierCode": 7.4,
+        "terminalBench": null,
+        "hleDiamond": 5.9,
+        "critptAgentic": 4.5,
+        "science": 0,
+        "omniscience": 17.23,
+        "hallucination": 50.58,
+        "mlcr": null,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 4.2,
+        "frontierCode": 7.4,
+        "terminal4": null,
+        "critptAgent": 4.5,
+        "automation": 14.46,
+        "hleDiamond": 5.9,
+        "science": 0,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "expertElo": {
+        "gdpval": null,
+        "briefcase": 1349,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 28.51,
+        "strategy": 24.45,
+        "legal": 25.91,
+        "healthcare": null,
+        "engineering": 20.09,
+        "economics": 27.27
       }
     },
     {
@@ -15082,7 +15332,7 @@
     }
   ],
   "frontierMethodologyUrl": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
-  "frontierModelCount": 154,
+  "frontierModelCount": 157,
   "frontierModels": [
     {
       "id": "bf9708d8-933d-44f6-affa-b696a7a650c9",
@@ -15131,8 +15381,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 142,
-      "frontierRank": 139,
+      "aaRank": 145,
+      "frontierRank": 142,
       "rankDelta": 3
     },
     {
@@ -15179,8 +15429,8 @@
         "analystAgent": 1.25,
         "healthPro": null
       },
-      "aaRank": 151,
-      "frontierRank": 153,
+      "aaRank": 154,
+      "frontierRank": 156,
       "rankDelta": -2
     },
     {
@@ -15230,8 +15480,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 127,
-      "frontierRank": 122,
+      "aaRank": 129,
+      "frontierRank": 124,
       "rankDelta": 5
     },
     {
@@ -15281,8 +15531,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 125,
-      "frontierRank": 129,
+      "aaRank": 127,
+      "frontierRank": 131,
       "rankDelta": -4
     },
     {
@@ -15388,8 +15638,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 143,
-      "frontierRank": 143,
+      "aaRank": 146,
+      "frontierRank": 146,
       "rankDelta": 0
     },
     {
@@ -15485,8 +15735,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 144,
-      "frontierRank": 144,
+      "aaRank": 147,
+      "frontierRank": 147,
       "rankDelta": 0
     },
     {
@@ -15536,9 +15786,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 120,
+      "aaRank": 122,
       "frontierRank": 118,
-      "rankDelta": 2
+      "rankDelta": 4
     },
     {
       "id": "77d3633a-0341-4326-965b-6dd3fc23cb55",
@@ -15651,8 +15901,8 @@
         "healthPro": null
       },
       "aaRank": 110,
-      "frontierRank": 121,
-      "rankDelta": -11
+      "frontierRank": 123,
+      "rankDelta": -13
     },
     {
       "id": "19813eb2-460a-475c-af65-810bb8660fec",
@@ -15801,8 +16051,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 154,
-      "frontierRank": 154,
+      "aaRank": 157,
+      "frontierRank": 157,
       "rankDelta": 0
     },
     {
@@ -16002,8 +16252,8 @@
         "analystAgent": 20,
         "healthPro": null
       },
-      "aaRank": 146,
-      "frontierRank": 141,
+      "aaRank": 149,
+      "frontierRank": 144,
       "rankDelta": 5
     },
     {
@@ -16114,8 +16364,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 152,
-      "frontierRank": 147,
+      "aaRank": 155,
+      "frontierRank": 150,
       "rankDelta": 5
     },
     {
@@ -16312,8 +16562,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 148,
-      "frontierRank": 151,
+      "aaRank": 151,
+      "frontierRank": 154,
       "rankDelta": -3
     },
     {
@@ -16412,9 +16662,9 @@
         "analystAgent": 27.5,
         "healthPro": null
       },
-      "aaRank": 135,
-      "frontierRank": 135,
-      "rankDelta": 0
+      "aaRank": 138,
+      "frontierRank": 137,
+      "rankDelta": 1
     },
     {
       "id": "598190f8-dc9c-4fea-a7ea-4b81c402ab18",
@@ -16465,8 +16715,8 @@
         "analystAgent": 8.75,
         "healthPro": null
       },
-      "aaRank": 147,
-      "frontierRank": 145,
+      "aaRank": 150,
+      "frontierRank": 148,
       "rankDelta": 2
     },
     {
@@ -16556,8 +16806,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 149,
-      "frontierRank": 152,
+      "aaRank": 152,
+      "frontierRank": 155,
       "rankDelta": -3
     },
     {
@@ -16765,8 +17015,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 128,
-      "frontierRank": 125,
+      "aaRank": 130,
+      "frontierRank": 127,
       "rankDelta": 3
     },
     {
@@ -16866,8 +17116,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 153,
-      "frontierRank": 150,
+      "aaRank": 156,
+      "frontierRank": 153,
       "rankDelta": 3
     },
     {
@@ -16973,6 +17223,59 @@
       "aaRank": 103,
       "frontierRank": 91,
       "rankDelta": 12
+    },
+    {
+      "id": "4151e667-9456-4c94-907f-2526f9dc88af",
+      "slug": "qwen4-35b-a3b-low",
+      "name": "Qwen4 35B A3B (Low)",
+      "shortName": "Qwen4 35B A3B (low)",
+      "cost": 0.38643147393294597,
+      "creator": {
+        "name": "Alibaba",
+        "color": "#ff7018"
+      },
+      "isReasoning": true,
+      "isOpenWeights": true,
+      "deprecated": false,
+      "releaseDate": "2026-12-04",
+      "openLicense": "permissive",
+      "parametersB": 35,
+      "modalities": [
+        "image",
+        "video"
+      ],
+      "family": {
+        "slug": "qwen4-35b-a3b",
+        "name": "Qwen4 35B A3B"
+      },
+      "effort": {
+        "slug": "low",
+        "label": "low",
+        "level": 20
+      },
+      "frontierIndex": 21.83,
+      "intelligenceIndex": 21.83,
+      "aaIndex": 22.83,
+      "indexDelta": -1,
+      "coreCount": 5,
+      "frontierScores": {
+        "gdpPdf": 11,
+        "frontierCode": 16.94,
+        "terminal4": null,
+        "critptAgent": 13.5,
+        "automation": 57.53,
+        "hleDiamond": 10.2,
+        "science": 1.9,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "aaRank": 121,
+      "frontierRank": 120,
+      "rankDelta": 1
     },
     {
       "id": "e8d443ba-8aca-4830-a186-ae869bb9c6fe",
@@ -17140,6 +17443,59 @@
       }
     },
     {
+      "id": "1a71372e-1a52-40ea-a1c2-6b67b5790700",
+      "slug": "qwen4-35b-a3b-high",
+      "name": "Qwen4 35B A3B (High)",
+      "shortName": "Qwen4 35B A3B (high)",
+      "cost": 0.4118471887911493,
+      "creator": {
+        "name": "Alibaba",
+        "color": "#ff7018"
+      },
+      "isReasoning": true,
+      "isOpenWeights": true,
+      "deprecated": false,
+      "releaseDate": "2026-12-04",
+      "openLicense": "permissive",
+      "parametersB": 35,
+      "modalities": [
+        "image",
+        "video"
+      ],
+      "family": {
+        "slug": "qwen4-35b-a3b",
+        "name": "Qwen4 35B A3B"
+      },
+      "effort": {
+        "slug": "high",
+        "label": "high",
+        "level": 40
+      },
+      "frontierIndex": 21.58,
+      "intelligenceIndex": 21.58,
+      "aaIndex": 22.94,
+      "indexDelta": -1.36,
+      "coreCount": 5,
+      "frontierScores": {
+        "gdpPdf": 13.2,
+        "frontierCode": 15.91,
+        "terminal4": null,
+        "critptAgent": 12.5,
+        "automation": 56.37,
+        "hleDiamond": 9.9,
+        "science": 2.38,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "aaRank": 120,
+      "frontierRank": 121,
+      "rankDelta": -1
+    },
+    {
       "id": "5720fd2f-873a-4765-8640-a153b38bd64d",
       "slug": "deepseek-v4-1-flash-1017-non-reasoning",
       "name": "DeepSeek V4.1 Flash 1017 (Non-reasoning)",
@@ -17183,8 +17539,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 126,
-      "frontierRank": 130,
+      "aaRank": 128,
+      "frontierRank": 132,
       "rankDelta": -4
     },
     {
@@ -17400,9 +17756,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 134,
-      "frontierRank": 137,
-      "rankDelta": -3,
+      "aaRank": 137,
+      "frontierRank": 139,
+      "rankDelta": -2,
       "livebench": {
         "overall": 47.01,
         "rank": 42,
@@ -17509,8 +17865,8 @@
         "analystAgent": 15,
         "healthPro": null
       },
-      "aaRank": 145,
-      "frontierRank": 149,
+      "aaRank": 148,
+      "frontierRank": 152,
       "rankDelta": -4
     },
     {
@@ -17788,8 +18144,8 @@
         "analystAgent": 46.25,
         "healthPro": null
       },
-      "aaRank": 122,
-      "frontierRank": 123,
+      "aaRank": 124,
+      "frontierRank": 125,
       "rankDelta": -1,
       "livebench": {
         "overall": 54.93,
@@ -17970,8 +18326,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 140,
-      "frontierRank": 140,
+      "aaRank": 143,
+      "frontierRank": 143,
       "rankDelta": 0
     },
     {
@@ -18024,6 +18380,54 @@
       "aaRank": 17,
       "frontierRank": 19,
       "rankDelta": -2
+    },
+    {
+      "id": "d3592abd-9b12-48be-abef-69e77074771c",
+      "slug": "qwen4-35b-a3b-non-reasoning",
+      "name": "Qwen4 35B A3B (Non-reasoning)",
+      "shortName": "Qwen4 35B A3B (non-reasoning)",
+      "cost": 0.6499237455406723,
+      "creator": {
+        "name": "Alibaba",
+        "color": "#ff7018"
+      },
+      "isReasoning": false,
+      "isOpenWeights": true,
+      "deprecated": false,
+      "releaseDate": "2026-12-04",
+      "openLicense": "permissive",
+      "parametersB": 35,
+      "modalities": [
+        "image",
+        "video"
+      ],
+      "family": {
+        "slug": "qwen4-35b-a3b",
+        "name": "Qwen4 35B A3B"
+      },
+      "frontierIndex": 7.29,
+      "intelligenceIndex": 7.29,
+      "aaIndex": 13.69,
+      "indexDelta": -6.4,
+      "coreCount": 5,
+      "frontierScores": {
+        "gdpPdf": 4.2,
+        "frontierCode": 7.4,
+        "terminal4": null,
+        "critptAgent": 4.5,
+        "automation": 14.46,
+        "hleDiamond": 5.9,
+        "science": 0,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "aaRank": 136,
+      "frontierRank": 141,
+      "rankDelta": -5
     },
     {
       "id": "cc93ecfd-845e-455d-9642-6799d7133b7e",
@@ -18125,9 +18529,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 139,
-      "frontierRank": 134,
-      "rankDelta": 5
+      "aaRank": 142,
+      "frontierRank": 136,
+      "rankDelta": 6
     },
     {
       "id": "7658b3fe-bf11-42c1-a82b-05166eae1755",
@@ -18271,8 +18675,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 133,
-      "frontierRank": 131,
+      "aaRank": 135,
+      "frontierRank": 133,
       "rankDelta": 2
     },
     {
@@ -18425,8 +18829,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 121,
-      "frontierRank": 120,
+      "aaRank": 123,
+      "frontierRank": 122,
       "rankDelta": 1
     },
     {
@@ -18637,9 +19041,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 136,
-      "frontierRank": 133,
-      "rankDelta": 3
+      "aaRank": 139,
+      "frontierRank": 135,
+      "rankDelta": 4
     },
     {
       "id": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
@@ -18845,8 +19249,8 @@
         "analystAgent": 12.5,
         "healthPro": null
       },
-      "aaRank": 150,
-      "frontierRank": 148,
+      "aaRank": 153,
+      "frontierRank": 151,
       "rankDelta": 2
     },
     {
@@ -19067,8 +19471,8 @@
         "analystAgent": 10,
         "healthPro": null
       },
-      "aaRank": 124,
-      "frontierRank": 127,
+      "aaRank": 126,
+      "frontierRank": 129,
       "rankDelta": -3
     },
     {
@@ -19162,8 +19566,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 132,
-      "frontierRank": 138,
+      "aaRank": 134,
+      "frontierRank": 140,
       "rankDelta": -6
     },
     {
@@ -19216,9 +19620,9 @@
         "analystAgent": 23.75,
         "healthPro": null
       },
-      "aaRank": 137,
-      "frontierRank": 136,
-      "rankDelta": 1,
+      "aaRank": 140,
+      "frontierRank": 138,
+      "rankDelta": 2,
       "livebench": {
         "overall": 44.32,
         "rank": 43,
@@ -20085,8 +20489,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 131,
-      "frontierRank": 132,
+      "aaRank": 133,
+      "frontierRank": 134,
       "rankDelta": -1
     },
     {
@@ -20254,8 +20658,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 130,
-      "frontierRank": 124,
+      "aaRank": 132,
+      "frontierRank": 126,
       "rankDelta": 6
     },
     {
@@ -20465,8 +20869,8 @@
         "analystAgent": 6.25,
         "healthPro": null
       },
-      "aaRank": 138,
-      "frontierRank": 142,
+      "aaRank": 141,
+      "frontierRank": 145,
       "rankDelta": -4
     },
     {
@@ -20519,8 +20923,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 129,
-      "frontierRank": 128,
+      "aaRank": 131,
+      "frontierRank": 130,
       "rankDelta": 1
     },
     {
@@ -21274,8 +21678,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 123,
-      "frontierRank": 126,
+      "aaRank": 125,
+      "frontierRank": 128,
       "rankDelta": -3,
       "livebench": {
         "overall": 54.05,
@@ -21931,8 +22335,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 141,
-      "frontierRank": 146,
+      "aaRank": 144,
+      "frontierRank": 149,
       "rankDelta": -5
     },
     {
@@ -23491,10 +23895,10 @@
         "level": 60
       },
       "timeSec": 340.88,
-      "humanIndex": 54.63,
-      "intelligenceIndex": 54.63,
+      "humanIndex": 54.72,
+      "intelligenceIndex": 54.72,
       "aaIndex": 40.76,
-      "indexDelta": 13.87,
+      "indexDelta": 13.96,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
@@ -23502,9 +23906,9 @@
         "webdev": 51.2,
         "designWeb": null,
         "designUi": null,
-        "creativeCraft": 63.7,
+        "creativeCraft": 64.08,
         "deliverable": 59.56,
-        "pureVisual": 63.7,
+        "pureVisual": 64.08,
         "spatialMotion": 67.44,
         "antiSlop": 22.7
       },
@@ -23512,7 +23916,7 @@
         "website": null,
         "uicomponent": null,
         "dataviz": null,
-        "gamedev": 63.7,
+        "gamedev": 64.08,
         "svg": null
       },
       "arenaRaw": {
@@ -23530,7 +23934,7 @@
         "designUiWinRate": null,
         "designUiBattles": null,
         "designDatavizElo": null,
-        "designGameElo": 1377,
+        "designGameElo": 1379,
         "designSvgElo": null,
         "gdpvalElo": null,
         "briefcaseElo": 1570.6,
@@ -24569,7 +24973,7 @@
         "webdevVotes": null,
         "designWebElo": 1204,
         "designWebWinRate": 34.2,
-        "designWebBattles": 3147,
+        "designWebBattles": 3150,
         "designAvgCostUsd": 0.0069,
         "designUiElo": 1131,
         "designUiWinRate": 31.7,
@@ -24630,9 +25034,9 @@
         "webdev": 34.71,
         "designWeb": 52.51,
         "designUi": 48.87,
-        "creativeCraft": 36.24,
+        "creativeCraft": 36.05,
         "deliverable": 47.9,
-        "pureVisual": 50.06,
+        "pureVisual": 50.05,
         "spatialMotion": null,
         "antiSlop": 64.4
       },
@@ -24640,7 +25044,7 @@
         "website": 52.51,
         "uicomponent": 48.87,
         "dataviz": null,
-        "gamedev": 36.24,
+        "gamedev": 36.05,
         "svg": null
       },
       "arenaRaw": {
@@ -24658,7 +25062,7 @@
         "designUiWinRate": 50.9,
         "designUiBattles": 108,
         "designDatavizElo": null,
-        "designGameElo": 1235,
+        "designGameElo": 1234,
         "designSvgElo": null,
         "gdpvalElo": null,
         "briefcaseElo": 1484.7,
@@ -24940,10 +25344,10 @@
         "level": 60
       },
       "timeSec": 676.04,
-      "humanIndex": 59.86,
-      "intelligenceIndex": 59.86,
+      "humanIndex": 59.87,
+      "intelligenceIndex": 59.87,
       "aaIndex": 32.4,
-      "indexDelta": 27.46,
+      "indexDelta": 27.47,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
@@ -24951,9 +25355,9 @@
         "webdev": 53.98,
         "designWeb": 73.86,
         "designUi": 52.14,
-        "creativeCraft": 52.56,
+        "creativeCraft": 52.67,
         "deliverable": 66.11,
-        "pureVisual": 63.76,
+        "pureVisual": 63.78,
         "spatialMotion": null,
         "antiSlop": 51.3
       },
@@ -24961,7 +25365,7 @@
         "website": 73.86,
         "uicomponent": 48.56,
         "dataviz": 55.72,
-        "gamedev": 49.34,
+        "gamedev": 49.56,
         "svg": 55.78
       },
       "arenaRaw": {
@@ -24979,7 +25383,7 @@
         "designUiWinRate": 52.1,
         "designUiBattles": 1091,
         "designDatavizElo": 1287,
-        "designGameElo": 1302,
+        "designGameElo": 1303,
         "designSvgElo": 1288,
         "gdpvalElo": 1745.8,
         "briefcaseElo": 1570.4,
@@ -25182,25 +25586,25 @@
         "level": 60
       },
       "timeSec": 1017.48,
-      "humanIndex": 56.08,
-      "intelligenceIndex": 56.08,
+      "humanIndex": 56.13,
+      "intelligenceIndex": 56.13,
       "aaIndex": 51.39,
-      "indexDelta": 4.69,
+      "indexDelta": 4.74,
       "humanScores": {
         "chatVibe": 63.9,
         "rawChatVibe": 63.9,
         "docCraft": null,
         "webdev": 61.62,
-        "designWeb": 69.99,
+        "designWeb": 70.34,
         "designUi": 36.98,
         "creativeCraft": 62.15,
         "deliverable": 35.73,
-        "pureVisual": 59.78,
+        "pureVisual": 59.97,
         "spatialMotion": null,
         "antiSlop": 85.9
       },
       "designSub": {
-        "website": 69.99,
+        "website": 70.34,
         "uicomponent": 42.6,
         "dataviz": 31.37,
         "gamedev": 51.75,
@@ -25213,9 +25617,9 @@
         "docVotes": null,
         "webdevElo": 1692.1,
         "webdevVotes": 6923,
-        "designWebElo": 1335,
+        "designWebElo": 1336,
         "designWebWinRate": 51.3,
-        "designWebBattles": 4534,
+        "designWebBattles": 4535,
         "designAvgCostUsd": 0.0561,
         "designUiElo": 1273,
         "designUiWinRate": 50.3,
@@ -25741,25 +26145,25 @@
         "name": "MiniMax-M3"
       },
       "timeSec": 951.87,
-      "humanIndex": 28.23,
-      "intelligenceIndex": 28.23,
+      "humanIndex": 28.18,
+      "intelligenceIndex": 28.18,
       "aaIndex": 19.05,
-      "indexDelta": 9.18,
+      "indexDelta": 9.13,
       "humanScores": {
         "chatVibe": 44.76,
         "rawChatVibe": 44.58,
         "docCraft": 45.18,
         "webdev": 19.32,
-        "designWeb": 54.67,
+        "designWeb": 54.24,
         "designUi": 31.2,
         "creativeCraft": 28.42,
         "deliverable": 11.08,
-        "pureVisual": 43.09,
+        "pureVisual": 42.85,
         "spatialMotion": 18.34,
         "antiSlop": 37
       },
       "designSub": {
-        "website": 54.67,
+        "website": 54.24,
         "uicomponent": 25.97,
         "dataviz": 36.44,
         "gamedev": 23.98,
@@ -25772,9 +26176,9 @@
         "docVotes": 6582,
         "webdevElo": 1483.9,
         "webdevVotes": 20832,
-        "designWebElo": 1296,
+        "designWebElo": 1295,
         "designWebWinRate": 51.2,
-        "designWebBattles": 18143,
+        "designWebBattles": 18145,
         "designAvgCostUsd": 0.0162,
         "designUiElo": 1223,
         "designUiWinRate": 49.8,
@@ -25930,7 +26334,7 @@
         "webdevVotes": null,
         "designWebElo": 1260,
         "designWebWinRate": 43.7,
-        "designWebBattles": 11628,
+        "designWebBattles": 11629,
         "designAvgCostUsd": 0.0386,
         "designUiElo": 1176,
         "designUiWinRate": 39.9,
@@ -26735,7 +27139,7 @@
         "webdevVotes": 16823,
         "designWebElo": 1339,
         "designWebWinRate": 49.4,
-        "designWebBattles": 26778,
+        "designWebBattles": 26780,
         "designAvgCostUsd": 0.0832,
         "designUiElo": 1293,
         "designUiWinRate": 52.3,
@@ -26796,9 +27200,9 @@
         "webdev": 63.28,
         "designWeb": 77.03,
         "designUi": 56.79,
-        "creativeCraft": 63.5,
+        "creativeCraft": 63.39,
         "deliverable": 58.67,
-        "pureVisual": 69.14,
+        "pureVisual": 69.12,
         "spatialMotion": 73.22,
         "antiSlop": 32.2
       },
@@ -26806,7 +27210,7 @@
         "website": 77.03,
         "uicomponent": 58.13,
         "dataviz": 55.45,
-        "gamedev": 54.76,
+        "gamedev": 54.54,
         "svg": 72.23
       },
       "arenaRaw": {
@@ -26824,7 +27228,7 @@
         "designUiWinRate": 53.6,
         "designUiBattles": 412,
         "designDatavizElo": 1289,
-        "designGameElo": 1327,
+        "designGameElo": 1326,
         "designSvgElo": 1366,
         "gdpvalElo": null,
         "briefcaseElo": 1563.9,
@@ -27065,8 +27469,8 @@
         "webdevVotes": 7509,
         "designWebElo": 1374,
         "designWebWinRate": 57.1,
-        "designWebBattles": 5043,
-        "designAvgCostUsd": 0.4687,
+        "designWebBattles": 5044,
+        "designAvgCostUsd": 0.4688,
         "designUiElo": 1345,
         "designUiWinRate": 59.1,
         "designUiBattles": 484,
@@ -27146,7 +27550,7 @@
         "webdevVotes": 15302,
         "designWebElo": 1308,
         "designWebWinRate": 51.6,
-        "designWebBattles": 37532,
+        "designWebBattles": 37533,
         "designAvgCostUsd": 0.1065,
         "designUiElo": 1238,
         "designUiWinRate": 50.8,
@@ -27516,28 +27920,28 @@
         "level": 60
       },
       "timeSec": 1139.55,
-      "humanIndex": 69.24,
-      "intelligenceIndex": 69.24,
+      "humanIndex": 69.26,
+      "intelligenceIndex": 69.26,
       "aaIndex": 56.85,
-      "indexDelta": 12.39,
+      "indexDelta": 12.41,
       "humanScores": {
         "chatVibe": 64.28,
         "rawChatVibe": 64.68,
         "docCraft": 63.34,
         "webdev": 75.71,
-        "designWeb": 85.64,
+        "designWeb": 85.85,
         "designUi": 70.61,
-        "creativeCraft": 83.77,
+        "creativeCraft": 83.69,
         "deliverable": 55.59,
-        "pureVisual": 81.37,
+        "pureVisual": 81.47,
         "spatialMotion": 75.76,
         "antiSlop": 72.6
       },
       "designSub": {
-        "website": 85.64,
+        "website": 85.85,
         "uicomponent": 74.13,
         "dataviz": 67.09,
-        "gamedev": 79.12,
+        "gamedev": 78.98,
         "svg": 88.41
       },
       "arenaRaw": {
@@ -27547,15 +27951,15 @@
         "docVotes": 7229,
         "webdevElo": 1764.7,
         "webdevVotes": 10857,
-        "designWebElo": 1391,
+        "designWebElo": 1392,
         "designWebWinRate": 58.3,
-        "designWebBattles": 4010,
-        "designAvgCostUsd": 2.8606,
+        "designWebBattles": 4011,
+        "designAvgCostUsd": 2.8605,
         "designUiElo": 1370,
         "designUiWinRate": 64.5,
         "designUiBattles": 729,
         "designDatavizElo": 1332,
-        "designGameElo": 1462,
+        "designGameElo": 1461,
         "designSvgElo": 1465,
         "gdpvalElo": 1591.6,
         "briefcaseElo": 1569.9,
@@ -27632,8 +28036,8 @@
         "webdevVotes": 4311,
         "designWebElo": 1384,
         "designWebWinRate": 56.8,
-        "designWebBattles": 2557,
-        "designAvgCostUsd": 0.3886,
+        "designWebBattles": 2560,
+        "designAvgCostUsd": 0.3884,
         "designUiElo": 1352,
         "designUiWinRate": 60.8,
         "designUiBattles": 255,
@@ -27795,9 +28199,9 @@
         "webdevElo": 1684.8,
         "webdevVotes": 7736,
         "designWebElo": 1367,
-        "designWebWinRate": 55.3,
-        "designWebBattles": 10247,
-        "designAvgCostUsd": 0.2425,
+        "designWebWinRate": 55.4,
+        "designWebBattles": 10252,
+        "designAvgCostUsd": 0.2426,
         "designUiElo": 1319,
         "designUiWinRate": 57,
         "designUiBattles": 888,
@@ -27938,9 +28342,9 @@
         "webdev": 50.05,
         "designWeb": 53.37,
         "designUi": 40.24,
-        "creativeCraft": 53.06,
+        "creativeCraft": 53.16,
         "deliverable": 68.37,
-        "pureVisual": 49.7,
+        "pureVisual": 49.71,
         "spatialMotion": 50.94,
         "antiSlop": 78.7
       },
@@ -27948,7 +28352,7 @@
         "website": 53.37,
         "uicomponent": 41.92,
         "dataviz": 38.56,
-        "gamedev": 45.94,
+        "gamedev": 46.15,
         "svg": 60.18
       },
       "arenaRaw": {
@@ -27966,7 +28370,7 @@
         "designUiWinRate": 50.1,
         "designUiBattles": 383,
         "designDatavizElo": 1218,
-        "designGameElo": 1286,
+        "designGameElo": 1287,
         "designSvgElo": 1307,
         "gdpvalElo": 1719.1,
         "briefcaseElo": 1631.6,
@@ -28170,25 +28574,25 @@
         "level": 60
       },
       "timeSec": 1485.65,
-      "humanIndex": 79.63,
-      "intelligenceIndex": 79.63,
+      "humanIndex": 79.66,
+      "intelligenceIndex": 79.66,
       "aaIndex": 59.12,
-      "indexDelta": 20.51,
+      "indexDelta": 20.54,
       "humanScores": {
         "chatVibe": 77.41,
         "rawChatVibe": 77.41,
         "docCraft": null,
         "webdev": 83.19,
-        "designWeb": 83.55,
+        "designWeb": 83.78,
         "designUi": 74.84,
         "creativeCraft": 74.66,
         "deliverable": 83.83,
-        "pureVisual": 79.13,
+        "pureVisual": 79.26,
         "spatialMotion": 80.63,
         "antiSlop": 69.2
       },
       "designSub": {
-        "website": 83.55,
+        "website": 83.78,
         "uicomponent": 70.55,
         "dataviz": 79.14,
         "gamedev": 75.32,
@@ -28201,10 +28605,10 @@
         "docVotes": null,
         "webdevElo": 1817.4,
         "webdevVotes": 6167,
-        "designWebElo": 1381,
+        "designWebElo": 1382,
         "designWebWinRate": 55.9,
-        "designWebBattles": 5909,
-        "designAvgCostUsd": 0.6465,
+        "designWebBattles": 5910,
+        "designAvgCostUsd": 0.6468,
         "designUiElo": 1358,
         "designUiWinRate": 62.1,
         "designUiBattles": 562,
@@ -28424,9 +28828,9 @@
         "webdev": 82.49,
         "designWeb": 89.44,
         "designUi": 76.29,
-        "creativeCraft": 84.86,
+        "creativeCraft": 84.78,
         "deliverable": 81.71,
-        "pureVisual": 85.83,
+        "pureVisual": 85.82,
         "spatialMotion": 81.2,
         "antiSlop": 82.3
       },
@@ -28434,7 +28838,7 @@
         "website": 89.44,
         "uicomponent": 76.29,
         "dataviz": null,
-        "gamedev": 84.86,
+        "gamedev": 84.78,
         "svg": null
       },
       "arenaRaw": {
@@ -28452,7 +28856,7 @@
         "designUiWinRate": 65.3,
         "designUiBattles": 271,
         "designDatavizElo": null,
-        "designGameElo": 1521,
+        "designGameElo": 1520,
         "designSvgElo": null,
         "gdpvalElo": 1829.9,
         "briefcaseElo": 1777,
@@ -30473,7 +30877,7 @@
           "name": "ohio",
           "score": 1434,
           "winRate": 64.7,
-          "battles": 1495,
+          "battles": 1496,
           "suites": {
             "website": 1434,
             "uicomponent": 1317,
@@ -30512,7 +30916,7 @@
           "suites": {
             "website": 1413,
             "uicomponent": 1387,
-            "gamedev": 1521
+            "gamedev": 1520
           }
         },
         {
@@ -30597,6 +31001,24 @@
         },
         {
           "rank": 9,
+          "rawName": "gpt-6-astra-max",
+          "name": "GPT-6 Astra (max)",
+          "creator": "OpenAI",
+          "modelId": "2f339a97-9a0d-499a-9cb5-e0db665bfa25",
+          "cost": 6.244666943602518,
+          "score": 1392,
+          "winRate": 58.3,
+          "battles": 4011,
+          "suites": {
+            "website": 1392,
+            "uicomponent": 1362,
+            "dataviz": 1332,
+            "gamedev": 1461,
+            "svg": 1450
+          }
+        },
+        {
+          "rank": 10,
           "rawName": "idaho",
           "name": "idaho",
           "score": 1392,
@@ -30607,24 +31029,6 @@
             "uicomponent": 1297,
             "dataviz": 1313,
             "gamedev": 1309
-          }
-        },
-        {
-          "rank": 10,
-          "rawName": "gpt-6-astra-max",
-          "name": "GPT-6 Astra (max)",
-          "creator": "OpenAI",
-          "modelId": "2f339a97-9a0d-499a-9cb5-e0db665bfa25",
-          "cost": 6.244666943602518,
-          "score": 1391,
-          "winRate": 58.3,
-          "battles": 4010,
-          "suites": {
-            "website": 1391,
-            "uicomponent": 1362,
-            "dataviz": 1332,
-            "gamedev": 1462,
-            "svg": 1450
           }
         },
         {
@@ -30661,11 +31065,11 @@
           "rank": 13,
           "rawName": "washington",
           "name": "washington",
-          "score": 1388,
-          "winRate": 58,
-          "battles": 928,
+          "score": 1387,
+          "winRate": 57.9,
+          "battles": 930,
           "suites": {
-            "website": 1388,
+            "website": 1387,
             "uicomponent": 1362,
             "gamedev": 1386
           }
@@ -30697,7 +31101,7 @@
           "cost": 6.444838101104699,
           "score": 1384,
           "winRate": 56.8,
-          "battles": 2557,
+          "battles": 2560,
           "suites": {
             "website": 1384,
             "uicomponent": 1352,
@@ -30712,11 +31116,11 @@
           "creator": "Anthropic",
           "modelId": "2f3c4dc9-a450-4303-8697-0237257cf08f",
           "cost": 10.036409719512749,
-          "score": 1381,
+          "score": 1382,
           "winRate": 55.9,
-          "battles": 5909,
+          "battles": 5910,
           "suites": {
-            "website": 1381,
+            "website": 1382,
             "uicomponent": 1358,
             "dataviz": 1377,
             "gamedev": 1434,
@@ -30732,7 +31136,7 @@
           "cost": 3.6812002895742055,
           "score": 1374,
           "winRate": 57.1,
-          "battles": 5043,
+          "battles": 5044,
           "suites": {
             "website": 1374,
             "uicomponent": 1345,
@@ -30781,8 +31185,8 @@
           "modelId": "d366dfa1-d940-4788-aa73-d298c45699b3",
           "cost": 7.061649020760525,
           "score": 1367,
-          "winRate": 55.3,
-          "battles": 10247,
+          "winRate": 55.4,
+          "battles": 10252,
           "suites": {
             "website": 1367,
             "uicomponent": 1319,
@@ -30793,21 +31197,6 @@
         },
         {
           "rank": 21,
-          "rawName": "hampshire",
-          "name": "hampshire",
-          "score": 1363,
-          "winRate": 52.5,
-          "battles": 20555,
-          "suites": {
-            "website": 1363,
-            "uicomponent": 1326,
-            "dataviz": 1332,
-            "gamedev": 1291,
-            "svg": 1332
-          }
-        },
-        {
-          "rank": 22,
           "rawName": "gpt-6.1-sol",
           "name": "GPT-6.1 Sol (max)",
           "creator": "OpenAI",
@@ -30822,6 +31211,21 @@
             "dataviz": 1270,
             "gamedev": 1387,
             "svg": 1411
+          }
+        },
+        {
+          "rank": 22,
+          "rawName": "hampshire",
+          "name": "hampshire",
+          "score": 1363,
+          "winRate": 52.5,
+          "battles": 20555,
+          "suites": {
+            "website": 1363,
+            "uicomponent": 1326,
+            "dataviz": 1332,
+            "gamedev": 1291,
+            "svg": 1332
           }
         },
         {
@@ -30867,7 +31271,7 @@
           "suites": {
             "website": 1358,
             "uicomponent": 1301,
-            "gamedev": 1308
+            "gamedev": 1307
           }
         },
         {
@@ -30889,6 +31293,24 @@
         },
         {
           "rank": 27,
+          "rawName": "gemini-4-hydrogen",
+          "name": "Gemini 4 Hydrogen (xhigh)",
+          "creator": "Google",
+          "modelId": "dad0e3b1-e3e7-477a-99f9-c14457a91114",
+          "cost": 3.1601590757006157,
+          "score": 1357,
+          "winRate": 54,
+          "battles": 2565,
+          "suites": {
+            "website": 1357,
+            "uicomponent": 1319,
+            "dataviz": 1289,
+            "gamedev": 1326,
+            "svg": 1366
+          }
+        },
+        {
+          "rank": 28,
           "rawName": "claude-fable-5-1",
           "name": "Claude Fable 5.1 (max)",
           "creator": "Anthropic",
@@ -30903,24 +31325,6 @@
             "dataviz": 1340,
             "gamedev": 1344,
             "svg": 1342
-          }
-        },
-        {
-          "rank": 28,
-          "rawName": "gemini-4-hydrogen",
-          "name": "Gemini 4 Hydrogen (xhigh)",
-          "creator": "Google",
-          "modelId": "dad0e3b1-e3e7-477a-99f9-c14457a91114",
-          "cost": 3.1601590757006157,
-          "score": 1357,
-          "winRate": 54,
-          "battles": 2565,
-          "suites": {
-            "website": 1357,
-            "uicomponent": 1319,
-            "dataviz": 1289,
-            "gamedev": 1327,
-            "svg": 1366
           }
         },
         {
@@ -30970,7 +31374,7 @@
             "website": 1346,
             "uicomponent": 1291,
             "dataviz": 1279,
-            "gamedev": 1302,
+            "gamedev": 1303,
             "svg": 1280
           }
         },
@@ -31003,7 +31407,7 @@
             "website": 1340,
             "uicomponent": 1269,
             "dataviz": 1287,
-            "gamedev": 1242,
+            "gamedev": 1243,
             "svg": 1288
           }
         },
@@ -31013,7 +31417,7 @@
           "name": "gemini-3.6-flash",
           "score": 1339,
           "winRate": 53.4,
-          "battles": 22223,
+          "battles": 22224,
           "suites": {
             "website": 1339,
             "uicomponent": 1275,
@@ -31023,6 +31427,24 @@
         },
         {
           "rank": 35,
+          "rawName": "gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash (high)",
+          "creator": "Google",
+          "modelId": "8a999846-4c1d-4ce7-a8b7-1310a7166fd7",
+          "cost": 3.021722891154753,
+          "score": 1339,
+          "winRate": 49.4,
+          "battles": 26780,
+          "suites": {
+            "website": 1339,
+            "uicomponent": 1293,
+            "dataviz": 1266,
+            "gamedev": 1274,
+            "svg": 1336
+          }
+        },
+        {
+          "rank": 36,
           "rawName": "colorado",
           "name": "colorado",
           "score": 1339,
@@ -31034,24 +31456,6 @@
             "dataviz": 1281,
             "gamedev": 1287,
             "svg": 1314
-          }
-        },
-        {
-          "rank": 36,
-          "rawName": "gemini-3.8-flash",
-          "name": "Gemini 3.8 Flash (high)",
-          "creator": "Google",
-          "modelId": "8a999846-4c1d-4ce7-a8b7-1310a7166fd7",
-          "cost": 3.021722891154753,
-          "score": 1339,
-          "winRate": 49.4,
-          "battles": 26778,
-          "suites": {
-            "website": 1339,
-            "uicomponent": 1293,
-            "dataviz": 1266,
-            "gamedev": 1274,
-            "svg": 1336
           }
         },
         {
@@ -31094,11 +31498,11 @@
           "creator": "OpenAI",
           "modelId": "b0c462cf-f2d0-4126-9434-28db9502219f",
           "cost": 0.961108031081634,
-          "score": 1335,
+          "score": 1336,
           "winRate": 51.3,
-          "battles": 4534,
+          "battles": 4535,
           "suites": {
-            "website": 1335,
+            "website": 1336,
             "uicomponent": 1273,
             "dataviz": 1182,
             "gamedev": 1313,
@@ -31130,7 +31534,7 @@
             "website": 1332,
             "uicomponent": 1264,
             "dataviz": 1272,
-            "gamedev": 1238,
+            "gamedev": 1239,
             "svg": 1256
           }
         },
@@ -31228,11 +31632,11 @@
           "rank": 48,
           "rawName": "deca-2.5-mini",
           "name": "deca-2.5-mini",
-          "score": 1323,
+          "score": 1322,
           "winRate": 52.7,
           "battles": 2301,
           "suites": {
-            "website": 1323,
+            "website": 1322,
             "uicomponent": 1250,
             "dataviz": 1220,
             "gamedev": 1221
@@ -31298,7 +31702,7 @@
           "suites": {
             "website": 1318,
             "uicomponent": 1238,
-            "gamedev": 1226
+            "gamedev": 1227
           }
         },
         {
@@ -31307,7 +31711,7 @@
           "name": "qwen3.7-max",
           "score": 1317,
           "winRate": 54.2,
-          "battles": 21176,
+          "battles": 21178,
           "suites": {
             "website": 1317,
             "uicomponent": 1251,
@@ -31358,7 +31762,7 @@
             "website": 1316,
             "uicomponent": 1191,
             "dataviz": 1271,
-            "gamedev": 1227
+            "gamedev": 1228
           }
         },
         {
@@ -36766,7 +37170,7 @@
       "name": "Simba 3.5",
       "shortName": "Simba 3.5",
       "mediaKind": "tts",
-      "intelligenceIndex": 81.22,
+      "intelligenceIndex": 81.21,
       "cost": 0.00658,
       "creator": {
         "name": "SpeechifyAI",
@@ -36781,13 +37185,13 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 81.22
+        "tts": 81.21
       },
       "mediaRaw": {
         "kind": "tts",
         "unitZh": "每千字语音",
         "unitEn": "/ 1k chars",
-        "ttsElo": 1295.8,
+        "ttsElo": 1295.7,
         "pricePer1mChars": 6.58,
         "ttfaMs": 97,
         "cps": 216.6
@@ -37189,7 +37593,7 @@
       "name": "Falcon 2.1",
       "shortName": "Falcon 2.1",
       "mediaKind": "tts",
-      "intelligenceIndex": 58.9,
+      "intelligenceIndex": 59.05,
       "cost": 0.01,
       "creator": {
         "name": "Murf AI",
@@ -37204,13 +37608,13 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 58.9
+        "tts": 59.05
       },
       "mediaRaw": {
         "kind": "tts",
         "unitZh": "每千字语音",
         "unitEn": "/ 1k chars",
-        "ttsElo": 1151.9,
+        "ttsElo": 1152.7,
         "pricePer1mChars": 10,
         "ttfaMs": 160,
         "cps": 113.7
@@ -37549,7 +37953,7 @@
       "name": "Voxtral 3 TTS",
       "shortName": "Voxtral 3 TTS",
       "mediaKind": "tts",
-      "intelligenceIndex": 69.24,
+      "intelligenceIndex": 69.23,
       "cost": 0.013,
       "creator": {
         "name": "Mistral",
@@ -37564,7 +37968,7 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 69.24
+        "tts": 69.23
       },
       "mediaRaw": {
         "kind": "tts",
@@ -37637,7 +38041,7 @@
         "kind": "tts",
         "unitZh": "每千字语音",
         "unitEn": "/ 1k chars",
-        "ttsElo": 1308.4,
+        "ttsElo": 1308.3,
         "pricePer1mChars": 14,
         "ttfaMs": 3039,
         "cps": 48.6
@@ -37769,7 +38173,7 @@
         "kind": "tts",
         "unitZh": "每千字语音",
         "unitEn": "/ 1k chars",
-        "ttsElo": 1280.3,
+        "ttsElo": 1280.2,
         "pricePer1mChars": 15,
         "ttfaMs": 243,
         "cps": 100.7
@@ -37848,7 +38252,7 @@
       "name": "AssemblyAI-TTS-1",
       "shortName": "AssemblyAI-TTS-1",
       "mediaKind": "tts",
-      "intelligenceIndex": 68.58,
+      "intelligenceIndex": 68.57,
       "cost": 0.015,
       "creator": {
         "name": "AssemblyAI",
@@ -37863,7 +38267,7 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 68.58
+        "tts": 68.57
       },
       "mediaRaw": {
         "kind": "tts",
@@ -37916,7 +38320,7 @@
       "name": "Fish Audio S2.1 Pro (Oct 2026)",
       "shortName": "Fish Audio S2.1 Pro",
       "mediaKind": "tts",
-      "intelligenceIndex": 63.24,
+      "intelligenceIndex": 63.23,
       "cost": 0.015,
       "creator": {
         "name": "Fish Audio",
@@ -37931,7 +38335,7 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 63.24
+        "tts": 63.23
       },
       "mediaRaw": {
         "kind": "tts",
@@ -38346,7 +38750,7 @@
       "name": "Neural2",
       "shortName": "Neural2",
       "mediaKind": "tts",
-      "intelligenceIndex": 16.2,
+      "intelligenceIndex": 16.19,
       "cost": 0.016,
       "creator": {
         "name": "Google",
@@ -38361,13 +38765,13 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 16.2
+        "tts": 16.19
       },
       "mediaRaw": {
         "kind": "tts",
         "unitZh": "每千字语音",
         "unitEn": "/ 1k chars",
-        "ttsElo": 890.9,
+        "ttsElo": 890.8,
         "pricePer1mChars": 16,
         "ttfaMs": 497,
         "cps": 590.5
@@ -38466,7 +38870,7 @@
         "kind": "tts",
         "unitZh": "每千字语音",
         "unitEn": "/ 1k chars",
-        "ttsElo": 1219.5,
+        "ttsElo": 1219.4,
         "pricePer1mChars": 18.31,
         "ttfaMs": 1005,
         "cps": 42.2
@@ -38506,6 +38910,105 @@
         "cps": 18.1
       },
       "releaseDate": "2025-12-10"
+    },
+    {
+      "id": "tts:7c372343-eb8f-48dd-b6a7-006cb3e7aa5d",
+      "slug": "qwen-audio-3-1-tts-plus-provider-voice",
+      "name": "Qwen-Audio-3.1-TTS-Plus",
+      "shortName": "Qwen-Audio-3.1-TTS-Plus (provider voice)",
+      "mediaKind": "tts",
+      "intelligenceIndex": 87.21,
+      "cost": 0.01931,
+      "creator": {
+        "name": "Alibaba",
+        "color": "#ff7018"
+      },
+      "isReasoning": false,
+      "isOpenWeights": false,
+      "mediaScores": {
+        "t2i": null,
+        "imgEdit": null,
+        "t2v": null,
+        "i2v": null,
+        "vidEdit": null,
+        "tts": 87.21
+      },
+      "mediaRaw": {
+        "kind": "tts",
+        "unitZh": "每千字语音",
+        "unitEn": "/ 1k chars",
+        "ttsElo": 1355.1,
+        "pricePer1mChars": 19.31,
+        "ttfaMs": null,
+        "cps": null
+      },
+      "releaseDate": "2026-10-21"
+    },
+    {
+      "id": "tts:115c856c-4b94-4c4d-b9c9-5fb7817ca4a4",
+      "slug": "qwen-audio-3-1-tts-plus",
+      "name": "Qwen-Audio-3.1-TTS-Plus",
+      "shortName": "Qwen-Audio-3.1-TTS-Plus",
+      "mediaKind": "tts",
+      "intelligenceIndex": 81.74,
+      "cost": 0.01931,
+      "creator": {
+        "name": "Alibaba",
+        "color": "#ff7018"
+      },
+      "isReasoning": false,
+      "isOpenWeights": false,
+      "mediaScores": {
+        "t2i": null,
+        "imgEdit": null,
+        "t2v": null,
+        "i2v": null,
+        "vidEdit": null,
+        "tts": 81.74
+      },
+      "mediaRaw": {
+        "kind": "tts",
+        "unitZh": "每千字语音",
+        "unitEn": "/ 1k chars",
+        "ttsElo": 1300.3,
+        "pricePer1mChars": 19.31,
+        "ttfaMs": null,
+        "cps": null
+      },
+      "releaseDate": "2026-10-21"
+    },
+    {
+      "id": "tts:895c1700-65d0-4ddf-afa0-0c1a16fa064d",
+      "slug": "qwen-audio-3-1-tts-plus-controlled-voice",
+      "name": "Qwen-Audio-3.1-TTS-Plus",
+      "shortName": "Qwen-Audio-3.1-TTS-Plus (controlled voice)",
+      "mediaKind": "tts",
+      "intelligenceIndex": 80.15,
+      "cost": 0.01931,
+      "creator": {
+        "name": "Alibaba",
+        "color": "#ff7018"
+      },
+      "isReasoning": false,
+      "isOpenWeights": false,
+      "mediaScores": {
+        "t2i": null,
+        "imgEdit": null,
+        "t2v": null,
+        "i2v": null,
+        "vidEdit": null,
+        "tts": 80.15
+      },
+      "mediaRaw": {
+        "kind": "tts",
+        "unitZh": "每千字语音",
+        "unitEn": "/ 1k chars",
+        "ttsElo": 1286.9,
+        "pricePer1mChars": 19.31,
+        "ttfaMs": null,
+        "cps": null
+      },
+      "releaseDate": "2026-10-21"
     },
     {
       "id": "tts:0e0fb28e-5626-439f-a816-e7f05896daf9",
@@ -38965,7 +39468,7 @@
       "name": "Lightning v3.1",
       "shortName": "Lightning v3.1",
       "mediaKind": "tts",
-      "intelligenceIndex": 36.66,
+      "intelligenceIndex": 36.71,
       "cost": 0.025,
       "creator": {
         "name": "Smallest.ai",
@@ -38980,13 +39483,13 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 36.66
+        "tts": 36.71
       },
       "mediaRaw": {
         "kind": "tts",
         "unitZh": "每千字语音",
         "unitEn": "/ 1k chars",
-        "ttsElo": 1033.8,
+        "ttsElo": 1034,
         "pricePer1mChars": 25,
         "ttfaMs": 359,
         "cps": 76.7
@@ -39087,105 +39590,6 @@
         "imgEditElo": 1041.26,
         "pricePer1k": 26
       }
-    },
-    {
-      "id": "tts:7c372343-eb8f-48dd-b6a7-006cb3e7aa5d",
-      "slug": "qwen-audio-3-1-tts-plus-provider-voice",
-      "name": "Qwen-Audio-3.1-TTS-Plus",
-      "shortName": "Qwen-Audio-3.1-TTS-Plus (provider voice)",
-      "mediaKind": "tts",
-      "intelligenceIndex": 87.22,
-      "cost": 0.02759,
-      "creator": {
-        "name": "Alibaba",
-        "color": "#ff7018"
-      },
-      "isReasoning": false,
-      "isOpenWeights": false,
-      "mediaScores": {
-        "t2i": null,
-        "imgEdit": null,
-        "t2v": null,
-        "i2v": null,
-        "vidEdit": null,
-        "tts": 87.22
-      },
-      "mediaRaw": {
-        "kind": "tts",
-        "unitZh": "每千字语音",
-        "unitEn": "/ 1k chars",
-        "ttsElo": 1355.2,
-        "pricePer1mChars": 27.59,
-        "ttfaMs": null,
-        "cps": null
-      },
-      "releaseDate": "2026-09-24"
-    },
-    {
-      "id": "tts:115c856c-4b94-4c4d-b9c9-5fb7817ca4a4",
-      "slug": "qwen-audio-3-1-tts-plus",
-      "name": "Qwen-Audio-3.1-TTS-Plus",
-      "shortName": "Qwen-Audio-3.1-TTS-Plus",
-      "mediaKind": "tts",
-      "intelligenceIndex": 81.74,
-      "cost": 0.02759,
-      "creator": {
-        "name": "Alibaba",
-        "color": "#ff7018"
-      },
-      "isReasoning": false,
-      "isOpenWeights": false,
-      "mediaScores": {
-        "t2i": null,
-        "imgEdit": null,
-        "t2v": null,
-        "i2v": null,
-        "vidEdit": null,
-        "tts": 81.74
-      },
-      "mediaRaw": {
-        "kind": "tts",
-        "unitZh": "每千字语音",
-        "unitEn": "/ 1k chars",
-        "ttsElo": 1300.3,
-        "pricePer1mChars": 27.59,
-        "ttfaMs": null,
-        "cps": null
-      },
-      "releaseDate": "2026-09-24"
-    },
-    {
-      "id": "tts:895c1700-65d0-4ddf-afa0-0c1a16fa064d",
-      "slug": "qwen-audio-3-1-tts-plus-controlled-voice",
-      "name": "Qwen-Audio-3.1-TTS-Plus",
-      "shortName": "Qwen-Audio-3.1-TTS-Plus (controlled voice)",
-      "mediaKind": "tts",
-      "intelligenceIndex": 80.16,
-      "cost": 0.02759,
-      "creator": {
-        "name": "Alibaba",
-        "color": "#ff7018"
-      },
-      "isReasoning": false,
-      "isOpenWeights": false,
-      "mediaScores": {
-        "t2i": null,
-        "imgEdit": null,
-        "t2v": null,
-        "i2v": null,
-        "vidEdit": null,
-        "tts": 80.16
-      },
-      "mediaRaw": {
-        "kind": "tts",
-        "unitZh": "每千字语音",
-        "unitEn": "/ 1k chars",
-        "ttsElo": 1286.9,
-        "pricePer1mChars": 27.59,
-        "ttfaMs": null,
-        "cps": null
-      },
-      "releaseDate": "2026-09-24"
     },
     {
       "id": "img:b0751958-4d0b-4fda-a056-efeb47fa076d",
@@ -40051,7 +40455,7 @@
       "name": "Eleven v4 Turbo",
       "shortName": "Eleven v4 Turbo",
       "mediaKind": "tts",
-      "intelligenceIndex": 86.49,
+      "intelligenceIndex": 86.41,
       "cost": 0.04,
       "creator": {
         "name": "ElevenLabs",
@@ -40066,13 +40470,13 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 86.49
+        "tts": 86.41
       },
       "mediaRaw": {
         "kind": "tts",
         "unitZh": "每千字语音",
         "unitEn": "/ 1k chars",
-        "ttsElo": 1346.9,
+        "ttsElo": 1346,
         "pricePer1mChars": 40,
         "ttfaMs": 177,
         "cps": 138.5
@@ -40276,7 +40680,7 @@
       "name": "Bland Speech v3",
       "shortName": "Bland Speech v3",
       "mediaKind": "tts",
-      "intelligenceIndex": 36.06,
+      "intelligenceIndex": 36.05,
       "cost": 0.04,
       "creator": {
         "name": "Bland AI",
@@ -40291,7 +40695,7 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 36.06
+        "tts": 36.05
       },
       "mediaRaw": {
         "kind": "tts",
@@ -40607,7 +41011,7 @@
       "name": "Sonic 3.5",
       "shortName": "Sonic 3.5",
       "mediaKind": "tts",
-      "intelligenceIndex": 66.95,
+      "intelligenceIndex": 66.96,
       "cost": 0.049,
       "creator": {
         "name": "Cartesia",
@@ -40622,7 +41026,7 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 66.95
+        "tts": 66.96
       },
       "mediaRaw": {
         "kind": "tts",
@@ -40675,7 +41079,7 @@
       "name": "v3 Conversational",
       "shortName": "v3 Conversational",
       "mediaKind": "tts",
-      "intelligenceIndex": 70.47,
+      "intelligenceIndex": 70.46,
       "cost": 0.05,
       "creator": {
         "name": "ElevenLabs",
@@ -40690,7 +41094,7 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 70.47
+        "tts": 70.46
       },
       "mediaRaw": {
         "kind": "tts",
@@ -41354,7 +41758,7 @@
       "name": "Eleven v4",
       "shortName": "Eleven v4",
       "mediaKind": "tts",
-      "intelligenceIndex": 85.94,
+      "intelligenceIndex": 85.93,
       "cost": 0.08,
       "creator": {
         "name": "ElevenLabs",
@@ -41369,7 +41773,7 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 85.94
+        "tts": 85.93
       },
       "mediaRaw": {
         "kind": "tts",
@@ -41440,7 +41844,7 @@
         "kind": "tts",
         "unitZh": "每千字语音",
         "unitEn": "/ 1k chars",
-        "ttsElo": 1216.1,
+        "ttsElo": 1216,
         "pricePer1mChars": 85,
         "ttfaMs": 3454,
         "cps": 43.6
@@ -41615,7 +42019,7 @@
       "name": "Eleven v3",
       "shortName": "Eleven v3",
       "mediaKind": "tts",
-      "intelligenceIndex": 66.98,
+      "intelligenceIndex": 66.97,
       "cost": 0.1,
       "creator": {
         "name": "ElevenLabs",
@@ -41630,7 +42034,7 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 66.98
+        "tts": 66.97
       },
       "mediaRaw": {
         "kind": "tts",
@@ -42174,7 +42578,7 @@
       "name": "GPT-Realtime-2",
       "shortName": "GPT-Realtime-2",
       "mediaKind": "tts",
-      "intelligenceIndex": 43.09,
+      "intelligenceIndex": 43.08,
       "cost": 0.19156,
       "creator": {
         "name": "OpenAI",
@@ -42189,7 +42593,7 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 43.09
+        "tts": 43.08
       },
       "mediaRaw": {
         "kind": "tts",
@@ -43789,6 +44193,53 @@
   "diffEvents": [
     {
       "date": "2026-12-11",
+      "releaseDate": "2026-12-04",
+      "kind": "new",
+      "tab": "models",
+      "id": "1a71372e-1a52-40ea-a1c2-6b67b5790700",
+      "name": "Qwen4 35B A3B (high)",
+      "creator": "Alibaba",
+      "score": 22.9,
+      "cost": 0.4118
+    },
+    {
+      "date": "2026-12-11",
+      "kind": "price-drop",
+      "tab": "media",
+      "id": "tts:7c372343-eb8f-48dd-b6a7-006cb3e7aa5d",
+      "name": "Qwen-Audio-3.1-TTS-Plus (provider voice)",
+      "creator": "Alibaba",
+      "mediaKind": "tts",
+      "oldCost": 0.0276,
+      "cost": 0.0193,
+      "pct": -30
+    },
+    {
+      "date": "2026-12-11",
+      "kind": "price-drop",
+      "tab": "media",
+      "id": "tts:115c856c-4b94-4c4d-b9c9-5fb7817ca4a4",
+      "name": "Qwen-Audio-3.1-TTS-Plus",
+      "creator": "Alibaba",
+      "mediaKind": "tts",
+      "oldCost": 0.0276,
+      "cost": 0.0193,
+      "pct": -30
+    },
+    {
+      "date": "2026-12-11",
+      "kind": "price-drop",
+      "tab": "media",
+      "id": "tts:895c1700-65d0-4ddf-afa0-0c1a16fa064d",
+      "name": "Qwen-Audio-3.1-TTS-Plus (controlled voice)",
+      "creator": "Alibaba",
+      "mediaKind": "tts",
+      "oldCost": 0.0276,
+      "cost": 0.0193,
+      "pct": -30
+    },
+    {
+      "date": "2026-12-11",
       "kind": "price-up",
       "tab": "media",
       "id": "img:5eb8a48a-334c-4770-b722-3bf5a1842c12",
@@ -43961,50 +44412,6 @@
       "creator": "MiniMax",
       "score": 46.7,
       "cost": 1.7373
-    },
-    {
-      "date": "2026-12-04",
-      "releaseDate": "2026-12-02",
-      "kind": "new",
-      "tab": "models",
-      "id": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
-      "name": "GLM-5.4 (max)",
-      "creator": "Z AI",
-      "score": 41.7,
-      "cost": 5.0825
-    },
-    {
-      "date": "2026-12-04",
-      "kind": "new",
-      "tab": "coding-agents",
-      "id": "67d0d20f297e10e1de111e2291ceebed",
-      "name": "GitHub Copilot - Copilot Fusion (max)",
-      "creator": "Anthropic + OpenAI",
-      "score": 60.1,
-      "cost": 4.1332
-    },
-    {
-      "date": "2026-12-04",
-      "releaseDate": "2026-12-04",
-      "kind": "new",
-      "tab": "models",
-      "id": "ddfa876f-ec7d-4b90-8d60-24b6dde38328",
-      "name": "Qwen4 35B A3B",
-      "creator": "Alibaba",
-      "score": 24.7,
-      "cost": 0.5523
-    },
-    {
-      "date": "2026-12-04",
-      "releaseDate": "2026-10-03",
-      "kind": "new",
-      "tab": "media",
-      "id": "tts:ae30f7ac-a820-4e67-beb1-93d50b5985bf",
-      "name": "SILMA TTS v2",
-      "creator": "SILMA AI",
-      "mediaKind": "tts",
-      "score": 52.4,
-      "cost": 0.02
     }
   ]
 }
