@@ -4,7 +4,7 @@
   "sourceUrl": "https://artificialanalysis.ai/",
   "manifestPath": "/data/b2ca3023f67eb50f.txt",
   "hostsManifestPath": "/data/324ed05c14a0dc8b.txt",
-  "updatedAt": "2026-12-11T22:17:11.875Z",
+  "updatedAt": "2026-12-12T00:17:19.907Z",
   "updateIntervalHours": 2,
   "changelog": [
     {
@@ -18,6 +18,20 @@
       "type": "articlePublished",
       "title": "OpenAI's GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task",
       "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "modelAdded",
+      "title": "Nex N3-Flash-Preview (max)",
+      "url": "https://artificialanalysis.ai/models/nex-n3-flash-preview",
+      "meta": {
+        "modelId": "7d32f41b-2777-4b05-9fcf-6774368d0aca",
+        "creator": "Nex AGI",
+        "score": 28.96,
+        "hasPricing": false,
+        "isOpenWeights": false,
+        "releaseDate": "2026-12-11"
+      }
     },
     {
       "date": "2026-12-11",
@@ -227,20 +241,6 @@
         "modelId": "3f4da354-bff9-4ed7-97a2-2fdbaa3005b8",
         "creator": "MiniMax",
         "score": 41.27,
-        "hasPricing": true,
-        "isOpenWeights": false,
-        "releaseDate": "2026-12-03"
-      }
-    },
-    {
-      "date": "2026-12-09",
-      "type": "modelAdded",
-      "title": "MiniMax-M4 (Low)",
-      "url": "https://artificialanalysis.ai/models/minimax-m4",
-      "meta": {
-        "modelId": "f0e05550-97c8-4e5f-ba99-9bc4ac45f77b",
-        "creator": "MiniMax",
-        "score": 40.16,
         "hasPricing": true,
         "isOpenWeights": false,
         "releaseDate": "2026-12-03"
@@ -2354,16 +2354,16 @@
         "healthPro": 61.89
       },
       "expertElo": {
-        "gdpval": 1445.8,
-        "briefcase": 1334.8,
+        "gdpval": 1446.4,
+        "briefcase": 1334.6,
         "aa3d": 1000,
         "code2video": 1029.7
       },
       "personality": {
-        "slop": 16.5,
-        "warmth": 41.6,
-        "imagination": 17.7,
-        "expressiveness": 33.2
+        "slop": 17.5,
+        "warmth": 41.1,
+        "imagination": 17.5,
+        "expressiveness": 32.8
       },
       "domainScores": {
         "finance": 33.87,
@@ -24726,25 +24726,25 @@
         "level": 60
       },
       "timeSec": 362.76,
-      "humanIndex": 59.45,
-      "intelligenceIndex": 59.45,
+      "humanIndex": 59.35,
+      "intelligenceIndex": 59.35,
       "aaIndex": 40.76,
-      "indexDelta": 18.69,
+      "indexDelta": 18.59,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": 51.2,
-        "designWeb": 86.33,
+        "designWeb": 85.82,
         "designUi": null,
         "creativeCraft": 65.48,
         "deliverable": 59.48,
-        "pureVisual": 83.68,
+        "pureVisual": 83.24,
         "spatialMotion": 67.44,
         "antiSlop": 22.7
       },
       "designSub": {
-        "website": 86.33,
+        "website": 85.82,
         "uicomponent": null,
         "dataviz": null,
         "gamedev": 65.48,
@@ -24757,10 +24757,10 @@
         "docVotes": null,
         "webdevElo": 1645.5,
         "webdevVotes": 1650,
-        "designWebElo": 1400,
-        "designWebWinRate": 64.5,
-        "designWebBattles": 815,
-        "designAvgCostUsd": 0.0149,
+        "designWebElo": 1397,
+        "designWebWinRate": 64.2,
+        "designWebBattles": 833,
+        "designAvgCostUsd": 0.015,
         "designUiElo": null,
         "designUiWinRate": null,
         "designUiBattles": null,
@@ -25202,10 +25202,10 @@
         "level": 60
       },
       "timeSec": 498.87,
-      "humanIndex": 44.58,
-      "intelligenceIndex": 44.58,
+      "humanIndex": 44.52,
+      "intelligenceIndex": 44.52,
       "aaIndex": 27.86,
-      "indexDelta": 16.72,
+      "indexDelta": 16.66,
       "humanScores": {
         "chatVibe": 49,
         "rawChatVibe": 49,
@@ -25214,10 +25214,10 @@
         "designWeb": 61.66,
         "designUi": 38.83,
         "creativeCraft": 44.49,
-        "deliverable": 29.98,
+        "deliverable": 30,
         "pureVisual": 53,
         "spatialMotion": 46.73,
-        "antiSlop": 83.5
+        "antiSlop": 82.5
       },
       "designSub": {
         "website": 61.66,
@@ -25243,11 +25243,11 @@
         "designDatavizElo": 1203,
         "designGameElo": 1220,
         "designSvgElo": 1291,
-        "gdpvalElo": 1445.8,
-        "briefcaseElo": 1334.8,
+        "gdpvalElo": 1446.4,
+        "briefcaseElo": 1334.6,
         "aa3dElo": 1000,
         "code2videoElo": 1029.7,
-        "slop": 16.5,
+        "slop": 17.5,
         "dimensionCount": 4,
         "sources": [
           "lmarena",
@@ -25445,25 +25445,25 @@
         "level": 60
       },
       "timeSec": 563.46,
-      "humanIndex": 38.73,
-      "intelligenceIndex": 38.73,
+      "humanIndex": 38.8,
+      "intelligenceIndex": 38.8,
       "aaIndex": 23.79,
-      "indexDelta": 14.94,
+      "indexDelta": 15.01,
       "humanScores": {
         "chatVibe": 55.06,
         "rawChatVibe": 53.99,
         "docCraft": 57.56,
         "webdev": 24.98,
-        "designWeb": 53.82,
+        "designWeb": 54.24,
         "designUi": 28.71,
         "creativeCraft": 31.82,
         "deliverable": 31.84,
-        "pureVisual": 42.91,
+        "pureVisual": 43.14,
         "spatialMotion": null,
         "antiSlop": null
       },
       "designSub": {
-        "website": 53.82,
+        "website": 54.24,
         "uicomponent": 27.69,
         "dataviz": 29.73,
         "gamedev": 22.15,
@@ -25476,7 +25476,7 @@
         "docVotes": 8767,
         "webdevElo": 1519.5,
         "webdevVotes": 12093,
-        "designWebElo": 1294,
+        "designWebElo": 1295,
         "designWebWinRate": 48.7,
         "designWebBattles": 14353,
         "designAvgCostUsd": 0.009,
@@ -25773,25 +25773,25 @@
         "level": 50
       },
       "timeSec": 1636.84,
-      "humanIndex": 47.46,
-      "intelligenceIndex": 47.46,
+      "humanIndex": 47.54,
+      "intelligenceIndex": 47.54,
       "aaIndex": 24.71,
-      "indexDelta": 22.75,
+      "indexDelta": 22.83,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": 34.71,
-        "designWeb": 52.51,
+        "designWeb": 52.92,
         "designUi": 48.87,
         "creativeCraft": 36.34,
         "deliverable": 47.81,
-        "pureVisual": 50.07,
+        "pureVisual": 50.35,
         "spatialMotion": null,
         "antiSlop": 64.4
       },
       "designSub": {
-        "website": 52.51,
+        "website": 52.92,
         "uicomponent": 48.87,
         "dataviz": null,
         "gamedev": 36.34,
@@ -25804,9 +25804,9 @@
         "docVotes": null,
         "webdevElo": 1565.2,
         "webdevVotes": 1078,
-        "designWebElo": 1291,
-        "designWebWinRate": 46.8,
-        "designWebBattles": 1567,
+        "designWebElo": 1292,
+        "designWebWinRate": 46.9,
+        "designWebBattles": 1569,
         "designAvgCostUsd": 0.0051,
         "designUiElo": 1291,
         "designUiWinRate": 50.9,
@@ -26369,7 +26369,7 @@
         "webdevVotes": 6923,
         "designWebElo": 1336,
         "designWebWinRate": 51.3,
-        "designWebBattles": 4539,
+        "designWebBattles": 4541,
         "designAvgCostUsd": 0.0561,
         "designUiElo": 1273,
         "designUiWinRate": 50.3,
@@ -26428,9 +26428,9 @@
         "webdev": 73.28,
         "designWeb": 87.05,
         "designUi": 64.23,
-        "creativeCraft": 75.97,
+        "creativeCraft": 75.83,
         "deliverable": 55.22,
-        "pureVisual": 80.48,
+        "pureVisual": 80.47,
         "spatialMotion": 80.05,
         "antiSlop": 91.8
       },
@@ -26438,7 +26438,7 @@
         "website": 87.05,
         "uicomponent": 64.23,
         "dataviz": null,
-        "gamedev": 75.97,
+        "gamedev": 75.83,
         "svg": null
       },
       "arenaRaw": {
@@ -26456,7 +26456,7 @@
         "designUiWinRate": 59,
         "designUiBattles": 173,
         "designDatavizElo": null,
-        "designGameElo": 1443,
+        "designGameElo": 1442,
         "designSvgElo": null,
         "gdpvalElo": 1551.1,
         "briefcaseElo": 1610.6,
@@ -27807,7 +27807,7 @@
         "webdevVotes": null,
         "designWebElo": 1181,
         "designWebWinRate": 34.5,
-        "designWebBattles": 14698,
+        "designWebBattles": 14699,
         "designAvgCostUsd": 0.0783,
         "designUiElo": 1117,
         "designUiWinRate": 35.3,
@@ -28950,7 +28950,7 @@
         "webdevVotes": 7736,
         "designWebElo": 1367,
         "designWebWinRate": 55.4,
-        "designWebBattles": 10256,
+        "designWebBattles": 10257,
         "designAvgCostUsd": 0.2428,
         "designUiElo": 1319,
         "designUiWinRate": 57,
@@ -29081,10 +29081,10 @@
         "level": 40
       },
       "timeSec": 1572.98,
-      "humanIndex": 71.32,
-      "intelligenceIndex": 71.32,
+      "humanIndex": 71.33,
+      "intelligenceIndex": 71.33,
       "aaIndex": 60.13,
-      "indexDelta": 11.19,
+      "indexDelta": 11.2,
       "humanScores": {
         "chatVibe": 82.72,
         "rawChatVibe": 82.72,
@@ -29092,9 +29092,9 @@
         "webdev": 74.35,
         "designWeb": 83.74,
         "designUi": 68.16,
-        "creativeCraft": 77.93,
+        "creativeCraft": 78.02,
         "deliverable": 67.92,
-        "pureVisual": 78.66,
+        "pureVisual": 78.67,
         "spatialMotion": 73.73,
         "antiSlop": 27.4
       },
@@ -29102,7 +29102,7 @@
         "website": 83.74,
         "uicomponent": 71.48,
         "dataviz": 64.84,
-        "gamedev": 69.05,
+        "gamedev": 69.23,
         "svg": 86.81
       },
       "arenaRaw": {
@@ -29120,7 +29120,7 @@
         "designUiWinRate": 63.4,
         "designUiBattles": 279,
         "designDatavizElo": 1335,
-        "designGameElo": 1401,
+        "designGameElo": 1402,
         "designSvgElo": 1468,
         "gdpvalElo": 1732.7,
         "briefcaseElo": 1610.6,
@@ -29276,7 +29276,7 @@
         "webdevVotes": 3341,
         "designWebElo": 1319,
         "designWebWinRate": 50.8,
-        "designWebBattles": 7099,
+        "designWebBattles": 7101,
         "designAvgCostUsd": 0.2005,
         "designUiElo": 1320,
         "designUiWinRate": 56.3,
@@ -29357,7 +29357,7 @@
         "webdevVotes": 6167,
         "designWebElo": 1382,
         "designWebWinRate": 56,
-        "designWebBattles": 5917,
+        "designWebBattles": 5918,
         "designAvgCostUsd": 0.6471,
         "designUiElo": 1358,
         "designUiWinRate": 62.1,
@@ -31706,11 +31706,11 @@
           "rank": 1,
           "rawName": "ohio",
           "name": "ohio",
-          "score": 1434,
-          "winRate": 64.7,
-          "battles": 1504,
+          "score": 1433,
+          "winRate": 64.6,
+          "battles": 1507,
           "suites": {
-            "website": 1434,
+            "website": 1433,
             "uicomponent": 1317,
             "dataviz": 1300,
             "gamedev": 1418
@@ -31781,26 +31781,11 @@
           "suites": {
             "website": 1402,
             "uicomponent": 1343,
-            "gamedev": 1443
+            "gamedev": 1442
           }
         },
         {
           "rank": 6,
-          "rawName": "muse-ember-1.1",
-          "name": "Muse Ember 1.1 (max)",
-          "creator": "Meta",
-          "modelId": "77d3633a-0341-4326-965b-6dd3fc23cb55",
-          "cost": 0.07727297309507805,
-          "score": 1400,
-          "winRate": 64.5,
-          "battles": 815,
-          "suites": {
-            "website": 1400,
-            "gamedev": 1385
-          }
-        },
-        {
-          "rank": 7,
           "rawName": "muse-spark-1.3-max",
           "name": "Muse Spark 1.3 (max)",
           "creator": "Meta",
@@ -31818,7 +31803,7 @@
           }
         },
         {
-          "rank": 8,
+          "rank": 7,
           "rawName": "arbela",
           "name": "arbela",
           "score": 1397,
@@ -31828,6 +31813,21 @@
             "website": 1397,
             "uicomponent": 1387,
             "gamedev": 1300
+          }
+        },
+        {
+          "rank": 8,
+          "rawName": "muse-ember-1.1",
+          "name": "Muse Ember 1.1 (max)",
+          "creator": "Meta",
+          "modelId": "77d3633a-0341-4326-965b-6dd3fc23cb55",
+          "cost": 0.07727297309507805,
+          "score": 1397,
+          "winRate": 64.2,
+          "battles": 833,
+          "suites": {
+            "website": 1397,
+            "gamedev": 1385
           }
         },
         {
@@ -31951,7 +31951,7 @@
             "website": 1383,
             "uicomponent": 1366,
             "dataviz": 1335,
-            "gamedev": 1401,
+            "gamedev": 1402,
             "svg": 1468
           }
         },
@@ -31964,7 +31964,7 @@
           "cost": 10.036409719512749,
           "score": 1382,
           "winRate": 56,
-          "battles": 5917,
+          "battles": 5918,
           "suites": {
             "website": 1382,
             "uicomponent": 1358,
@@ -32032,7 +32032,7 @@
           "cost": 7.061649020760525,
           "score": 1367,
           "winRate": 55.4,
-          "battles": 10256,
+          "battles": 10257,
           "suites": {
             "website": 1367,
             "uicomponent": 1319,
@@ -32065,7 +32065,7 @@
           "name": "hampshire",
           "score": 1363,
           "winRate": 52.5,
-          "battles": 20555,
+          "battles": 20558,
           "suites": {
             "website": 1363,
             "uicomponent": 1326,
@@ -32094,19 +32094,6 @@
         },
         {
           "rank": 25,
-          "rawName": "ergo-1.0",
-          "name": "ergo-1.0",
-          "score": 1359,
-          "winRate": 50.7,
-          "battles": 2413,
-          "suites": {
-            "website": 1359,
-            "uicomponent": 1301,
-            "gamedev": 1309
-          }
-        },
-        {
-          "rank": 26,
           "rawName": "muse-spark-1.2",
           "name": "muse-spark-1.2",
           "score": 1359,
@@ -32118,6 +32105,19 @@
             "dataviz": 1323,
             "gamedev": 1271,
             "svg": 1315
+          }
+        },
+        {
+          "rank": 26,
+          "rawName": "ergo-1.0",
+          "name": "ergo-1.0",
+          "score": 1359,
+          "winRate": 50.8,
+          "battles": 2416,
+          "suites": {
+            "website": 1359,
+            "uicomponent": 1301,
+            "gamedev": 1309
           }
         },
         {
@@ -32346,7 +32346,7 @@
           "cost": 0.961108031081634,
           "score": 1336,
           "winRate": 51.3,
-          "battles": 4539,
+          "battles": 4541,
           "suites": {
             "website": 1336,
             "uicomponent": 1273,
@@ -32381,7 +32381,7 @@
             "website": 1332,
             "uicomponent": 1305,
             "dataviz": 1228,
-            "gamedev": 1287
+            "gamedev": 1288
           }
         },
         {
@@ -32465,7 +32465,7 @@
           "name": "snowhare",
           "score": 1324,
           "winRate": 49.8,
-          "battles": 3332,
+          "battles": 3335,
           "suites": {
             "website": 1324,
             "uicomponent": 1267,
@@ -32478,11 +32478,11 @@
           "rank": 49,
           "rawName": "deca-2.5-mini",
           "name": "deca-2.5-mini",
-          "score": 1322,
+          "score": 1323,
           "winRate": 52.7,
           "battles": 2301,
           "suites": {
-            "website": 1322,
+            "website": 1323,
             "uicomponent": 1250,
             "dataviz": 1220,
             "gamedev": 1221
@@ -32530,7 +32530,7 @@
           "cost": 10.028465334776769,
           "score": 1319,
           "winRate": 50.8,
-          "battles": 7099,
+          "battles": 7101,
           "suites": {
             "website": 1319,
             "uicomponent": 1320,
@@ -35805,8 +35805,8 @@
         "economics": 34.54
       },
       "expertElo": {
-        "gdpval": 1445.8,
-        "briefcase": 1334.8,
+        "gdpval": 1446.4,
+        "briefcase": 1334.6,
         "aa3d": 1000,
         "code2video": 1029.7
       },
@@ -37989,7 +37989,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 10.92,
+      "timeSec": 13.13,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -38005,7 +38005,7 @@
         "ttsElo": 1058.9,
         "pricePer1mChars": 0.65,
         "ttfaMs": 1628,
-        "cps": 180.4
+        "cps": 216.3
       },
       "releaseDate": "2025-01-27"
     },
@@ -38023,7 +38023,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 0.18,
+      "timeSec": 0.19,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -38039,7 +38039,7 @@
         "ttsElo": 884.4,
         "pricePer1mChars": 2.82,
         "ttfaMs": null,
-        "cps": 2.4
+        "cps": 2.7
       },
       "releaseDate": "2023-06-13"
     },
@@ -38111,7 +38111,7 @@
       "name": "Airy TTS",
       "shortName": "Airy TTS",
       "mediaKind": "tts",
-      "intelligenceIndex": 12.72,
+      "intelligenceIndex": 12.71,
       "cost": 0.00367,
       "creator": {
         "name": "Airy",
@@ -38125,13 +38125,13 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 12.72
+        "tts": 12.71
       },
       "mediaRaw": {
         "kind": "tts",
         "unitZh": "每千字语音",
         "unitEn": "/ 1k chars",
-        "ttsElo": 854.1,
+        "ttsElo": 854,
         "pricePer1mChars": 3.67,
         "ttfaMs": null,
         "cps": null
@@ -38152,7 +38152,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 26.9,
+      "timeSec": 24.28,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -38167,8 +38167,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 916.3,
         "pricePer1mChars": 4,
-        "ttfaMs": 579,
-        "cps": 433.6
+        "ttfaMs": 595,
+        "cps": 398.8
       },
       "releaseDate": "2016-09-08"
     },
@@ -38186,7 +38186,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 26.51,
+      "timeSec": 26.66,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -38201,7 +38201,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 885.2,
         "pricePer1mChars": 4,
-        "ttfaMs": 647,
+        "ttfaMs": 660,
         "cps": 450.2
       },
       "releaseDate": "2018-08-28"
@@ -38220,7 +38220,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 64.87,
+      "timeSec": 62.45,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -38235,8 +38235,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 826.6,
         "pricePer1mChars": 4,
-        "ttfaMs": 76,
-        "cps": 1024.7
+        "ttfaMs": 74,
+        "cps": 1017.1
       },
       "releaseDate": "2016-11-30"
     },
@@ -38308,7 +38308,7 @@
       "name": "Simba 3.5",
       "shortName": "Simba 3.5",
       "mediaKind": "tts",
-      "intelligenceIndex": 81.19,
+      "intelligenceIndex": 81.2,
       "cost": 0.00658,
       "creator": {
         "name": "SpeechifyAI",
@@ -38323,7 +38323,7 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 81.19
+        "tts": 81.2
       },
       "mediaRaw": {
         "kind": "tts",
@@ -38332,7 +38332,7 @@
         "ttsElo": 1295.6,
         "pricePer1mChars": 6.58,
         "ttfaMs": 98,
-        "cps": 206.9
+        "cps": 201.7
       },
       "releaseDate": "2026-11-03"
     },
@@ -38365,7 +38365,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1256.8,
         "pricePer1mChars": 6.58,
-        "ttfaMs": 96,
+        "ttfaMs": 95,
         "cps": 124.5
       },
       "releaseDate": "2026-07-01"
@@ -38384,7 +38384,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 8.65,
+      "timeSec": 9.12,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -38400,7 +38400,7 @@
         "ttsElo": 1110.2,
         "pricePer1mChars": 6.58,
         "ttfaMs": 107,
-        "cps": 145.8
+        "cps": 149.5
       },
       "releaseDate": "2026-02-19"
     },
@@ -38542,7 +38542,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 0.52,
+      "timeSec": 0.53,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -38655,7 +38655,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1075.8,
         "pricePer1mChars": 9.15,
-        "ttfaMs": 15795,
+        "ttfaMs": 13491,
         "cps": 29.8
       },
       "releaseDate": "2025-12-10"
@@ -38697,7 +38697,7 @@
       "name": "Falcon 2",
       "shortName": "Falcon 2",
       "mediaKind": "tts",
-      "intelligenceIndex": 59.9,
+      "intelligenceIndex": 59.91,
       "cost": 0.01,
       "creator": {
         "name": "Murf AI",
@@ -38705,14 +38705,14 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.29,
+      "timeSec": 7.2,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 59.9
+        "tts": 59.91
       },
       "mediaRaw": {
         "kind": "tts",
@@ -38720,8 +38720,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1157.3,
         "pricePer1mChars": 10,
-        "ttfaMs": 130,
-        "cps": 118.8
+        "ttfaMs": 133,
+        "cps": 115.3
       },
       "releaseDate": "2026-07-21"
     },
@@ -38739,7 +38739,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.17,
+      "timeSec": 7.15,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -38754,8 +38754,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1152.6,
         "pricePer1mChars": 10,
-        "ttfaMs": 161,
-        "cps": 117.3
+        "ttfaMs": 160,
+        "cps": 115.4
       },
       "releaseDate": "2026-10-28"
     },
@@ -38850,7 +38850,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1136.8,
         "pricePer1mChars": 10.1,
-        "ttfaMs": 478,
+        "ttfaMs": 484,
         "cps": 85.7
       },
       "releaseDate": "2026-05-25"
@@ -38884,7 +38884,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1041.5,
         "pricePer1mChars": 10.1,
-        "ttfaMs": 381,
+        "ttfaMs": 367,
         "cps": 164.5
       },
       "releaseDate": "2025-07-08"
@@ -38935,7 +38935,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 13.14,
+      "timeSec": 13.24,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39000,7 +39000,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.26,
+      "timeSec": 7.3,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39013,10 +39013,10 @@
         "kind": "tts",
         "unitZh": "每千字语音",
         "unitEn": "/ 1k chars",
-        "ttsElo": 1269.2,
+        "ttsElo": 1269.3,
         "pricePer1mChars": 11.03,
         "ttfaMs": 295,
-        "cps": 116.9
+        "cps": 115.9
       },
       "releaseDate": "2026-09-23"
     },
@@ -39049,7 +39049,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 941.5,
         "pricePer1mChars": 11.03,
-        "ttfaMs": 634,
+        "ttfaMs": 628,
         "cps": 54.4
       },
       "releaseDate": "2025-09-22"
@@ -39091,7 +39091,7 @@
       "name": "Voxtral 3 TTS",
       "shortName": "Voxtral 3 TTS",
       "mediaKind": "tts",
-      "intelligenceIndex": 69.23,
+      "intelligenceIndex": 69.24,
       "cost": 0.013,
       "creator": {
         "name": "Mistral",
@@ -39099,14 +39099,14 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.45,
+      "timeSec": 6.68,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 69.23
+        "tts": 69.24
       },
       "mediaRaw": {
         "kind": "tts",
@@ -39114,8 +39114,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1210.7,
         "pricePer1mChars": 13,
-        "ttfaMs": 470,
-        "cps": 106.4
+        "ttfaMs": 462,
+        "cps": 106.9
       },
       "releaseDate": "2026-10-20"
     },
@@ -39158,7 +39158,7 @@
       "name": "StepAudio 3 TTS",
       "shortName": "StepAudio 3 TTS",
       "mediaKind": "tts",
-      "intelligenceIndex": 82.63,
+      "intelligenceIndex": 82.64,
       "cost": 0.014,
       "creator": {
         "name": "StepFun",
@@ -39173,16 +39173,16 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 82.63
+        "tts": 82.64
       },
       "mediaRaw": {
         "kind": "tts",
         "unitZh": "每千字语音",
         "unitEn": "/ 1k chars",
-        "ttsElo": 1308.2,
+        "ttsElo": 1308.3,
         "pricePer1mChars": 14,
         "ttfaMs": 2997,
-        "cps": 47.7
+        "cps": 46.9
       },
       "releaseDate": "2026-11-19"
     },
@@ -39223,7 +39223,7 @@
       "name": "Soniox TTS Real-Time v2",
       "shortName": "Soniox TTS RT v2",
       "mediaKind": "tts",
-      "intelligenceIndex": 64.13,
+      "intelligenceIndex": 64.14,
       "cost": 0.01423,
       "creator": {
         "name": "Soniox",
@@ -39238,7 +39238,7 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 64.13
+        "tts": 64.14
       },
       "mediaRaw": {
         "kind": "tts",
@@ -39246,7 +39246,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1180.7,
         "pricePer1mChars": 14.23,
-        "ttfaMs": 297,
+        "ttfaMs": 296,
         "cps": 18.6
       },
       "releaseDate": "2026-08-12"
@@ -39257,7 +39257,7 @@
       "name": "Fish Audio S3 Pro",
       "shortName": "Fish Audio S3 Pro",
       "mediaKind": "tts",
-      "intelligenceIndex": 85.57,
+      "intelligenceIndex": 85.58,
       "cost": 0.015,
       "creator": {
         "name": "Fish Audio",
@@ -39271,7 +39271,7 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 85.57
+        "tts": 85.58
       },
       "mediaRaw": {
         "kind": "tts",
@@ -39311,9 +39311,9 @@
         "kind": "tts",
         "unitZh": "每千字语音",
         "unitEn": "/ 1k chars",
-        "ttsElo": 1280.1,
+        "ttsElo": 1280.2,
         "pricePer1mChars": 15,
-        "ttfaMs": 247,
+        "ttfaMs": 248,
         "cps": 96.9
       },
       "releaseDate": "2026-10-29"
@@ -39356,7 +39356,7 @@
       "name": "Fish Audio Drama 3 Preview",
       "shortName": "Fish Audio Drama 3 Preview",
       "mediaKind": "tts",
-      "intelligenceIndex": 73.76,
+      "intelligenceIndex": 73.77,
       "cost": 0.015,
       "creator": {
         "name": "Fish Audio",
@@ -39371,7 +39371,7 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 73.76
+        "tts": 73.77
       },
       "mediaRaw": {
         "kind": "tts",
@@ -39379,8 +39379,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1239.7,
         "pricePer1mChars": 15,
-        "ttfaMs": 208,
-        "cps": 104.9
+        "ttfaMs": 200,
+        "cps": 103.6
       },
       "releaseDate": "2026-10-14"
     },
@@ -39390,7 +39390,7 @@
       "name": "AssemblyAI-TTS-1",
       "shortName": "AssemblyAI-TTS-1",
       "mediaKind": "tts",
-      "intelligenceIndex": 68.56,
+      "intelligenceIndex": 68.69,
       "cost": 0.015,
       "creator": {
         "name": "AssemblyAI",
@@ -39405,16 +39405,16 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 68.56
+        "tts": 68.69
       },
       "mediaRaw": {
         "kind": "tts",
         "unitZh": "每千字语音",
         "unitEn": "/ 1k chars",
-        "ttsElo": 1206.6,
+        "ttsElo": 1207.3,
         "pricePer1mChars": 15,
         "ttfaMs": 220,
-        "cps": 169.5
+        "cps": 167.2
       },
       "releaseDate": "2026-10-28"
     },
@@ -39448,7 +39448,7 @@
         "ttsElo": 1182.6,
         "pricePer1mChars": 15,
         "ttfaMs": null,
-        "cps": 151.5
+        "cps": 150.7
       },
       "releaseDate": "2026-06-18"
     },
@@ -39458,7 +39458,7 @@
       "name": "Fish Audio S2.1 Pro (Oct 2026)",
       "shortName": "Fish Audio S2.1 Pro",
       "mediaKind": "tts",
-      "intelligenceIndex": 63.23,
+      "intelligenceIndex": 63.24,
       "cost": 0.015,
       "creator": {
         "name": "Fish Audio",
@@ -39473,7 +39473,7 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 63.23
+        "tts": 63.24
       },
       "mediaRaw": {
         "kind": "tts",
@@ -39481,8 +39481,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1175.7,
         "pricePer1mChars": 15,
-        "ttfaMs": 248,
-        "cps": 81.4
+        "ttfaMs": 242,
+        "cps": 80.7
       },
       "releaseDate": "2026-10-14"
     },
@@ -39492,7 +39492,7 @@
       "name": "SpaceXAI TTS",
       "shortName": "xAI Text to Speech",
       "mediaKind": "tts",
-      "intelligenceIndex": 61.36,
+      "intelligenceIndex": 61.38,
       "cost": 0.015,
       "creator": {
         "name": "SpaceXAI",
@@ -39507,15 +39507,15 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 61.36
+        "tts": 61.38
       },
       "mediaRaw": {
         "kind": "tts",
         "unitZh": "每千字语音",
         "unitEn": "/ 1k chars",
-        "ttsElo": 1165.3,
+        "ttsElo": 1165.4,
         "pricePer1mChars": 15,
-        "ttfaMs": 255,
+        "ttfaMs": 253,
         "cps": 360.8
       },
       "releaseDate": "2026-03-16"
@@ -39557,7 +39557,7 @@
       "name": "Fish Audio S2 Pro",
       "shortName": "Fish Audio S2 Pro",
       "mediaKind": "tts",
-      "intelligenceIndex": 49.39,
+      "intelligenceIndex": 49.4,
       "cost": 0.015,
       "creator": {
         "name": "Fish Audio",
@@ -39572,7 +39572,7 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 49.39
+        "tts": 49.4
       },
       "mediaRaw": {
         "kind": "tts",
@@ -39580,8 +39580,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1101.8,
         "pricePer1mChars": 15,
-        "ttfaMs": 174,
-        "cps": 127.2
+        "ttfaMs": 175,
+        "cps": 122.9
       },
       "releaseDate": "2026-03-10"
     },
@@ -39599,7 +39599,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.59,
+      "timeSec": 3.57,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39615,7 +39615,7 @@
         "ttsElo": 1091.8,
         "pricePer1mChars": 15,
         "ttfaMs": null,
-        "cps": 62.5
+        "cps": 59.6
       },
       "releaseDate": "2025-06-03"
     },
@@ -39633,7 +39633,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 11.12,
+      "timeSec": 11.65,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39648,8 +39648,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1088.7,
         "pricePer1mChars": 15,
-        "ttfaMs": 1360,
-        "cps": 178.5
+        "ttfaMs": 1322,
+        "cps": 188
       },
       "releaseDate": "2023-11-06"
     },
@@ -39742,9 +39742,9 @@
         "kind": "tts",
         "unitZh": "每千字语音",
         "unitEn": "/ 1k chars",
-        "ttsElo": 1032.7,
+        "ttsElo": 1032.6,
         "pricePer1mChars": 15,
-        "ttfaMs": 206,
+        "ttfaMs": 219,
         "cps": 67.8
       },
       "releaseDate": "2018-09-24"
@@ -39779,7 +39779,7 @@
         "ttsElo": 1031,
         "pricePer1mChars": 15,
         "ttfaMs": null,
-        "cps": 67
+        "cps": 66.2
       },
       "releaseDate": "2026-06-04"
     },
@@ -39828,7 +39828,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 7.19,
+      "timeSec": 7.21,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39843,7 +39843,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1094.9,
         "pricePer1mChars": 16,
-        "ttfaMs": 576,
+        "ttfaMs": 574,
         "cps": 117.6
       },
       "releaseDate": "2026-03-26"
@@ -39877,7 +39877,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 895.5,
         "pricePer1mChars": 16,
-        "ttfaMs": 179,
+        "ttfaMs": 181,
         "cps": 786.6
       },
       "releaseDate": "2019-07-30"
@@ -39896,7 +39896,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 35.08,
+      "timeSec": 35.44,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39911,7 +39911,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 890.8,
         "pricePer1mChars": 16,
-        "ttfaMs": 497,
+        "ttfaMs": 520,
         "cps": 589.5
       },
       "releaseDate": "2022-06-27"
@@ -39930,7 +39930,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.81,
+      "timeSec": 3.84,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39943,9 +39943,9 @@
         "kind": "tts",
         "unitZh": "每千字语音",
         "unitEn": "/ 1k chars",
-        "ttsElo": 1285.9,
+        "ttsElo": 1286,
         "pricePer1mChars": 16.49,
-        "ttfaMs": 593,
+        "ttfaMs": 588,
         "cps": 60.8
       },
       "releaseDate": "2026-09-23"
@@ -39995,7 +39995,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.7,
+      "timeSec": 2.69,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -40008,10 +40008,10 @@
         "kind": "tts",
         "unitZh": "每千字语音",
         "unitEn": "/ 1k chars",
-        "ttsElo": 1219.4,
+        "ttsElo": 1219.5,
         "pricePer1mChars": 18.31,
-        "ttfaMs": 1019,
-        "cps": 42.2
+        "ttfaMs": 1021,
+        "cps": 42
       },
       "releaseDate": "2026-04-15"
     },
@@ -40029,7 +40029,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 1.35,
+      "timeSec": 1.4,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -40045,7 +40045,7 @@
         "ttsElo": 1036.2,
         "pricePer1mChars": 18.31,
         "ttfaMs": 11263,
-        "cps": 18.5
+        "cps": 18.4
       },
       "releaseDate": "2025-12-10"
     },
@@ -40055,7 +40055,7 @@
       "name": "Qwen-Audio-3.1-TTS-Plus",
       "shortName": "Qwen-Audio-3.1-TTS-Plus (provider voice)",
       "mediaKind": "tts",
-      "intelligenceIndex": 87.21,
+      "intelligenceIndex": 87.22,
       "cost": 0.01931,
       "creator": {
         "name": "Alibaba",
@@ -40069,13 +40069,13 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 87.21
+        "tts": 87.22
       },
       "mediaRaw": {
         "kind": "tts",
         "unitZh": "每千字语音",
         "unitEn": "/ 1k chars",
-        "ttsElo": 1355.1,
+        "ttsElo": 1355.2,
         "pricePer1mChars": 19.31,
         "ttfaMs": null,
         "cps": null
@@ -40121,7 +40121,7 @@
       "name": "Qwen-Audio-3.1-TTS-Plus",
       "shortName": "Qwen-Audio-3.1-TTS-Plus (controlled voice)",
       "mediaKind": "tts",
-      "intelligenceIndex": 80.15,
+      "intelligenceIndex": 80.16,
       "cost": 0.01931,
       "creator": {
         "name": "Alibaba",
@@ -40135,7 +40135,7 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 80.15
+        "tts": 80.16
       },
       "mediaRaw": {
         "kind": "tts",
@@ -40154,7 +40154,7 @@
       "name": "Qwen-Audio-3.0-TTS-Plus",
       "shortName": "Qwen-Audio-3.0-TTS-Plus",
       "mediaKind": "tts",
-      "intelligenceIndex": 77.41,
+      "intelligenceIndex": 77.42,
       "cost": 0.01931,
       "creator": {
         "name": "Alibaba",
@@ -40168,7 +40168,7 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 77.41
+        "tts": 77.42
       },
       "mediaRaw": {
         "kind": "tts",
@@ -40218,7 +40218,7 @@
       "name": "Lightning V3.1 Pro (Oct 2026)",
       "shortName": "Lightning V3.1 Pro",
       "mediaKind": "tts",
-      "intelligenceIndex": 79.51,
+      "intelligenceIndex": 79.52,
       "cost": 0.0195,
       "creator": {
         "name": "Smallest.ai",
@@ -40226,14 +40226,14 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 8,
+      "timeSec": 7.98,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 79.51
+        "tts": 79.52
       },
       "mediaRaw": {
         "kind": "tts",
@@ -40242,7 +40242,7 @@
         "ttsElo": 1281.7,
         "pricePer1mChars": 19.5,
         "ttfaMs": 178,
-        "cps": 142
+        "cps": 139.6
       },
       "releaseDate": "2026-10-28"
     },
@@ -40465,7 +40465,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1134.3,
         "pricePer1mChars": 20.2,
-        "ttfaMs": 731,
+        "ttfaMs": 730,
         "cps": 97.4
       },
       "releaseDate": "2026-05-25"
@@ -40499,7 +40499,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1274.8,
         "pricePer1mChars": 20.83,
-        "ttfaMs": 186,
+        "ttfaMs": 187,
         "cps": 82.3
       },
       "releaseDate": "2026-08-31"
@@ -40549,7 +40549,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.32,
+      "timeSec": 4.35,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -40564,8 +40564,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1158.8,
         "pricePer1mChars": 22,
-        "ttfaMs": 178,
-        "cps": 72.2
+        "ttfaMs": 179,
+        "cps": 71.5
       },
       "releaseDate": "2026-03-30"
     },
@@ -40614,7 +40614,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.64,
+      "timeSec": 4.65,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -40630,7 +40630,7 @@
         "ttsElo": 1034.2,
         "pricePer1mChars": 25,
         "ttfaMs": 358,
-        "cps": 75.7
+        "cps": 76.4
       },
       "releaseDate": "2026-03-24"
     },
@@ -40914,7 +40914,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1108.9,
         "pricePer1mChars": 30,
-        "ttfaMs": 2384,
+        "ttfaMs": 2369,
         "cps": 108.3
       },
       "releaseDate": "2023-11-06"
@@ -41041,7 +41041,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1063.2,
         "pricePer1mChars": 30,
-        "ttfaMs": 241,
+        "ttfaMs": 244,
         "cps": 108
       },
       "releaseDate": "2024-05-08"
@@ -41060,7 +41060,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.8,
+      "timeSec": 7.76,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -41075,8 +41075,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1062.2,
         "pricePer1mChars": 30,
-        "ttfaMs": 1611,
-        "cps": 133.4
+        "ttfaMs": 1638,
+        "cps": 130.7
       },
       "releaseDate": "2025-03-12"
     },
@@ -41094,7 +41094,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.61,
+      "timeSec": 6.56,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -41109,8 +41109,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1029.2,
         "pricePer1mChars": 30,
-        "ttfaMs": 588,
-        "cps": 106.5
+        "ttfaMs": 597,
+        "cps": 105.5
       },
       "releaseDate": "2025-01-20"
     },
@@ -41143,8 +41143,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 904.2,
         "pricePer1mChars": 31.13,
-        "ttfaMs": 464,
-        "cps": 513
+        "ttfaMs": 468,
+        "cps": 509.8
       },
       "releaseDate": "2025-03-06"
     },
@@ -41318,7 +41318,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 3.17,
+      "timeSec": 3.18,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -41601,7 +41601,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 8.76,
+      "timeSec": 8.65,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -41617,7 +41617,7 @@
         "ttsElo": 1346,
         "pricePer1mChars": 40,
         "ttfaMs": 177,
-        "cps": 138.5
+        "cps": 135.4
       },
       "releaseDate": "2026-09-28"
     },
@@ -41666,7 +41666,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.37,
+      "timeSec": 2.4,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -41682,7 +41682,7 @@
         "ttsElo": 1134.8,
         "pricePer1mChars": 40,
         "ttfaMs": 3396,
-        "cps": 34.9
+        "cps": 34.8
       },
       "releaseDate": "2026-02-12"
     },
@@ -41723,7 +41723,7 @@
       "name": "Chatterbox HD",
       "shortName": "Chatterbox HD",
       "mediaKind": "tts",
-      "intelligenceIndex": 51.08,
+      "intelligenceIndex": 50.98,
       "cost": 0.04,
       "creator": {
         "name": "Resemble AI",
@@ -41737,13 +41737,13 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 51.08
+        "tts": 50.98
       },
       "mediaRaw": {
         "kind": "tts",
         "unitZh": "每千字语音",
         "unitEn": "/ 1k chars",
-        "ttsElo": 1110.6,
+        "ttsElo": 1110.1,
         "pricePer1mChars": 40,
         "ttfaMs": null,
         "cps": null
@@ -41818,7 +41818,7 @@
       "name": "Bland Speech v3",
       "shortName": "Bland Speech v3",
       "mediaKind": "tts",
-      "intelligenceIndex": 36.05,
+      "intelligenceIndex": 36.06,
       "cost": 0.04,
       "creator": {
         "name": "Bland AI",
@@ -41833,7 +41833,7 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 36.05
+        "tts": 36.06
       },
       "mediaRaw": {
         "kind": "tts",
@@ -41841,7 +41841,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1030.3,
         "pricePer1mChars": 40,
-        "ttfaMs": 1670,
+        "ttfaMs": 1591,
         "cps": 60.9
       },
       "releaseDate": "2026-08-05"
@@ -41940,7 +41940,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1049.5,
         "pricePer1mChars": 45,
-        "ttfaMs": 372,
+        "ttfaMs": 407,
         "cps": 21.9
       },
       "releaseDate": "2026-08-12"
@@ -41959,7 +41959,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.87,
+      "timeSec": 3.91,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -41974,7 +41974,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1176.9,
         "pricePer1mChars": 47.78,
-        "ttfaMs": 70,
+        "ttfaMs": 69,
         "cps": 62.9
       },
       "releaseDate": "2026-09-30"
@@ -42006,7 +42006,7 @@
         "kind": "tts",
         "unitZh": "每千字语音",
         "unitEn": "/ 1k chars",
-        "ttsElo": 1171.9,
+        "ttsElo": 1172,
         "pricePer1mChars": 47.78,
         "ttfaMs": 71,
         "cps": 42.9
@@ -42027,7 +42027,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.89,
+      "timeSec": 3.24,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -42043,7 +42043,7 @@
         "ttsElo": 1154.5,
         "pricePer1mChars": 47.78,
         "ttfaMs": 70,
-        "cps": 64.2
+        "cps": 53.5
       },
       "releaseDate": "2026-08-31"
     },
@@ -42123,7 +42123,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 11.95,
+      "timeSec": 11.75,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -42139,7 +42139,7 @@
         "ttsElo": 1296.2,
         "pricePer1mChars": 49,
         "ttfaMs": 286,
-        "cps": 197.2
+        "cps": 193.4
       },
       "releaseDate": "2026-08-17"
     },
@@ -42157,7 +42157,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 10.02,
+      "timeSec": 10.77,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -42172,7 +42172,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1197,
         "pricePer1mChars": 49,
-        "ttfaMs": 272,
+        "ttfaMs": 271,
         "cps": 176.6
       },
       "releaseDate": "2026-05-04"
@@ -42191,7 +42191,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.85,
+      "timeSec": 7.75,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -42206,8 +42206,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1062.7,
         "pricePer1mChars": 49,
-        "ttfaMs": 481,
-        "cps": 125.2
+        "ttfaMs": 512,
+        "cps": 122.4
       },
       "releaseDate": "2025-10-29"
     },
@@ -42225,7 +42225,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.64,
+      "timeSec": 4.77,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -42240,8 +42240,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1218.3,
         "pricePer1mChars": 50,
-        "ttfaMs": 307,
-        "cps": 75
+        "ttfaMs": 303,
+        "cps": 76.7
       },
       "releaseDate": "2026-08-19"
     },
@@ -42290,7 +42290,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.73,
+      "timeSec": 4.61,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -42305,8 +42305,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1123.7,
         "pricePer1mChars": 50,
-        "ttfaMs": 136,
-        "cps": 80.7
+        "ttfaMs": 139,
+        "cps": 80.3
       },
       "releaseDate": "2026-10-22"
     },
@@ -42324,7 +42324,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 46.63,
+      "timeSec": 47.03,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -42339,8 +42339,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1093.9,
         "pricePer1mChars": 50,
-        "ttfaMs": 229,
-        "cps": 735.3
+        "ttfaMs": 233,
+        "cps": 749.6
       },
       "releaseDate": "2024-07-19"
     },
@@ -42358,7 +42358,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 41.4,
+      "timeSec": 41.52,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -42373,8 +42373,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1073.7,
         "pricePer1mChars": 50,
-        "ttfaMs": 155,
-        "cps": 680.3
+        "ttfaMs": 156,
+        "cps": 675.9
       },
       "releaseDate": "2024-12-18"
     },
@@ -42407,8 +42407,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1071,
         "pricePer1mChars": 50,
-        "ttfaMs": 609,
-        "cps": 98.9
+        "ttfaMs": 612,
+        "cps": 100.4
       },
       "releaseDate": "2025-01-15"
     },
@@ -42418,7 +42418,7 @@
       "name": "Coda",
       "shortName": "Coda",
       "mediaKind": "tts",
-      "intelligenceIndex": 39.39,
+      "intelligenceIndex": 39.4,
       "cost": 0.05,
       "creator": {
         "name": "Rime",
@@ -42433,7 +42433,7 @@
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 39.39
+        "tts": 39.4
       },
       "mediaRaw": {
         "kind": "tts",
@@ -42441,7 +42441,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1048.9,
         "pricePer1mChars": 50,
-        "ttfaMs": 157,
+        "ttfaMs": 160,
         "cps": 82.2
       },
       "releaseDate": "2026-05-19"
@@ -42491,7 +42491,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.2,
+      "timeSec": 7.36,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -42506,7 +42506,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1150.9,
         "pricePer1mChars": 60,
-        "ttfaMs": 426,
+        "ttfaMs": 431,
         "cps": 111.4
       },
       "releaseDate": "2026-02-14"
@@ -42571,7 +42571,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1126.6,
         "pricePer1mChars": 60,
-        "ttfaMs": 415,
+        "ttfaMs": 422,
         "cps": 110.9
       },
       "releaseDate": "2025-10-30"
@@ -42644,7 +42644,7 @@
       "name": "Speech-02-Turbo",
       "shortName": "Speech-02-Turbo",
       "mediaKind": "tts",
-      "intelligenceIndex": 46.33,
+      "intelligenceIndex": 46.34,
       "cost": 0.06,
       "creator": {
         "name": "MiniMax",
@@ -42652,14 +42652,14 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.13,
+      "timeSec": 6.29,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 46.33
+        "tts": 46.34
       },
       "mediaRaw": {
         "kind": "tts",
@@ -42667,8 +42667,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1085.9,
         "pricePer1mChars": 60,
-        "ttfaMs": 363,
-        "cps": 99.6
+        "ttfaMs": 361,
+        "cps": 101.8
       },
       "releaseDate": "2025-03-31"
     },
@@ -42904,7 +42904,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 5.11,
+      "timeSec": 5.25,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -42917,10 +42917,10 @@
         "kind": "tts",
         "unitZh": "每千字语音",
         "unitEn": "/ 1k chars",
-        "ttsElo": 1340.7,
+        "ttsElo": 1340.8,
         "pricePer1mChars": 80,
-        "ttfaMs": 531,
-        "cps": 80
+        "ttfaMs": 528,
+        "cps": 81.4
       },
       "releaseDate": "2026-09-28"
     },
@@ -42961,7 +42961,7 @@
       "name": "StepAudio 2.5 TTS (Aug 2026)",
       "shortName": "StepAudio 2.5 TTS (Aug 2026)",
       "mediaKind": "tts",
-      "intelligenceIndex": 70.12,
+      "intelligenceIndex": 70.13,
       "cost": 0.085,
       "creator": {
         "name": "StepFun",
@@ -42969,14 +42969,14 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.46,
+      "timeSec": 2.5,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 70.12
+        "tts": 70.13
       },
       "mediaRaw": {
         "kind": "tts",
@@ -42985,7 +42985,7 @@
         "ttsElo": 1216.2,
         "pricePer1mChars": 85,
         "ttfaMs": 3454,
-        "cps": 43.6
+        "cps": 42.6
       },
       "releaseDate": "2026-08-26"
     },
@@ -43003,7 +43003,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.44,
+      "timeSec": 2.45,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -43018,7 +43018,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1180.3,
         "pricePer1mChars": 85,
-        "ttfaMs": 3509,
+        "ttfaMs": 3711,
         "cps": 42.3
       },
       "releaseDate": "2026-04-30"
@@ -43157,7 +43157,7 @@
       "name": "Eleven v3",
       "shortName": "Eleven v3",
       "mediaKind": "tts",
-      "intelligenceIndex": 66.97,
+      "intelligenceIndex": 66.98,
       "cost": 0.1,
       "creator": {
         "name": "ElevenLabs",
@@ -43165,14 +43165,14 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.02,
+      "timeSec": 3.78,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 66.97
+        "tts": 66.98
       },
       "mediaRaw": {
         "kind": "tts",
@@ -43181,7 +43181,7 @@
         "ttsElo": 1197.1,
         "pricePer1mChars": 100,
         "ttfaMs": 395,
-        "cps": 55.5
+        "cps": 53.2
       },
       "releaseDate": "2026-02-02"
     },
@@ -43191,7 +43191,7 @@
       "name": "Speech 2.8 HD",
       "shortName": "Speech 2.8 HD",
       "mediaKind": "tts",
-      "intelligenceIndex": 62.4,
+      "intelligenceIndex": 62.39,
       "cost": 0.1,
       "creator": {
         "name": "MiniMax",
@@ -43199,14 +43199,14 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.48,
+      "timeSec": 7.52,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 62.4
+        "tts": 62.39
       },
       "mediaRaw": {
         "kind": "tts",
@@ -43287,7 +43287,7 @@
       "name": "Speech 2.6 HD",
       "shortName": "Speech 2.6 HD",
       "mediaKind": "tts",
-      "intelligenceIndex": 53.8,
+      "intelligenceIndex": 53.81,
       "cost": 0.1,
       "creator": {
         "name": "MiniMax",
@@ -43295,14 +43295,14 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.31,
+      "timeSec": 7.37,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
         "t2v": null,
         "i2v": null,
         "vidEdit": null,
-        "tts": 53.8
+        "tts": 53.81
       },
       "mediaRaw": {
         "kind": "tts",
@@ -43391,7 +43391,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.24,
+      "timeSec": 6.28,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -43406,8 +43406,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1100.9,
         "pricePer1mChars": 100,
-        "ttfaMs": 439,
-        "cps": 100.2
+        "ttfaMs": 442,
+        "cps": 99.1
       },
       "releaseDate": "2025-03-31"
     },
@@ -43425,7 +43425,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 12.87,
+      "timeSec": 12.34,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -43438,10 +43438,10 @@
         "kind": "tts",
         "unitZh": "每千字语音",
         "unitEn": "/ 1k chars",
-        "ttsElo": 1089.2,
+        "ttsElo": 1089.3,
         "pricePer1mChars": 100,
-        "ttfaMs": 696,
-        "cps": 194.3
+        "ttfaMs": 721,
+        "cps": 190.3
       },
       "releaseDate": "2023-08-22"
     },
@@ -43459,7 +43459,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.98,
+      "timeSec": 5.01,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -43475,7 +43475,7 @@
         "ttsElo": 1033.4,
         "pricePer1mChars": 100,
         "ttfaMs": 1718,
-        "cps": 76.1
+        "cps": 77.1
       },
       "releaseDate": "2023-11-16"
     },
@@ -43493,7 +43493,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 8.79,
+      "timeSec": 8.55,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -43508,8 +43508,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 987.3,
         "pricePer1mChars": 100,
-        "ttfaMs": 131,
-        "cps": 139.3
+        "ttfaMs": 132,
+        "cps": 137.8
       },
       "releaseDate": "2024-07-23"
     },
@@ -43623,7 +43623,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 16.76,
+      "timeSec": 16.87,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -43638,7 +43638,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1074.1,
         "pricePer1mChars": 160,
-        "ttfaMs": 1581,
+        "ttfaMs": 1565,
         "cps": 279.5
       },
       "releaseDate": "2023-02-08"
@@ -43657,7 +43657,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.39,
+      "timeSec": 4.38,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -43672,8 +43672,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1068.7,
         "pricePer1mChars": 160,
-        "ttfaMs": 2141,
-        "cps": 73.5
+        "ttfaMs": 2008,
+        "cps": 72.1
       },
       "releaseDate": "2023-12-23"
     },
@@ -43683,7 +43683,7 @@
       "name": "Pika H3 Flex",
       "shortName": "Pika H3 Flex",
       "mediaKind": "video",
-      "intelligenceIndex": 63.78,
+      "intelligenceIndex": 63.6,
       "cost": 0.175,
       "creator": {
         "name": "Pika Art",
@@ -43694,7 +43694,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 68.47,
+        "t2v": 67.92,
         "i2v": 66.17,
         "vidEdit": 56.71,
         "tts": null
@@ -43703,7 +43703,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1120.72,
+        "t2vElo": 1118.39,
         "i2vElo": 1111.18,
         "vidEditElo": 1074.63,
         "pricePerMin": 2.1
@@ -43724,7 +43724,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.26,
+      "timeSec": 4.33,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -43739,8 +43739,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1068.5,
         "pricePer1mChars": 191.56,
-        "ttfaMs": 582,
-        "cps": 62.6
+        "ttfaMs": 561,
+        "cps": 64.2
       },
       "releaseDate": "2026-05-07"
     },
@@ -43750,7 +43750,7 @@
       "name": "HeyGen Video 1",
       "shortName": "HeyGen Video 1",
       "mediaKind": "video",
-      "intelligenceIndex": 72.18,
+      "intelligenceIndex": 72.07,
       "cost": 0.2,
       "creator": {
         "name": "HeyGen",
@@ -43761,7 +43761,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 74.65,
+        "t2v": 74.43,
         "i2v": 69.71,
         "vidEdit": null,
         "tts": null
@@ -43770,7 +43770,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1148.48,
+        "t2vElo": 1147.44,
         "i2vElo": 1126,
         "vidEditElo": null,
         "pricePerMin": 2.4
@@ -43783,7 +43783,7 @@
       "name": "Agnes-Video-2.5",
       "shortName": "Agnes-Video-2.5",
       "mediaKind": "video",
-      "intelligenceIndex": 58.74,
+      "intelligenceIndex": 58.71,
       "cost": 0.2,
       "creator": {
         "name": "Sapiens AI",
@@ -43794,7 +43794,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 54.66,
+        "t2v": 54.59,
         "i2v": 62.83,
         "vidEdit": null,
         "tts": null
@@ -43803,7 +43803,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1067.04,
+        "t2vElo": 1066.78,
         "i2vElo": 1097.89,
         "vidEditElo": null,
         "pricePerMin": 2.4
@@ -44039,7 +44039,7 @@
       "name": "Boreal",
       "shortName": "Boreal",
       "mediaKind": "video",
-      "intelligenceIndex": 7.96,
+      "intelligenceIndex": 7.89,
       "cost": 0.22417,
       "creator": {
         "name": "Creatify",
@@ -44050,7 +44050,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 7.96,
+        "t2v": 7.89,
         "i2v": null,
         "vidEdit": null,
         "tts": null
@@ -44059,7 +44059,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 826.81,
+        "t2vElo": 825.9,
         "i2vElo": null,
         "vidEditElo": null,
         "pricePerMin": 2.69
@@ -44071,7 +44071,7 @@
       "name": "LTX-2.3 Fast",
       "shortName": "LTX-2.3 Fast",
       "mediaKind": "video",
-      "intelligenceIndex": 7.99,
+      "intelligenceIndex": 7.92,
       "cost": 0.3,
       "creator": {
         "name": "Lightricks",
@@ -44082,7 +44082,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 8.07,
+        "t2v": 7.92,
         "i2v": 7.91,
         "vidEdit": null,
         "tts": null
@@ -44091,7 +44091,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 828.1,
+        "t2vElo": 826.23,
         "i2vElo": 826.07,
         "vidEditElo": null,
         "pricePerMin": 3.6
@@ -44103,7 +44103,7 @@
       "name": "Vidu Q3 Turbo",
       "shortName": "Vidu Q3 Turbo",
       "mediaKind": "video",
-      "intelligenceIndex": 16.16,
+      "intelligenceIndex": 16.08,
       "cost": 0.325,
       "creator": {
         "name": "Vidu",
@@ -44114,7 +44114,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 16.79,
+        "t2v": 16.64,
         "i2v": 15.52,
         "vidEdit": null,
         "tts": null
@@ -44123,7 +44123,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 904.01,
+        "t2vElo": 903.02,
         "i2vElo": 895.47,
         "vidEditElo": null,
         "pricePerMin": 3.9
@@ -44135,7 +44135,7 @@
       "name": "Agnes Video 3.0 Preview",
       "shortName": "Agnes Video 3.0 Preview",
       "mediaKind": "video",
-      "intelligenceIndex": 79.84,
+      "intelligenceIndex": 79.94,
       "cost": 0.4,
       "creator": {
         "name": "Sapiens AI",
@@ -44146,7 +44146,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 79.84,
+        "t2v": 79.94,
         "i2v": null,
         "vidEdit": null,
         "tts": null
@@ -44155,7 +44155,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1175.54,
+        "t2vElo": 1176.08,
         "i2vElo": null,
         "vidEditElo": null,
         "pricePerMin": 4.8
@@ -44168,7 +44168,7 @@
       "name": "MAGI-2",
       "shortName": "MAGI-2",
       "mediaKind": "video",
-      "intelligenceIndex": 75.75,
+      "intelligenceIndex": 75.5,
       "cost": 0.4,
       "creator": {
         "name": "Sand.ai",
@@ -44179,7 +44179,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 74.9,
+        "t2v": 74.42,
         "i2v": 76.59,
         "vidEdit": null,
         "tts": null
@@ -44188,7 +44188,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1149.7,
+        "t2vElo": 1147.41,
         "i2vElo": 1158.08,
         "vidEditElo": null,
         "pricePerMin": 4.8
@@ -44201,7 +44201,7 @@
       "name": "MiniMax H3 (768p)",
       "shortName": "MiniMax H3 (768p)",
       "mediaKind": "video",
-      "intelligenceIndex": 74.63,
+      "intelligenceIndex": 74.61,
       "cost": 0.4,
       "creator": {
         "name": "MiniMax",
@@ -44212,7 +44212,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 77.36,
+        "t2v": 77.31,
         "i2v": 71.71,
         "vidEdit": 74.81,
         "tts": null
@@ -44221,7 +44221,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1162.05,
+        "t2vElo": 1161.79,
         "i2vElo": 1134.84,
         "vidEditElo": 1149.26,
         "pricePerMin": 4.8
@@ -44234,7 +44234,7 @@
       "name": "Veo 3.1 Lite",
       "shortName": "Veo 3.1 Lite",
       "mediaKind": "video",
-      "intelligenceIndex": 23.93,
+      "intelligenceIndex": 23.74,
       "cost": 0.4,
       "creator": {
         "name": "Google",
@@ -44245,7 +44245,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 25.88,
+        "t2v": 25.5,
         "i2v": 21.99,
         "vidEdit": null,
         "tts": null
@@ -44254,7 +44254,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 954.03,
+        "t2vElo": 952.21,
         "i2vElo": 934.51,
         "vidEditElo": null,
         "pricePerMin": 4.8
@@ -44266,7 +44266,7 @@
       "name": "LTX-2.3 Pro",
       "shortName": "LTX-2.3 Pro",
       "mediaKind": "video",
-      "intelligenceIndex": 11.13,
+      "intelligenceIndex": 10.98,
       "cost": 0.4,
       "creator": {
         "name": "Lightricks",
@@ -44277,7 +44277,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 13.59,
+        "t2v": 13.3,
         "i2v": 8.66,
         "vidEdit": null,
         "tts": null
@@ -44286,7 +44286,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 881.26,
+        "t2vElo": 879.02,
         "i2vElo": 835.09,
         "vidEditElo": null,
         "pricePerMin": 4.8
@@ -44298,7 +44298,7 @@
       "name": "P-Video-2-Pro",
       "shortName": "P-Video-2-Pro",
       "mediaKind": "video",
-      "intelligenceIndex": 68.62,
+      "intelligenceIndex": 68.56,
       "cost": 0.475,
       "creator": {
         "name": "Pruna AI",
@@ -44309,7 +44309,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 70.16,
+        "t2v": 70.03,
         "i2v": 67.08,
         "vidEdit": null,
         "tts": null
@@ -44318,7 +44318,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1127.98,
+        "t2vElo": 1127.39,
         "i2vElo": 1114.9,
         "vidEditElo": null,
         "pricePerMin": 5.7
@@ -44395,7 +44395,7 @@
       "name": "PixVerse V6",
       "shortName": "PixVerse V6",
       "mediaKind": "video",
-      "intelligenceIndex": 26.05,
+      "intelligenceIndex": 26.09,
       "cost": 0.51083,
       "creator": {
         "name": "PixVerse",
@@ -44406,7 +44406,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 30.83,
+        "t2v": 30.9,
         "i2v": 21.28,
         "vidEdit": null,
         "tts": null
@@ -44415,7 +44415,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 976.32,
+        "t2vElo": 976.6,
         "i2vElo": 930.67,
         "vidEditElo": null,
         "pricePerMin": 6.13
@@ -44427,7 +44427,7 @@
       "name": "Gemini Omni Flash 1.2",
       "shortName": "Gemini Omni Flash 1.2",
       "mediaKind": "video",
-      "intelligenceIndex": 71.13,
+      "intelligenceIndex": 71.12,
       "cost": 0.52167,
       "creator": {
         "name": "Google",
@@ -44438,7 +44438,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 74.71,
+        "t2v": 74.66,
         "i2v": 58.49,
         "vidEdit": 80.2,
         "tts": null
@@ -44447,7 +44447,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1148.8,
+        "t2vElo": 1148.57,
         "i2vElo": 1081.28,
         "vidEditElo": 1177.57,
         "pricePerMin": 6.26
@@ -44492,7 +44492,7 @@
       "name": "Veo 3.1 Fast",
       "shortName": "Veo 3.1 Fast",
       "mediaKind": "video",
-      "intelligenceIndex": 23.41,
+      "intelligenceIndex": 23.33,
       "cost": 0.6,
       "creator": {
         "name": "Google",
@@ -44503,7 +44503,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 25.52,
+        "t2v": 25.36,
         "i2v": 21.3,
         "vidEdit": null,
         "tts": null
@@ -44512,7 +44512,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 952.32,
+        "t2vElo": 951.57,
         "i2vElo": 930.83,
         "vidEditElo": null,
         "pricePerMin": 7.2
@@ -44524,7 +44524,7 @@
       "name": "Vidu Q3 Pro",
       "shortName": "Vidu Q3 Pro",
       "mediaKind": "video",
-      "intelligenceIndex": 20.84,
+      "intelligenceIndex": 20.63,
       "cost": 0.6,
       "creator": {
         "name": "Vidu",
@@ -44535,7 +44535,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 21.34,
+        "t2v": 20.92,
         "i2v": 20.34,
         "vidEdit": null,
         "tts": null
@@ -44544,7 +44544,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 931.02,
+        "t2vElo": 928.74,
         "i2vElo": 925.52,
         "vidEditElo": null,
         "pricePerMin": 7.2
@@ -44556,7 +44556,7 @@
       "name": "PixVerse V6 Max",
       "shortName": "PixVerse V6 Max",
       "mediaKind": "video",
-      "intelligenceIndex": 48.77,
+      "intelligenceIndex": 48.91,
       "cost": 0.6225,
       "creator": {
         "name": "PixVerse",
@@ -44567,7 +44567,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 47.63,
+        "t2v": 47.91,
         "i2v": 49.9,
         "vidEdit": null,
         "tts": null
@@ -44576,7 +44576,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1041.33,
+        "t2vElo": 1042.38,
         "i2vElo": 1049.65,
         "vidEditElo": null,
         "pricePerMin": 7.47
@@ -44588,7 +44588,7 @@
       "name": "LTX-2.5 Fast",
       "shortName": "LTX-2.5 Fast",
       "mediaKind": "video",
-      "intelligenceIndex": 20.3,
+      "intelligenceIndex": 20.26,
       "cost": 0.65,
       "creator": {
         "name": "Lightricks",
@@ -44599,7 +44599,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 22.15,
+        "t2v": 22.06,
         "i2v": 18.46,
         "vidEdit": null,
         "tts": null
@@ -44608,7 +44608,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 935.39,
+        "t2vElo": 934.89,
         "i2vElo": 914.53,
         "vidEditElo": null,
         "pricePerMin": 7.8
@@ -44620,7 +44620,7 @@
       "name": "Kling 3.0 Omni 1080p (Pro)",
       "shortName": "Kling 3.0 Omni 1080p (Pro)",
       "mediaKind": "video",
-      "intelligenceIndex": 37.88,
+      "intelligenceIndex": 37.8,
       "cost": 0.7,
       "creator": {
         "name": "KlingAI",
@@ -44631,7 +44631,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 39.85,
+        "t2v": 39.61,
         "i2v": 37.16,
         "vidEdit": 36.63,
         "tts": null
@@ -44640,7 +44640,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1012.45,
+        "t2vElo": 1011.53,
         "i2vElo": 1002.08,
         "vidEditElo": 1000,
         "pricePerMin": 8.4
@@ -44652,7 +44652,7 @@
       "name": "Grok Imagine Video 1.5 Lite",
       "shortName": "Grok Imagine Video 1.5 Lite",
       "mediaKind": "video",
-      "intelligenceIndex": 34.16,
+      "intelligenceIndex": 34.11,
       "cost": 0.7,
       "creator": {
         "name": "SpaceXAI",
@@ -44663,7 +44663,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 33.9,
+        "t2v": 33.79,
         "i2v": 34.42,
         "vidEdit": null,
         "tts": null
@@ -44672,7 +44672,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 989.1,
+        "t2vElo": 988.64,
         "i2vElo": 991.19,
         "vidEditElo": null,
         "pricePerMin": 8.4
@@ -44684,7 +44684,7 @@
       "name": "FLUX 3 Max",
       "shortName": "FLUX 3 Max",
       "mediaKind": "video",
-      "intelligenceIndex": 64.42,
+      "intelligenceIndex": 64.36,
       "cost": 0.725,
       "creator": {
         "name": "Fal",
@@ -44695,7 +44695,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 74.89,
+        "t2v": 74.77,
         "i2v": 53.96,
         "vidEdit": null,
         "tts": null
@@ -44704,7 +44704,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1149.65,
+        "t2vElo": 1149.1,
         "i2vElo": 1064.48,
         "vidEditElo": null,
         "pricePerMin": 8.7
@@ -44750,7 +44750,7 @@
       "name": "Dreamina Seedance 2.5 Flash (720p)",
       "shortName": "Dreamina Seedance 2.5 Flash (720p)",
       "mediaKind": "video",
-      "intelligenceIndex": 68.88,
+      "intelligenceIndex": 68.85,
       "cost": 0.75,
       "creator": {
         "name": "ByteDance Seed",
@@ -44761,7 +44761,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 67.95,
+        "t2v": 67.9,
         "i2v": 69.8,
         "vidEdit": null,
         "tts": null
@@ -44770,7 +44770,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1118.55,
+        "t2vElo": 1118.34,
         "i2vElo": 1126.42,
         "vidEditElo": null,
         "pricePerMin": 9
@@ -44783,7 +44783,7 @@
       "name": "Wan2.7-260612",
       "shortName": "Wan2.7-260612",
       "mediaKind": "video",
-      "intelligenceIndex": 45.07,
+      "intelligenceIndex": 44.65,
       "cost": 0.75,
       "creator": {
         "name": "Alibaba",
@@ -44794,7 +44794,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 45.07,
+        "t2v": 44.65,
         "i2v": null,
         "vidEdit": null,
         "tts": null
@@ -44803,7 +44803,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1031.95,
+        "t2vElo": 1030.39,
         "i2vElo": null,
         "vidEditElo": null,
         "pricePerMin": 9
@@ -44815,7 +44815,7 @@
       "name": "Gemini Omni Flash 1.1",
       "shortName": "Gemini Omni Flash 1.1",
       "mediaKind": "video",
-      "intelligenceIndex": 64.16,
+      "intelligenceIndex": 64.09,
       "cost": 0.76,
       "creator": {
         "name": "Google",
@@ -44826,7 +44826,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 68.4,
+        "t2v": 68.19,
         "i2v": 48.12,
         "vidEdit": 75.95,
         "tts": null
@@ -44835,7 +44835,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1120.41,
+        "t2vElo": 1119.53,
         "i2vElo": 1043.15,
         "vidEditElo": 1154.9,
         "pricePerMin": 9.12
@@ -44848,7 +44848,7 @@
       "name": "MiniMax H3 Max",
       "shortName": "MiniMax H3 Max",
       "mediaKind": "video",
-      "intelligenceIndex": 70.7,
+      "intelligenceIndex": 70.75,
       "cost": 0.8,
       "creator": {
         "name": "Fal",
@@ -44859,7 +44859,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 74.39,
+        "t2v": 74.48,
         "i2v": 67.01,
         "vidEdit": null,
         "tts": null
@@ -44868,11 +44868,12 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1147.24,
+        "t2vElo": 1147.69,
         "i2vElo": 1114.62,
         "vidEditElo": null,
         "pricePerMin": 9.6
-      }
+      },
+      "releaseDate": "2026-08-26"
     },
     {
       "id": "vid:d149ad95-b3b2-4d23-8611-07a84c1a0e7f",
@@ -44912,7 +44913,7 @@
       "name": "LTX-2.5 Pro",
       "shortName": "LTX-2.5 Pro",
       "mediaKind": "video",
-      "intelligenceIndex": 19.86,
+      "intelligenceIndex": 19.88,
       "cost": 0.85,
       "creator": {
         "name": "Lightricks",
@@ -44923,7 +44924,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 21.48,
+        "t2v": 21.53,
         "i2v": 18.23,
         "vidEdit": null,
         "tts": null
@@ -44932,7 +44933,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 931.78,
+        "t2vElo": 932.04,
         "i2vElo": 913.13,
         "vidEditElo": null,
         "pricePerMin": 10.2
@@ -44944,7 +44945,7 @@
       "name": "HappyHorse-1.1",
       "shortName": "HappyHorse-1.1",
       "mediaKind": "video",
-      "intelligenceIndex": 47.24,
+      "intelligenceIndex": 47.23,
       "cost": 0.9,
       "creator": {
         "name": "Alibaba-ATH",
@@ -44955,7 +44956,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 48.87,
+        "t2v": 48.85,
         "i2v": 45.61,
         "vidEdit": null,
         "tts": null
@@ -44964,7 +44965,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1045.87,
+        "t2vElo": 1045.79,
         "i2vElo": 1033.95,
         "vidEditElo": null,
         "pricePerMin": 10.8
@@ -44976,7 +44977,7 @@
       "name": "Wan 3.0",
       "shortName": "Wan 3.0",
       "mediaKind": "video",
-      "intelligenceIndex": 77.05,
+      "intelligenceIndex": 76.99,
       "cost": 1,
       "creator": {
         "name": "Alibaba",
@@ -44987,7 +44988,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 79.01,
+        "t2v": 78.85,
         "i2v": 65.92,
         "vidEdit": 86.21,
         "tts": null
@@ -44996,7 +44997,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1170.89,
+        "t2vElo": 1170.01,
         "i2vElo": 1110.17,
         "vidEditElo": 1217.17,
         "pricePerMin": 12
@@ -45009,7 +45010,7 @@
       "name": "Kling 4.0",
       "shortName": "Kling 4.0",
       "mediaKind": "video",
-      "intelligenceIndex": 72.94,
+      "intelligenceIndex": 72.91,
       "cost": 1.05,
       "creator": {
         "name": "KlingAI",
@@ -45020,7 +45021,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 73.63,
+        "t2v": 73.59,
         "i2v": 72.24,
         "vidEdit": null,
         "tts": null
@@ -45029,7 +45030,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1143.63,
+        "t2vElo": 1143.48,
         "i2vElo": 1137.23,
         "vidEditElo": null,
         "pricePerMin": 12.6
@@ -45042,7 +45043,7 @@
       "name": "FLUX 3",
       "shortName": "FLUX 3",
       "mediaKind": "video",
-      "intelligenceIndex": 63.55,
+      "intelligenceIndex": 63.37,
       "cost": 1.2,
       "creator": {
         "name": "Black Forest Labs",
@@ -45053,7 +45054,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 72.38,
+        "t2v": 72.01,
         "i2v": 54.73,
         "vidEdit": null,
         "tts": null
@@ -45062,7 +45063,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1137.86,
+        "t2vElo": 1136.16,
         "i2vElo": 1067.32,
         "vidEditElo": null,
         "pricePerMin": 14.4
@@ -45074,7 +45075,7 @@
       "name": "HappyHorse-1.0",
       "shortName": "HappyHorse-1.0",
       "mediaKind": "video",
-      "intelligenceIndex": 49.1,
+      "intelligenceIndex": 49.06,
       "cost": 1.2,
       "creator": {
         "name": "Alibaba-ATH",
@@ -45085,7 +45086,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 44.64,
+        "t2v": 44.52,
         "i2v": 39.92,
         "vidEdit": 62.74,
         "tts": null
@@ -45094,7 +45095,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1030.37,
+        "t2vElo": 1029.92,
         "i2vElo": 1012.72,
         "vidEditElo": 1097.51,
         "pricePerMin": 14.4
@@ -45107,7 +45108,7 @@
       "name": "Grok Imagine Video 1.5",
       "shortName": "Grok Imagine Video 1.5",
       "mediaKind": "video",
-      "intelligenceIndex": 49.2,
+      "intelligenceIndex": 49.25,
       "cost": 1.25,
       "creator": {
         "name": "SpaceXAI",
@@ -45118,7 +45119,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 49.9,
+        "t2v": 50,
         "i2v": 48.5,
         "vidEdit": null,
         "tts": null
@@ -45127,7 +45128,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1049.65,
+        "t2vElo": 1050,
         "i2vElo": 1044.53,
         "vidEditElo": null,
         "pricePerMin": 15
@@ -45204,7 +45205,7 @@
       "name": "SkyReels V4",
       "shortName": "SkyReels V4",
       "mediaKind": "video",
-      "intelligenceIndex": 70.03,
+      "intelligenceIndex": 70.02,
       "cost": 1.75,
       "creator": {
         "name": "Skywork AI",
@@ -45215,7 +45216,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 71.53,
+        "t2v": 71.5,
         "i2v": 68.54,
         "vidEdit": null,
         "tts": null
@@ -45224,7 +45225,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1134,
+        "t2vElo": 1133.87,
         "i2vElo": 1121.04,
         "vidEditElo": null,
         "pricePerMin": 21
@@ -45236,7 +45237,7 @@
       "name": "Dreamina Seedance 2.0",
       "shortName": "Dreamina Seedance 2.0",
       "mediaKind": "video",
-      "intelligenceIndex": 66.08,
+      "intelligenceIndex": 66.12,
       "cost": 1.87083,
       "creator": {
         "name": "ByteDance Seed",
@@ -45247,7 +45248,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 71.22,
+        "t2v": 71.35,
         "i2v": 72.64,
         "vidEdit": 54.37,
         "tts": null
@@ -45256,7 +45257,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1132.63,
+        "t2vElo": 1133.21,
         "i2vElo": 1139.03,
         "vidEditElo": 1066,
         "pricePerMin": 22.45
@@ -45269,7 +45270,7 @@
       "name": "Veo 3.1",
       "shortName": "Veo 3.1",
       "mediaKind": "video",
-      "intelligenceIndex": 26.41,
+      "intelligenceIndex": 26.43,
       "cost": 2,
       "creator": {
         "name": "Google",
@@ -45280,7 +45281,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 27.86,
+        "t2v": 27.9,
         "i2v": 24.97,
         "vidEdit": null,
         "tts": null
@@ -45289,7 +45290,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 963.21,
+        "t2vElo": 963.39,
         "i2vElo": 949.68,
         "vidEditElo": null,
         "pricePerMin": 24
@@ -45301,7 +45302,7 @@
       "name": "Dreamina Seedance 2.5",
       "shortName": "Dreamina Seedance 2.5",
       "mediaKind": "video",
-      "intelligenceIndex": 76.59,
+      "intelligenceIndex": 76.61,
       "cost": 2.84333,
       "creator": {
         "name": "ByteDance Seed",
@@ -45312,7 +45313,7 @@
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
-        "t2v": 74.97,
+        "t2v": 75.05,
         "i2v": 76.2,
         "vidEdit": 78.59,
         "tts": null
@@ -45321,7 +45322,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1150.03,
+        "t2vElo": 1150.45,
         "i2vElo": 1156.15,
         "vidEditElo": 1168.58,
         "pricePerMin": 34.12
