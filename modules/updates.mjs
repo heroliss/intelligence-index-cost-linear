@@ -1,5 +1,5 @@
-import {paretoFrontier, breakEvenTasks} from '../chart-math.mjs?v=20261126-01';
-import {getRowCaveats} from './recommend.mjs?v=20261126-01';
+import {paretoFrontier, breakEvenTasks} from '../chart-math.mjs?v=20261217-01';
+import {getRowCaveats} from './recommend.mjs?v=20261217-01';
 
 export const UPDATE_FILTERS = Object.freeze([
   Object.freeze({id: 'all', zh: '全部动态', en: 'All Updates'}),
@@ -38,7 +38,17 @@ export function normalizeChangelogType(raw) {
   if (low === 'articlepublished' || low === 'article' || low === 'blog') {
     return {kind: 'article', zh: '深度评测', en: 'Article'};
   }
-  if (low === 'modeladded' || low === 'model') {
+  if (low === 'speechtotextmodeladded' || low === 'sttmodeladded') {
+    return {kind: 'update', zh: '语音识别上新', en: 'STT Added'};
+  }
+  if (
+    low === 'modeladded'
+    || low === 'model'
+    || low === 'imagemodeladded'
+    || low === 'videomodeladded'
+    || low === 'texttospeechmodeladded'
+    || low === 'ttsmodeladded'
+  ) {
     return {kind: 'model-added', zh: '新收录模型', en: 'Model Added'};
   }
   if (low === 'benchmark' || low === 'index' || low === 'methodologyupdated' || low === 'methodology') {
@@ -339,7 +349,7 @@ function findRowForOfficialModel(entry, snapshot) {
   }
   if (urlSlug) {
     const models = getSuiteRows(snapshot, 'models');
-    const effortHint = titleNorm.match(/\((low|medium|high|xhigh|max|minimal|none|non-reasoning)\)/)?.[1] || null;
+    const effortHint = titleNorm.match(/\((low|medium|high|xhigh|max|minimal|persistent|none|non-reasoning)\)/)?.[1] || null;
     const slugMatches = models.filter(r => normalizeName(r.slug) === urlSlug || normalizeName(r.family?.slug) === urlSlug);
     if (slugMatches.length === 1) {
       return {row: slugMatches[0], tab: 'models'};
@@ -347,6 +357,14 @@ function findRowForOfficialModel(entry, snapshot) {
     if (slugMatches.length > 1 && effortHint) {
       const effHit = slugMatches.find(r => normalizeName(r.effort?.slug) === effortHint || normalizeName(r.effort?.label) === effortHint);
       if (effHit) return {row: effHit, tab: 'models'};
+    }
+  }
+  if (titleNorm) {
+    const agentHits = getSuiteRows(snapshot, 'coding-agents')
+      .filter(r => normalizeName(r.modelName) === titleNorm)
+      .sort((a, b) => b.intelligenceIndex - a.intelligenceIndex || a.cost - b.cost);
+    if (agentHits.length) {
+      return {row: agentHits[0], tab: 'coding-agents'};
     }
   }
   return null;

@@ -2,9 +2,10 @@ import {
   paretoFrontier,
   valuePerDollar,
   computeScenarioScore,
+  simulateWorkloadCost,
   SCENARIO_PRESETS
-} from '../chart-math.mjs?v=20261126-01';
-import {computeOrgDivergence} from './divergence.mjs?v=20261126-01';
+} from '../chart-math.mjs?v=20261217-01';
+import {computeOrgDivergence} from './divergence.mjs?v=20261217-01';
 
 export const RECOMMEND_USE_CASES = [
   {
@@ -293,7 +294,11 @@ function buildEvidenceLookup(snapshot, context = {}) {
       if (r.familySlug && !divByFam.has(r.familySlug)) divByFam.set(r.familySlug, r);
     }
   }
-  const getDivergence = row => divById.get(row.id) || (row.family?.slug ? divByFam.get(row.family.slug) : null);
+  const getDivergence = row => {
+    if (divById.has(row.id)) return divById.get(row.id);
+    if (row.effort && row.effort.level < 40) return null;
+    return row.family?.slug ? (divByFam.get(row.family.slug) || null) : null;
+  };
 
   function resolveInheritedRank(row, entry) {
     if (!entry || entry.rank == null) return null;
@@ -308,14 +313,18 @@ function buildEvidenceLookup(snapshot, context = {}) {
   function getChatRank(row) {
     const direct = chatRankById.get(row.id);
     if (direct != null) return {rank: direct, exact: true, direction: 'exact', levelGap: 0};
-    const canInheritSibling = !row.effort || row.effort.level >= 25;
+    const canInheritSibling = !row.effort || row.effort.level >= 35;
     if (!canInheritSibling) return null;
     const fam = row.family?.slug;
-    if (fam && chatRankByFam.has(fam)) return resolveInheritedRank(row, chatRankByFam.get(fam));
+    if (fam && chatRankByFam.has(fam)) {
+      const inh = resolveInheritedRank(row, chatRankByFam.get(fam));
+      return inh && inh.direction === 'down' && inh.levelGap > 20 ? null : inh;
+    }
     const rec = orgRankIndex?.get(row.id)?.ranks?.arenaChat;
     if (rec) {
       if (rec.exact) return {rank: rec.rank, exact: true, direction: 'exact', levelGap: 0};
-      return resolveInheritedRank(row, {rank: rec.rank, srcLevel: rec.modelId ? (effortById.get(rec.modelId) ?? null) : null});
+      const inh = resolveInheritedRank(row, {rank: rec.rank, srcLevel: rec.modelId ? (effortById.get(rec.modelId) ?? null) : null});
+      return inh && inh.direction === 'down' && inh.levelGap > 20 ? null : inh;
     }
     return null;
   }
@@ -357,6 +366,7 @@ function buildEvidenceLookup(snapshot, context = {}) {
       const cRank = codingRankById.get(row.id);
       if (cRank != null && cRank <= 5) proofs.push({zh: `端到端编程 #${cRank}`, en: `Coding Agent #${cRank}`});
       if (row.agentStats?.cacheHitRate >= 90) proofs.push({zh: `缓存命中 ${Math.round(row.agentStats.cacheHitRate)}%`, en: `${Math.round(row.agentStats.cacheHitRate)}% cache`});
+      if (row.isRouter && proofs.length < 2) proofs.push({zh: '多模型路由', en: 'Multi-model router'});
       if (isFrontier && proofs.length < 2) proofs.push({zh: '帕累托前沿', en: 'Pareto frontier'});
 
       // Data-driven lookup of underlying LLM family's Arena.ai Chat blind coverage via `Harness:model-family` slug
@@ -411,7 +421,7 @@ function buildEvidenceLookup(snapshot, context = {}) {
     const lbDes = getBoardRank(row, lbDesignRankById, lbDesignRankByFam, null);
     const des = getBoardRank(row, designRankById, designRankByFam, 'designArena');
     const web = getBoardRank(row, webdevRankById, webdevRankByFam, 'arenaWebdev');
-    const div = divById.get(row.id) || (row.family?.slug ? divByFam.get(row.family.slug) : null);
+    const div = getDivergence(row);
 
     if (uc.id === 'design') {
       if (des && des <= 10) proofs.push({zh: `Design 整站 #${des}`, en: `Design Web #${des}`});
@@ -438,6 +448,9 @@ function buildEvidenceLookup(snapshot, context = {}) {
         proofs.push({zh: `LB2 防污染 ${lb.exact ? '' : '~'}#${lb.rank}`, en: `LiveBench ${lb.exact ? '' : '~'}#${lb.rank}`});
       }
       if (div?.kind === 'consensus' && chat && proofs.length < 2) proofs.push({zh: '全机构共识', en: 'Cross-org consensus'});
+      if (uc.id === 'general' && row.subscores?.hallucination != null && row.subscores.hallucination <= 18 && proofs.length < 2) {
+        proofs.push({zh: `盲区幻觉仅 ${Math.round(row.subscores.hallucination)}%`, en: `Low hallucination ${Math.round(row.subscores.hallucination)}%`});
+      }
       if (chat && chat.rank <= 20 && proofs.length === 0) {
         proofs.push({zh: `Arena 聊天 ${chat.exact ? '' : '~'}#${chat.rank}`, en: `Arena Chat ${chat.exact ? '' : '~'}#${chat.rank}`});
       }
@@ -538,13 +551,35 @@ export function recommendModels(snapshot, {useCase = 'general', billing = null, 
         : 'models';
   const rawList = Array.isArray(snapshot?.[sourceKey]) ? snapshot[sourceKey] : [];
 
-  const pool = rawList
+  const licensedList = rawList
     .filter(r => !uc.mediaTrack || r.mediaKind === uc.mediaTrack)
     .filter(r => {
       if (lic.id === 'open') return !!r.isOpenWeights;
       if (lic.id === 'closed') return !r.isOpenWeights;
       return true;
-    })
+    });
+  const activeList = licensedList.filter(r => !r.deprecated && !r.isUnavailable);
+  const rawModelFamSlug = r => (uc.tab === 'coding-agents' ? (r.family?.slug || '').split(':')[1] : r.family?.slug) || '';
+  const canonicalScoreByBase = new Map();
+  for (const r of activeList) {
+    const fSlug = rawModelFamSlug(r);
+    if (!fSlug || /-\d{4}$/.test(fSlug)) continue;
+    const sc = scoreForUseCase(r, uc);
+    if (typeof sc === 'number' && Number.isFinite(sc)) {
+      canonicalScoreByBase.set(fSlug, Math.max(canonicalScoreByBase.get(fSlug) ?? -Infinity, sc));
+    }
+  }
+  const nonSupersededList = activeList.filter(r => {
+    const fSlug = rawModelFamSlug(r);
+    if (!/-\d{4}$/.test(fSlug)) return true;
+    const base = fSlug.replace(/-\d{4}$/, '');
+    if (!canonicalScoreByBase.has(base)) return true;
+    const sc = scoreForUseCase(r, uc);
+    return typeof sc === 'number' && sc > canonicalScoreByBase.get(base);
+  });
+  const candidateList = nonSupersededList.length ? nonSupersededList : (activeList.length ? activeList : licensedList);
+
+  const pool = candidateList
     .map(r => {
       const score = scoreForUseCase(r, uc);
       if (typeof score !== 'number' || !Number.isFinite(score) || !(r.cost > 0)) return null;
@@ -563,24 +598,53 @@ export function recommendModels(snapshot, {useCase = 'general', billing = null, 
   const frontierIds = new Set(frontier.map(r => r.id));
   const sortedByScore = [...projected].sort((a, b) => b.intelligenceIndex - a.intelligenceIndex || a.cost - b.cost);
   const maxScore = sortedByScore[0].intelligenceIndex;
-  const scoreVal = (row, alpha) => valuePerDollar(row, alpha, 0, 0) ?? -1;
 
+  const effectiveCost = row => {
+    if (bill.id === 'sub') return row.cost;
+    if (uc.id === 'research') return 0.65 * row.cost + 0.35 * simulateWorkloadCost(row, 'longdoc');
+    if (uc.id === 'writing') return 0.65 * row.cost + 0.35 * simulateWorkloadCost(row, 'chat');
+    if (uc.id === 'coding-api') return 0.8 * row.cost + 0.2 * simulateWorkloadCost(row, 'reasoning');
+    return row.cost;
+  };
+  const scoreVal = (row, alpha) => valuePerDollar({intelligenceIndex: row.intelligenceIndex, cost: effectiveCost(row)}, alpha, 0, 0) ?? -1;
+
+  const stripDateSuffix = s => String(s || '').replace(/-\d{4}$/, '');
   const usedIds = new Set();
   const usedFamilies = new Set();
+  const usedCreators = new Set();
+  const usedBaseModels = new Set();
   const familyKeyOf = r => {
-    if (uc.tab === 'coding-agents') return r.agentName ? `${r.agentName}|${r.creator?.name || ''}` : r.id;
+    if (uc.tab === 'coding-agents') {
+      const harness = (r.agentSlug || r.agentName || '').toLowerCase();
+      return harness ? `${harness}|${r.creator?.name || ''}` : r.id;
+    }
     if (uc.tab === 'media') return r.creator?.name || r.id;
-    return r.family?.slug || r.id;
+    return stripDateSuffix(r.family?.slug || r.slug || r.id);
   };
-  const isFresh = (r, diffFam = true) => {
+  const baseModelKeyOf = r => {
+    if (uc.tab === 'coding-agents') {
+      const rawBase = (r.family?.slug || '').split(':')[1]
+        || String(r.modelName || '').replace(/\s*\([^)]*\)\s*$/, '').trim()
+        || r.id;
+      return stripDateSuffix(rawBase.toLowerCase().replace(/\s+\d{4}$/, '').trim());
+    }
+    if (uc.tab === 'media') return r.id;
+    return stripDateSuffix(r.family?.slug || r.slug || r.id);
+  };
+  const distinctBaseModels = new Set(projected.map(baseModelKeyOf)).size;
+  const isFresh = (r, diffFam = true, {diffCreator = false, allowSameBaseModel = false} = {}) => {
     if (!r || usedIds.has(r.id)) return false;
+    if (!allowSameBaseModel && distinctBaseModels >= 3 && usedBaseModels.has(baseModelKeyOf(r))) return false;
     if (diffFam && usedFamilies.has(familyKeyOf(r))) return false;
+    if (diffCreator && r.creator?.name && usedCreators.has(r.creator.name)) return false;
     return true;
   };
   const claim = r => {
     if (!r) return null;
     usedIds.add(r.id);
     usedFamilies.add(familyKeyOf(r));
+    usedBaseModels.add(baseModelKeyOf(r));
+    if (r.creator?.name) usedCreators.add(r.creator.name);
     return r;
   };
 
@@ -605,18 +669,30 @@ export function recommendModels(snapshot, {useCase = 'general', billing = null, 
   const subBurnPenalty = (cost, anchor = 7.0, slope = 0.65, cap = 3.0) => (
     cost > anchor ? Math.min(cap, (cost - anchor) * slope) : 0
   );
-  const hallucinationPenalty = (row, ucId) => {
+  const hallucinationAdjust = (row, ucId) => {
     const h = row.subscores?.hallucination;
     if (typeof h !== 'number' || !Number.isFinite(h)) return 0;
-    if (ucId === 'general' && h > 40) return Math.min(1.8, (h - 40) * 0.06);
-    if (ucId === 'research' && h > 45) return Math.min(1.6, (h - 45) * 0.08);
+    if (ucId === 'research') {
+      if (h <= 25) return Math.min(2.4, (28 - h) * 0.14);
+      if (h > 35) return -Math.min(6.5, (h - 35) * 0.22);
+      return 0;
+    }
+    if (ucId === 'general') {
+      if (h <= 20) return 0.35;
+      if (h > 40) return -Math.min(1.8, (h - 40) * 0.06);
+      return 0;
+    }
     return 0;
   };
   const researchRigorMult = row => {
     const h = row.subscores?.hallucination;
     if (typeof h !== 'number' || !Number.isFinite(h)) return 1;
-    if (uc.id === 'research' && h > 45) return 1 / (1 + (h - 45) * 0.045);
-    if (uc.id === 'general' && h > 70) return 1 / (1 + (h - 70) * 0.015);
+    if (uc.id === 'research') {
+      if (h <= 25) return 1 + Math.min(0.16, (28 - h) * 0.009);
+      if (h > 35) return 1 / (1 + (h - 35) * 0.045);
+      return 1;
+    }
+    if (uc.id === 'general' && h > 55) return 1 / (1 + (h - 55) * 0.015);
     return 1;
   };
   // Cross-org divergence: gently discount hard-exam-heavy / weak-human-vibe specialists on Daily All-Rounder
@@ -658,19 +734,22 @@ export function recommendModels(snapshot, {useCase = 'general', billing = null, 
     // 1. Cross-Org Consensus / Verified Taste (requires genuine Arena.ai Chat blind votes + strong hard-eval standing!)
     const consensusCandidates = projected.filter(r => {
       const chat = evidence.getChatRank(r);
-      const hasChatProof = (chat && chat.rank <= 20) || (r.humanScores?.chatVibe >= 68);
+      const hasChatProof = (chat && chat.rank <= 20 && (chat.exact || chat.direction === 'up' || chat.levelGap <= 10))
+        || (r.humanScores?.chatVibe >= 68);
       if (!hasChatProof) return false;
       if (bill.id === 'sub' && r.cost > subFriendlyCap) return false;
       return r.intelligenceIndex >= maxScore * (bill.id === 'api-budget' ? 0.62 : 0.78);
     });
     const consensusSortAlpha = bill.id === 'api-budget' ? 1.8 : 4.2;
+    const chatW = uc.id === 'research' ? 0.55 : 1.0;
+    const lbW = uc.id === 'research' ? 1.25 : 1.0;
     const subConsensusRank = r => (
       r.intelligenceIndex
-      + chatEvidenceBonus(evidence.getChatRank(r))
-      + liveBenchBonus(evidence.getLiveBenchRank(r))
+      + chatW * chatEvidenceBonus(evidence.getChatRank(r))
+      + lbW * liveBenchBonus(evidence.getLiveBenchRank(r))
       + divergenceAdjust(r, uc.id)
+      + hallucinationAdjust(r, uc.id)
       - subBurnPenalty(r.cost, 7.0, 0.65, 3.0)
-      - hallucinationPenalty(r, uc.id)
       - latencyPenalty(r, uc.id)
     );
     consensusCandidates.sort((a, b) => {
@@ -681,35 +760,52 @@ export function recommendModels(snapshot, {useCase = 'general', billing = null, 
         const c = evidence.getChatRank(r);
         return (!c || c.direction === 'down') ? 0 : chatEvidenceBonus(c);
       };
-      const multA = (1 + 0.07 * chatBonusApi(a) + 0.04 * liveBenchBonus(evidence.getLiveBenchRank(a)))
+      const multA = (1 + 0.07 * chatW * chatBonusApi(a) + 0.04 * lbW * liveBenchBonus(evidence.getLiveBenchRank(a)))
         * researchRigorMult(a) * divergenceMult(a, uc.id) * latencyMult(a, uc.id);
-      const multB = (1 + 0.07 * chatBonusApi(b) + 0.04 * liveBenchBonus(evidence.getLiveBenchRank(b)))
+      const multB = (1 + 0.07 * chatW * chatBonusApi(b) + 0.04 * lbW * liveBenchBonus(evidence.getLiveBenchRank(b)))
         * researchRigorMult(b) * divergenceMult(b, uc.id) * latencyMult(b, uc.id);
       return (scoreVal(b, consensusSortAlpha) * multB) - (scoreVal(a, consensusSortAlpha) * multA)
         || b.intelligenceIndex - a.intelligenceIndex;
     });
 
+    let cand0 = consensusCandidates[0] || null;
     let fallbackSlot1 = null;
-    if (!consensusCandidates.length) {
-      if (bill.id === 'sub') {
-        const subCands = projected.filter(r => r.cost <= subFriendlyCap);
-        const base = subCands.length ? subCands : projected;
-        fallbackSlot1 = [...base].sort((a, b) => subConsensusRank(b) - subConsensusRank(a) || a.cost - b.cost)[0];
-      } else {
-        const fbFloor = maxScore * (bill.id === 'api-budget' ? 0.58 : 0.72);
-        const elig = projected.filter(r => r.intelligenceIndex >= fbFloor);
-        const base = elig.length ? elig : projected;
-        fallbackSlot1 = [...base].sort((a, b) =>
-          (scoreVal(b, bill.alpha) * researchRigorMult(b) * divergenceMult(b, uc.id) * latencyMult(b, uc.id))
-          - (scoreVal(a, bill.alpha) * researchRigorMult(a) * divergenceMult(a, uc.id) * latencyMult(a, uc.id))
-          || b.intelligenceIndex - a.intelligenceIndex
-        )[0];
+    if (bill.id !== 'sub') {
+      const fbFloor = maxScore * (bill.id === 'api-budget' ? 0.58 : 0.75);
+      const elig = projected.filter(r => r.intelligenceIndex >= fbFloor);
+      const base = elig.length ? elig : projected;
+      const apiEffMetric = r => scoreVal(r, bill.alpha)
+        * researchRigorMult(r)
+        * divergenceMult(r, uc.id)
+        * latencyMult(r, uc.id)
+        * (1 + 0.04 * lbW * liveBenchBonus(evidence.getLiveBenchRank(r)));
+      const bestApiEff = [...base].sort((a, b) => apiEffMetric(b) - apiEffMetric(a) || b.intelligenceIndex - a.intelligenceIndex)[0];
+      if (!cand0) {
+        fallbackSlot1 = bestApiEff;
+      } else if (bestApiEff && cand0.id !== bestApiEff.id) {
+        const valRatio = apiEffMetric(bestApiEff) / Math.max(1e-9, apiEffMetric(cand0));
+        if (bill.id === 'api-budget' && cand0.cost > bestApiEff.cost * 1.8 && valRatio > 1.35) {
+          cand0 = null;
+          fallbackSlot1 = bestApiEff;
+        } else if (bill.id === 'api-balanced' && cand0.id === sortedByScore[0]?.id && cand0.cost > bestApiEff.cost * 2.2 && valRatio > 1.8) {
+          const nextConsensus = consensusCandidates.find(c => c.id !== sortedByScore[0]?.id && c.cost <= cand0.cost * 0.75);
+          if (nextConsensus) {
+            cand0 = nextConsensus;
+          } else {
+            cand0 = null;
+            fallbackSlot1 = bestApiEff;
+          }
+        }
       }
+    } else if (!cand0) {
+      const subCands = projected.filter(r => r.cost <= subFriendlyCap);
+      const base = subCands.length ? subCands : projected;
+      fallbackSlot1 = [...base].sort((a, b) => subConsensusRank(b) - subConsensusRank(a) || a.cost - b.cost)[0];
     }
-    const slot1 = claim(consensusCandidates[0]) || claim(fallbackSlot1) || claim(sortedByScore[0]);
+    const slot1 = claim(cand0) || claim(fallbackSlot1) || claim(sortedByScore[0]);
 
     if (slot1) {
-      const hasConsensus = consensusCandidates.length > 0 && slot1.id === consensusCandidates[0].id;
+      const hasConsensus = !!(cand0 && slot1.id === cand0.id);
       const chat = evidence.getChatRank(slot1);
       picks.push({
         slot: 'primary',
@@ -730,62 +826,104 @@ export function recommendModels(snapshot, {useCase = 'general', billing = null, 
       });
     }
 
-    // 2. Pure API Cost-Efficiency Frontier Pick (protects ceiling for Slot 3, avoids dominated picks, and prefers low-hallucination in research!)
-    const effAlpha = bill.id === 'api-budget' ? 1.3 : 3.2;
-    const effFloor = maxScore * (bill.id === 'api-budget' ? 0.58 : 0.74);
-    const effRankVal = r => scoreVal(r, effAlpha) * researchRigorMult(r) * latencyMult(r, uc.id);
+    // 2. Complementary Low-Hallucination Peer (for general/sub when Pick 1 carries >=45% blind-spot hallucination)
+    //    or Pure API Cost-Efficiency Frontier Pick (preferring distinct creators, protecting ceiling for Slot 3!)
     const reserveCeilingId = (sortedByScore[0] && slot1 && sortedByScore[0].id !== slot1.id && sortedByScore[0].cost > slot1.cost)
       ? sortedByScore[0].id
       : null;
-    const notDominatedBySlot1 = r => !slot1 || r.cost < slot1.cost || r.intelligenceIndex > slot1.intelligenceIndex;
-    const isLowHallucResearch = r => uc.id !== 'research' || r.subscores?.hallucination == null || r.subscores.hallucination < 45;
-    const pickEffFrom = (minFloor, {diffFam = true, skipCeiling = true, strictRigor = false, nonDom = true} = {}) => projected
-      .filter(r =>
-        isFresh(r, diffFam)
-        && r.intelligenceIndex >= minFloor
-        && (!skipCeiling || r.id !== reserveCeilingId)
-        && (!strictRigor || isLowHallucResearch(r))
-        && (!nonDom || notDominatedBySlot1(r))
-      )
-      .sort((a, b) => effRankVal(b) - effRankVal(a) || a.cost - b.cost)[0];
-    const slot2 = claim(
-      (uc.id === 'research' ? pickEffFrom(effFloor, {strictRigor: true}) : null)
-      || pickEffFrom(effFloor)
-      || (uc.id === 'research' ? pickEffFrom(maxScore * 0.5, {strictRigor: true}) : null)
-      || pickEffFrom(maxScore * 0.5)
-      || pickEffFrom(0)
-      || pickEffFrom(0, {skipCeiling: false, nonDom: false})
-      || pickEffFrom(0, {diffFam: false, skipCeiling: false, nonDom: false})
-    );
-    if (slot2) {
-      const saveVs1 = slot1 ? formatPctDelta(slot2.cost, slot1.cost) : 0;
-      const keepVs1 = slot1 && slot1.intelligenceIndex > 0 ? Math.round((slot2.intelligenceIndex / slot1.intelligenceIndex) * 100) : 100;
-      const isStepUp = !!(slot1 && slot2.cost > slot1.cost && slot2.intelligenceIndex > slot1.intelligenceIndex + 0.05);
+
+    let lowHallucPeer = null;
+    if (uc.id === 'general' && bill.id === 'sub' && (slot1?.subscores?.hallucination ?? 0) >= 45) {
+      const lhPool = projected
+        .filter(r =>
+          isFresh(r, true, {diffCreator: true})
+          && r.id !== reserveCeilingId
+          && typeof r.subscores?.hallucination === 'number'
+          && r.subscores.hallucination <= 25
+          && r.cost <= subFriendlyCap
+          && r.intelligenceIndex >= maxScore * 0.88
+        )
+        .sort((a, b) => subConsensusRank(b) - subConsensusRank(a) || a.cost - b.cost);
+      lowHallucPeer = claim(lhPool[0]);
+    }
+
+    if (lowHallucPeer) {
       picks.push({
         slot: 'saving',
-        badgeZh: isStepUp ? '高效进阶参照' : 'API 效率前沿派',
-        badgeEn: isStepUp ? 'Efficient Step-Up' : 'API Efficiency',
-        row: slot2,
-        score: slot2._pickScore,
-        isFrontier: frontierIds.has(slot2.id),
-        ...evidence.getSignals(slot2, uc, frontierIds.has(slot2.id)),
+        badgeZh: '低幻觉稳健派',
+        badgeEn: 'Low-Hallucination Peer',
+        row: lowHallucPeer,
+        score: lowHallucPeer._pickScore,
+        isFrontier: frontierIds.has(lowHallucPeer.id),
+        ...evidence.getSignals(lowHallucPeer, uc, frontierIds.has(lowHallucPeer.id)),
         reason: {
-          zh: saveVs1 >= 15
-            ? `按量 API 成本比口碑款低 ${saveVs1}%，纸面保留约 ${keepVs1}% 能力分，适合高频调用与先小量实测`
-            : isStepUp
-              ? `处于帕累托高效前沿的进阶档位（+${(slot2.intelligenceIndex - slot1.intelligenceIndex).toFixed(1)} 分），适合愿意小幅加预算换更高精度`
-              : `线性美元前沿高效率点位，适合看重按量 API 单次成本的工程流水线`,
-          en: saveVs1 >= 15
-            ? `${saveVs1}% cheaper per API task than Consensus while keeping ~${keepVs1}% paper score — great to trial for high-volume API calls`
-            : isStepUp
-              ? `Frontier step-up (+${(slot2.intelligenceIndex - slot1.intelligenceIndex).toFixed(1)} pts) for modest extra API budget`
-              : `Strong linear-USD efficiency on the Pareto frontier for pay-as-you-go pipelines`
+          zh: `盲区幻觉率仅 ${Math.round(lowHallucPeer.subscores.hallucination)}%（显著低于首选的 ${Math.round(slot1.subscores.hallucination)}%），且跨榜硬考稳健，适合看重事实准确度的日常主力`,
+          en: `Only ${Math.round(lowHallucPeer.subscores.hallucination)}% blind-spot hallucination (vs. ${Math.round(slot1.subscores.hallucination)}% on Pick 1) with strong cross-board rigor — ideal when factual accuracy matters`
         }
       });
+    } else {
+      const effAlpha = bill.id === 'api-budget' ? 1.3 : 3.2;
+      const effFloor = maxScore * (bill.id === 'api-budget' ? 0.58 : 0.74);
+      const effRankVal = r => scoreVal(r, effAlpha) * researchRigorMult(r) * latencyMult(r, uc.id);
+      const notDominatedBySlot1 = r => !slot1 || r.cost < slot1.cost || r.intelligenceIndex > slot1.intelligenceIndex;
+      const isLowHallucResearch = r => uc.id !== 'research' || r.subscores?.hallucination == null || r.subscores.hallucination < 45;
+      const pickEffFrom = (minFloor, {diffFam = true, diffCreator = false, skipCeiling = true, strictRigor = false, nonDom = true, allowSameBaseModel = false} = {}) => projected
+        .filter(r =>
+          isFresh(r, diffFam, {diffCreator, allowSameBaseModel})
+          && r.intelligenceIndex >= minFloor
+          && (!skipCeiling || r.id !== reserveCeilingId)
+          && (!strictRigor || isLowHallucResearch(r))
+          && (!nonDom || notDominatedBySlot1(r))
+        )
+        .sort((a, b) => effRankVal(b) - effRankVal(a) || a.cost - b.cost)[0];
+      const slot2 = claim(
+        (uc.id === 'research' ? pickEffFrom(effFloor, {strictRigor: true, diffCreator: true}) : null)
+        || (uc.id === 'research' ? pickEffFrom(effFloor, {strictRigor: true}) : null)
+        || pickEffFrom(effFloor, {diffCreator: true})
+        || pickEffFrom(effFloor)
+        || (uc.id === 'research' ? pickEffFrom(maxScore * 0.5, {strictRigor: true, diffCreator: true}) : null)
+        || (uc.id === 'research' ? pickEffFrom(maxScore * 0.5, {strictRigor: true}) : null)
+        || pickEffFrom(maxScore * 0.5, {diffCreator: true})
+        || pickEffFrom(maxScore * 0.5)
+        || pickEffFrom(0)
+        || pickEffFrom(0, {skipCeiling: false, nonDom: false})
+        || pickEffFrom(0, {diffFam: false, skipCeiling: false, nonDom: false, allowSameBaseModel: true})
+      );
+      if (slot2) {
+        const saveVs1 = slot1 ? formatPctDelta(slot2.cost, slot1.cost) : 0;
+        const keepVs1 = slot1 && slot1.intelligenceIndex > 0 ? Math.round((slot2.intelligenceIndex / slot1.intelligenceIndex) * 100) : 100;
+        const isStepUp = !!(slot1 && slot2.cost > slot1.cost && slot2.intelligenceIndex > slot1.intelligenceIndex + 0.05);
+        picks.push({
+          slot: 'saving',
+          badgeZh: isStepUp ? '高效进阶参照' : 'API 效率前沿派',
+          badgeEn: isStepUp ? 'Efficient Step-Up' : 'API Efficiency',
+          row: slot2,
+          score: slot2._pickScore,
+          isFrontier: frontierIds.has(slot2.id),
+          ...evidence.getSignals(slot2, uc, frontierIds.has(slot2.id)),
+          reason: {
+            zh: saveVs1 >= 15
+              ? `按量 API 成本比口碑款低 ${saveVs1}%，纸面保留约 ${keepVs1}% 能力分，适合高频调用与先小量实测`
+              : isStepUp
+                ? `处于帕累托高效前沿的进阶档位（+${(slot2.intelligenceIndex - slot1.intelligenceIndex).toFixed(1)} 分），适合愿意小幅加预算换更高精度`
+                : `线性美元前沿高效率点位，适合看重按量 API 单次成本的工程流水线`,
+            en: saveVs1 >= 15
+              ? `${saveVs1}% cheaper per API task than Consensus while keeping ~${keepVs1}% paper score — great to trial for high-volume API calls`
+              : isStepUp
+                ? `Frontier step-up (+${(slot2.intelligenceIndex - slot1.intelligenceIndex).toFixed(1)} pts) for modest extra API budget`
+                : `Strong linear-USD efficiency on the Pareto frontier for pay-as-you-go pipelines`
+          }
+        });
+      }
     }
 
     // 3. Top Capability Ceiling Reference (transparently flags $26 API-only cost and stays honest when Slot 1 already tops the pool!)
-    const slot3 = claim(sortedByScore.find(r => isFresh(r, true))) || claim(sortedByScore.find(r => isFresh(r, false)));
+    const topGlobal = sortedByScore[0];
+    const slot3 = claim(topGlobal && isFresh(topGlobal, true) ? topGlobal : null)
+      || claim(sortedByScore.find(r => isFresh(r, true, {diffCreator: true})))
+      || claim(sortedByScore.find(r => isFresh(r, true)))
+      || claim(sortedByScore.find(r => isFresh(r, false)))
+      || claim(sortedByScore.find(r => isFresh(r, false, {allowSameBaseModel: true})));
     if (slot3) {
       const isCeiling = slot3.id === sortedByScore[0].id;
       const gap = slot1 ? slot3.intelligenceIndex - slot1.intelligenceIndex : 0;
@@ -885,7 +1023,7 @@ export function recommendModels(snapshot, {useCase = 'general', billing = null, 
       const vb = valuePerDollar({intelligenceIndex: b.humanScores.designWeb, cost: b.cost}, bill.alpha, 0, 0) ?? -1;
       return vb - va || b.humanScores.designWeb - a.humanScores.designWeb;
     });
-    const slot2 = claim(visSorted[0]) || claim(sortedByScore.find(r => isFresh(r, true))) || claim(sortedByScore.find(r => isFresh(r, false)));
+    const slot2 = claim(visSorted[0]) || claim(sortedByScore.find(r => isFresh(r, true))) || claim(sortedByScore.find(r => isFresh(r, false, {allowSameBaseModel: true})));
     if (slot2) {
       const desRank = evidence.getDesignRank(slot2);
       const aaR = evidence.aaRankById.get(slot2.id);
@@ -921,7 +1059,7 @@ export function recommendModels(snapshot, {useCase = 'general', billing = null, 
         const dualB = (b.humanScores?.designWeb != null && b.humanScores?.webdev != null) ? 1 : 0;
         return capB - capA || dualB - dualA || b.intelligenceIndex - a.intelligenceIndex || a.cost - b.cost;
       });
-    const slot3 = claim(dualPool[0]) || claim(sortedByScore.find(r => isFresh(r, false)));
+    const slot3 = claim(dualPool[0]) || claim(sortedByScore.find(r => isFresh(r, false))) || claim(sortedByScore.find(r => isFresh(r, false, {allowSameBaseModel: true})));
     if (slot3) {
       picks.push({
         slot: 'flagship',
@@ -972,7 +1110,16 @@ export function recommendModels(snapshot, {useCase = 'general', billing = null, 
       return (scoreVal(b, bill.alpha) * latencyMult(b, 'writing')) - (scoreVal(a, bill.alpha) * latencyMult(a, 'writing'))
         || b.intelligenceIndex - a.intelligenceIndex;
     });
-    const slot1 = claim(slot1Pool[0]) || claim(sortedByScore[0]);
+    let primaryChat = slot1Pool[0] || null;
+    if (bill.id === 'api-budget' && primaryChat) {
+      const budgetAlt = projected
+        .filter(r => isLowSlop(r) && r.intelligenceIndex >= maxScore * 0.65)
+        .sort((a, b) => (scoreVal(b, bill.alpha) * latencyMult(b, 'writing')) - (scoreVal(a, bill.alpha) * latencyMult(a, 'writing')) || a.cost - b.cost)[0];
+      if (budgetAlt && primaryChat.cost > budgetAlt.cost * 2.5 && scoreVal(budgetAlt, bill.alpha) > scoreVal(primaryChat, bill.alpha) * 2.2) {
+        primaryChat = budgetAlt;
+      }
+    }
+    const slot1 = claim(primaryChat) || claim(sortedByScore[0]);
     if (slot1) {
       const chatR = evidence.getChatRank(slot1);
       picks.push({
@@ -1012,11 +1159,11 @@ export function recommendModels(snapshot, {useCase = 'general', billing = null, 
           - (craftBlend(a) - subBurnPenalty(a.cost, 7.5, 0.45, 2.0) - latencyPenalty(a, 'writing'))
           || a.cost - b.cost;
       }
-      const va = (valuePerDollar({intelligenceIndex: craftBlend(a), cost: a.cost}, bill.alpha, 0, 0) ?? -1) * latencyMult(a, 'writing');
-      const vb = (valuePerDollar({intelligenceIndex: craftBlend(b), cost: b.cost}, bill.alpha, 0, 0) ?? -1) * latencyMult(b, 'writing');
+      const va = (valuePerDollar({intelligenceIndex: craftBlend(a), cost: effectiveCost(a)}, bill.alpha, 0, 0) ?? -1) * latencyMult(a, 'writing');
+      const vb = (valuePerDollar({intelligenceIndex: craftBlend(b), cost: effectiveCost(b)}, bill.alpha, 0, 0) ?? -1) * latencyMult(b, 'writing');
       return vb - va || craftBlend(b) - craftBlend(a);
     });
-    const slot2 = claim(craftSorted[0]) || claim(sortedByScore.find(r => isFresh(r, true))) || claim(sortedByScore.find(r => isFresh(r, false)));
+    const slot2 = claim(craftSorted[0]) || claim(sortedByScore.find(r => isFresh(r, true))) || claim(sortedByScore.find(r => isFresh(r, false, {allowSameBaseModel: true})));
     if (slot2) {
       const hasAnti = typeof slot2.humanScores?.antiSlop === 'number';
       picks.push({
@@ -1054,7 +1201,7 @@ export function recommendModels(snapshot, {useCase = 'general', billing = null, 
             : cheapAnyClean.length ? cheapAnyClean
               : cheapBase
     ).sort((a, b) => (scoreVal(b, 2.4) * latencyMult(b, 'writing')) - (scoreVal(a, 2.4) * latencyMult(a, 'writing')) || a.cost - b.cost);
-    const slot3 = claim(cheapPool[0]) || claim(sortedByScore.find(r => isFresh(r, true))) || claim(sortedByScore.find(r => isFresh(r, false)));
+    const slot3 = claim(cheapPool[0]) || claim(sortedByScore.find(r => isFresh(r, true))) || claim(sortedByScore.find(r => isFresh(r, false, {allowSameBaseModel: true})));
     if (slot3) {
       const savePct = slot1 ? formatPctDelta(slot3.cost, slot1.cost) : 0;
       picks.push({
@@ -1079,7 +1226,8 @@ export function recommendModels(snapshot, {useCase = 'general', billing = null, 
     }
   } else {
     // Coding Agents and Media (Image / Video / TTS)
-    const floorRatio = bill.id === 'api-budget' ? 0.62 : bill.id === 'api-balanced' ? 0.78 : 0.88;
+    const trackAlpha = bill.id === 'api-balanced' ? 4.8 : bill.alpha;
+    const floorRatio = bill.id === 'api-budget' ? 0.58 : bill.id === 'api-balanced' ? 0.82 : 0.88;
     const minScoreFloor = maxScore * floorRatio;
     const mediaGenEligible = r => {
       if (uc.mediaTrack === 'image' && r.mediaScores?.t2i == null) return false;
@@ -1104,7 +1252,7 @@ export function recommendModels(snapshot, {useCase = 'general', billing = null, 
     } else {
       const elig = projected.filter(r => r.intelligenceIndex >= minScoreFloor && mediaGenEligible(r));
       const cands = (elig.length ? elig : projected.filter(mediaGenEligible).length ? projected.filter(mediaGenEligible) : projected).sort((a, b) =>
-        scoreVal(b, bill.alpha) - scoreVal(a, bill.alpha)
+        scoreVal(b, trackAlpha) - scoreVal(a, trackAlpha)
         || b.intelligenceIndex - a.intelligenceIndex
         || a.cost - b.cost
       );
@@ -1114,7 +1262,7 @@ export function recommendModels(snapshot, {useCase = 'general', billing = null, 
     const topCeiling = sortedByScore.find(mediaGenEligible) || sortedByScore[0];
     let slot2 = null;
     let slot2IsRunnerUp = false;
-    if (topCeiling && isFresh(topCeiling, false)) {
+    if (topCeiling && isFresh(topCeiling, uc.tab === 'media' && bill.id === 'sub')) {
       slot2 = claim(topCeiling);
     } else {
       slot2IsRunnerUp = true;
@@ -1123,7 +1271,8 @@ export function recommendModels(snapshot, {useCase = 'general', billing = null, 
         .sort((a, b) => (b.intelligenceIndex - ttsLatencyPenalty(b)) - (a.intelligenceIndex - ttsLatencyPenalty(a)) || a.cost - b.cost);
       slot2 = claim(runnerPool[0])
         || claim(sortedByScore.find(r => isFresh(r, true)))
-        || claim(sortedByScore.find(r => isFresh(r, false)));
+        || claim(sortedByScore.find(r => isFresh(r, false)))
+        || claim(sortedByScore.find(r => isFresh(r, false, {allowSameBaseModel: true})));
     }
 
     // 3rd slot: cheaper Pareto alternative -> modest step-up -> sorted peer fallback (never unsorted or negative step-up!)
@@ -1159,7 +1308,8 @@ export function recommendModels(snapshot, {useCase = 'general', billing = null, 
         slot3Mode = 'peer';
         slot3 = claim(sortedByScore.find(r => isFresh(r, true) && mediaGenEligible(r)))
           || claim(sortedByScore.find(r => isFresh(r, true)))
-          || claim(sortedByScore.find(r => isFresh(r, false)));
+          || claim(sortedByScore.find(r => isFresh(r, false)))
+          || claim(sortedByScore.find(r => isFresh(r, false, {allowSameBaseModel: true})));
       }
     }
 

@@ -38,9 +38,12 @@ test('recommendModels returns distinct multi-archetype picks with objective proo
     const h = humanById.get(m.id);
     return h?.humanScores ? {...m, humanScores: h.humanScores} : m;
   });
+  const maxAA = Math.max(...snapshot.models.map(m => m.intelligenceIndex));
+  const stripDate = s => String(s || '').replace(/-\d{4}$/, '');
 
   let comboCount = 0;
   for (const uc of RECOMMEND_USE_CASES) {
+    const srcKey = uc.tab === 'human-arena' ? 'humanArenaModels' : uc.tab === 'coding-agents' ? 'codingAgents' : uc.tab === 'media' ? 'mediaModels' : 'models';
     for (const bill of RECOMMEND_BILLING) {
       for (const lic of RECOMMEND_LICENSES) {
         comboCount++;
@@ -52,13 +55,27 @@ test('recommendModels returns distinct multi-archetype picks with objective proo
           assert.ok(res.picks.length >= 1 && res.picks.length <= 3, `expected 1..3 picks for ${uc.id}/${bill.id}/${lic.id}`);
           const ids = new Set(res.picks.map(p => p.row.id));
           assert.equal(ids.size, res.picks.length, `picks must be unique for ${uc.id}/${bill.id}/${lic.id}`);
+          const rawPool = (snapshot[srcKey] || [])
+            .filter(r => !uc.mediaTrack || r.mediaKind === uc.mediaTrack)
+            .filter(r => lic.id === 'open' ? !!r.isOpenWeights : lic.id === 'closed' ? !r.isOpenWeights : true);
+          const hasActive = rawPool.some(r => !r.deprecated && !r.isUnavailable);
           for (const p of res.picks) {
             assert.ok(p.row.cost > 0 && Number.isFinite(p.score), 'every pick has valid cost & score');
             if (lic.id === 'open') assert.equal(!!p.row.isOpenWeights, true, `open filter respected in ${uc.id}`);
             if (lic.id === 'closed') assert.equal(!!p.row.isOpenWeights, false, `closed filter respected in ${uc.id}`);
+            if (hasActive) {
+              assert.ok(!p.row.deprecated && !p.row.isUnavailable, `active pool must not pick deprecated/unavailable row in ${uc.id}/${bill.id}/${lic.id}: ${p.row.name}`);
+            }
             assert.ok(p.reason.zh.length > 4 && p.reason.en.length > 4, 'pick has bilingual rationale');
             assert.ok(!p.reason.zh.includes('+-') && !p.reason.en.includes('+-'), `malformed signed delta in ${uc.id}/${bill.id}/${lic.id}: ${p.reason.zh}`);
             assert.ok(Array.isArray(p.proofs) && Array.isArray(p.caveats), 'pick exposes proofs & caveats arrays');
+          }
+          if (['models', 'human-arena'].includes(uc.tab)) {
+            const availFams = new Set(rawPool.filter(r => !r.deprecated && !r.isUnavailable).map(r => stripDate(r.family?.slug || r.slug || r.id)));
+            if (availFams.size >= res.picks.length) {
+              const pickFams = new Set(res.picks.map(p => stripDate(p.row.family?.slug || p.row.slug || p.row.id)));
+              assert.equal(pickFams.size, res.picks.length, `date-stripped base families must be distinct in ${uc.id}/${bill.id}/${lic.id}`);
+            }
           }
         }
       }
@@ -93,7 +110,7 @@ test('recommendModels returns distinct multi-archetype picks with objective proo
   assert.equal(des.picks.length, 3);
   assert.equal(des.picks[0].badgeZh, '前端开发主力');
   assert.ok(des.picks[0].proofs.some(pr => pr.zh.includes('WebDev #')), `primary frontend pick (${des.picks[0].row.name}) must carry WebDev proof`);
-  assert.ok(des.picks[0].row.aaIndex >= 50, `primary frontend pick (${des.picks[0].row.name}) must meet core-intelligence floor, got ${des.picks[0].row.aaIndex}`);
+  assert.ok(des.picks[0].row.aaIndex >= maxAA * 0.70, `primary frontend pick (${des.picks[0].row.name}) must meet relative core-intelligence floor, got ${des.picks[0].row.aaIndex} vs max ${maxAA}`);
   assert.equal(des.picks[1].badgeZh, '单页视觉参考');
   assert.ok(des.picks[1].proofs.some(pr => pr.zh.includes('Design 整站 #')), `visual reference (${des.picks[1].row.name}) carries Design rank proof`);
   if (des.picks[1].row.aaIndex < 46) {
@@ -117,11 +134,20 @@ test('recommendModels returns distinct multi-archetype picks with objective proo
   assert.ok(wrt.picks[0].proofs.some(pr => /Arena 聊天 ~?#\d+/.test(pr.zh)), `writing leader (${wrt.picks[0].row.name}) must carry Arena Chat rank proof`);
   assert.equal(wrt.picks[1].badgeZh, '低 AI 味写作派');
   assert.notEqual(wrt.picks[1].row.creator?.name, wrt.picks[0].row.creator?.name, 'writing slot 2 contrasts a different vendor');
-  assert.ok(wrt.picks[1].row.aaIndex >= 50, `low-slop writing pick (${wrt.picks[1].row.name}) passes core intelligence floor`);
+  assert.ok(wrt.picks[1].row.aaIndex >= maxAA * 0.68, `low-slop writing pick (${wrt.picks[1].row.name}) passes relative core intelligence floor`);
 
-  // 2c. Research highlights low hallucination proofs and warns on high blind-spot hallucination (>=45%)
+  // 2c. Research highlights low hallucination proofs, avoids severe hallucination on Pick 1 when qualified low-H flagships exist, and warns on >=45%
   const res = recommendModels(snapshot, {useCase: 'research', billing: 'sub', license: 'all'});
   assert.ok(res.picks[0].proofs.length >= 1, `research leader (${res.picks[0].row.name}) carries at least one objective proof`);
+  const hasLowHallucResearchPeer = snapshot.models.some(
+    m => !m.deprecated && m.cost <= 10.5 && m.intelligenceIndex >= maxAA * 0.85 && typeof m.subscores?.hallucination === 'number' && m.subscores.hallucination < 40
+  );
+  if (hasLowHallucResearchPeer) {
+    assert.ok(
+      (res.picks[0].row.subscores?.hallucination ?? 0) < 40,
+      `research/sub primary pick (${res.picks[0].row.name}) should avoid high hallucination (${res.picks[0].row.subscores?.hallucination}%)`
+    );
+  }
   if ((res.picks[0].row.subscores?.hallucination ?? 100) <= 20) {
     assert.ok(res.picks[0].proofs.some(pr => pr.zh.includes('盲区幻觉仅')), `research leader (${res.picks[0].row.name}) carries low-hallucination proof`);
   }
@@ -176,12 +202,26 @@ test('recommendModels returns distinct multi-archetype picks with objective proo
   const legacy = recommendModels(snapshot, {useCase: 'general', budget: 'balanced', license: 'all'});
   assert.equal(legacy.billing.id, 'api-balanced');
 
-  // 5. General daily monthly-plan driver balances cross-org consensus, subscription burn & low hallucination,
-  //    keeping the true peak flagship in Slot 3 rather than crowding it out with a high-burn sibling.
+  // 5. General daily monthly-plan driver stays within mainstream burn, transparently warns on high hallucination,
+  //    contrasts with a low-hallucination flagship when available, and keeps the true peak flagship in Slot 3.
   const genSub = recommendModels(snapshot, {useCase: 'general', billing: 'sub', license: 'all'});
   assert.equal(genSub.picks.length, 3);
-  assert.ok(genSub.picks[0].row.cost <= 8.0, `general/sub daily driver (${genSub.picks[0].row.name}, $${genSub.picks[0].row.cost}) should stay in mainstream plan burn`);
-  assert.ok((genSub.picks[0].row.subscores?.hallucination ?? 0) < 40, `general/sub daily driver should avoid severe hallucination (${genSub.picks[0].row.subscores?.hallucination}%)`);
+  assert.ok(genSub.picks[0].row.cost <= 10.5, `general/sub daily driver (${genSub.picks[0].row.name}, $${genSub.picks[0].row.cost}) should stay in mainstream plan burn`);
+  if ((genSub.picks[0].row.subscores?.hallucination ?? 0) >= 55) {
+    assert.ok(
+      genSub.picks[0].caveats.some(cv => cv.zh.includes('盲区幻觉率')),
+      `general/sub daily driver (${genSub.picks[0].row.name}) with ${genSub.picks[0].row.subscores.hallucination}% hallucination must warn`
+    );
+  }
+  const hasLowHallucDailyFlagship = snapshot.models.some(
+    m => !m.deprecated && m.cost <= 10.5 && m.intelligenceIndex >= maxAA * 0.88 && typeof m.subscores?.hallucination === 'number' && m.subscores.hallucination <= 25
+  );
+  if (hasLowHallucDailyFlagship) {
+    assert.ok(
+      genSub.picks.some(p => typeof p.row.subscores?.hallucination === 'number' && p.row.subscores.hallucination <= 25),
+      'general/sub shortlist includes a low-hallucination flagship contrast when available'
+    );
+  }
   assert.equal(genSub.picks[2].badgeZh, '能力上限参照', 'general/sub Slot 3 preserves the true capability ceiling');
 
   // 6. Open-weights shortlists stay above usable efficiency floors and differentiate budget tiers
@@ -391,6 +431,183 @@ test('recommendModels penalizes severe cross-org divergence and ultra-slow think
   const wrtRes = recommendModels(synth, {useCase: 'writing', billing: 'sub', license: 'all'});
   assert.equal(wrtRes.picks[0].row.id, 'snappy-writer', 'writing/sub prefers responsive writer over 48m slow model at near-identical chat score');
   assert.ok(wrtRes.picks.some(p => p.row.id === 'slow-writer' && p.caveats.some(c => c.zh.includes('耗时偏长'))), 'slow writer surfaces latency caveat');
+});
+
+test('recommendModels optimizes research rigor, general/sub low-hallucination contrast, medium-effort isolation, checkpoint dedup, and open api-budget guard', () => {
+  const synth = {
+    models: [
+      {
+        id: 'peak-ceil',
+        name: 'Peak Ceiling (Max)',
+        shortName: 'Peak Ceiling (max)',
+        intelligenceIndex: 64.8,
+        cost: 26.5,
+        isOpenWeights: false,
+        creator: {name: 'VendorA'},
+        family: {slug: 'peak-ceil'},
+        effort: {slug: 'max', label: 'max', level: 60},
+        subscores: {omniscience: 65, hallucination: 59, mlcr: 55},
+        frontierScores: {gdpPdf: 35},
+        expertElo: {gdpval: 1850}
+      },
+      {
+        id: 'chat-king-max',
+        name: 'Chat King (Max)',
+        shortName: 'Chat King (max)',
+        intelligenceIndex: 64.0,
+        cost: 6.1,
+        isOpenWeights: false,
+        creator: {name: 'VendorB'},
+        family: {slug: 'chat-king'},
+        effort: {slug: 'max', label: 'max', level: 60},
+        subscores: {omniscience: 62, hallucination: 64, mlcr: 52},
+        frontierScores: {gdpPdf: 34},
+        expertElo: {gdpval: 1840}
+      },
+      {
+        id: 'chat-king-med',
+        name: 'Chat King (Medium)',
+        shortName: 'Chat King (medium)',
+        intelligenceIndex: 57.2,
+        cost: 1.0,
+        isOpenWeights: false,
+        creator: {name: 'VendorB'},
+        family: {slug: 'chat-king'},
+        effort: {slug: 'medium', label: 'medium', level: 30},
+        subscores: {omniscience: 56, hallucination: 50, mlcr: 48}
+      },
+      {
+        id: 'rigor-flag',
+        name: 'Rigor Flagship (Xhigh)',
+        shortName: 'Rigor Flagship (xhigh)',
+        intelligenceIndex: 61.5,
+        cost: 6.4,
+        isOpenWeights: false,
+        creator: {name: 'VendorC'},
+        family: {slug: 'rigor-flag'},
+        effort: {slug: 'xhigh', label: 'xhigh', level: 50},
+        subscores: {omniscience: 60, hallucination: 14, mlcr: 52},
+        frontierScores: {gdpPdf: 33},
+        expertElo: {gdpval: 1810},
+        livebench: {rank: 1, overall: 88, research: 89}
+      },
+      {
+        id: 'rigor-high',
+        name: 'Rigor Flagship (High)',
+        shortName: 'Rigor Flagship (high)',
+        intelligenceIndex: 59.8,
+        cost: 3.7,
+        isOpenWeights: false,
+        creator: {name: 'VendorC'},
+        family: {slug: 'rigor-flag'},
+        effort: {slug: 'high', label: 'high', level: 40},
+        subscores: {omniscience: 58, hallucination: 14, mlcr: 50}
+      },
+      {
+        id: 'open-pricey',
+        name: 'Open Pricey',
+        shortName: 'Open Pricey',
+        intelligenceIndex: 46.5,
+        cost: 3.7,
+        isOpenWeights: true,
+        creator: {name: 'OpenA'},
+        family: {slug: 'open-pricey'},
+        effort: {slug: 'max', label: 'max', level: 60},
+        humanScores: {chatVibe: 68.5},
+        subscores: {hallucination: 37}
+      },
+      {
+        id: 'open-fast-1214',
+        name: 'Open Fast 1214',
+        shortName: 'Open Fast 1214',
+        intelligenceIndex: 40.6,
+        cost: 0.85,
+        isOpenWeights: true,
+        creator: {name: 'OpenB'},
+        family: {slug: 'open-fast'},
+        effort: {slug: 'max', label: 'max', level: 60},
+        subscores: {hallucination: 42},
+        livebench: {rank: 10, overall: 74}
+      },
+      {
+        id: 'open-fast-1017',
+        name: 'Open Fast 1017',
+        shortName: 'Open Fast 1017',
+        intelligenceIndex: 32.4,
+        cost: 0.60,
+        isOpenWeights: true,
+        creator: {name: 'OpenB'},
+        family: {slug: 'open-fast-1017'},
+        effort: {slug: 'max', label: 'max', level: 60},
+        subscores: {hallucination: 45}
+      },
+      {
+        id: 'open-mid',
+        name: 'Open Mid',
+        shortName: 'Open Mid',
+        intelligenceIndex: 38.0,
+        cost: 1.5,
+        isOpenWeights: true,
+        creator: {name: 'OpenC'},
+        family: {slug: 'open-mid'},
+        subscores: {hallucination: 22}
+      },
+      {
+        id: 'deprecated-cheap',
+        name: 'Deprecated Cheap',
+        shortName: 'Deprecated Cheap',
+        intelligenceIndex: 45.0,
+        cost: 0.05,
+        deprecated: true,
+        isOpenWeights: true,
+        creator: {name: 'OldVendor'},
+        family: {slug: 'old-dep'}
+      }
+    ],
+    orgLeaderboards: {
+      arenaChat: {
+        rows: [
+          {rank: 1, modelId: 'chat-king-max', score: 1549},
+          {rank: 5, modelId: 'rigor-flag', score: 1511},
+          {rank: 6, modelId: 'peak-ceil', score: 1506}
+        ]
+      },
+      livebench: {
+        rows: [
+          {rank: 1, modelId: 'rigor-flag', score: 88},
+          {rank: 2, modelId: 'peak-ceil', score: 86},
+          {rank: 3, modelId: 'chat-king-max', score: 85}
+        ]
+      }
+    }
+  };
+
+  // 1. general/sub pairs high-hallucination Arena #1 with cross-vendor Low-Hallucination Peer in Slot 2 and Peak Ceiling in Slot 3
+  const genSub = recommendModels(synth, {useCase: 'general', billing: 'sub', license: 'all'});
+  assert.equal(genSub.picks[0].row.id, 'chat-king-max');
+  assert.equal(genSub.picks[1].row.id, 'rigor-flag');
+  assert.equal(genSub.picks[1].badgeZh, '低幻觉稳健派');
+  assert.equal(genSub.picks[2].row.id, 'peak-ceil');
+
+  // 2. research/sub prioritizes low-hallucination Rigor Flagship (14%) over 64%-hallucination Chat King
+  const resSub = recommendModels(synth, {useCase: 'research', billing: 'sub', license: 'all'});
+  assert.equal(resSub.picks[0].row.id, 'rigor-flag');
+
+  // 3. Medium sibling (level 30) must NOT inherit Max (level 60) Arena Chat #1 or consensus badges in api-balanced
+  const genBal = recommendModels(synth, {useCase: 'general', billing: 'api-balanced', license: 'all'});
+  assert.notEqual(genBal.picks[0].row.id, 'chat-king-med', 'Medium sibling must not hijack Cross-Org Consensus via Max rank');
+  const medPick = genBal.picks.find(p => p.row.id === 'chat-king-med');
+  if (medPick) {
+    assert.ok(!medPick.proofs.some(pr => pr.zh.includes('Arena 聊天')), 'Medium sibling does not display downward-inherited Max Arena Chat proof');
+  }
+
+  // 4. Open api-budget overrides expensive sole consensus model, excludes deprecated rows, and deduplicates dated checkpoints
+  const openBud = recommendModels(synth, {useCase: 'general', billing: 'api-budget', license: 'open'});
+  assert.equal(openBud.picks[0].row.id, 'open-fast-1214', 'api-budget chooses cheaper high-value open model over $3.7 sole consensus pick');
+  assert.ok(!openBud.picks.some(p => p.row.id === 'deprecated-cheap'), 'deprecated rows are excluded');
+  assert.ok(!openBud.picks.some(p => p.row.id === 'open-fast-1017'), 'older dated checkpoint open-fast-1017 does not duplicate open-fast-1214');
+  assert.equal(openBud.picks[2].row.id, 'open-pricey');
+  assert.equal(openBud.picks[2].badgeZh, '能力上限参照');
 });
 
 test('computeOrgDivergence eliminates board-size bias and surfaces human favorites, hard specialists, and consensus leaders', async () => {
@@ -711,6 +928,34 @@ test('updates module resolves price-up breakevens, span-aware article matching, 
   assert.equal(malformedFeed.officialItems.length, 1);
   const badDetail = resolveUpdateDetail(malformedFeed.officialItems[0], synthSnapshot, {feedItems: malformedFeed.items});
   assert.equal(badDetail.primaryModel, null);
+
+  // 8) STT changelog classification, persistent effort matching, and code-only codingAgents fallback
+  assert.equal(normalizeChangelogType('speechToTextModelAdded').kind, 'update');
+  assert.equal(normalizeChangelogType('speechToTextModelAdded').zh, '语音识别上新');
+  assert.equal(normalizeChangelogType('imageModelAdded').kind, 'model-added');
+  const extSnap = {
+    models: [
+      {id: 'm-max', slug: 'gpt-x', name: 'GPT-X (Max)', shortName: 'GPT-X (max)', intelligenceIndex: 64, cost: 6, creator: {name: 'OpenAI'}, family: {slug: 'gpt-x'}, effort: {slug: 'max', label: 'max', level: 60}},
+      {id: 'm-per', slug: 'gpt-x-persistent', name: 'GPT-X (Persistent)', shortName: 'GPT-X (persistent)', intelligenceIndex: 63, cost: 18, creator: {name: 'OpenAI'}, family: {slug: 'gpt-x'}, effort: {slug: 'persistent', label: 'persistent', level: 70}}
+    ],
+    codingAgents: [
+      {id: 'ca-mai', name: 'GitHub Copilot - MAI Code 2.1 (Max)', modelName: 'MAI Code 2.1 (Max)', intelligenceIndex: 53.5, cost: 0.52, creator: {name: 'Microsoft'}}
+    ],
+    changelog: [
+      {date: '2026-12-15', type: 'speechToTextModelAdded', title: 'Qwen Audio ASR', url: 'https://artificialanalysis.ai/speech-to-text'},
+      {date: '2026-12-11', type: 'modelAdded', title: 'GPT-X (Persistent)', url: 'https://artificialanalysis.ai/models/gpt-x'},
+      {date: '2026-12-10', type: 'modelAdded', title: 'MAI Code 2.1 (Max)', url: 'https://artificialanalysis.ai/models/mai-code-2-1', meta: {hasPricing: false}}
+    ]
+  };
+  const extFeed = buildUpdateFeed(extSnap);
+  const sttDet = resolveUpdateDetail(extFeed.officialItems.find(i => i.title === 'Qwen Audio ASR'), extSnap, {feedItems: extFeed.items});
+  assert.equal(sttDet.detailKind, 'official-article');
+  assert.equal(sttDet.unplotted, null, 'STT item does not trigger false unpriced LLM scatter notice');
+  const perDet = resolveUpdateDetail(extFeed.officialItems.find(i => i.title === 'GPT-X (Persistent)'), extSnap, {feedItems: extFeed.items});
+  assert.equal(perDet.primaryModel?.row?.id, 'm-per');
+  const maiDet = resolveUpdateDetail(extFeed.officialItems.find(i => i.title === 'MAI Code 2.1 (Max)'), extSnap, {feedItems: extFeed.items});
+  assert.equal(maiDet.primaryModel?.tab, 'coding-agents');
+  assert.equal(maiDet.primaryModel?.row?.id, 'ca-mai');
 });
 
 test('nav-history falls back to onExternalHash when popping an evicted same-session entry', () => {

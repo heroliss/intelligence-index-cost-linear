@@ -206,21 +206,32 @@ test('unchanged snapshots keep their original timestamp and a failed refresh pre
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   try {
     const original = {
-      models: [simplifyModel(model)],
+      manifestPath: '/data/aaa.txt',
+      hostsManifestPath: '/data/hhh.txt',
+      models: [{ ...simplifyModel(model), timeSec: 100 }],
       humanArenaModels: [{ id: 'a', arenaRaw: { designWebElo: 1300, designWebBattles: 4500, designUiBattles: 800, designAvgCostUsd: 0.41, chatVotes: 1200 } }],
       orgLeaderboards: { designArena: { rows: [{ name: 'A', score: 1300, votes: 4500, battles: 4500 }] } },
       updatedAt: '2026-01-01T00:00:00Z'
     };
     assert.equal(await writeSnapshot(out, original), true);
     assert.equal(await writeSnapshot(out, { ...original, updatedAt: '2026-02-01T00:00:00Z' }, original), false);
-    // Pure crowd vote/battle count churn without any score/rank shift must not trigger rewrite
+    // Pure crowd vote/battle count churn, rotated manifest hash, and minor <20% latency jitter must not trigger rewrite
     const voteChurnOnly = {
       ...original,
+      manifestPath: '/data/bbb.txt',
+      hostsManifestPath: '/data/iii.txt',
+      models: [{ ...simplifyModel(model), timeSec: 104.5 }],
       humanArenaModels: [{ id: 'a', arenaRaw: { designWebElo: 1300, designWebBattles: 4588, designUiBattles: 812, designAvgCostUsd: 0.42, chatVotes: 1299 } }],
       orgLeaderboards: { designArena: { rows: [{ name: 'A', score: 1300, votes: 4588, battles: 4588 }] } },
       updatedAt: '2026-02-02T00:00:00Z'
     };
     assert.equal(await writeSnapshot(out, voteChurnOnly, original), false);
+    // Material latency shift (>=20% AND >=15s) MUST trigger rewrite
+    const materialLatencyShift = {
+      ...voteChurnOnly,
+      models: [{ ...simplifyModel(model), timeSec: 130 }]
+    };
+    assert.equal(await writeSnapshot(out, materialLatencyShift, original), true);
     // Real score change MUST trigger rewrite
     const realScoreChange = {
       ...voteChurnOnly,
@@ -741,4 +752,55 @@ test('buildModelArenaIndex, simplifyCyberModel, and cleanMediaShortName guard ag
     [{ id: 'nc-1', name: 'Nested Cost Model', intelligenceIndex: 51.2, intelligenceIndexCostPerTask: { cost: { total: 1.25 } } }]
   );
   assert.equal(nestedCostLog[0].meta.hasPricing, true);
+
+  // simplifyChangelog collapses same-date same-URL multi-effort bursts keeping highest-scoring variant
+  const burstLog = simplifyChangelog(
+    [
+      { dateLa: '2026-12-11', type: 'modelAdded', title: 'Astra (Low)', url: '/models/astra' },
+      { dateLa: '2026-12-11', type: 'modelAdded', title: 'Astra (Max)', url: '/models/astra' },
+      { dateLa: '2026-12-11', type: 'modelAdded', title: 'Astra (Persistent)', url: '/models/astra' },
+      { dateLa: '2026-12-11', type: 'articlePublished', title: 'Astra Review', url: '/articles/astra' }
+    ],
+    [
+      { id: 'a-low', name: 'Astra (Low)', intelligenceIndex: 43.2, intelligenceIndexCostPerTask: { total: 0.4 } },
+      { id: 'a-max', name: 'Astra (Max)', intelligenceIndex: 64.0, intelligenceIndexCostPerTask: { total: 6.1 } },
+      { id: 'a-per', name: 'Astra (Persistent)', intelligenceIndex: 63.0, intelligenceIndexCostPerTask: { total: 18.5 } }
+    ]
+  );
+  assert.equal(burstLog.length, 2, 'collapses 3 same-day same-URL effort rows into 1');
+  assert.equal(burstLog[0].title, 'Astra (Max)');
+  assert.equal(burstLog[0].meta.variantCount, 3);
+  assert.equal(burstLog[1].title, 'Astra Review');
+
+  // persistent effort, amazon- vendor prefix (Amazon Ergo), and Step 5 vs Step 5 Preview isolation
+  const amazonErgo = simplifyModel({
+    id: 'amz-ergo', slug: 'amazon-ergo', name: 'Amazon Ergo', shortName: 'Amazon Ergo',
+    intelligenceIndex: 38.0, intelligenceIndexCostPerTask: { total: 1.67 },
+    isOpenWeights: true, release: { slug: 'amazon-ergo', name: 'Amazon Ergo' }
+  });
+  const stepMain = simplifyModel({
+    id: 'step5-main', slug: 'step-5', name: 'Step 5', shortName: 'Step 5',
+    intelligenceIndex: 50.0, intelligenceIndexCostPerTask: { total: 1.0 },
+    isOpenWeights: false, release: { slug: 'step-5', name: 'Step 5' }
+  });
+  const stepPrev = simplifyModel({
+    id: 'step5-prev', slug: 'step-5-preview', name: 'Step 5 Preview', shortName: 'Step 5 Preview',
+    intelligenceIndex: 42.0, intelligenceIndexCostPerTask: { total: 0.8 },
+    isOpenWeights: true, release: { slug: 'step-5-preview', name: 'Step 5 Preview' }
+  });
+  const astraPer = simplifyModel({
+    id: 'astra-per', slug: 'astra-persistent', name: 'Astra (Persistent)', shortName: 'Astra (persistent)',
+    intelligenceIndex: 63.0, intelligenceIndexCostPerTask: { total: 18.5 },
+    release: { slug: 'astra', name: 'Astra' }, effort: { slug: 'persistent', label: 'persistent', level: 70 }
+  });
+  const extIdx = buildModelArenaIndex([amazonErgo, stepMain, stepPrev, astraPer]);
+  assert.equal(extIdx.resolve('ergo-1.0')?.id, 'amz-ergo');
+  assert.equal(extIdx.resolve('Ergo')?.id, 'amz-ergo');
+  assert.equal(extIdx.resolve('Step 5')?.id, 'step5-main');
+  assert.equal(extIdx.resolve('Step 5 Preview (High)')?.id, 'step5-prev');
+  assert.equal(extIdx.resolve('Astra (Persistent)')?.id, 'astra-per');
+  const cyberPer = simplifyCyberModel({
+    id: 'c-per', slug: 'astra-persistent', name: 'Astra (Persistent)', score: 61, costPerTask: 15
+  });
+  assert.deepEqual(cyberPer.effort, { slug: 'persistent', label: 'Persistent', level: 70 });
 });

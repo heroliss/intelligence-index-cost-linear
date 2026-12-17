@@ -29,23 +29,23 @@ import {
   SUBSCRIPTION_TIERS,
   MONTHLY_USAGE,
   TASK_VOLUME_PRESETS
-} from './chart-math.mjs?v=20261126-01';
+} from './chart-math.mjs?v=20261217-01';
 import {
   RECOMMEND_USE_CASES,
   RECOMMEND_BILLING,
   RECOMMEND_LICENSES,
   recommendModels,
   getRowCaveats
-} from './modules/recommend.mjs?v=20261126-01';
-import {computeOrgDivergence} from './modules/divergence.mjs?v=20261126-01';
-import {createNavHistory} from './modules/nav-history.mjs?v=20261126-01';
-import {GUIDE_PROFILE_ORDER, GUIDE_TAB_META, GUIDE_GLOSSARY} from './modules/guide-content.mjs?v=20261126-01';
+} from './modules/recommend.mjs?v=20261217-01';
+import {computeOrgDivergence} from './modules/divergence.mjs?v=20261217-01';
+import {createNavHistory} from './modules/nav-history.mjs?v=20261217-01';
+import {GUIDE_PROFILE_ORDER, GUIDE_TAB_META, GUIDE_GLOSSARY} from './modules/guide-content.mjs?v=20261217-01';
 import {
   UPDATE_FILTERS,
   buildUpdateFeed,
   filterUpdateFeed,
   resolveUpdateDetail
-} from './modules/updates.mjs?v=20261126-01';
+} from './modules/updates.mjs?v=20261217-01';
 
 const $ = selector => document.querySelector(selector);
 const svg = $('#svg'), host = $('#chart'), tip = $('#tip');
@@ -13053,6 +13053,9 @@ function applyPickerContext(recResult, {targetRow = null, targetSlot = null, toC
     state.maxCost = 0;
     state.historyMode = false;
     state.license = license.id;
+    if (typeof recResult.billing?.alpha === 'number' && Number.isFinite(recResult.billing.alpha)) {
+      state.valueWeight = Number(recResult.billing.alpha.toFixed(1));
+    }
     if (useCase.scenarioId && useCase.scenarioId !== 'default' && !['coding-agents', 'media'].includes(useCase.tab)) {
       const preset = SCENARIO_PRESETS.find(p => p.id === useCase.scenarioId);
       state.scenarioId = preset ? preset.id : 'default';

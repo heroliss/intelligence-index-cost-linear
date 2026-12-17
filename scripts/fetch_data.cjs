@@ -433,14 +433,14 @@ function canonicalizeCodingAgents(rows) {
   return rows;
 }
 
-const CYBER_EFFORT_LEVELS = { minimal: 10, low: 20, medium: 30, high: 40, xhigh: 50, max: 60 };
+const CYBER_EFFORT_LEVELS = { minimal: 10, low: 20, medium: 30, high: 40, xhigh: 50, max: 60, persistent: 70 };
 
 function inferEffortFromName(name = '', slug = '') {
-  const m = String(name).match(/\((?:[^)]*\b)?(minimal|low|medium|high|xhigh|max)\b[^)]*\)/i)
-    || String(slug).match(/-(minimal|low|medium|high|xhigh|max)$/i);
+  const m = String(name).match(/\((?:[^)]*\b)?(minimal|low|medium|high|xhigh|max|persistent)\b[^)]*\)/i)
+    || String(slug).match(/-(minimal|low|medium|high|xhigh|max|persistent)$/i);
   if (!m) return null;
   const eff = m[1].toLowerCase();
-  const labelMap = { minimal: 'Minimal', low: 'Low', medium: 'Medium', high: 'High', xhigh: 'xHigh', max: 'Max' };
+  const labelMap = { minimal: 'Minimal', low: 'Low', medium: 'Medium', high: 'High', xhigh: 'xHigh', max: 'Max', persistent: 'Persistent' };
   return { slug: eff, label: labelMap[eff] || eff, level: CYBER_EFFORT_LEVELS[eff] || 0 };
 }
 
@@ -502,8 +502,8 @@ function simplifyCyberModel(item, byId = null, bySlug = null, byFamily = null) {
 }
 
 const FRONTIER_CORE_KEYS = ['gdpPdf', 'frontierCode', 'terminal4', 'critptAgent', 'automation', 'hleDiamond'];
-const EFFORT_SLUGS = new Set(['minimal', 'low', 'medium', 'high', 'xhigh', 'max']);
-const HIGH_EFFORTS = new Set(['high', 'xhigh', 'max', 'default']);
+const EFFORT_SLUGS = new Set(['minimal', 'low', 'medium', 'high', 'xhigh', 'max', 'persistent']);
+const HIGH_EFFORTS = new Set(['high', 'xhigh', 'max', 'persistent', 'default']);
 const LMARENA_DATASET_BASE = 'https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Fleaderboard-dataset';
 const DESIGN_ARENA_API_BASE = 'https://www.designarena.ai/api/leaderboard?arenaType=models&category=';
 const DESIGN_ARENA_CATEGORIES = ['website', 'uicomponent', 'dataviz', 'gamedev', 'svg'];
@@ -594,7 +594,7 @@ function canonArenaSlug(raw) {
     .trim()
     .replace(/\([^)]*\)/g, ' ')
     .replace(/\b202\d(\d{4})\b/g, '$1')
-    .replace(/\b(?:full|preview|latest|chat)\b/g, ' ')
+    .replace(/\b(?:full|latest|chat)\b/g, ' ')
     .replace(/-1\.0\b/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
@@ -652,16 +652,26 @@ function buildModelArenaIndex(models) {
   const aliasToFamily = new Map();
   const primaryByFamily = new Map();
   const byFamilyEffort = new Map();
-  const vendorPrefixes = ['tencent-', 'nvidia-', 'alibaba-', 'meta-', 'mistral-', 'moonshot-', 'baidu-', 'bytedance-'];
+  const vendorPrefixes = ['tencent-', 'nvidia-', 'alibaba-', 'meta-', 'mistral-', 'moonshot-', 'baidu-', 'bytedance-', 'amazon-', 'microsoft-'];
+
+  // Register exact family slugs first so derived fallback aliases never shadow a real family (e.g. step-5 vs step-5-preview).
+  for (const famSlug of familyBuckets.keys()) {
+    aliasToFamily.set(famSlug, famSlug);
+  }
 
   for (const [famSlug, list] of familyBuckets.entries()) {
-    aliasToFamily.set(famSlug, famSlug);
     const stripped = stripDateStamp(famSlug);
     if (stripped && !aliasToFamily.has(stripped)) aliasToFamily.set(stripped, famSlug);
+    const noPreview = famSlug.replace(/-preview\b/g, '');
+    if (noPreview && !aliasToFamily.has(noPreview)) aliasToFamily.set(noPreview, famSlug);
+    const strippedNoPreview = stripDateStamp(noPreview);
+    if (strippedNoPreview && !aliasToFamily.has(strippedNoPreview)) aliasToFamily.set(strippedNoPreview, famSlug);
     for (const vp of vendorPrefixes) {
       if (famSlug.startsWith(vp) && famSlug.length > vp.length + 1) {
         const shortAlias = famSlug.slice(vp.length);
         if (!aliasToFamily.has(shortAlias)) aliasToFamily.set(shortAlias, famSlug);
+        const shortNoPreview = shortAlias.replace(/-preview\b/g, '');
+        if (shortNoPreview && !aliasToFamily.has(shortNoPreview)) aliasToFamily.set(shortNoPreview, famSlug);
       }
     }
 
@@ -690,11 +700,16 @@ function buildModelArenaIndex(models) {
     if (!base) return null;
     const explicitDate = base.match(/-(\d{4})$/)?.[1] || null;
     const dequant = base.replace(/-(?:nvfp4|fp8|fp4|int4|int8|bf16|awq)$/i, '');
+    const noPreview = base.replace(/-preview\b/g, '');
+    const dequantNoPreview = dequant.replace(/-preview\b/g, '');
     const altBases = [
       base,
       dequant,
       stripDateStamp(base),
       stripDateStamp(dequant),
+      noPreview,
+      dequantNoPreview,
+      stripDateStamp(dequantNoPreview),
       dequant.replace(/-0$/, ''),
       dequant.replace(/^nemotron-super-vl-3-5$/, 'nemotron-3-5-super-vl')
     ];
@@ -1231,7 +1246,9 @@ async function fetchLiveBench(models, previous, get = getBuffer) {
         }
       }
     }
-    if (parsed.board && parsed.board.rows.length >= 10) return parsed;
+    const prevLbLen = previous?.orgLeaderboards?.livebench?.rows?.length || 0;
+    const minLbRows = prevLbLen >= 15 ? 15 : 10;
+    if (parsed.board && parsed.board.rows.length >= minLbRows) return parsed;
   } catch (error) {
     console.warn(`LiveBench 2.0 refresh degraded gracefully: ${error.message}`);
   }
@@ -1929,7 +1946,8 @@ function simplifyChangelog(items, rawModels = null) {
       }
     }
   }
-  const out = [];
+  const deduped = [];
+  const groupIdx = new Map();
   for (const item of items) {
     if (!item?.title || !item?.dateLa) continue;
     const type = typeof item.type === 'string' ? item.type : 'update';
@@ -1958,10 +1976,27 @@ function simplifyChangelog(items, rawModels = null) {
         entry.meta = meta;
       }
     }
-    out.push(entry);
-    if (out.length >= 20) break;
+    // Collapse same-day multi-effort bursts sharing the exact same model family URL so one launch never floods the 20-item feed.
+    if ((type === 'modelAdded' || type === 'model') && entry.url) {
+      const gKey = `${entry.date}|${type}|${entry.url}`;
+      if (groupIdx.has(gKey)) {
+        const slot = groupIdx.get(gKey);
+        const kept = deduped[slot];
+        const nextCount = (kept.meta?.variantCount || 1) + 1;
+        const prevScore = typeof kept.meta?.score === 'number' && Number.isFinite(kept.meta.score) ? kept.meta.score : -Infinity;
+        const curScore = typeof entry.meta?.score === 'number' && Number.isFinite(entry.meta.score) ? entry.meta.score : -Infinity;
+        if (curScore > prevScore) {
+          deduped[slot] = { ...entry, meta: { ...(entry.meta || {}), variantCount: nextCount } };
+        } else {
+          kept.meta = { ...(kept.meta || {}), variantCount: nextCount };
+        }
+        continue;
+      }
+      groupIdx.set(gKey, deduped.length);
+    }
+    deduped.push(entry);
   }
-  return out;
+  return deduped.slice(0, 20);
 }
 
 function validateRows(rows, minimum, name) {
@@ -2042,7 +2077,10 @@ async function fetchModels(page, sourceUrl, previous, get = getBuffer, { include
       for (const kind of ['image', 'video', 'tts']) {
         const curKindCount = restored.filter(m => m.mediaKind === kind).length;
         const prevKindRows = previous.mediaModels.filter(m => m.mediaKind === kind);
-        if (prevKindRows.length >= 5 && curKindCount < Math.max(3, Math.floor(prevKindRows.length * 0.5))) {
+        const minKindRows = prevKindRows.length >= 10
+          ? Math.max(10, Math.floor(prevKindRows.length * 0.5))
+          : Math.max(3, Math.floor(prevKindRows.length * 0.5));
+        if (prevKindRows.length >= 5 && curKindCount < minKindRows) {
           console.warn(`Media modality "${kind}" degraded (${curKindCount} vs previous ${prevKindRows.length}); preserving previous ${kind} rows.`);
           for (let i = restored.length - 1; i >= 0; i--) {
             if (restored[i].mediaKind === kind) restored.splice(i, 1);
@@ -2123,7 +2161,12 @@ const VOLATILE_SNAPSHOT_KEYS = new Set([
   'chatVotes',
   'webdevVotes',
   'docVotes',
-  'votes'
+  'votes',
+  'manifestPath',
+  'hostsManifestPath',
+  'ttfaMs',
+  'cps',
+  'timeSec'
 ]);
 
 function comparable(snapshot) {
@@ -2131,8 +2174,29 @@ function comparable(snapshot) {
   return JSON.stringify(data, (key, value) => (VOLATILE_SNAPSHOT_KEYS.has(key) ? undefined : value));
 }
 
+function hasMaterialLatencyShift(previous, output) {
+  for (const suite of ['models', 'codingAgents', 'mediaModels']) {
+    const prevRows = Array.isArray(previous?.[suite]) ? previous[suite] : [];
+    const nextRows = Array.isArray(output?.[suite]) ? output[suite] : [];
+    if (!prevRows.length || !nextRows.length) continue;
+    const prevById = new Map(prevRows.filter(r => r?.id).map(r => [r.id, r]));
+    for (const cur of nextRows) {
+      const old = cur?.id ? prevById.get(cur.id) : null;
+      if (!old) continue;
+      const a = typeof old.timeSec === 'number' && Number.isFinite(old.timeSec) ? old.timeSec : null;
+      const b = typeof cur.timeSec === 'number' && Number.isFinite(cur.timeSec) ? cur.timeSec : null;
+      if ((a === null) !== (b === null)) return true;
+      if (a !== null && b !== null) {
+        const diff = Math.abs(b - a);
+        if (diff >= 15 && diff / Math.max(a, 1e-6) >= 0.2) return true;
+      }
+    }
+  }
+  return false;
+}
+
 async function writeSnapshot(outPath, output, previous) {
-  if (previous && comparable(previous) === comparable(output)) return false;
+  if (previous && comparable(previous) === comparable(output) && !hasMaterialLatencyShift(previous, output)) return false;
   await fs.mkdir(path.dirname(outPath), { recursive: true });
   const temporary = `${outPath}.${process.pid}.tmp`;
   try {
