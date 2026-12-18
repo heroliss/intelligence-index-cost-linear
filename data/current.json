@@ -4,7 +4,7 @@
   "sourceUrl": "https://artificialanalysis.ai/",
   "manifestPath": "/data/b2ca3023f67eb50f.txt",
   "hostsManifestPath": "/data/324ed05c14a0dc8b.txt",
-  "updatedAt": "2026-12-18T20:17:18.899Z",
+  "updatedAt": "2026-12-18T22:17:14.017Z",
   "updateIntervalHours": 2,
   "changelog": [
     {
@@ -18,6 +18,20 @@
       "type": "methodologyUpdated",
       "title": "Artificial Analysis Intelligence Index v5.1",
       "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "modelAdded",
+      "title": "Muse Glimmer 1.5 (Xhigh)",
+      "url": "https://artificialanalysis.ai/models/muse-glimmer-1-5",
+      "meta": {
+        "modelId": "79f4d93a-79c0-45cb-a5b0-7435a23ed35a",
+        "creator": "Meta",
+        "score": 30.96,
+        "hasPricing": false,
+        "isOpenWeights": true,
+        "releaseDate": "2026-12-18"
+      }
     },
     {
       "date": "2026-12-18",
@@ -80,7 +94,7 @@
         "modelId": "e7a54873-24ad-4b27-b49e-b8f3c6a4d7b0",
         "creator": "DeepSeek",
         "score": 35.59,
-        "hasPricing": false,
+        "hasPricing": true,
         "isOpenWeights": true,
         "releaseDate": "2026-12-14"
       }
@@ -151,16 +165,10 @@
       "type": "speechToTextModelAdded",
       "title": "Qwen Audio 3.1 ASR Flash Message Streaming",
       "url": "https://artificialanalysis.ai/speech-to-text"
-    },
-    {
-      "date": "2026-12-11",
-      "type": "articlePublished",
-      "title": "Evaluating a Beam 2.0 Pre-RL Checkpoint",
-      "url": "https://artificialanalysis.ai/articles/beam-2-0-pre-rl-checkpoint"
     }
   ],
   "modelIndexVersion": "5.1",
-  "modelCount": 89,
+  "modelCount": 91,
   "models": [
     {
       "id": "bf9708d8-933d-44f6-affa-b696a7a650c9",
@@ -946,6 +954,108 @@
           "host": "Microsoft Azure",
           "cost": 0.17344,
           "timeSec": 194.8
+        }
+      ]
+    },
+    {
+      "id": "583f98fb-c4b8-4df3-8d40-60ac0ed69882",
+      "slug": "muse-glimmer",
+      "name": "Muse Glimmer (High)",
+      "shortName": "Muse Glimmer (high)",
+      "intelligenceIndex": 6.06190459558912,
+      "cost": 0.17159231482294302,
+      "creator": {
+        "name": "Meta",
+        "color": "#0089f4"
+      },
+      "isReasoning": true,
+      "isOpenWeights": true,
+      "deprecated": false,
+      "releaseDate": "2026-08-10",
+      "openLicense": "permissive",
+      "parametersB": 30,
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "muse-glimmer",
+        "name": "Muse Glimmer"
+      },
+      "effort": {
+        "slug": "high",
+        "label": "high",
+        "level": 40
+      },
+      "timeSec": 308.49,
+      "costBreakdown": {
+        "input": 0.13759,
+        "nonCacheInput": 0.00002,
+        "cacheRead": 0.09827,
+        "cacheWrite": 0.03929,
+        "reasoning": 0.01719,
+        "answer": 0.01681
+      },
+      "outTokens": {
+        "reasoning": 14326,
+        "answer": 14009,
+        "total": 28335
+      },
+      "subscores": {
+        "frontierCode": null,
+        "terminalBench": 0.51,
+        "hleDiamond": 9.1,
+        "critptAgentic": 7,
+        "science": 0,
+        "omniscience": 27.97,
+        "hallucination": 83.57,
+        "mlcr": null,
+        "mmmuPro": 74.34,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 18.8,
+        "frontierCode": null,
+        "terminal4": 0.51,
+        "critptAgent": 7,
+        "automation": null,
+        "hleDiamond": 9.1,
+        "science": 0,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": 2.57,
+        "harveyLaw": null,
+        "analystAgent": 20,
+        "healthPro": null
+      },
+      "expertElo": {
+        "gdpval": 794.5,
+        "briefcase": 486.7,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 10.46,
+        "strategy": 10.37,
+        "legal": 13.2,
+        "healthcare": null,
+        "engineering": 14.7,
+        "economics": 13.56
+      },
+      "providers": [
+        {
+          "host": "DeepInfra",
+          "cost": 0.15224,
+          "timeSec": 266.3
+        },
+        {
+          "host": "Together AI",
+          "cost": 0.18665,
+          "timeSec": 308.5
+        },
+        {
+          "host": "Modular",
+          "cost": 0.43214,
+          "timeSec": 367.3
         }
       ]
     },
@@ -3627,6 +3737,90 @@
           "timeSec": 349.2
         }
       ]
+    },
+    {
+      "id": "e7a54873-24ad-4b27-b49e-b8f3c6a4d7b0",
+      "slug": "deepseek-v4-1-flash-1214-high",
+      "name": "DeepSeek V4.1 Flash 1214 (High)",
+      "shortName": "DeepSeek V4.1 Flash 1214 (high)",
+      "intelligenceIndex": 35.5895500632918,
+      "cost": 0.9594377198006997,
+      "creator": {
+        "name": "DeepSeek",
+        "color": "#2243e6"
+      },
+      "isReasoning": true,
+      "isOpenWeights": true,
+      "deprecated": false,
+      "releaseDate": "2026-12-14",
+      "openLicense": "permissive",
+      "parametersB": 552,
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "deepseek-v4-1-flash",
+        "name": "DeepSeek V4.1 Flash 1214"
+      },
+      "effort": {
+        "slug": "high",
+        "label": "high",
+        "level": 40
+      },
+      "costBreakdown": {
+        "input": 0.69069,
+        "nonCacheInput": 0.00002,
+        "cacheRead": 0.28751,
+        "cacheWrite": 0.40316,
+        "reasoning": 0.18457,
+        "answer": 0.08418
+      },
+      "outTokens": {
+        "reasoning": 153806,
+        "answer": 70149,
+        "total": 223955
+      },
+      "subscores": {
+        "frontierCode": null,
+        "terminalBench": null,
+        "hleDiamond": 28.6,
+        "critptAgentic": 42.5,
+        "science": 23.33,
+        "omniscience": 37.83,
+        "hallucination": 59.73,
+        "mlcr": null,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 35,
+        "frontierCode": null,
+        "terminal4": null,
+        "critptAgent": 42.5,
+        "automation": null,
+        "hleDiamond": 28.6,
+        "science": 23.33,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "expertElo": {
+        "gdpval": null,
+        "briefcase": 1622.1,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 45.92,
+        "strategy": 53.59,
+        "legal": 39.8,
+        "healthcare": null,
+        "engineering": 39.09,
+        "economics": 43.43
+      }
     },
     {
       "id": "80ecf181-9035-4955-b4b1-5fe885ebeb1d",
@@ -7694,7 +7888,7 @@
       },
       "expertElo": {
         "gdpval": null,
-        "briefcase": 1749.9,
+        "briefcase": 1749.7,
         "aa3d": 1360.3,
         "code2video": null
       },
@@ -8513,7 +8707,7 @@
     }
   ],
   "frontierMethodologyUrl": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
-  "frontierModelCount": 66,
+  "frontierModelCount": 67,
   "frontierModels": [
     {
       "id": "bf9708d8-933d-44f6-affa-b696a7a650c9",
@@ -8563,8 +8757,8 @@
         "healthPro": null
       },
       "aaRank": 66,
-      "frontierRank": 65,
-      "rankDelta": 1
+      "frontierRank": 66,
+      "rankDelta": 0
     },
     {
       "id": "36667da0-9222-4967-adbb-f7efa15ad213",
@@ -8866,8 +9060,61 @@
         "healthPro": null
       },
       "aaRank": 65,
-      "frontierRank": 66,
-      "rankDelta": -1
+      "frontierRank": 67,
+      "rankDelta": -2
+    },
+    {
+      "id": "583f98fb-c4b8-4df3-8d40-60ac0ed69882",
+      "slug": "muse-glimmer",
+      "name": "Muse Glimmer (High)",
+      "shortName": "Muse Glimmer (high)",
+      "cost": 0.17159231482294302,
+      "creator": {
+        "name": "Meta",
+        "color": "#0089f4"
+      },
+      "isReasoning": true,
+      "isOpenWeights": true,
+      "deprecated": false,
+      "releaseDate": "2026-08-10",
+      "openLicense": "permissive",
+      "parametersB": 30,
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "muse-glimmer",
+        "name": "Muse Glimmer"
+      },
+      "effort": {
+        "slug": "high",
+        "label": "high",
+        "level": 40
+      },
+      "timeSec": 308.49,
+      "frontierIndex": 8.85,
+      "intelligenceIndex": 8.85,
+      "aaIndex": 6.06,
+      "indexDelta": 2.79,
+      "coreCount": 4,
+      "frontierScores": {
+        "gdpPdf": 18.8,
+        "frontierCode": null,
+        "terminal4": 0.51,
+        "critptAgent": 7,
+        "automation": null,
+        "hleDiamond": 9.1,
+        "science": 0,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": 2.57,
+        "harveyLaw": null,
+        "analystAgent": 20,
+        "healthPro": null
+      },
+      "aaRank": 67,
+      "frontierRank": 65,
+      "rankDelta": 2
     },
     {
       "id": "42908ae3-d3bd-4934-be19-fbff93d3fde8",
@@ -12393,88 +12640,6 @@
       }
     },
     {
-      "id": "583f98fb-c4b8-4df3-8d40-60ac0ed69882",
-      "slug": "muse-glimmer",
-      "name": "Muse Glimmer (High)",
-      "shortName": "Muse Glimmer (high)",
-      "cost": 0.14940704125305954,
-      "creator": {
-        "name": "Meta",
-        "color": "#0089f4"
-      },
-      "isReasoning": true,
-      "isOpenWeights": true,
-      "deprecated": false,
-      "releaseDate": "2026-08-10",
-      "openLicense": "permissive",
-      "parametersB": 30,
-      "modalities": [
-        "image"
-      ],
-      "family": {
-        "slug": "muse-glimmer",
-        "name": "Muse Glimmer"
-      },
-      "effort": {
-        "slug": "high",
-        "label": "high",
-        "level": 40
-      },
-      "timeSec": 281.99,
-      "humanIndex": 25.85,
-      "intelligenceIndex": 25.85,
-      "aaIndex": 6.31,
-      "indexDelta": 19.54,
-      "humanScores": {
-        "chatVibe": 40.61,
-        "rawChatVibe": 40.61,
-        "docCraft": null,
-        "webdev": null,
-        "designWeb": null,
-        "designUi": null,
-        "creativeCraft": null,
-        "deliverable": 0.68,
-        "pureVisual": null,
-        "spatialMotion": null,
-        "antiSlop": 19.8
-      },
-      "designSub": {
-        "website": null,
-        "uicomponent": null,
-        "dataviz": null,
-        "gamedev": null,
-        "svg": null
-      },
-      "arenaRaw": {
-        "chatElo": 1425.4,
-        "chatVotes": 3764,
-        "docElo": null,
-        "docVotes": null,
-        "webdevElo": null,
-        "webdevVotes": null,
-        "designWebElo": null,
-        "designWebWinRate": null,
-        "designWebBattles": null,
-        "designAvgCostUsd": null,
-        "designUiElo": null,
-        "designUiWinRate": null,
-        "designUiBattles": null,
-        "designDatavizElo": null,
-        "designGameElo": null,
-        "designSvgElo": null,
-        "gdpvalElo": 794.5,
-        "briefcaseElo": 486.9,
-        "aa3dElo": null,
-        "code2videoElo": null,
-        "slop": 80.2,
-        "dimensionCount": 2,
-        "sources": [
-          "lmarena",
-          "aa-expert"
-        ]
-      }
-    },
-    {
       "id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
       "slug": "gemma-4-26b-a4b",
       "name": "Gemma 4 26B A4B (Reasoning)",
@@ -12545,6 +12710,88 @@
         "aa3dElo": null,
         "code2videoElo": null,
         "slop": 90.7,
+        "dimensionCount": 2,
+        "sources": [
+          "lmarena",
+          "aa-expert"
+        ]
+      }
+    },
+    {
+      "id": "583f98fb-c4b8-4df3-8d40-60ac0ed69882",
+      "slug": "muse-glimmer",
+      "name": "Muse Glimmer (High)",
+      "shortName": "Muse Glimmer (high)",
+      "cost": 0.17159231482294302,
+      "creator": {
+        "name": "Meta",
+        "color": "#0089f4"
+      },
+      "isReasoning": true,
+      "isOpenWeights": true,
+      "deprecated": false,
+      "releaseDate": "2026-08-10",
+      "openLicense": "permissive",
+      "parametersB": 30,
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "muse-glimmer",
+        "name": "Muse Glimmer"
+      },
+      "effort": {
+        "slug": "high",
+        "label": "high",
+        "level": 40
+      },
+      "timeSec": 308.49,
+      "humanIndex": 25.85,
+      "intelligenceIndex": 25.85,
+      "aaIndex": 6.06,
+      "indexDelta": 19.79,
+      "humanScores": {
+        "chatVibe": 40.61,
+        "rawChatVibe": 40.61,
+        "docCraft": null,
+        "webdev": null,
+        "designWeb": null,
+        "designUi": null,
+        "creativeCraft": null,
+        "deliverable": 0.68,
+        "pureVisual": null,
+        "spatialMotion": null,
+        "antiSlop": 19.8
+      },
+      "designSub": {
+        "website": null,
+        "uicomponent": null,
+        "dataviz": null,
+        "gamedev": null,
+        "svg": null
+      },
+      "arenaRaw": {
+        "chatElo": 1425.4,
+        "chatVotes": 3764,
+        "docElo": null,
+        "docVotes": null,
+        "webdevElo": null,
+        "webdevVotes": null,
+        "designWebElo": null,
+        "designWebWinRate": null,
+        "designWebBattles": null,
+        "designAvgCostUsd": null,
+        "designUiElo": null,
+        "designUiWinRate": null,
+        "designUiBattles": null,
+        "designDatavizElo": null,
+        "designGameElo": null,
+        "designSvgElo": null,
+        "gdpvalElo": 794.5,
+        "briefcaseElo": 486.9,
+        "aa3dElo": null,
+        "code2videoElo": null,
+        "slop": 80.2,
         "dimensionCount": 2,
         "sources": [
           "lmarena",
@@ -33989,6 +34236,17 @@
     },
     {
       "date": "2026-12-18",
+      "releaseDate": "2026-12-14",
+      "kind": "new",
+      "tab": "models",
+      "id": "e7a54873-24ad-4b27-b49e-b8f3c6a4d7b0",
+      "name": "DeepSeek V4.1 Flash 1214 (high)",
+      "creator": "DeepSeek",
+      "score": 35.6,
+      "cost": 0.9594
+    },
+    {
+      "date": "2026-12-18",
       "kind": "new",
       "tab": "coding-agents",
       "id": "f948d81fa1db740316fb944419e33fd8",
@@ -34046,6 +34304,17 @@
       "creator": "Kimi",
       "score": 39.1,
       "cost": 2.154
+    },
+    {
+      "date": "2026-12-18",
+      "releaseDate": "2026-08-10",
+      "kind": "new",
+      "tab": "models",
+      "id": "583f98fb-c4b8-4df3-8d40-60ac0ed69882",
+      "name": "Muse Glimmer (high)",
+      "creator": "Meta",
+      "score": 6.1,
+      "cost": 0.1716
     },
     {
       "date": "2026-12-18",
@@ -34166,28 +34435,6 @@
       "creator": "Anthropic",
       "score": 46.8,
       "cost": 1.8813
-    },
-    {
-      "date": "2026-12-17",
-      "releaseDate": "2026-12-17",
-      "kind": "new",
-      "tab": "cyber",
-      "id": "44cb7922-27b5-4333-b054-108e6178a519",
-      "name": "Mistral 5 Flash (max)",
-      "creator": "Mistral",
-      "score": 65,
-      "cost": 0.5976
-    },
-    {
-      "date": "2026-12-17",
-      "releaseDate": "2026-12-17",
-      "kind": "new",
-      "tab": "cyber",
-      "id": "50945556-858a-4154-83e5-8a9d0a211eae",
-      "name": "Mistral 5 Nano (max)",
-      "creator": "Mistral",
-      "score": 64.4,
-      "cost": 0.362
     }
   ]
 }
