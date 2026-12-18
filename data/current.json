@@ -4,9 +4,21 @@
   "sourceUrl": "https://artificialanalysis.ai/",
   "manifestPath": "/data/b2ca3023f67eb50f.txt",
   "hostsManifestPath": "/data/324ed05c14a0dc8b.txt",
-  "updatedAt": "2026-12-17T22:17:13.324Z",
+  "updatedAt": "2026-12-18T00:17:30.529Z",
   "updateIntervalHours": 2,
   "changelog": [
+    {
+      "date": "2026-12-17",
+      "type": "articlePublished",
+      "title": "Introducing the Optima CLI: build and run evals from your terminal or coding agent",
+      "url": "https://artificialanalysis.ai/articles/optima-cli"
+    },
+    {
+      "date": "2026-12-17",
+      "type": "articlePublished",
+      "title": "Mistral 5 Flash scores 40 on the Intelligence Index, the leading open weights model developed outside China",
+      "url": "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano"
+    },
     {
       "date": "2026-12-17",
       "type": "articlePublished",
@@ -133,26 +145,6 @@
       "type": "articlePublished",
       "title": "The Artificial Analysis Diarization Index: ranking Speech to Text APIs on who said each word",
       "url": "https://artificialanalysis.ai/articles/artificial-analysis-diarization-index"
-    },
-    {
-      "date": "2026-12-10",
-      "type": "articlePublished",
-      "title": "Can a model run a calendar consistently: Announcing AA-CalendarBench v0.1",
-      "url": "https://artificialanalysis.ai/articles/aa-calendarbench"
-    },
-    {
-      "date": "2026-12-10",
-      "type": "modelAdded",
-      "title": "Qwen4 35B A3B (Non-reasoning)",
-      "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
-      "meta": {
-        "modelId": "d3592abd-9b12-48be-abef-69e77074771c",
-        "creator": "Alibaba",
-        "score": 13.69,
-        "hasPricing": true,
-        "isOpenWeights": true,
-        "releaseDate": "2026-12-04"
-      }
     }
   ],
   "modelIndexVersion": "5.0.2",
@@ -2300,7 +2292,7 @@
       ],
       "livebench": {
         "overall": 58.3,
-        "rank": 27,
+        "rank": 28,
         "lbCost": 0.0795,
         "longAgentic": 24.7,
         "reasoning": 81.8,
@@ -2694,7 +2686,7 @@
       ],
       "livebench": {
         "overall": 62.23,
-        "rank": 22,
+        "rank": 23,
         "lbCost": 0.1186,
         "longAgentic": 36.4,
         "reasoning": 79.6,
@@ -4154,7 +4146,7 @@
       },
       "expertElo": {
         "gdpval": null,
-        "briefcase": 1591.8,
+        "briefcase": 1591.4,
         "aa3d": null,
         "code2video": null
       },
@@ -4165,6 +4157,18 @@
         "healthcare": null,
         "engineering": 41.42,
         "economics": 42.87
+      },
+      "livebench": {
+        "overall": 64.55,
+        "rank": 21,
+        "lbCost": 0.0785,
+        "longAgentic": 39.5,
+        "reasoning": 90.1,
+        "coding": 61.5,
+        "browser": 58,
+        "dataAnalysis": 78.6,
+        "research": 68.4,
+        "design": 76.4
       }
     },
     {
@@ -4301,7 +4305,7 @@
       ],
       "livebench": {
         "overall": 61.22,
-        "rank": 24,
+        "rank": 25,
         "lbCost": 0.1149,
         "longAgentic": 25.7,
         "reasoning": 82.9,
@@ -4446,7 +4450,7 @@
       ],
       "livebench": {
         "overall": 43.67,
-        "rank": 31,
+        "rank": 32,
         "lbCost": 0.145,
         "longAgentic": 12,
         "reasoning": 74.6,
@@ -4772,7 +4776,7 @@
       ],
       "livebench": {
         "overall": 57.36,
-        "rank": 28,
+        "rank": 29,
         "lbCost": 0.0327,
         "longAgentic": 24.7,
         "reasoning": 75.8,
@@ -5087,7 +5091,7 @@
       ],
       "livebench": {
         "overall": 59.42,
-        "rank": 26,
+        "rank": 27,
         "lbCost": 0.1125,
         "longAgentic": 20.7,
         "reasoning": 77.6,
@@ -5197,7 +5201,7 @@
       ],
       "livebench": {
         "overall": 52.9,
-        "rank": 30,
+        "rank": 31,
         "lbCost": 0.09,
         "longAgentic": 18.9,
         "reasoning": 78.9,
@@ -5679,7 +5683,7 @@
       },
       "expertElo": {
         "gdpval": null,
-        "briefcase": 1347.5,
+        "briefcase": 1347,
         "aa3d": null,
         "code2video": null
       },
@@ -6029,15 +6033,15 @@
       },
       "expertElo": {
         "gdpval": null,
-        "briefcase": 1533.1,
+        "briefcase": 1532.6,
         "aa3d": null,
         "code2video": null
       },
       "personality": {
-        "slop": 16.1,
-        "warmth": 72,
-        "imagination": 73.2,
-        "expressiveness": 81.4
+        "slop": 16,
+        "warmth": 72.4,
+        "imagination": 73.5,
+        "expressiveness": 80.4
       },
       "domainScores": {
         "finance": 44.74,
@@ -6375,6 +6379,12 @@
         "briefcase": 1674.4,
         "aa3d": null,
         "code2video": null
+      },
+      "personality": {
+        "slop": 26.3,
+        "warmth": 42.4,
+        "imagination": 52.8,
+        "expressiveness": 55.1
       },
       "domainScores": {
         "finance": 47.94,
@@ -7700,15 +7710,15 @@
       },
       "expertElo": {
         "gdpval": 1691.8,
-        "briefcase": 1473.7,
+        "briefcase": 1473,
         "aa3d": null,
         "code2video": null
       },
       "personality": {
-        "slop": 24.3,
-        "warmth": 69.7,
-        "imagination": 76.7,
-        "expressiveness": 88.4
+        "slop": 24,
+        "warmth": 70.1,
+        "imagination": 77,
+        "expressiveness": 88.5
       },
       "domainScores": {
         "finance": 43.26,
@@ -7838,7 +7848,7 @@
       ],
       "livebench": {
         "overall": 61.34,
-        "rank": 23,
+        "rank": 24,
         "lbCost": 0.1972,
         "longAgentic": 28.8,
         "reasoning": 87.1,
@@ -9182,7 +9192,7 @@
       ],
       "livebench": {
         "overall": 60.45,
-        "rank": 25,
+        "rank": 26,
         "lbCost": 0.4446,
         "longAgentic": 43.9,
         "reasoning": 87.7,
@@ -9264,7 +9274,7 @@
       },
       "expertElo": {
         "gdpval": null,
-        "briefcase": 1626.6,
+        "briefcase": 1625.5,
         "aa3d": null,
         "code2video": null
       },
@@ -10152,7 +10162,7 @@
       },
       "livebench": {
         "overall": 57.01,
-        "rank": 29,
+        "rank": 30,
         "lbCost": 0.372,
         "longAgentic": 24.7,
         "reasoning": 85.2,
@@ -15068,10 +15078,10 @@
         "code2video": 1443.3
       },
       "personality": {
-        "slop": 30.1,
-        "warmth": 68.6,
-        "imagination": 87.2,
-        "expressiveness": 70.9
+        "slop": 30.9,
+        "warmth": 68.9,
+        "imagination": 87.3,
+        "expressiveness": 71.2
       },
       "domainScores": {
         "finance": 55.76,
@@ -15607,7 +15617,7 @@
       },
       "livebench": {
         "overall": 64.17,
-        "rank": 21,
+        "rank": 22,
         "lbCost": 3.0577,
         "longAgentic": 45.3,
         "reasoning": 82.7,
@@ -17221,7 +17231,7 @@
       "rankDelta": 6,
       "livebench": {
         "overall": 58.3,
-        "rank": 27,
+        "rank": 28,
         "lbCost": 0.0795,
         "longAgentic": 24.7,
         "reasoning": 81.8,
@@ -17427,7 +17437,7 @@
       "rankDelta": 5,
       "livebench": {
         "overall": 62.23,
-        "rank": 22,
+        "rank": 23,
         "lbCost": 0.1186,
         "longAgentic": 36.4,
         "reasoning": 79.6,
@@ -18251,7 +18261,19 @@
       },
       "aaRank": 80,
       "frontierRank": 76,
-      "rankDelta": 4
+      "rankDelta": 4,
+      "livebench": {
+        "overall": 64.55,
+        "rank": 21,
+        "lbCost": 0.0785,
+        "longAgentic": 39.5,
+        "reasoning": 90.1,
+        "coding": 61.5,
+        "browser": 58,
+        "dataAnalysis": 78.6,
+        "research": 68.4,
+        "design": 76.4
+      }
     },
     {
       "id": "d49c8680-e29b-400e-9511-824f7ddebe07",
@@ -18307,7 +18329,7 @@
       "rankDelta": 21,
       "livebench": {
         "overall": 61.22,
-        "rank": 24,
+        "rank": 25,
         "lbCost": 0.1149,
         "longAgentic": 25.7,
         "reasoning": 82.9,
@@ -18372,7 +18394,7 @@
       "rankDelta": -2,
       "livebench": {
         "overall": 43.67,
-        "rank": 31,
+        "rank": 32,
         "lbCost": 0.145,
         "longAgentic": 12,
         "reasoning": 74.6,
@@ -18535,7 +18557,7 @@
       "rankDelta": -8,
       "livebench": {
         "overall": 57.36,
-        "rank": 28,
+        "rank": 29,
         "lbCost": 0.0327,
         "longAgentic": 24.7,
         "reasoning": 75.8,
@@ -18700,7 +18722,7 @@
       "rankDelta": 2,
       "livebench": {
         "overall": 59.42,
-        "rank": 26,
+        "rank": 27,
         "lbCost": 0.1125,
         "longAgentic": 20.7,
         "reasoning": 77.6,
@@ -18760,7 +18782,7 @@
       "rankDelta": -1,
       "livebench": {
         "overall": 52.9,
-        "rank": 30,
+        "rank": 31,
         "lbCost": 0.09,
         "longAgentic": 18.9,
         "reasoning": 78.9,
@@ -20249,7 +20271,7 @@
       "rankDelta": -9,
       "livebench": {
         "overall": 61.34,
-        "rank": 23,
+        "rank": 24,
         "lbCost": 0.1972,
         "longAgentic": 28.8,
         "reasoning": 87.1,
@@ -20962,7 +20984,7 @@
       "rankDelta": -8,
       "livebench": {
         "overall": 60.45,
-        "rank": 25,
+        "rank": 26,
         "lbCost": 0.4446,
         "longAgentic": 43.9,
         "reasoning": 87.7,
@@ -21524,7 +21546,7 @@
       "rankDelta": -2,
       "livebench": {
         "overall": 57.01,
-        "rank": 29,
+        "rank": 30,
         "lbCost": 0.372,
         "longAgentic": 24.7,
         "reasoning": 85.2,
@@ -24591,7 +24613,7 @@
       "rankDelta": -9,
       "livebench": {
         "overall": 64.17,
-        "rank": 21,
+        "rank": 22,
         "lbCost": 3.0577,
         "longAgentic": 45.3,
         "reasoning": 82.7,
@@ -24936,28 +24958,28 @@
         "level": 60
       },
       "timeSec": 480.67,
-      "humanIndex": 59.46,
-      "intelligenceIndex": 59.46,
+      "humanIndex": 59.44,
+      "intelligenceIndex": 59.44,
       "aaIndex": 40.76,
-      "indexDelta": 18.7,
+      "indexDelta": 18.68,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": 51.16,
-        "designWeb": 90.41,
+        "designWeb": 90.27,
         "designUi": null,
-        "creativeCraft": 63.23,
+        "creativeCraft": 63.41,
         "deliverable": 59.25,
-        "pureVisual": 86.96,
+        "pureVisual": 86.86,
         "spatialMotion": 60.65,
         "antiSlop": 22.1
       },
       "designSub": {
-        "website": 90.41,
+        "website": 90.27,
         "uicomponent": null,
         "dataviz": null,
-        "gamedev": 63.23,
+        "gamedev": 63.41,
         "svg": null
       },
       "arenaRaw": {
@@ -24967,15 +24989,15 @@
         "docVotes": null,
         "webdevElo": 1645.3,
         "webdevVotes": 1626,
-        "designWebElo": 1421,
+        "designWebElo": 1420,
         "designWebWinRate": 64,
-        "designWebBattles": 1880,
+        "designWebBattles": 1884,
         "designAvgCostUsd": 0.0147,
         "designUiElo": null,
         "designUiWinRate": null,
         "designUiBattles": null,
         "designDatavizElo": null,
-        "designGameElo": 1371,
+        "designGameElo": 1372,
         "designSvgElo": null,
         "gdpvalElo": null,
         "briefcaseElo": 1568.3,
@@ -25412,10 +25434,10 @@
         "level": 60
       },
       "timeSec": 513.7,
-      "humanIndex": 44.48,
-      "intelligenceIndex": 44.48,
+      "humanIndex": 44.47,
+      "intelligenceIndex": 44.47,
       "aaIndex": 27.86,
-      "indexDelta": 16.62,
+      "indexDelta": 16.61,
       "humanScores": {
         "chatVibe": 48.05,
         "rawChatVibe": 48.05,
@@ -25423,9 +25445,9 @@
         "webdev": 36.53,
         "designWeb": 62.06,
         "designUi": 38.83,
-        "creativeCraft": 43.25,
+        "creativeCraft": 43.12,
         "deliverable": 30.02,
-        "pureVisual": 53.03,
+        "pureVisual": 53.01,
         "spatialMotion": 46.73,
         "antiSlop": 82.7
       },
@@ -25434,7 +25456,7 @@
         "uicomponent": 45.3,
         "dataviz": 32.37,
         "gamedev": 30.14,
-        "svg": 56.35
+        "svg": 56.1
       },
       "arenaRaw": {
         "chatElo": 1441.1,
@@ -25452,7 +25474,7 @@
         "designUiBattles": 1502,
         "designDatavizElo": 1203,
         "designGameElo": 1208,
-        "designSvgElo": 1290,
+        "designSvgElo": 1289,
         "gdpvalElo": 1446.4,
         "briefcaseElo": 1334.9,
         "aa3dElo": 1000,
@@ -25506,9 +25528,9 @@
         "webdev": null,
         "designWeb": 5.84,
         "designUi": 5.21,
-        "creativeCraft": 10.21,
+        "creativeCraft": 10.15,
         "deliverable": 0.1,
-        "pureVisual": 6.19,
+        "pureVisual": 6.18,
         "spatialMotion": null,
         "antiSlop": null
       },
@@ -25517,7 +25539,7 @@
         "uicomponent": 3.64,
         "dataviz": 6.79,
         "gamedev": 6.09,
-        "svg": 14.34
+        "svg": 14.21
       },
       "arenaRaw": {
         "chatElo": 1433,
@@ -25535,7 +25557,7 @@
         "designUiBattles": 1504,
         "designDatavizElo": 1037,
         "designGameElo": 982,
-        "designSvgElo": 1094,
+        "designSvgElo": 1093,
         "gdpvalElo": 440.5,
         "briefcaseElo": 216.7,
         "aa3dElo": null,
@@ -25666,9 +25688,9 @@
         "webdev": 25,
         "designWeb": 53.82,
         "designUi": 28.56,
-        "creativeCraft": 30.95,
+        "creativeCraft": 30.82,
         "deliverable": 31.79,
-        "pureVisual": 42.71,
+        "pureVisual": 42.69,
         "spatialMotion": null,
         "antiSlop": null
       },
@@ -25677,7 +25699,7 @@
         "uicomponent": 27.4,
         "dataviz": 29.73,
         "gamedev": 20.4,
-        "svg": 41.49
+        "svg": 41.24
       },
       "arenaRaw": {
         "chatElo": 1453.3,
@@ -25688,14 +25710,14 @@
         "webdevVotes": 12009,
         "designWebElo": 1294,
         "designWebWinRate": 48.7,
-        "designWebBattles": 14451,
+        "designWebBattles": 14454,
         "designAvgCostUsd": 0.009,
         "designUiElo": 1228,
         "designUiWinRate": 47.8,
         "designUiBattles": 1922,
         "designDatavizElo": 1196,
         "designGameElo": 1149,
-        "designSvgElo": 1232,
+        "designSvgElo": 1231,
         "gdpvalElo": 1472.3,
         "briefcaseElo": 1336.3,
         "aa3dElo": null,
@@ -25909,20 +25931,20 @@
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": null,
-        "designWeb": 20.63,
+        "designWeb": 20.62,
         "designUi": 16.08,
-        "creativeCraft": 14.67,
+        "creativeCraft": 14.61,
         "deliverable": 6.92,
-        "pureVisual": 17.88,
+        "pureVisual": 17.86,
         "spatialMotion": null,
         "antiSlop": 30.3
       },
       "designSub": {
-        "website": 20.63,
+        "website": 20.62,
         "uicomponent": 11.7,
         "dataviz": 20.46,
         "gamedev": 10.63,
-        "svg": 18.71
+        "svg": 18.58
       },
       "arenaRaw": {
         "chatElo": null,
@@ -25933,14 +25955,14 @@
         "webdevVotes": null,
         "designWebElo": 1205,
         "designWebWinRate": 34.3,
-        "designWebBattles": 3202,
+        "designWebBattles": 3210,
         "designAvgCostUsd": 0.0069,
         "designUiElo": 1131,
         "designUiWinRate": 31.7,
         "designUiBattles": 366,
         "designDatavizElo": 1100,
         "designGameElo": 1050,
-        "designSvgElo": 1109,
+        "designSvgElo": 1108,
         "gdpvalElo": 1162.4,
         "briefcaseElo": 998.8,
         "aa3dElo": null,
@@ -25983,10 +26005,10 @@
         "level": 50
       },
       "timeSec": 1919.51,
-      "humanIndex": 47.74,
-      "intelligenceIndex": 47.74,
+      "humanIndex": 47.75,
+      "intelligenceIndex": 47.75,
       "aaIndex": 24.71,
-      "indexDelta": 23.03,
+      "indexDelta": 23.04,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
@@ -25994,9 +26016,9 @@
         "webdev": 34.64,
         "designWeb": 53.76,
         "designUi": 48.87,
-        "creativeCraft": 34.56,
+        "creativeCraft": 34.75,
         "deliverable": 48.3,
-        "pureVisual": 50.73,
+        "pureVisual": 50.75,
         "spatialMotion": null,
         "antiSlop": 64.1
       },
@@ -26004,7 +26026,7 @@
         "website": 53.76,
         "uicomponent": 48.87,
         "dataviz": null,
-        "gamedev": 34.56,
+        "gamedev": 34.75,
         "svg": null
       },
       "arenaRaw": {
@@ -26022,7 +26044,7 @@
         "designUiWinRate": 50.9,
         "designUiBattles": 108,
         "designDatavizElo": null,
-        "designGameElo": 1228,
+        "designGameElo": 1229,
         "designSvgElo": null,
         "gdpvalElo": null,
         "briefcaseElo": 1487.6,
@@ -26221,10 +26243,10 @@
         "name": "Inkling 2 Mini"
       },
       "timeSec": 1586.65,
-      "humanIndex": 33.16,
-      "intelligenceIndex": 33.16,
+      "humanIndex": 33.15,
+      "intelligenceIndex": 33.15,
       "aaIndex": 20.13,
-      "indexDelta": 13.03,
+      "indexDelta": 13.02,
       "humanScores": {
         "chatVibe": 20.3,
         "rawChatVibe": 17.49,
@@ -26232,9 +26254,9 @@
         "webdev": 32.83,
         "designWeb": 64.64,
         "designUi": 37.26,
-        "creativeCraft": 45.08,
+        "creativeCraft": 44.85,
         "deliverable": 19.53,
-        "pureVisual": 53.45,
+        "pureVisual": 53.42,
         "spatialMotion": 32.83,
         "antiSlop": 46.6
       },
@@ -26242,8 +26264,8 @@
         "website": 64.64,
         "uicomponent": 36.2,
         "dataviz": 38.32,
-        "gamedev": 40.4,
-        "svg": 49.75
+        "gamedev": 40.2,
+        "svg": 49.5
       },
       "arenaRaw": {
         "chatElo": 1366.1,
@@ -26260,8 +26282,8 @@
         "designUiWinRate": 47,
         "designUiBattles": 500,
         "designDatavizElo": 1218,
-        "designGameElo": 1259,
-        "designSvgElo": 1264,
+        "designGameElo": 1258,
+        "designSvgElo": 1263,
         "gdpvalElo": 1318.5,
         "briefcaseElo": 1263.4,
         "aa3dElo": null,
@@ -26304,10 +26326,10 @@
         "level": 60
       },
       "timeSec": 577.82,
-      "humanIndex": 58.32,
-      "intelligenceIndex": 58.32,
+      "humanIndex": 58.3,
+      "intelligenceIndex": 58.3,
       "aaIndex": 32.4,
-      "indexDelta": 25.92,
+      "indexDelta": 25.9,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
@@ -26315,9 +26337,9 @@
         "webdev": 53.71,
         "designWeb": 71.4,
         "designUi": 48.34,
-        "creativeCraft": 45.49,
+        "creativeCraft": 45.27,
         "deliverable": 66.11,
-        "pureVisual": 59.76,
+        "pureVisual": 59.72,
         "spatialMotion": null,
         "antiSlop": 48.9
       },
@@ -26325,8 +26347,8 @@
         "website": 71.4,
         "uicomponent": 40.96,
         "dataviz": 55.72,
-        "gamedev": 35.45,
-        "svg": 55.53
+        "gamedev": 35.26,
+        "svg": 55.28
       },
       "arenaRaw": {
         "chatElo": null,
@@ -26343,8 +26365,8 @@
         "designUiWinRate": 48.7,
         "designUiBattles": 637,
         "designDatavizElo": 1287,
-        "designGameElo": 1236,
-        "designSvgElo": 1287,
+        "designGameElo": 1235,
+        "designSvgElo": 1286,
         "gdpvalElo": 1745.8,
         "briefcaseElo": 1570.4,
         "aa3dElo": null,
@@ -26557,19 +26579,19 @@
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": 64.37,
-        "designWeb": 79.62,
+        "designWeb": 79.64,
         "designUi": 51.45,
-        "creativeCraft": 52.63,
+        "creativeCraft": 52.42,
         "deliverable": 67.67,
-        "pureVisual": 66.81,
+        "pureVisual": 66.79,
         "spatialMotion": null,
         "antiSlop": 61.7
       },
       "designSub": {
-        "website": 79.62,
+        "website": 79.64,
         "uicomponent": 48.56,
         "dataviz": 54.34,
-        "gamedev": 51.22,
+        "gamedev": 50.81,
         "svg": 54.04
       },
       "arenaRaw": {
@@ -26581,13 +26603,13 @@
         "webdevVotes": 1146,
         "designWebElo": 1369,
         "designWebWinRate": 59.9,
-        "designWebBattles": 798,
+        "designWebBattles": 815,
         "designAvgCostUsd": 0.0791,
         "designUiElo": 1291,
         "designUiWinRate": 52.1,
         "designUiBattles": 1091,
         "designDatavizElo": 1279,
-        "designGameElo": 1311,
+        "designGameElo": 1309,
         "designSvgElo": 1281,
         "gdpvalElo": null,
         "briefcaseElo": 1634.7,
@@ -26629,29 +26651,29 @@
         "level": 60
       },
       "timeSec": 1029.77,
-      "humanIndex": 56,
-      "intelligenceIndex": 56,
+      "humanIndex": 56.05,
+      "intelligenceIndex": 56.05,
       "aaIndex": 51.39,
-      "indexDelta": 4.61,
+      "indexDelta": 4.66,
       "humanScores": {
         "chatVibe": 63.73,
         "rawChatVibe": 63.73,
         "docCraft": null,
         "webdev": 61.69,
-        "designWeb": 70.34,
+        "designWeb": 70.7,
         "designUi": 37.24,
-        "creativeCraft": 60.88,
+        "creativeCraft": 60.78,
         "deliverable": 35.65,
-        "pureVisual": 59.85,
+        "pureVisual": 60.04,
         "spatialMotion": null,
         "antiSlop": 85
       },
       "designSub": {
-        "website": 70.34,
+        "website": 70.7,
         "uicomponent": 42.93,
         "dataviz": 31.56,
         "gamedev": 49.57,
-        "svg": 72.19
+        "svg": 71.99
       },
       "arenaRaw": {
         "chatElo": 1473.4,
@@ -26660,16 +26682,16 @@
         "docVotes": null,
         "webdevElo": 1692.4,
         "webdevVotes": 7116,
-        "designWebElo": 1336,
+        "designWebElo": 1337,
         "designWebWinRate": 51.5,
-        "designWebBattles": 4640,
+        "designWebBattles": 4642,
         "designAvgCostUsd": 0.0561,
         "designUiElo": 1274,
         "designUiWinRate": 50.4,
         "designUiBattles": 369,
         "designDatavizElo": 1183,
         "designGameElo": 1303,
-        "designSvgElo": 1359,
+        "designSvgElo": 1358,
         "gdpvalElo": 1476.3,
         "briefcaseElo": 1396.2,
         "aa3dElo": null,
@@ -26710,29 +26732,29 @@
         "level": 60
       },
       "timeSec": 613.74,
-      "humanIndex": 69.35,
-      "intelligenceIndex": 69.35,
+      "humanIndex": 69.32,
+      "intelligenceIndex": 69.32,
       "aaIndex": 57.26,
-      "indexDelta": 12.09,
+      "indexDelta": 12.06,
       "humanScores": {
         "chatVibe": 60.44,
         "rawChatVibe": 60.44,
         "docCraft": null,
         "webdev": 73.75,
-        "designWeb": 84.84,
+        "designWeb": 84.64,
         "designUi": 64.23,
-        "creativeCraft": 77.26,
+        "creativeCraft": 77.2,
         "deliverable": 54.93,
-        "pureVisual": 78.98,
+        "pureVisual": 78.85,
         "spatialMotion": 82.1,
         "antiSlop": 92
       },
       "designSub": {
-        "website": 84.84,
+        "website": 84.64,
         "uicomponent": 64.23,
         "dataviz": null,
         "gamedev": 73.71,
-        "svg": 80.82
+        "svg": 80.69
       },
       "arenaRaw": {
         "chatElo": 1466.3,
@@ -26741,16 +26763,16 @@
         "docVotes": null,
         "webdevElo": 1755.1,
         "webdevVotes": 4088,
-        "designWebElo": 1389,
+        "designWebElo": 1388,
         "designWebWinRate": 56.1,
-        "designWebBattles": 1618,
+        "designWebBattles": 1624,
         "designAvgCostUsd": 0.1776,
         "designUiElo": 1343,
         "designUiWinRate": 59,
         "designUiBattles": 173,
         "designDatavizElo": null,
         "designGameElo": 1427,
-        "designSvgElo": 1418,
+        "designSvgElo": 1417,
         "gdpvalElo": 1549,
         "briefcaseElo": 1608.3,
         "aa3dElo": 1281.4,
@@ -26799,7 +26821,7 @@
         "webdev": 52.65,
         "designWeb": 58.77,
         "designUi": 33.06,
-        "creativeCraft": 35.4,
+        "creativeCraft": 35.39,
         "deliverable": 42.16,
         "pureVisual": 47.75,
         "spatialMotion": null,
@@ -26809,7 +26831,7 @@
         "website": 58.77,
         "uicomponent": 25.64,
         "dataviz": 40.48,
-        "gamedev": 35.4,
+        "gamedev": 35.39,
         "svg": null
       },
       "arenaRaw": {
@@ -26821,8 +26843,8 @@
         "webdevVotes": 5775,
         "designWebElo": 1306,
         "designWebWinRate": 48.1,
-        "designWebBattles": 2819,
-        "designAvgCostUsd": 0.053,
+        "designWebBattles": 2822,
+        "designAvgCostUsd": 0.0531,
         "designUiElo": 1209,
         "designUiWinRate": 40.5,
         "designUiBattles": 222,
@@ -26882,7 +26904,7 @@
         "webdev": null,
         "designWeb": 14.67,
         "designUi": 9.39,
-        "creativeCraft": 8.32,
+        "creativeCraft": 8.29,
         "deliverable": 0.67,
         "pureVisual": 11.59,
         "spatialMotion": null,
@@ -26893,7 +26915,7 @@
         "uicomponent": 4.58,
         "dataviz": 14.21,
         "gamedev": 9.59,
-        "svg": 7.05
+        "svg": 7
       },
       "arenaRaw": {
         "chatElo": 1426.3,
@@ -26911,7 +26933,7 @@
         "designUiBattles": 887,
         "designDatavizElo": 1112,
         "designGameElo": 1031,
-        "designSvgElo": 990,
+        "designSvgElo": 989,
         "gdpvalElo": 771.3,
         "briefcaseElo": 531.3,
         "aa3dElo": null,
@@ -26951,10 +26973,10 @@
         "level": 40
       },
       "timeSec": 822.3,
-      "humanIndex": 52.18,
-      "intelligenceIndex": 52.18,
+      "humanIndex": 52.22,
+      "intelligenceIndex": 52.22,
       "aaIndex": 31.29,
-      "indexDelta": 20.89,
+      "indexDelta": 20.93,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
@@ -26962,17 +26984,17 @@
         "webdev": 45.05,
         "designWeb": 47.17,
         "designUi": null,
-        "creativeCraft": 27.17,
-        "deliverable": 56.17,
-        "pureVisual": 44.63,
+        "creativeCraft": 27.66,
+        "deliverable": 56.12,
+        "pureVisual": 44.69,
         "spatialMotion": null,
-        "antiSlop": 75.7
+        "antiSlop": 76
       },
       "designSub": {
         "website": 47.17,
         "uicomponent": null,
         "dataviz": null,
-        "gamedev": 27.17,
+        "gamedev": 27.66,
         "svg": null
       },
       "arenaRaw": {
@@ -26990,13 +27012,13 @@
         "designUiWinRate": null,
         "designUiBattles": null,
         "designDatavizElo": null,
-        "designGameElo": 1170,
+        "designGameElo": 1174,
         "designSvgElo": null,
         "gdpvalElo": 1691.8,
-        "briefcaseElo": 1473.7,
+        "briefcaseElo": 1473,
         "aa3dElo": null,
         "code2videoElo": null,
-        "slop": 24.3,
+        "slop": 24,
         "dimensionCount": 4,
         "sources": [
           "lmarena",
@@ -27274,9 +27296,9 @@
         "webdev": null,
         "designWeb": 39.53,
         "designUi": 18.18,
-        "creativeCraft": 19.73,
+        "creativeCraft": 19.63,
         "deliverable": 3.8,
-        "pureVisual": 29.86,
+        "pureVisual": 29.85,
         "spatialMotion": 8.99,
         "antiSlop": 39.6
       },
@@ -27285,7 +27307,7 @@
         "uicomponent": 15.4,
         "dataviz": 20.95,
         "gamedev": 16.36,
-        "svg": 23.1
+        "svg": 22.91
       },
       "arenaRaw": {
         "chatElo": 1442.2,
@@ -27303,7 +27325,7 @@
         "designUiBattles": 1479,
         "designDatavizElo": 1153,
         "designGameElo": 1117,
-        "designSvgElo": 1148,
+        "designSvgElo": 1147,
         "gdpvalElo": 1083.3,
         "briefcaseElo": 834.6,
         "aa3dElo": null,
@@ -27344,10 +27366,10 @@
         "level": 60
       },
       "timeSec": 1653.52,
-      "humanIndex": 67.7,
-      "intelligenceIndex": 67.7,
+      "humanIndex": 67.69,
+      "intelligenceIndex": 67.69,
       "aaIndex": 54.66,
-      "indexDelta": 13.04,
+      "indexDelta": 13.03,
       "humanScores": {
         "chatVibe": 67.66,
         "rawChatVibe": 67.66,
@@ -27355,9 +27377,9 @@
         "webdev": 73.09,
         "designWeb": 78.09,
         "designUi": 57.88,
-        "creativeCraft": 73.31,
+        "creativeCraft": 73.24,
         "deliverable": 56.03,
-        "pureVisual": 72.14,
+        "pureVisual": 72.13,
         "spatialMotion": 78.03,
         "antiSlop": 74.5
       },
@@ -27366,7 +27388,7 @@
         "uicomponent": 63.98,
         "dataviz": 51.79,
         "gamedev": 65.05,
-        "svg": 81.58
+        "svg": 81.43
       },
       "arenaRaw": {
         "chatElo": 1482.1,
@@ -27377,14 +27399,14 @@
         "webdevVotes": 8080,
         "designWebElo": 1360,
         "designWebWinRate": 52.3,
-        "designWebBattles": 6155,
-        "designAvgCostUsd": 0.1562,
+        "designWebBattles": 6158,
+        "designAvgCostUsd": 0.1561,
         "designUiElo": 1336,
         "designUiWinRate": 55.9,
         "designUiBattles": 617,
         "designDatavizElo": 1272,
         "designGameElo": 1376,
-        "designSvgElo": 1413,
+        "designSvgElo": 1412,
         "gdpvalElo": 1611.2,
         "briefcaseElo": 1555,
         "aa3dElo": null,
@@ -27421,28 +27443,28 @@
         "name": "Step 5"
       },
       "timeSec": 410.67,
-      "humanIndex": 48.52,
-      "intelligenceIndex": 48.52,
+      "humanIndex": 55.22,
+      "intelligenceIndex": 55.22,
       "aaIndex": 40.4,
-      "indexDelta": 8.12,
+      "indexDelta": 14.82,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": null,
-        "designWeb": null,
+        "designWeb": 73.83,
         "designUi": null,
-        "creativeCraft": 46.77,
+        "creativeCraft": 46.97,
         "deliverable": 46.65,
-        "pureVisual": 46.77,
+        "pureVisual": 70.42,
         "spatialMotion": 46.76,
         "antiSlop": 57.1
       },
       "designSub": {
-        "website": null,
+        "website": 73.83,
         "uicomponent": null,
         "dataviz": null,
-        "gamedev": 46.77,
+        "gamedev": 46.97,
         "svg": null
       },
       "arenaRaw": {
@@ -27452,15 +27474,15 @@
         "docVotes": null,
         "webdevElo": null,
         "webdevVotes": null,
-        "designWebElo": null,
-        "designWebWinRate": null,
-        "designWebBattles": null,
-        "designAvgCostUsd": null,
+        "designWebElo": 1350,
+        "designWebWinRate": 57.1,
+        "designWebBattles": 525,
+        "designAvgCostUsd": 0.1783,
         "designUiElo": null,
         "designUiWinRate": null,
         "designUiBattles": null,
         "designDatavizElo": null,
-        "designGameElo": 1289,
+        "designGameElo": 1290,
         "designSvgElo": null,
         "gdpvalElo": null,
         "briefcaseElo": 1475.5,
@@ -27586,9 +27608,9 @@
         "webdev": 43.97,
         "designWeb": 77.61,
         "designUi": 51.71,
-        "creativeCraft": 48.12,
+        "creativeCraft": 47.91,
         "deliverable": 67.06,
-        "pureVisual": 68.53,
+        "pureVisual": 68.51,
         "spatialMotion": 33.91,
         "antiSlop": 71
       },
@@ -27596,7 +27618,7 @@
         "website": 77.61,
         "uicomponent": 51.71,
         "dataviz": null,
-        "gamedev": 48.12,
+        "gamedev": 47.91,
         "svg": null
       },
       "arenaRaw": {
@@ -27614,7 +27636,7 @@
         "designUiWinRate": 55.3,
         "designUiBattles": 114,
         "designDatavizElo": null,
-        "designGameElo": 1296,
+        "designGameElo": 1295,
         "designSvgElo": null,
         "gdpvalElo": null,
         "briefcaseElo": 1629.7,
@@ -27657,10 +27679,10 @@
         "level": 60
       },
       "timeSec": 1817.34,
-      "humanIndex": 63.02,
-      "intelligenceIndex": 63.02,
+      "humanIndex": 62.97,
+      "intelligenceIndex": 62.97,
       "aaIndex": 46.7,
-      "indexDelta": 16.32,
+      "indexDelta": 16.27,
       "humanScores": {
         "chatVibe": 56.21,
         "rawChatVibe": 56.21,
@@ -27669,7 +27691,7 @@
         "designWeb": null,
         "designUi": null,
         "creativeCraft": null,
-        "deliverable": 66.69,
+        "deliverable": 66.55,
         "pureVisual": null,
         "spatialMotion": null,
         "antiSlop": 65.2
@@ -27699,7 +27721,7 @@
         "designGameElo": null,
         "designSvgElo": null,
         "gdpvalElo": null,
-        "briefcaseElo": 1626.6,
+        "briefcaseElo": 1625.5,
         "aa3dElo": null,
         "code2videoElo": null,
         "slop": 34.8,
@@ -27752,9 +27774,9 @@
         "webdev": 26.46,
         "designWeb": 77.5,
         "designUi": 56.84,
-        "creativeCraft": 44.36,
+        "creativeCraft": 44.34,
         "deliverable": 24.48,
-        "pureVisual": 65.26,
+        "pureVisual": 65.25,
         "spatialMotion": null,
         "antiSlop": 11.6
       },
@@ -27762,8 +27784,8 @@
         "website": 77.5,
         "uicomponent": 48.22,
         "dataviz": 65.46,
-        "gamedev": 33.17,
-        "svg": 55.55
+        "gamedev": 33.37,
+        "svg": 55.31
       },
       "arenaRaw": {
         "chatElo": null,
@@ -27780,8 +27802,8 @@
         "designUiWinRate": 49.5,
         "designUiBattles": 758,
         "designDatavizElo": 1340,
-        "designGameElo": 1223,
-        "designSvgElo": 1288,
+        "designGameElo": 1224,
+        "designSvgElo": 1287,
         "gdpvalElo": 1401.1,
         "briefcaseElo": 1281.3,
         "aa3dElo": null,
@@ -27832,9 +27854,9 @@
         "webdev": 14.9,
         "designWeb": 44.91,
         "designUi": 24.78,
-        "creativeCraft": 27.7,
+        "creativeCraft": 27.6,
         "deliverable": 26.56,
-        "pureVisual": 35.8,
+        "pureVisual": 35.79,
         "spatialMotion": null,
         "antiSlop": null
       },
@@ -27843,7 +27865,7 @@
         "uicomponent": 20.1,
         "dataviz": 29.46,
         "gamedev": 26.16,
-        "svg": 29.25
+        "svg": 29.04
       },
       "arenaRaw": {
         "chatElo": 1458.4,
@@ -27861,7 +27883,7 @@
         "designUiBattles": 2111,
         "designDatavizElo": 1195,
         "designGameElo": 1186,
-        "designSvgElo": 1180,
+        "designSvgElo": 1179,
         "gdpvalElo": 1458.8,
         "briefcaseElo": 1250.3,
         "aa3dElo": null,
@@ -27902,10 +27924,10 @@
         "level": 60
       },
       "timeSec": 863.23,
-      "humanIndex": 50.02,
-      "intelligenceIndex": 50.02,
+      "humanIndex": 50.01,
+      "intelligenceIndex": 50.01,
       "aaIndex": 36.54,
-      "indexDelta": 13.48,
+      "indexDelta": 13.47,
       "humanScores": {
         "chatVibe": 38.88,
         "rawChatVibe": 38.88,
@@ -27913,9 +27935,9 @@
         "webdev": 39.82,
         "designWeb": 57.59,
         "designUi": 45,
-        "creativeCraft": 48.64,
+        "creativeCraft": 48.51,
         "deliverable": 58.16,
-        "pureVisual": 51.64,
+        "pureVisual": 51.62,
         "spatialMotion": 46.95,
         "antiSlop": 76.9
       },
@@ -27924,7 +27946,7 @@
         "uicomponent": 37.1,
         "dataviz": 52.91,
         "gamedev": 48.03,
-        "svg": 49.25
+        "svg": 48.99
       },
       "arenaRaw": {
         "chatElo": 1422.3,
@@ -27942,7 +27964,7 @@
         "designUiBattles": 534,
         "designDatavizElo": 1275,
         "designGameElo": 1296,
-        "designSvgElo": 1262,
+        "designSvgElo": 1261,
         "gdpvalElo": 1629.2,
         "briefcaseElo": 1567.3,
         "aa3dElo": 891.3,
@@ -27985,10 +28007,10 @@
         "level": 40
       },
       "timeSec": 822.4,
-      "humanIndex": 38.85,
-      "intelligenceIndex": 38.85,
+      "humanIndex": 38.84,
+      "intelligenceIndex": 38.84,
       "aaIndex": 26.12,
-      "indexDelta": 12.73,
+      "indexDelta": 12.72,
       "humanScores": {
         "chatVibe": 40,
         "rawChatVibe": 40,
@@ -27996,9 +28018,9 @@
         "webdev": 35.05,
         "designWeb": 61.58,
         "designUi": 45.42,
-        "creativeCraft": 38.34,
+        "creativeCraft": 38.23,
         "deliverable": 29.84,
-        "pureVisual": 52.61,
+        "pureVisual": 52.59,
         "spatialMotion": 29.55,
         "antiSlop": 45.4
       },
@@ -28007,7 +28029,7 @@
         "uicomponent": 40.28,
         "dataviz": 50.57,
         "gamedev": 24.93,
-        "svg": 51.76
+        "svg": 51.52
       },
       "arenaRaw": {
         "chatElo": 1424.6,
@@ -28025,7 +28047,7 @@
         "designUiBattles": 380,
         "designDatavizElo": 1267,
         "designGameElo": 1173,
-        "designSvgElo": 1272,
+        "designSvgElo": 1271,
         "gdpvalElo": null,
         "briefcaseElo": 1344.1,
         "aa3dElo": 886.6,
@@ -28078,9 +28100,9 @@
         "webdev": 52.63,
         "designWeb": 88.86,
         "designUi": 68.92,
-        "creativeCraft": 62.34,
+        "creativeCraft": 62.24,
         "deliverable": 62.72,
-        "pureVisual": 78.55,
+        "pureVisual": 78.54,
         "spatialMotion": 50.73,
         "antiSlop": 15.1
       },
@@ -28089,7 +28111,7 @@
         "uicomponent": 66.35,
         "dataviz": 71.5,
         "gamedev": 51.32,
-        "svg": 73.37
+        "svg": 73.16
       },
       "arenaRaw": {
         "chatElo": 1497.3,
@@ -28100,14 +28122,14 @@
         "webdevVotes": 15234,
         "designWebElo": 1407,
         "designWebWinRate": 59.1,
-        "designWebBattles": 26373,
+        "designWebBattles": 26375,
         "designAvgCostUsd": 0.1446,
         "designUiElo": 1342,
         "designUiWinRate": 58.2,
         "designUiBattles": 1316,
         "designDatavizElo": 1338,
         "designGameElo": 1311,
-        "designSvgElo": 1363,
+        "designSvgElo": 1362,
         "gdpvalElo": 1681,
         "briefcaseElo": 1581.3,
         "aa3dElo": 1060.1,
@@ -28142,10 +28164,10 @@
         "name": "Nemotron 3 Ultra 550B A55B"
       },
       "timeSec": 304.97,
-      "humanIndex": 13.45,
-      "intelligenceIndex": 13.45,
+      "humanIndex": 13.44,
+      "intelligenceIndex": 13.44,
       "aaIndex": 11.76,
-      "indexDelta": 1.69,
+      "indexDelta": 1.68,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
@@ -28153,9 +28175,9 @@
         "webdev": null,
         "designWeb": 14.37,
         "designUi": 12.18,
-        "creativeCraft": 15.11,
+        "creativeCraft": 15.04,
         "deliverable": 3.42,
-        "pureVisual": 13.34,
+        "pureVisual": 13.33,
         "spatialMotion": 4.38,
         "antiSlop": 8.2
       },
@@ -28164,7 +28186,7 @@
         "uicomponent": 7.56,
         "dataviz": 16.8,
         "gamedev": 12.93,
-        "svg": 17.28
+        "svg": 17.14
       },
       "arenaRaw": {
         "chatElo": null,
@@ -28175,14 +28197,14 @@
         "webdevVotes": null,
         "designWebElo": 1180,
         "designWebWinRate": 34.5,
-        "designWebBattles": 14760,
+        "designWebBattles": 14762,
         "designAvgCostUsd": 0.0783,
         "designUiElo": 1117,
         "designUiWinRate": 35.3,
         "designUiBattles": 1594,
         "designDatavizElo": 1135,
         "designGameElo": 1086,
-        "designSvgElo": 1114,
+        "designSvgElo": 1113,
         "gdpvalElo": 1022.9,
         "briefcaseElo": 880.7,
         "aa3dElo": 498.3,
@@ -28224,10 +28246,10 @@
         "level": 40
       },
       "timeSec": 758.35,
-      "humanIndex": 43.57,
-      "intelligenceIndex": 43.57,
+      "humanIndex": 43.56,
+      "intelligenceIndex": 43.56,
       "aaIndex": 30.7,
-      "indexDelta": 12.87,
+      "indexDelta": 12.86,
       "humanScores": {
         "chatVibe": 70.25,
         "rawChatVibe": 73.61,
@@ -28235,9 +28257,9 @@
         "webdev": 37.56,
         "designWeb": 71.51,
         "designUi": 49.78,
-        "creativeCraft": 54.23,
+        "creativeCraft": 54.13,
         "deliverable": 23.95,
-        "pureVisual": 62.39,
+        "pureVisual": 62.37,
         "spatialMotion": 35.46,
         "antiSlop": 17.5
       },
@@ -28246,7 +28268,7 @@
         "uicomponent": 49.27,
         "dataviz": 50.3,
         "gamedev": 40.85,
-        "svg": 67.62
+        "svg": 67.4
       },
       "arenaRaw": {
         "chatElo": 1496.3,
@@ -28264,7 +28286,7 @@
         "designUiBattles": 2266,
         "designDatavizElo": 1266,
         "designGameElo": 1263,
-        "designSvgElo": 1335,
+        "designSvgElo": 1334,
         "gdpvalElo": 1447.1,
         "briefcaseElo": 1205.1,
         "aa3dElo": null,
@@ -28318,9 +28340,9 @@
         "webdev": 63.3,
         "designWeb": 76.15,
         "designUi": 56.79,
-        "creativeCraft": 62.17,
+        "creativeCraft": 62.08,
         "deliverable": 58.52,
-        "pureVisual": 68.45,
+        "pureVisual": 68.43,
         "spatialMotion": 63.18,
         "antiSlop": 31.4
       },
@@ -28329,7 +28351,7 @@
         "uicomponent": 58.13,
         "dataviz": 55.45,
         "gamedev": 51.95,
-        "svg": 72.39
+        "svg": 72.21
       },
       "arenaRaw": {
         "chatElo": 1494.9,
@@ -28347,7 +28369,7 @@
         "designUiBattles": 412,
         "designDatavizElo": 1289,
         "designGameElo": 1314,
-        "designSvgElo": 1366,
+        "designSvgElo": 1365,
         "gdpvalElo": null,
         "briefcaseElo": 1562.8,
         "aa3dElo": 1119.1,
@@ -28469,10 +28491,10 @@
         "level": 60
       },
       "timeSec": 420.46,
-      "humanIndex": 56.51,
-      "intelligenceIndex": 56.51,
+      "humanIndex": 56.5,
+      "intelligenceIndex": 56.5,
       "aaIndex": 44.1,
-      "indexDelta": 12.41,
+      "indexDelta": 12.4,
       "humanScores": {
         "chatVibe": 57.03,
         "rawChatVibe": 57.03,
@@ -28480,9 +28502,9 @@
         "webdev": 57.54,
         "designWeb": 71.06,
         "designUi": 46.34,
-        "creativeCraft": 57.63,
+        "creativeCraft": 57.53,
         "deliverable": 43.35,
-        "pureVisual": 61.44,
+        "pureVisual": 61.42,
         "spatialMotion": null,
         "antiSlop": 86.2
       },
@@ -28491,7 +28513,7 @@
         "uicomponent": 43.56,
         "dataviz": 49.11,
         "gamedev": 44.15,
-        "svg": 71.11
+        "svg": 70.9
       },
       "arenaRaw": {
         "chatElo": 1459.2,
@@ -28509,7 +28531,7 @@
         "designUiBattles": 1062,
         "designDatavizElo": 1262,
         "designGameElo": 1278,
-        "designSvgElo": 1353,
+        "designSvgElo": 1352,
         "gdpvalElo": 1518.2,
         "briefcaseElo": 1468.7,
         "aa3dElo": null,
@@ -28635,29 +28657,29 @@
         "level": 60
       },
       "timeSec": 2129.84,
-      "humanIndex": 69.35,
-      "intelligenceIndex": 69.35,
+      "humanIndex": 69.37,
+      "intelligenceIndex": 69.37,
       "aaIndex": 46.55,
-      "indexDelta": 22.8,
+      "indexDelta": 22.82,
       "humanScores": {
         "chatVibe": 68.21,
         "rawChatVibe": 68.21,
         "docCraft": null,
         "webdev": 59.73,
-        "designWeb": 82.35,
+        "designWeb": 82.59,
         "designUi": 63.66,
-        "creativeCraft": 68.39,
+        "creativeCraft": 68.29,
         "deliverable": 77.53,
-        "pureVisual": 75.01,
+        "pureVisual": 75.13,
         "spatialMotion": 62.47,
         "antiSlop": 67.6
       },
       "designSub": {
-        "website": 82.35,
+        "website": 82.59,
         "uicomponent": 66.56,
         "dataviz": 60.75,
         "gamedev": 62.77,
-        "svg": 74
+        "svg": 73.81
       },
       "arenaRaw": {
         "chatElo": 1483.5,
@@ -28666,16 +28688,16 @@
         "docVotes": null,
         "webdevElo": 1683.3,
         "webdevVotes": 7637,
-        "designWebElo": 1376,
+        "designWebElo": 1377,
         "designWebWinRate": 56.6,
-        "designWebBattles": 5552,
-        "designAvgCostUsd": 0.4681,
+        "designWebBattles": 5557,
+        "designAvgCostUsd": 0.4691,
         "designUiElo": 1345,
         "designUiWinRate": 59.1,
         "designUiBattles": 484,
         "designDatavizElo": 1305,
         "designGameElo": 1365,
-        "designSvgElo": 1369,
+        "designSvgElo": 1368,
         "gdpvalElo": 1860,
         "briefcaseElo": 1664.4,
         "aa3dElo": 1114.1,
@@ -28749,7 +28771,7 @@
         "webdevVotes": 15139,
         "designWebElo": 1308,
         "designWebWinRate": 51.6,
-        "designWebBattles": 37626,
+        "designWebBattles": 37628,
         "designAvgCostUsd": 0.1067,
         "designUiElo": 1238,
         "designUiWinRate": 50.8,
@@ -28874,10 +28896,10 @@
         "level": 60
       },
       "timeSec": 774.42,
-      "humanIndex": 68.79,
-      "intelligenceIndex": 68.79,
+      "humanIndex": 68.78,
+      "intelligenceIndex": 68.78,
       "aaIndex": 62.19,
-      "indexDelta": 6.6,
+      "indexDelta": 6.59,
       "humanScores": {
         "chatVibe": 57.99,
         "rawChatVibe": 57.99,
@@ -28885,9 +28907,9 @@
         "webdev": 77.22,
         "designWeb": 81.92,
         "designUi": 54.56,
-        "creativeCraft": 84.89,
+        "creativeCraft": 84.86,
         "deliverable": 57.98,
-        "pureVisual": 74.99,
+        "pureVisual": 74.98,
         "spatialMotion": null,
         "antiSlop": 94.3
       },
@@ -28896,7 +28918,7 @@
         "uicomponent": 59.33,
         "dataviz": 49.79,
         "gamedev": 81.52,
-        "svg": 88.27
+        "svg": 88.2
       },
       "arenaRaw": {
         "chatElo": 1461.2,
@@ -28908,13 +28930,13 @@
         "designWebElo": 1375,
         "designWebWinRate": 53.8,
         "designWebBattles": 2718,
-        "designAvgCostUsd": 0.8338,
+        "designAvgCostUsd": 0.8339,
         "designUiElo": 1324,
         "designUiWinRate": 56.1,
         "designUiBattles": 255,
         "designDatavizElo": 1264,
         "designGameElo": 1482,
-        "designSvgElo": 1491,
+        "designSvgElo": 1490,
         "gdpvalElo": 1566.1,
         "briefcaseElo": 1637.7,
         "aa3dElo": null,
@@ -29035,10 +29057,10 @@
         "level": 60
       },
       "timeSec": 813.49,
-      "humanIndex": 60.96,
-      "intelligenceIndex": 60.96,
+      "humanIndex": 60.97,
+      "intelligenceIndex": 60.97,
       "aaIndex": 41.68,
-      "indexDelta": 19.28,
+      "indexDelta": 19.29,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
@@ -29046,9 +29068,9 @@
         "webdev": 61.18,
         "designWeb": 63.08,
         "designUi": 53.49,
-        "creativeCraft": 45.62,
+        "creativeCraft": 45.82,
         "deliverable": 69.74,
-        "pureVisual": 59.09,
+        "pureVisual": 59.11,
         "spatialMotion": 52.38,
         "antiSlop": 54.7
       },
@@ -29056,7 +29078,7 @@
         "website": 63.08,
         "uicomponent": 53.49,
         "dataviz": null,
-        "gamedev": 45.62,
+        "gamedev": 45.82,
         "svg": null
       },
       "arenaRaw": {
@@ -29074,7 +29096,7 @@
         "designUiWinRate": 50.4,
         "designUiBattles": 129,
         "designDatavizElo": null,
-        "designGameElo": 1284,
+        "designGameElo": 1285,
         "designSvgElo": null,
         "gdpvalElo": null,
         "briefcaseElo": 1652.3,
@@ -29152,12 +29174,12 @@
         "designWebElo": 1435,
         "designWebWinRate": 59.9,
         "designWebBattles": 2444,
-        "designAvgCostUsd": 3.0202,
+        "designAvgCostUsd": 3.0203,
         "designUiElo": null,
         "designUiWinRate": null,
         "designUiBattles": null,
         "designDatavizElo": null,
-        "designGameElo": 1650,
+        "designGameElo": 1649,
         "designSvgElo": null,
         "gdpvalElo": null,
         "briefcaseElo": 1751.2,
@@ -29292,9 +29314,9 @@
         "webdev": 74.38,
         "designWeb": 84.74,
         "designUi": 67.16,
-        "creativeCraft": 72.33,
+        "creativeCraft": 72.24,
         "deliverable": 74.09,
-        "pureVisual": 77.7,
+        "pureVisual": 77.69,
         "spatialMotion": 75.88,
         "antiSlop": 29.1
       },
@@ -29303,7 +29325,7 @@
         "uicomponent": 67.58,
         "dataviz": 66.75,
         "gamedev": 67.65,
-        "svg": 77
+        "svg": 76.83
       },
       "arenaRaw": {
         "chatElo": 1511.4,
@@ -29314,14 +29336,14 @@
         "webdevVotes": 4673,
         "designWebElo": 1387,
         "designWebWinRate": 56.2,
-        "designWebBattles": 3127,
-        "designAvgCostUsd": 0.3867,
+        "designWebBattles": 3130,
+        "designAvgCostUsd": 0.3869,
         "designUiElo": 1352,
         "designUiWinRate": 60.8,
         "designUiBattles": 255,
         "designDatavizElo": 1339,
         "designGameElo": 1391,
-        "designSvgElo": 1389,
+        "designSvgElo": 1388,
         "gdpvalElo": null,
         "briefcaseElo": 1691.6,
         "aa3dElo": 1219.1,
@@ -29375,9 +29397,9 @@
         "webdev": 67.2,
         "designWeb": 91.5,
         "designUi": 62.04,
-        "creativeCraft": 67.12,
+        "creativeCraft": 67.01,
         "deliverable": 72.97,
-        "pureVisual": 79.61,
+        "pureVisual": 79.6,
         "spatialMotion": 44.76,
         "antiSlop": 36.1
       },
@@ -29386,7 +29408,7 @@
         "uicomponent": 67.11,
         "dataviz": 56.97,
         "gamedev": 65.54,
-        "svg": 68.69
+        "svg": 68.48
       },
       "arenaRaw": {
         "chatElo": 1512.8,
@@ -29404,7 +29426,7 @@
         "designUiBattles": 459,
         "designDatavizElo": 1292,
         "designGameElo": 1379,
-        "designSvgElo": 1345,
+        "designSvgElo": 1344,
         "gdpvalElo": 1770.3,
         "briefcaseElo": 1658.7,
         "aa3dElo": null,
@@ -29456,9 +29478,9 @@
         "webdev": 59.8,
         "designWeb": 80.39,
         "designUi": 61.64,
-        "creativeCraft": 66.8,
+        "creativeCraft": 66.72,
         "deliverable": 52.81,
-        "pureVisual": 72.43,
+        "pureVisual": 72.42,
         "spatialMotion": 69.66,
         "antiSlop": 23.3
       },
@@ -29467,7 +29489,7 @@
         "uicomponent": 58.49,
         "dataviz": 64.79,
         "gamedev": 55.89,
-        "svg": 77.71
+        "svg": 77.54
       },
       "arenaRaw": {
         "chatElo": 1522.7,
@@ -29485,7 +29507,7 @@
         "designUiBattles": 888,
         "designDatavizElo": 1318,
         "designGameElo": 1332,
-        "designSvgElo": 1388,
+        "designSvgElo": 1387,
         "gdpvalElo": 1636.2,
         "briefcaseElo": 1481.1,
         "aa3dElo": null,
@@ -29609,10 +29631,10 @@
         "level": 40
       },
       "timeSec": 1455.46,
-      "humanIndex": 71.23,
-      "intelligenceIndex": 71.23,
+      "humanIndex": 71.22,
+      "intelligenceIndex": 71.22,
       "aaIndex": 60.13,
-      "indexDelta": 11.1,
+      "indexDelta": 11.09,
       "humanScores": {
         "chatVibe": 83.7,
         "rawChatVibe": 83.7,
@@ -29620,9 +29642,9 @@
         "webdev": 74.39,
         "designWeb": 84.25,
         "designUi": 68.28,
-        "creativeCraft": 77.19,
+        "creativeCraft": 76.95,
         "deliverable": 67.92,
-        "pureVisual": 78.87,
+        "pureVisual": 78.83,
         "spatialMotion": 70.55,
         "antiSlop": 26.8
       },
@@ -29630,8 +29652,8 @@
         "website": 84.25,
         "uicomponent": 71.73,
         "dataviz": 64.84,
-        "gamedev": 68.66,
-        "svg": 85.71
+        "gamedev": 68.3,
+        "svg": 85.6
       },
       "arenaRaw": {
         "chatElo": 1528,
@@ -29642,14 +29664,14 @@
         "webdevVotes": 4819,
         "designWebElo": 1385,
         "designWebWinRate": 56.5,
-        "designWebBattles": 2737,
-        "designAvgCostUsd": 0.3073,
+        "designWebBattles": 2740,
+        "designAvgCostUsd": 0.3074,
         "designUiElo": 1367,
         "designUiWinRate": 63.6,
         "designUiBattles": 280,
         "designDatavizElo": 1335,
-        "designGameElo": 1398,
-        "designSvgElo": 1449,
+        "designGameElo": 1396,
+        "designSvgElo": 1448,
         "gdpvalElo": 1732.7,
         "briefcaseElo": 1610.6,
         "aa3dElo": 1174.2,
@@ -29690,10 +29712,10 @@
         "level": 60
       },
       "timeSec": 1907.31,
-      "humanIndex": 74.45,
-      "intelligenceIndex": 74.45,
+      "humanIndex": 74.39,
+      "intelligenceIndex": 74.39,
       "aaIndex": 54.73,
-      "indexDelta": 19.72,
+      "indexDelta": 19.66,
       "humanScores": {
         "chatVibe": 63.54,
         "rawChatVibe": 63.54,
@@ -29705,7 +29727,7 @@
         "deliverable": 83.1,
         "pureVisual": 75.48,
         "spatialMotion": 72.26,
-        "antiSlop": 69.9
+        "antiSlop": 69.1
       },
       "designSub": {
         "website": 78.92,
@@ -29735,7 +29757,7 @@
         "briefcaseElo": 1804.3,
         "aa3dElo": 1109.8,
         "code2videoElo": 1443.3,
-        "slop": 30.1,
+        "slop": 30.9,
         "dimensionCount": 4,
         "sources": [
           "design-arena",
@@ -29863,9 +29885,9 @@
         "webdev": 83.23,
         "designWeb": 83.56,
         "designUi": 74.84,
-        "creativeCraft": 73.67,
+        "creativeCraft": 73.58,
         "deliverable": 83.75,
-        "pureVisual": 78.98,
+        "pureVisual": 78.96,
         "spatialMotion": 74.97,
         "antiSlop": 68.7
       },
@@ -29874,7 +29896,7 @@
         "uicomponent": 70.55,
         "dataviz": 79.14,
         "gamedev": 73.22,
-        "svg": 74.13
+        "svg": 73.93
       },
       "arenaRaw": {
         "chatElo": 1504.3,
@@ -29885,14 +29907,14 @@
         "webdevVotes": 6333,
         "designWebElo": 1381,
         "designWebWinRate": 55.4,
-        "designWebBattles": 6399,
-        "designAvgCostUsd": 0.6427,
+        "designWebBattles": 6401,
+        "designAvgCostUsd": 0.6426,
         "designUiElo": 1358,
         "designUiWinRate": 62.1,
         "designUiBattles": 562,
         "designDatavizElo": 1377,
         "designGameElo": 1421,
-        "designSvgElo": 1367,
+        "designSvgElo": 1366,
         "gdpvalElo": 1866.3,
         "briefcaseElo": 1790.3,
         "aa3dElo": 1115.2,
@@ -29933,10 +29955,10 @@
         "level": 60
       },
       "timeSec": 1415.58,
-      "humanIndex": 68.55,
-      "intelligenceIndex": 68.55,
+      "humanIndex": 68.54,
+      "intelligenceIndex": 68.54,
       "aaIndex": 44.16,
-      "indexDelta": 24.39,
+      "indexDelta": 24.38,
       "humanScores": {
         "chatVibe": 70.53,
         "rawChatVibe": 70.96,
@@ -29944,9 +29966,9 @@
         "webdev": 61.7,
         "designWeb": 76.68,
         "designUi": 63.78,
-        "creativeCraft": 60.47,
+        "creativeCraft": 60.37,
         "deliverable": 70.27,
-        "pureVisual": 70.01,
+        "pureVisual": 70,
         "spatialMotion": null,
         "antiSlop": 79.2
       },
@@ -29955,7 +29977,7 @@
         "uicomponent": 60.74,
         "dataviz": 66.82,
         "gamedev": 49.12,
-        "svg": 71.82
+        "svg": 71.62
       },
       "arenaRaw": {
         "chatElo": 1489.7,
@@ -29966,14 +29988,14 @@
         "webdevVotes": 19176,
         "designWebElo": 1355,
         "designWebWinRate": 55.6,
-        "designWebBattles": 12657,
+        "designWebBattles": 12660,
         "designAvgCostUsd": 0.7392,
         "designUiElo": 1325,
         "designUiWinRate": 60.1,
         "designUiBattles": 1729,
         "designDatavizElo": 1320,
         "designGameElo": 1301,
-        "designSvgElo": 1355,
+        "designSvgElo": 1354,
         "gdpvalElo": 1733.6,
         "briefcaseElo": 1648.5,
         "aa3dElo": null,
@@ -30014,10 +30036,10 @@
         "level": 50
       },
       "timeSec": 1049.53,
-      "humanIndex": 55.62,
-      "intelligenceIndex": 55.62,
+      "humanIndex": 55.61,
+      "intelligenceIndex": 55.61,
       "aaIndex": 35.37,
-      "indexDelta": 20.25,
+      "indexDelta": 20.24,
       "humanScores": {
         "chatVibe": 48.6,
         "rawChatVibe": 48.6,
@@ -30025,9 +30047,9 @@
         "webdev": 50.18,
         "designWeb": 53.37,
         "designUi": 40.24,
-        "creativeCraft": 51.69,
+        "creativeCraft": 51.57,
         "deliverable": 68.28,
-        "pureVisual": 49.48,
+        "pureVisual": 49.46,
         "spatialMotion": 44.73,
         "antiSlop": 78
       },
@@ -30036,7 +30058,7 @@
         "uicomponent": 41.92,
         "dataviz": 38.56,
         "gamedev": 43.18,
-        "svg": 60.2
+        "svg": 59.96
       },
       "arenaRaw": {
         "chatElo": 1442.2,
@@ -30048,13 +30070,13 @@
         "designWebElo": 1293,
         "designWebWinRate": 45.6,
         "designWebBattles": 2355,
-        "designAvgCostUsd": 0.3381,
+        "designAvgCostUsd": 0.3382,
         "designUiElo": 1271,
         "designUiWinRate": 50.1,
         "designUiBattles": 383,
         "designDatavizElo": 1218,
         "designGameElo": 1273,
-        "designSvgElo": 1307,
+        "designSvgElo": 1306,
         "gdpvalElo": 1719.2,
         "briefcaseElo": 1630,
         "aa3dElo": 905,
@@ -30095,10 +30117,10 @@
         "level": 60
       },
       "timeSec": 1291.38,
-      "humanIndex": 71.65,
-      "intelligenceIndex": 71.65,
+      "humanIndex": 71.64,
+      "intelligenceIndex": 71.64,
       "aaIndex": 49.28,
-      "indexDelta": 22.37,
+      "indexDelta": 22.36,
       "humanScores": {
         "chatVibe": 74.39,
         "rawChatVibe": 75.05,
@@ -30106,9 +30128,9 @@
         "webdev": 71.92,
         "designWeb": 76.91,
         "designUi": 64.44,
-        "creativeCraft": 62.45,
+        "creativeCraft": 62.34,
         "deliverable": 73.13,
-        "pureVisual": 70.35,
+        "pureVisual": 70.33,
         "spatialMotion": 74.86,
         "antiSlop": 66.4
       },
@@ -30117,7 +30139,7 @@
         "uicomponent": 58.68,
         "dataviz": 70.2,
         "gamedev": 55.99,
-        "svg": 68.92
+        "svg": 68.7
       },
       "arenaRaw": {
         "chatElo": 1500.3,
@@ -30135,7 +30157,7 @@
         "designUiBattles": 606,
         "designDatavizElo": 1340,
         "designGameElo": 1333,
-        "designSvgElo": 1343,
+        "designSvgElo": 1342,
         "gdpvalElo": 1767.8,
         "briefcaseElo": 1663.9,
         "aa3dElo": null,
@@ -30176,10 +30198,10 @@
         "level": 60
       },
       "timeSec": 2514.12,
-      "humanIndex": 80.59,
-      "intelligenceIndex": 80.59,
+      "humanIndex": 80.58,
+      "intelligenceIndex": 80.58,
       "aaIndex": 64.77,
-      "indexDelta": 15.82,
+      "indexDelta": 15.81,
       "humanScores": {
         "chatVibe": 77.12,
         "rawChatVibe": 77.12,
@@ -30187,9 +30209,9 @@
         "webdev": 82.7,
         "designWeb": 89.36,
         "designUi": 76.29,
-        "creativeCraft": 81.67,
+        "creativeCraft": 81.66,
         "deliverable": 81.81,
-        "pureVisual": 85.14,
+        "pureVisual": 85.13,
         "spatialMotion": 74.67,
         "antiSlop": 81.5
       },
@@ -30197,8 +30219,8 @@
         "website": 89.36,
         "uicomponent": 76.29,
         "dataviz": null,
-        "gamedev": 83.07,
-        "svg": 80.28
+        "gamedev": 83.18,
+        "svg": 80.13
       },
       "arenaRaw": {
         "chatElo": 1506.6,
@@ -30215,8 +30237,8 @@
         "designUiWinRate": 65.3,
         "designUiBattles": 271,
         "designDatavizElo": null,
-        "designGameElo": 1499,
-        "designSvgElo": 1411,
+        "designGameElo": 1500,
+        "designSvgElo": 1410,
         "gdpvalElo": 1832.8,
         "briefcaseElo": 1776.1,
         "aa3dElo": 1208.4,
@@ -30236,8 +30258,8 @@
       "releaseId": "20261216",
       "date": "2026-12-16",
       "sourceUrl": "https://livebench.ai/",
-      "totalCount": 32,
-      "matchedCount": 32,
+      "totalCount": 33,
+      "matchedCount": 33,
       "rows": [
         {
           "rank": 1,
@@ -30621,6 +30643,25 @@
         },
         {
           "rank": 21,
+          "rawName": "mistral-5-nano",
+          "name": "Mistral 5 Nano (max)",
+          "creator": "Mistral",
+          "modelId": "50945556-858a-4154-83e5-8a9d0a211eae",
+          "score": 64.55,
+          "lbCost": 0.0785,
+          "cost": 0.4785832489006951,
+          "suites": {
+            "longAgentic": 39.5,
+            "reasoning": 90.1,
+            "coding": 61.5,
+            "browser": 58,
+            "dataAnalysis": 78.6,
+            "research": 68.4,
+            "design": 76.4
+          }
+        },
+        {
+          "rank": 22,
           "rawName": "grok-4.7",
           "name": "Grok 4.7 (xhigh)",
           "creator": "SpaceXAI",
@@ -30639,7 +30680,7 @@
           }
         },
         {
-          "rank": 22,
+          "rank": 23,
           "rawName": "mimo-v2.6-pro",
           "name": "MiMo-V2.6-Pro",
           "creator": "Xiaomi",
@@ -30658,7 +30699,7 @@
           }
         },
         {
-          "rank": 23,
+          "rank": 24,
           "rawName": "inkling-2-small",
           "name": "Inkling 2 Small",
           "creator": "Thinking Machines",
@@ -30677,7 +30718,7 @@
           }
         },
         {
-          "rank": 24,
+          "rank": 25,
           "rawName": "minimax-m3.1-flash",
           "name": "MiniMax-M3.1-Flash",
           "creator": "MiniMax",
@@ -30696,7 +30737,7 @@
           }
         },
         {
-          "rank": 25,
+          "rank": 26,
           "rawName": "ergo-1.0",
           "name": "Amazon Ergo",
           "creator": "Amazon",
@@ -30715,7 +30756,7 @@
           }
         },
         {
-          "rank": 26,
+          "rank": 27,
           "rawName": "glm-5.3-flash",
           "name": "GLM-5.3-Flash (max)",
           "creator": "Z.ai",
@@ -30734,7 +30775,7 @@
           }
         },
         {
-          "rank": 27,
+          "rank": 28,
           "rawName": "gpt-6-luna",
           "name": "GPT-6 Luna (max)",
           "creator": "OpenAI",
@@ -30753,7 +30794,7 @@
           }
         },
         {
-          "rank": 28,
+          "rank": 29,
           "rawName": "qwen4-35b-a3b",
           "name": "Qwen4 35B A3B (xhigh)",
           "creator": "Alibaba",
@@ -30772,7 +30813,7 @@
           }
         },
         {
-          "rank": 29,
+          "rank": 30,
           "rawName": "mistral-large-4-0",
           "name": "Mistral Large 4 (high)",
           "creator": "Mistral",
@@ -30791,7 +30832,7 @@
           }
         },
         {
-          "rank": 30,
+          "rank": 31,
           "rawName": "inkling-2-mini",
           "name": "Inkling 2 Mini",
           "creator": "Thinking Machines",
@@ -30810,7 +30851,7 @@
           }
         },
         {
-          "rank": 31,
+          "rank": 32,
           "rawName": "nemotron-super-vl-3.5",
           "name": "Nemotron 3.5 Super VL",
           "creator": "NVIDIA",
@@ -30829,7 +30870,7 @@
           }
         },
         {
-          "rank": 32,
+          "rank": 33,
           "rawName": "nemotron-super-vl-3.5-nvfp4",
           "name": "Nemotron 3.5 Super VL",
           "creator": "NVIDIA",
@@ -31996,7 +32037,7 @@
           "battles": 2444,
           "suites": {
             "website": 1435,
-            "gamedev": 1650
+            "gamedev": 1649
           }
         },
         {
@@ -32028,7 +32069,7 @@
             "uicomponent": 1347,
             "dataviz": 1292,
             "gamedev": 1379,
-            "svg": 1345
+            "svg": 1344
           }
         },
         {
@@ -32038,12 +32079,12 @@
           "creator": "Meta",
           "modelId": "77d3633a-0341-4326-965b-6dd3fc23cb55",
           "cost": 0.07727297309507805,
-          "score": 1421,
+          "score": 1420,
           "winRate": 64,
-          "battles": 1880,
+          "battles": 1884,
           "suites": {
-            "website": 1421,
-            "gamedev": 1371
+            "website": 1420,
+            "gamedev": 1372
           }
         },
         {
@@ -32059,8 +32100,8 @@
           "suites": {
             "website": 1412,
             "uicomponent": 1387,
-            "gamedev": 1499,
-            "svg": 1411
+            "gamedev": 1500,
+            "svg": 1410
           }
         },
         {
@@ -32072,7 +32113,7 @@
           "cost": 2.3857813858107244,
           "score": 1407,
           "winRate": 59.1,
-          "battles": 26373,
+          "battles": 26375,
           "suites": {
             "website": 1407,
             "uicomponent": 1334,
@@ -32096,7 +32137,7 @@
             "uicomponent": 1342,
             "dataviz": 1302,
             "gamedev": 1311,
-            "svg": 1363
+            "svg": 1362
           }
         },
         {
@@ -32109,7 +32150,7 @@
           "suites": {
             "website": 1399,
             "uicomponent": 1387,
-            "gamedev": 1287
+            "gamedev": 1286
           }
         },
         {
@@ -32123,8 +32164,8 @@
             "website": 1396,
             "uicomponent": 1332,
             "dataviz": 1345,
-            "gamedev": 1326,
-            "svg": 1349
+            "gamedev": 1327,
+            "svg": 1348
           }
         },
         {
@@ -32156,7 +32197,7 @@
             "uicomponent": 1362,
             "dataviz": 1332,
             "gamedev": 1458,
-            "svg": 1448
+            "svg": 1447
           }
         },
         {
@@ -32180,12 +32221,12 @@
           "cost": 7.0941968466716965,
           "score": 1389,
           "winRate": 58.6,
-          "battles": 6806,
+          "battles": 6808,
           "suites": {
             "website": 1389,
             "uicomponent": 1370,
             "dataviz": 1310,
-            "gamedev": 1437,
+            "gamedev": 1436,
             "svg": 1468
           }
         },
@@ -32196,14 +32237,14 @@
           "creator": "OpenAI",
           "modelId": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
           "cost": 1.014379970300768,
-          "score": 1389,
+          "score": 1388,
           "winRate": 56.1,
-          "battles": 1618,
+          "battles": 1624,
           "suites": {
-            "website": 1389,
+            "website": 1388,
             "uicomponent": 1343,
             "gamedev": 1427,
-            "svg": 1418
+            "svg": 1417
           }
         },
         {
@@ -32215,13 +32256,13 @@
           "cost": 6.444838101104699,
           "score": 1387,
           "winRate": 56.2,
-          "battles": 3127,
+          "battles": 3130,
           "suites": {
             "website": 1387,
             "uicomponent": 1352,
             "dataviz": 1339,
             "gamedev": 1391,
-            "svg": 1389
+            "svg": 1388
           }
         },
         {
@@ -32233,13 +32274,13 @@
           "cost": 7.755545745286556,
           "score": 1385,
           "winRate": 56.5,
-          "battles": 2737,
+          "battles": 2740,
           "suites": {
             "website": 1385,
             "uicomponent": 1367,
             "dataviz": 1335,
-            "gamedev": 1398,
-            "svg": 1449
+            "gamedev": 1396,
+            "svg": 1448
           }
         },
         {
@@ -32251,13 +32292,13 @@
           "cost": 10.036409719512749,
           "score": 1381,
           "winRate": 55.4,
-          "battles": 6399,
+          "battles": 6401,
           "suites": {
             "website": 1381,
             "uicomponent": 1358,
             "dataviz": 1377,
             "gamedev": 1421,
-            "svg": 1367
+            "svg": 1366
           }
         },
         {
@@ -32270,7 +32311,7 @@
           "suites": {
             "website": 1380,
             "uicomponent": 1362,
-            "gamedev": 1374
+            "gamedev": 1375
           }
         },
         {
@@ -32280,15 +32321,15 @@
           "creator": "Kimi",
           "modelId": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
           "cost": 3.6812002895742055,
-          "score": 1376,
+          "score": 1377,
           "winRate": 56.6,
-          "battles": 5552,
+          "battles": 5557,
           "suites": {
-            "website": 1376,
+            "website": 1377,
             "uicomponent": 1345,
             "dataviz": 1305,
             "gamedev": 1365,
-            "svg": 1369
+            "svg": 1368
           }
         },
         {
@@ -32306,7 +32347,7 @@
             "uicomponent": 1324,
             "dataviz": 1264,
             "gamedev": 1482,
-            "svg": 1491
+            "svg": 1490
           }
         },
         {
@@ -32318,10 +32359,10 @@
           "cost": 0.8574776251523528,
           "score": 1369,
           "winRate": 59.9,
-          "battles": 798,
+          "battles": 815,
           "suites": {
             "website": 1369,
-            "gamedev": 1311
+            "gamedev": 1309
           }
         },
         {
@@ -32335,7 +32376,7 @@
             "website": 1368,
             "uicomponent": 1319,
             "dataviz": 1317,
-            "gamedev": 1335,
+            "gamedev": 1334,
             "svg": 1355
           }
         },
@@ -32354,7 +32395,7 @@
             "uicomponent": 1319,
             "dataviz": 1318,
             "gamedev": 1332,
-            "svg": 1388
+            "svg": 1387
           }
         },
         {
@@ -32399,13 +32440,13 @@
           "cost": 1.458138214822144,
           "score": 1360,
           "winRate": 52.3,
-          "battles": 6155,
+          "battles": 6158,
           "suites": {
             "website": 1360,
             "uicomponent": 1336,
             "dataviz": 1272,
             "gamedev": 1376,
-            "svg": 1413
+            "svg": 1412
           }
         },
         {
@@ -32420,7 +32461,7 @@
             "uicomponent": 1286,
             "dataviz": 1323,
             "gamedev": 1260,
-            "svg": 1316
+            "svg": 1315
           }
         },
         {
@@ -32436,7 +32477,7 @@
           "suites": {
             "website": 1359,
             "uicomponent": 1301,
-            "gamedev": 1296
+            "gamedev": 1295
           }
         },
         {
@@ -32453,8 +32494,8 @@
             "website": 1358,
             "uicomponent": 1290,
             "dataviz": 1340,
-            "gamedev": 1223,
-            "svg": 1288
+            "gamedev": 1224,
+            "svg": 1287
           }
         },
         {
@@ -32472,7 +32513,7 @@
             "uicomponent": 1320,
             "dataviz": 1340,
             "gamedev": 1333,
-            "svg": 1343
+            "svg": 1342
           }
         },
         {
@@ -32484,13 +32525,13 @@
           "cost": 11.821495652976125,
           "score": 1355,
           "winRate": 55.6,
-          "battles": 12657,
+          "battles": 12660,
           "suites": {
             "website": 1355,
             "uicomponent": 1325,
             "dataviz": 1320,
             "gamedev": 1301,
-            "svg": 1355
+            "svg": 1354
           }
         },
         {
@@ -32508,7 +32549,7 @@
             "uicomponent": 1319,
             "dataviz": 1289,
             "gamedev": 1314,
-            "svg": 1366
+            "svg": 1365
           }
         },
         {
@@ -32517,17 +32558,32 @@
           "name": "gpt-5.6-sol",
           "score": 1352,
           "winRate": 55.8,
-          "battles": 16343,
+          "battles": 16345,
           "suites": {
             "website": 1352,
             "uicomponent": 1302,
             "dataviz": 1285,
             "gamedev": 1277,
-            "svg": 1342
+            "svg": 1341
           }
         },
         {
           "rank": 34,
+          "rawName": "step-5",
+          "name": "Step 5",
+          "creator": "StepFun",
+          "modelId": "17822bbd-acfc-4d8f-8a6a-2fdd8296c259",
+          "cost": 1.4778679694074635,
+          "score": 1350,
+          "winRate": 57.1,
+          "battles": 525,
+          "suites": {
+            "website": 1350,
+            "gamedev": 1290
+          }
+        },
+        {
+          "rank": 35,
           "rawName": "deepseek-v4-1-flash",
           "name": "DeepSeek V4.1 Flash 1214 (max)",
           "creator": "DeepSeek",
@@ -32540,12 +32596,12 @@
             "website": 1346,
             "uicomponent": 1291,
             "dataviz": 1279,
-            "gamedev": 1291,
+            "gamedev": 1292,
             "svg": 1281
           }
         },
         {
-          "rank": 35,
+          "rank": 36,
           "rawName": "gemini-3.7-flash",
           "name": "gemini-3.7-flash",
           "score": 1344,
@@ -32556,11 +32612,11 @@
             "uicomponent": 1277,
             "dataviz": 1303,
             "gamedev": 1278,
-            "svg": 1326
+            "svg": 1325
           }
         },
         {
-          "rank": 36,
+          "rank": 37,
           "rawName": "gemini-3.6-flash",
           "name": "gemini-3.6-flash",
           "score": 1339,
@@ -32574,7 +32630,7 @@
           }
         },
         {
-          "rank": 37,
+          "rank": 38,
           "rawName": "deepseek-v4-1-flash-1017",
           "name": "DeepSeek V4.1 Flash 1017 (max)",
           "creator": "DeepSeek",
@@ -32587,12 +32643,12 @@
             "website": 1339,
             "uicomponent": 1269,
             "dataviz": 1287,
-            "gamedev": 1236,
-            "svg": 1287
+            "gamedev": 1235,
+            "svg": 1286
           }
         },
         {
-          "rank": 38,
+          "rank": 39,
           "rawName": "gemini-3.8-flash",
           "name": "Gemini 3.8 Flash (high)",
           "creator": "Google",
@@ -32606,11 +32662,11 @@
             "uicomponent": 1293,
             "dataviz": 1266,
             "gamedev": 1263,
-            "svg": 1335
+            "svg": 1334
           }
         },
         {
-          "rank": 39,
+          "rank": 40,
           "rawName": "claude-fable-5",
           "name": "claude-fable-5",
           "score": 1338,
@@ -32621,11 +32677,11 @@
             "uicomponent": 1299,
             "dataviz": 1298,
             "gamedev": 1290,
-            "svg": 1343
+            "svg": 1342
           }
         },
         {
-          "rank": 40,
+          "rank": 41,
           "rawName": "gpt-6-sol",
           "name": "GPT-6 Sol (max)",
           "creator": "OpenAI",
@@ -32639,11 +32695,11 @@
             "uicomponent": 1277,
             "dataviz": 1262,
             "gamedev": 1278,
-            "svg": 1353
+            "svg": 1352
           }
         },
         {
-          "rank": 41,
+          "rank": 42,
           "rawName": "colorado",
           "name": "colorado",
           "score": 1338,
@@ -32654,29 +32710,29 @@
             "uicomponent": 1337,
             "dataviz": 1281,
             "gamedev": 1276,
-            "svg": 1316
+            "svg": 1315
           }
         },
         {
-          "rank": 42,
+          "rank": 43,
           "rawName": "gpt-6.1-terra",
           "name": "GPT-6.1 Terra (max)",
           "creator": "OpenAI",
           "modelId": "b0c462cf-f2d0-4126-9434-28db9502219f",
           "cost": 0.961108031081634,
-          "score": 1336,
+          "score": 1337,
           "winRate": 51.5,
-          "battles": 4640,
+          "battles": 4642,
           "suites": {
-            "website": 1336,
+            "website": 1337,
             "uicomponent": 1274,
             "dataviz": 1183,
             "gamedev": 1303,
-            "svg": 1359
+            "svg": 1358
           }
         },
         {
-          "rank": 43,
+          "rank": 44,
           "rawName": "claude-opus-4-6",
           "name": "claude-opus-4-6",
           "score": 1332,
@@ -32687,16 +32743,16 @@
             "uicomponent": 1263,
             "dataviz": 1272,
             "gamedev": 1227,
-            "svg": 1257
+            "svg": 1256
           }
         },
         {
-          "rank": 44,
+          "rank": 45,
           "rawName": "mistral-large-4-oss",
           "name": "mistral-large-4-oss",
           "score": 1332,
           "winRate": 48.1,
-          "battles": 3360,
+          "battles": 3363,
           "suites": {
             "website": 1332,
             "uicomponent": 1305,
@@ -32705,7 +32761,7 @@
           }
         },
         {
-          "rank": 45,
+          "rank": 46,
           "rawName": "claude-opus-4-6-thinking",
           "name": "claude-opus-4-6-thinking",
           "score": 1327,
@@ -32716,11 +32772,11 @@
             "uicomponent": 1260,
             "dataviz": 1262,
             "gamedev": 1235,
-            "svg": 1269
+            "svg": 1268
           }
         },
         {
-          "rank": 46,
+          "rank": 47,
           "rawName": "cortado",
           "name": "cortado",
           "score": 1327,
@@ -32731,11 +32787,11 @@
             "uicomponent": 1274,
             "dataviz": 1246,
             "gamedev": 1256,
-            "svg": 1292
+            "svg": 1291
           }
         },
         {
-          "rank": 47,
+          "rank": 48,
           "rawName": "grogu",
           "name": "grogu",
           "score": 1327,
@@ -32746,11 +32802,11 @@
             "uicomponent": 1271,
             "dataviz": 1275,
             "gamedev": 1246,
-            "svg": 1271
+            "svg": 1270
           }
         },
         {
-          "rank": 48,
+          "rank": 49,
           "rawName": "claude-sonnet-4-6",
           "name": "claude-sonnet-4-6",
           "score": 1326,
@@ -32761,11 +32817,11 @@
             "uicomponent": 1251,
             "dataviz": 1268,
             "gamedev": 1214,
-            "svg": 1238
+            "svg": 1237
           }
         },
         {
-          "rank": 49,
+          "rank": 50,
           "rawName": "glm-5.2",
           "name": "glm-5.2",
           "score": 1325,
@@ -32776,26 +32832,26 @@
             "uicomponent": 1272,
             "dataviz": 1275,
             "gamedev": 1221,
-            "svg": 1245
+            "svg": 1244
           }
         },
         {
-          "rank": 50,
+          "rank": 51,
           "rawName": "snowhare",
           "name": "snowhare",
           "score": 1325,
           "winRate": 49.9,
-          "battles": 3416,
+          "battles": 3422,
           "suites": {
             "website": 1325,
             "uicomponent": 1267,
             "dataviz": 1233,
             "gamedev": 1278,
-            "svg": 1331
+            "svg": 1330
           }
         },
         {
-          "rank": 51,
+          "rank": 52,
           "rawName": "deca-2.5-mini",
           "name": "deca-2.5-mini",
           "score": 1322,
@@ -32809,7 +32865,7 @@
           }
         },
         {
-          "rank": 52,
+          "rank": 53,
           "rawName": "inkling-2-mini",
           "name": "Inkling 2 Mini",
           "creator": "Thinking Machines",
@@ -32822,12 +32878,12 @@
             "website": 1321,
             "uicomponent": 1254,
             "dataviz": 1218,
-            "gamedev": 1259,
-            "svg": 1264
+            "gamedev": 1258,
+            "svg": 1263
           }
         },
         {
-          "rank": 53,
+          "rank": 54,
           "rawName": "yoda",
           "name": "yoda",
           "score": 1320,
@@ -32838,11 +32894,11 @@
             "uicomponent": 1257,
             "dataviz": 1258,
             "gamedev": 1217,
-            "svg": 1252
+            "svg": 1251
           }
         },
         {
-          "rank": 54,
+          "rank": 55,
           "rawName": "qwen3.8-max-preview",
           "name": "Qwen3.8 Max (0902)",
           "creator": "Alibaba",
@@ -32859,7 +32915,7 @@
           }
         },
         {
-          "rank": 55,
+          "rank": 56,
           "rawName": "deca-2.6-ultra",
           "name": "deca-2.6-ultra",
           "score": 1318,
@@ -32872,7 +32928,7 @@
           }
         },
         {
-          "rank": 56,
+          "rank": 57,
           "rawName": "glm-5.4",
           "name": "GLM-5.4 (max)",
           "creator": "Z.ai",
@@ -32884,11 +32940,11 @@
           "suites": {
             "website": 1317,
             "uicomponent": 1307,
-            "gamedev": 1284
+            "gamedev": 1285
           }
         },
         {
-          "rank": 57,
+          "rank": 58,
           "rawName": "qwen3.7-max",
           "name": "qwen3.7-max",
           "score": 1316,
@@ -32899,16 +32955,16 @@
             "uicomponent": 1251,
             "dataviz": 1269,
             "gamedev": 1217,
-            "svg": 1258
+            "svg": 1257
           }
         },
         {
-          "rank": 58,
+          "rank": 59,
           "rawName": "claude-sonnet-5",
           "name": "claude-sonnet-5",
           "score": 1316,
           "winRate": 52.4,
-          "battles": 15119,
+          "battles": 15127,
           "suites": {
             "website": 1316,
             "uicomponent": 1255,
@@ -32918,35 +32974,17 @@
           }
         },
         {
-          "rank": 59,
+          "rank": 60,
           "rawName": "deca-2.5-ultra-2",
           "name": "deca-2.5-ultra-2",
-          "score": 1316,
+          "score": 1315,
           "winRate": 52.2,
           "battles": 2152,
           "suites": {
-            "website": 1316,
+            "website": 1315,
             "uicomponent": 1191,
             "dataviz": 1271,
             "gamedev": 1216
-          }
-        },
-        {
-          "rank": 60,
-          "rawName": "gpt-6-luna",
-          "name": "GPT-6 Luna (max)",
-          "creator": "OpenAI",
-          "modelId": "6fb13851-40ce-4bda-ad3f-6b38e0c5daa7",
-          "cost": 0.20377026395429326,
-          "score": 1314,
-          "winRate": 48.7,
-          "battles": 5608,
-          "suites": {
-            "website": 1314,
-            "uicomponent": 1282,
-            "dataviz": 1203,
-            "gamedev": 1208,
-            "svg": 1290
           }
         }
       ]
@@ -36914,7 +36952,7 @@
       },
       "expertElo": {
         "gdpval": null,
-        "briefcase": 1591.8,
+        "briefcase": 1591.4,
         "aa3d": null,
         "code2video": null
       }
@@ -38852,7 +38890,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 13.04,
+      "timeSec": 13,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -38867,8 +38905,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1059.8,
         "pricePer1mChars": 0.65,
-        "ttfaMs": 1684,
-        "cps": 228.2
+        "ttfaMs": 1726,
+        "cps": 223.1
       },
       "releaseDate": "2025-01-27"
     },
@@ -38902,7 +38940,7 @@
         "ttsElo": 884.3,
         "pricePer1mChars": 2.82,
         "ttfaMs": null,
-        "cps": 2.4
+        "cps": 2.5
       },
       "releaseDate": "2023-06-13"
     },
@@ -39015,7 +39053,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 27.79,
+      "timeSec": 26.67,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39031,7 +39069,7 @@
         "ttsElo": 915.9,
         "pricePer1mChars": 4,
         "ttfaMs": 678,
-        "cps": 439
+        "cps": 418.1
       },
       "releaseDate": "2016-09-08"
     },
@@ -39083,7 +39121,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 59.26,
+      "timeSec": 61.87,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39098,8 +39136,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 826.4,
         "pricePer1mChars": 4,
-        "ttfaMs": 77,
-        "cps": 955.9
+        "ttfaMs": 79,
+        "cps": 987.3
       },
       "releaseDate": "2016-11-30"
     },
@@ -39179,7 +39217,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 11.47,
+      "timeSec": 12.43,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39194,8 +39232,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1296.9,
         "pricePer1mChars": 6.58,
-        "ttfaMs": 96,
-        "cps": 184.9
+        "ttfaMs": 94,
+        "cps": 202.9
       },
       "releaseDate": "2026-11-03"
     },
@@ -39213,7 +39251,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.04,
+      "timeSec": 6.93,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39229,7 +39267,7 @@
         "ttsElo": 1257.4,
         "pricePer1mChars": 6.58,
         "ttfaMs": 96,
-        "cps": 113.1
+        "cps": 111.6
       },
       "releaseDate": "2026-07-01"
     },
@@ -39262,8 +39300,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1109.4,
         "pricePer1mChars": 6.58,
-        "ttfaMs": 102,
-        "cps": 155.5
+        "ttfaMs": 100,
+        "cps": 151.8
       },
       "releaseDate": "2026-02-19"
     },
@@ -39503,7 +39541,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 1.72,
+      "timeSec": 1.94,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39519,7 +39557,7 @@
         "ttsElo": 1076.9,
         "pricePer1mChars": 9.15,
         "ttfaMs": 11532,
-        "cps": 27.9
+        "cps": 29.5
       },
       "releaseDate": "2025-12-10"
     },
@@ -39583,7 +39621,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1157.1,
         "pricePer1mChars": 10,
-        "ttfaMs": 127,
+        "ttfaMs": 126,
         "cps": 124.7
       },
       "releaseDate": "2026-07-21"
@@ -39602,7 +39640,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.33,
+      "timeSec": 7.69,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39617,8 +39655,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1151.8,
         "pricePer1mChars": 10,
-        "ttfaMs": 143,
-        "cps": 123.9
+        "ttfaMs": 139,
+        "cps": 127.3
       },
       "releaseDate": "2026-10-28"
     },
@@ -39713,7 +39751,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1137,
         "pricePer1mChars": 10.1,
-        "ttfaMs": 482,
+        "ttfaMs": 465,
         "cps": 103
       },
       "releaseDate": "2026-05-25"
@@ -39747,7 +39785,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1041.2,
         "pricePer1mChars": 10.1,
-        "ttfaMs": 424,
+        "ttfaMs": 393,
         "cps": 123.3
       },
       "releaseDate": "2025-07-08"
@@ -39798,7 +39836,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 13.54,
+      "timeSec": 13.57,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39813,8 +39851,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1215,
         "pricePer1mChars": 10.42,
-        "ttfaMs": 80,
-        "cps": 218.4
+        "ttfaMs": 79,
+        "cps": 222.5
       },
       "releaseDate": "2026-08-25"
     },
@@ -39878,8 +39916,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1269.5,
         "pricePer1mChars": 11.03,
-        "ttfaMs": 294,
-        "cps": 112.4
+        "ttfaMs": 292,
+        "cps": 111.7
       },
       "releaseDate": "2026-09-23"
     },
@@ -39897,7 +39935,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.63,
+      "timeSec": 3.59,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39912,8 +39950,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 941.5,
         "pricePer1mChars": 11.03,
-        "ttfaMs": 641,
-        "cps": 59.2
+        "ttfaMs": 650,
+        "cps": 58.9
       },
       "releaseDate": "2025-09-22"
     },
@@ -39962,7 +40000,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.81,
+      "timeSec": 6.78,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -39977,8 +40015,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1210.4,
         "pricePer1mChars": 13,
-        "ttfaMs": 538,
-        "cps": 109.8
+        "ttfaMs": 537,
+        "cps": 108.8
       },
       "releaseDate": "2026-10-20"
     },
@@ -40029,7 +40067,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.2,
+      "timeSec": 4.04,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -40044,7 +40082,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1310.5,
         "pricePer1mChars": 14,
-        "ttfaMs": 1810,
+        "ttfaMs": 1736,
         "cps": 67.9
       },
       "releaseDate": "2026-11-19"
@@ -40176,8 +40214,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1279.5,
         "pricePer1mChars": 15,
-        "ttfaMs": 241,
-        "cps": 94.4
+        "ttfaMs": 237,
+        "cps": 96.2
       },
       "releaseDate": "2026-10-29"
     },
@@ -40227,7 +40265,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 7.84,
+      "timeSec": 7.68,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -40242,8 +40280,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1242,
         "pricePer1mChars": 15,
-        "ttfaMs": 179,
-        "cps": 126.5
+        "ttfaMs": 180,
+        "cps": 124.7
       },
       "releaseDate": "2026-10-14"
     },
@@ -40295,7 +40333,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 10.35,
+      "timeSec": 10.31,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -40311,7 +40349,7 @@
         "ttsElo": 1181.7,
         "pricePer1mChars": 15,
         "ttfaMs": null,
-        "cps": 153.9
+        "cps": 159.2
       },
       "releaseDate": "2026-06-18"
     },
@@ -40344,8 +40382,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1177.3,
         "pricePer1mChars": 15,
-        "ttfaMs": 237,
-        "cps": 79
+        "ttfaMs": 235,
+        "cps": 82.3
       },
       "releaseDate": "2026-10-14"
     },
@@ -40363,7 +40401,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 19.71,
+      "timeSec": 19.32,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -40378,8 +40416,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1166,
         "pricePer1mChars": 15,
-        "ttfaMs": 247,
-        "cps": 335
+        "ttfaMs": 245,
+        "cps": 326.5
       },
       "releaseDate": "2026-03-16"
     },
@@ -40428,7 +40466,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 7.35,
+      "timeSec": 7.2,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -40443,8 +40481,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1101,
         "pricePer1mChars": 15,
-        "ttfaMs": 192,
-        "cps": 117.5
+        "ttfaMs": 223,
+        "cps": 115.1
       },
       "releaseDate": "2026-03-10"
     },
@@ -40496,7 +40534,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.91,
+      "timeSec": 8.13,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -40511,8 +40549,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1089.1,
         "pricePer1mChars": 15,
-        "ttfaMs": 1386,
-        "cps": 125.1
+        "ttfaMs": 1394,
+        "cps": 129.9
       },
       "releaseDate": "2023-11-06"
     },
@@ -40607,7 +40645,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1032.8,
         "pricePer1mChars": 15,
-        "ttfaMs": 173,
+        "ttfaMs": 176,
         "cps": 72.3
       },
       "releaseDate": "2018-09-24"
@@ -40642,7 +40680,7 @@
         "ttsElo": 1030.1,
         "pricePer1mChars": 15,
         "ttfaMs": null,
-        "cps": 69.3
+        "cps": 70.1
       },
       "releaseDate": "2026-06-04"
     },
@@ -40691,7 +40729,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 7.09,
+      "timeSec": 7.22,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -40706,8 +40744,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1094.2,
         "pricePer1mChars": 16,
-        "ttfaMs": 524,
-        "cps": 120
+        "ttfaMs": 514,
+        "cps": 121.6
       },
       "releaseDate": "2026-03-26"
     },
@@ -40725,7 +40763,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 47.71,
+      "timeSec": 46.75,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -40759,7 +40797,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 35.66,
+      "timeSec": 36.47,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -40775,7 +40813,7 @@
         "ttsElo": 890.7,
         "pricePer1mChars": 16,
         "ttfaMs": 471,
-        "cps": 570.7
+        "cps": 578.9
       },
       "releaseDate": "2022-06-27"
     },
@@ -40793,7 +40831,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.79,
+      "timeSec": 3.8,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -40808,8 +40846,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1287.2,
         "pricePer1mChars": 16.49,
-        "ttfaMs": 591,
-        "cps": 62
+        "ttfaMs": 588,
+        "cps": 61.9
       },
       "releaseDate": "2026-09-23"
     },
@@ -40873,8 +40911,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1219.8,
         "pricePer1mChars": 18.31,
-        "ttfaMs": 1020,
-        "cps": 42.1
+        "ttfaMs": 1008,
+        "cps": 42.3
       },
       "releaseDate": "2026-04-15"
     },
@@ -41089,7 +41127,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 8.49,
+      "timeSec": 8.38,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -41104,8 +41142,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1282.2,
         "pricePer1mChars": 19.5,
-        "ttfaMs": 186,
-        "cps": 141.6
+        "ttfaMs": 187,
+        "cps": 143.6
       },
       "releaseDate": "2026-10-28"
     },
@@ -41328,7 +41366,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1134.2,
         "pricePer1mChars": 20.2,
-        "ttfaMs": 752,
+        "ttfaMs": 750,
         "cps": 109.9
       },
       "releaseDate": "2026-05-25"
@@ -41362,7 +41400,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1276.1,
         "pricePer1mChars": 20.83,
-        "ttfaMs": 181,
+        "ttfaMs": 178,
         "cps": 80.1
       },
       "releaseDate": "2026-08-31"
@@ -41412,7 +41450,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.59,
+      "timeSec": 4.62,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -41427,8 +41465,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1159,
         "pricePer1mChars": 22,
-        "ttfaMs": 181,
-        "cps": 74.4
+        "ttfaMs": 182,
+        "cps": 75.5
       },
       "releaseDate": "2026-03-30"
     },
@@ -41477,7 +41515,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.4,
+      "timeSec": 4.34,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -41492,8 +41530,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1033.7,
         "pricePer1mChars": 25,
-        "ttfaMs": 360,
-        "cps": 74.4
+        "ttfaMs": 362,
+        "cps": 73.1
       },
       "releaseDate": "2026-03-24"
     },
@@ -41762,7 +41800,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.25,
+      "timeSec": 6.52,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -41777,8 +41815,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1109,
         "pricePer1mChars": 30,
-        "ttfaMs": 2532,
-        "cps": 100.5
+        "ttfaMs": 2623,
+        "cps": 105.2
       },
       "releaseDate": "2023-11-06"
     },
@@ -41889,7 +41927,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.69,
+      "timeSec": 6.72,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -41904,8 +41942,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1063.2,
         "pricePer1mChars": 30,
-        "ttfaMs": 227,
-        "cps": 109.1
+        "ttfaMs": 229,
+        "cps": 113.1
       },
       "releaseDate": "2024-05-08"
     },
@@ -41923,7 +41961,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 8,
+      "timeSec": 7.79,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -41938,8 +41976,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1061.8,
         "pricePer1mChars": 30,
-        "ttfaMs": 1494,
-        "cps": 134.5
+        "ttfaMs": 1475,
+        "cps": 130.2
       },
       "releaseDate": "2025-03-12"
     },
@@ -41972,7 +42010,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1029,
         "pricePer1mChars": 30,
-        "ttfaMs": 667,
+        "ttfaMs": 674,
         "cps": 106.8
       },
       "releaseDate": "2025-01-20"
@@ -42007,7 +42045,7 @@
         "ttsElo": 904.1,
         "pricePer1mChars": 31.13,
         "ttfaMs": 399,
-        "cps": 555
+        "cps": 591.6
       },
       "releaseDate": "2025-03-06"
     },
@@ -42196,7 +42234,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1232.1,
         "pricePer1mChars": 34,
-        "ttfaMs": 522,
+        "ttfaMs": 510,
         "cps": 49.2
       },
       "releaseDate": "2026-08-23"
@@ -42688,7 +42726,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.87,
+      "timeSec": 3.79,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -42703,8 +42741,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1029.1,
         "pricePer1mChars": 40,
-        "ttfaMs": 2270,
-        "cps": 62
+        "ttfaMs": 2033,
+        "cps": 62.7
       },
       "releaseDate": "2026-08-05"
     },
@@ -42802,8 +42840,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1047,
         "pricePer1mChars": 45,
-        "ttfaMs": 288,
-        "cps": 22.4
+        "ttfaMs": 285,
+        "cps": 23
       },
       "releaseDate": "2026-08-12"
     },
@@ -42836,7 +42874,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1178.9,
         "pricePer1mChars": 47.78,
-        "ttfaMs": 76,
+        "ttfaMs": 77,
         "cps": 42.2
       },
       "releaseDate": "2026-09-30"
@@ -42871,7 +42909,7 @@
         "ttsElo": 1170.7,
         "pricePer1mChars": 47.78,
         "ttfaMs": 82,
-        "cps": 43.1
+        "cps": 42.5
       },
       "releaseDate": "2026-09-22"
     },
@@ -42904,8 +42942,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1153.9,
         "pricePer1mChars": 47.78,
-        "ttfaMs": 80,
-        "cps": 44.4
+        "ttfaMs": 81,
+        "cps": 44.2
       },
       "releaseDate": "2026-08-31"
     },
@@ -42985,7 +43023,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 12.36,
+      "timeSec": 12.19,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -43000,7 +43038,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1296.3,
         "pricePer1mChars": 49,
-        "ttfaMs": 259,
+        "ttfaMs": 257,
         "cps": 197.8
       },
       "releaseDate": "2026-08-17"
@@ -43034,7 +43072,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1197.7,
         "pricePer1mChars": 49,
-        "ttfaMs": 268,
+        "ttfaMs": 263,
         "cps": 181.5
       },
       "releaseDate": "2026-05-04"
@@ -43068,8 +43106,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1062,
         "pricePer1mChars": 49,
-        "ttfaMs": 403,
-        "cps": 132
+        "ttfaMs": 401,
+        "cps": 128.9
       },
       "releaseDate": "2025-10-29"
     },
@@ -43120,7 +43158,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.91,
+      "timeSec": 4.84,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -43135,8 +43173,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1124.4,
         "pricePer1mChars": 50,
-        "ttfaMs": 165,
-        "cps": 78.8
+        "ttfaMs": 168,
+        "cps": 75.1
       },
       "releaseDate": "2026-10-22"
     },
@@ -43235,7 +43273,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1071.8,
         "pricePer1mChars": 50,
-        "ttfaMs": 693,
+        "ttfaMs": 674,
         "cps": 99.5
       },
       "releaseDate": "2025-01-15"
@@ -43269,7 +43307,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1047.3,
         "pricePer1mChars": 50,
-        "ttfaMs": 157,
+        "ttfaMs": 152,
         "cps": 77.5
       },
       "releaseDate": "2026-05-19"
@@ -43334,8 +43372,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1150.6,
         "pricePer1mChars": 60,
-        "ttfaMs": 430,
-        "cps": 111.5
+        "ttfaMs": 427,
+        "cps": 112.8
       },
       "releaseDate": "2026-02-14"
     },
@@ -43384,7 +43422,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.59,
+      "timeSec": 7.77,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -43399,7 +43437,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1127.4,
         "pricePer1mChars": 60,
-        "ttfaMs": 429,
+        "ttfaMs": 428,
         "cps": 115
       },
       "releaseDate": "2025-10-30"
@@ -43495,8 +43533,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1086.8,
         "pricePer1mChars": 60,
-        "ttfaMs": 406,
-        "cps": 107.5
+        "ttfaMs": 418,
+        "cps": 107.7
       },
       "releaseDate": "2025-03-31"
     },
@@ -43796,7 +43834,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.4,
+      "timeSec": 2.44,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -43811,7 +43849,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1217.3,
         "pricePer1mChars": 85,
-        "ttfaMs": 3213,
+        "ttfaMs": 3208,
         "cps": 42.1
       },
       "releaseDate": "2026-08-26"
@@ -43830,7 +43868,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.4,
+      "timeSec": 2.41,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -43846,7 +43884,7 @@
         "ttsElo": 1180.6,
         "pricePer1mChars": 85,
         "ttfaMs": 2952,
-        "cps": 41.1
+        "cps": 41.6
       },
       "releaseDate": "2026-04-30"
     },
@@ -44025,7 +44063,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.03,
+      "timeSec": 7.04,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -44040,8 +44078,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1171.6,
         "pricePer1mChars": 100,
-        "ttfaMs": 446,
-        "cps": 106.2
+        "ttfaMs": 445,
+        "cps": 107.3
       },
       "releaseDate": "2026-02-14"
     },
@@ -44090,7 +44128,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.32,
+      "timeSec": 7.28,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -44105,7 +44143,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1124.9,
         "pricePer1mChars": 100,
-        "ttfaMs": 454,
+        "ttfaMs": 452,
         "cps": 110.6
       },
       "releaseDate": "2025-10-30"
@@ -44186,7 +44224,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.45,
+      "timeSec": 6.38,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -44201,8 +44239,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1099.8,
         "pricePer1mChars": 100,
-        "ttfaMs": 437,
-        "cps": 100.2
+        "ttfaMs": 435,
+        "cps": 100.5
       },
       "releaseDate": "2025-03-31"
     },
@@ -44287,7 +44325,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 8.89,
+      "timeSec": 8.86,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -44302,8 +44340,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 988.3,
         "pricePer1mChars": 100,
-        "ttfaMs": 122,
-        "cps": 133
+        "ttfaMs": 117,
+        "cps": 128.5
       },
       "releaseDate": "2024-07-23"
     },
@@ -44448,7 +44486,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 17.07,
+      "timeSec": 17.06,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -44464,7 +44502,7 @@
         "ttsElo": 1074.6,
         "pricePer1mChars": 160,
         "ttfaMs": 1582,
-        "cps": 284.5
+        "cps": 282.6
       },
       "releaseDate": "2023-02-08"
     },
@@ -44548,7 +44586,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.39,
+      "timeSec": 4.4,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -44563,7 +44601,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1070.2,
         "pricePer1mChars": 191.56,
-        "ttfaMs": 550,
+        "ttfaMs": 544,
         "cps": 64.2
       },
       "releaseDate": "2026-05-07"
