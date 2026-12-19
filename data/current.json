@@ -4,9 +4,21 @@
   "sourceUrl": "https://artificialanalysis.ai/",
   "manifestPath": "/data/b2ca3023f67eb50f.txt",
   "hostsManifestPath": "/data/324ed05c14a0dc8b.txt",
-  "updatedAt": "2026-12-18T22:17:14.017Z",
+  "updatedAt": "2026-12-19T00:17:17.333Z",
   "updateIntervalHours": 2,
   "changelog": [
+    {
+      "date": "2026-12-18",
+      "type": "articlePublished",
+      "title": "Muse Glimmer 1.5 is the highest scoring open weights model under 40B parameters",
+      "url": "https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "articlePublished",
+      "title": "TinkerBench-AA: how well AI agents fine-tune off-the-shelf models for real-world tasks",
+      "url": "https://artificialanalysis.ai/articles/tinkerbench-aa"
+    },
     {
       "date": "2026-12-18",
       "type": "articlePublished",
@@ -145,30 +157,10 @@
       "type": "articlePublished",
       "title": "NVIDIA's Nemotron 3.5 Decision lands on the open weights Decision Index frontier",
       "url": "https://artificialanalysis.ai/articles/nvidia-nemotron-3-5-decision"
-    },
-    {
-      "date": "2026-12-15",
-      "type": "modelAdded",
-      "title": "DeepSeek V4.1 Flash 1214 (Max)",
-      "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
-      "meta": {
-        "modelId": "80ecf181-9035-4955-b4b1-5fe885ebeb1d",
-        "creator": "DeepSeek",
-        "score": 37.67,
-        "hasPricing": true,
-        "isOpenWeights": true,
-        "releaseDate": "2026-12-14"
-      }
-    },
-    {
-      "date": "2026-12-15",
-      "type": "speechToTextModelAdded",
-      "title": "Qwen Audio 3.1 ASR Flash Message Streaming",
-      "url": "https://artificialanalysis.ai/speech-to-text"
     }
   ],
   "modelIndexVersion": "5.1",
-  "modelCount": 91,
+  "modelCount": 92,
   "models": [
     {
       "id": "bf9708d8-933d-44f6-affa-b696a7a650c9",
@@ -197,7 +189,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 29.49,
+      "timeSec": 29.25,
       "costBreakdown": {
         "input": 0.00307,
         "nonCacheInput": 0.00001,
@@ -280,7 +272,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 194.73,
+      "timeSec": 190.85,
       "costBreakdown": {
         "input": 0.04051,
         "nonCacheInput": 0.00001,
@@ -365,7 +357,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 391.01,
+      "timeSec": 391.6,
       "costBreakdown": {
         "input": 0.0542,
         "nonCacheInput": 0.00001,
@@ -424,17 +416,17 @@
         {
           "host": "DeepInfra",
           "cost": 0.04371,
-          "timeSec": 636.1
+          "timeSec": 615
         },
         {
           "host": "Fireworks",
           "cost": 0.04966,
-          "timeSec": 392.9
+          "timeSec": 387.8
         },
         {
           "host": "Tencent",
           "cost": 0.06746,
-          "timeSec": 391
+          "timeSec": 391.6
         }
       ]
     },
@@ -465,7 +457,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 107.79,
+      "timeSec": 107.96,
       "costBreakdown": {
         "input": 0.05039,
         "nonCacheInput": 0.00008,
@@ -548,7 +540,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 492.46,
+      "timeSec": 484.67,
       "costBreakdown": {
         "input": 0.05018,
         "nonCacheInput": 0.00001,
@@ -643,7 +635,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 313.28,
+      "timeSec": 312.68,
       "costBreakdown": {
         "input": 0.08513,
         "nonCacheInput": 0.00001,
@@ -728,7 +720,7 @@
         "label": "minimal",
         "level": 10
       },
-      "timeSec": 45.55,
+      "timeSec": 44.49,
       "costBreakdown": {
         "input": 0.06864,
         "nonCacheInput": 0.00013,
@@ -811,7 +803,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 414.42,
+      "timeSec": 406.56,
       "costBreakdown": {
         "input": 0.13279,
         "nonCacheInput": 0.00001,
@@ -889,7 +881,7 @@
         "slug": "gpt-6-luna",
         "name": "GPT-6 Luna"
       },
-      "timeSec": 136.82,
+      "timeSec": 134.21,
       "costBreakdown": {
         "input": 0.15228,
         "nonCacheInput": 0.00001,
@@ -948,12 +940,12 @@
         {
           "host": "OpenAI",
           "cost": 0.16026,
-          "timeSec": 136.8
+          "timeSec": 134.2
         },
         {
           "host": "Microsoft Azure",
           "cost": 0.17344,
-          "timeSec": 194.8
+          "timeSec": 193.7
         }
       ]
     },
@@ -986,7 +978,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 308.49,
+      "timeSec": 308.38,
       "costBreakdown": {
         "input": 0.13759,
         "nonCacheInput": 0.00002,
@@ -1045,12 +1037,12 @@
         {
           "host": "DeepInfra",
           "cost": 0.15224,
-          "timeSec": 266.3
+          "timeSec": 267.3
         },
         {
           "host": "Together AI",
           "cost": 0.18665,
-          "timeSec": 308.5
+          "timeSec": 308.4
         },
         {
           "host": "Modular",
@@ -1086,7 +1078,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 175.19,
+      "timeSec": 175.16,
       "costBreakdown": {
         "input": 0.13407,
         "nonCacheInput": 0.00001,
@@ -1169,7 +1161,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 267.96,
+      "timeSec": 270.71,
       "costBreakdown": {
         "input": 0.13506,
         "nonCacheInput": 0.00008,
@@ -1254,7 +1246,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 63.12,
+      "timeSec": 60.94,
       "costBreakdown": {
         "input": 0.10493,
         "nonCacheInput": 0.00013,
@@ -1337,7 +1329,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 138.24,
+      "timeSec": 138.56,
       "costBreakdown": {
         "input": 0.1392,
         "nonCacheInput": 0.00017,
@@ -1415,7 +1407,7 @@
         "slug": "gpt-6-1-terra",
         "name": "GPT-6.1 Terra"
       },
-      "timeSec": 217.88,
+      "timeSec": 217.1,
       "costBreakdown": {
         "input": 0.20972,
         "nonCacheInput": 0.00008,
@@ -1498,7 +1490,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 634.96,
+      "timeSec": 630.02,
       "costBreakdown": {
         "input": 0.22181,
         "nonCacheInput": 0.00001,
@@ -1557,17 +1549,17 @@
         {
           "host": "OpenAI (Flex)",
           "cost": 0.13479,
-          "timeSec": 2013.2
+          "timeSec": 2006.6
         },
         {
           "host": "OpenAI",
           "cost": 0.26957,
-          "timeSec": 635
+          "timeSec": 630
         },
         {
           "host": "Microsoft Azure",
           "cost": 0.28756,
-          "timeSec": 1111.4
+          "timeSec": 1081.9
         }
       ],
       "livebench": {
@@ -1610,7 +1602,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 379.43,
+      "timeSec": 381.82,
       "costBreakdown": {
         "input": 0.20968,
         "nonCacheInput": 0.00008,
@@ -1692,7 +1684,7 @@
         "slug": "mimo-v2-6-pro",
         "name": "MiMo-V2.6-Pro"
       },
-      "timeSec": 3111.73,
+      "timeSec": 3071.92,
       "costBreakdown": {
         "input": 0.19598,
         "nonCacheInput": 0.00003,
@@ -1756,17 +1748,17 @@
         {
           "host": "Xiaomi",
           "cost": 0.32292,
-          "timeSec": 3111.7
+          "timeSec": 3071.9
         },
         {
           "host": "DeepInfra",
           "cost": 0.32815,
-          "timeSec": 1505
+          "timeSec": 1500.6
         },
         {
           "host": "PrimaLabs",
           "cost": 1.60602,
-          "timeSec": 924.2
+          "timeSec": 899.1
         }
       ],
       "livebench": {
@@ -1803,7 +1795,7 @@
         "slug": "reflection-beam",
         "name": "Beam 1.0"
       },
-      "timeSec": 103.11,
+      "timeSec": 102.61,
       "costBreakdown": {
         "input": 0.36031,
         "nonCacheInput": 0.00002,
@@ -1862,7 +1854,7 @@
         {
           "host": "CoreWeave (NVFP4)",
           "cost": 0.38244,
-          "timeSec": 91.8
+          "timeSec": 89.8
         },
         {
           "host": "DigitalOcean",
@@ -1872,17 +1864,17 @@
         {
           "host": "Together AI (NVFP4)",
           "cost": 0.40613,
-          "timeSec": 120.2
+          "timeSec": 119.8
         },
         {
           "host": "Baseten (NVFP4)",
           "cost": 0.65557,
-          "timeSec": 93
+          "timeSec": 94.8
         },
         {
           "host": "Nebius (NVFP4)",
           "cost": 0.68278,
-          "timeSec": 103.1
+          "timeSec": 102.6
         }
       ]
     },
@@ -1915,7 +1907,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 72.73,
+      "timeSec": 72.67,
       "costBreakdown": {
         "input": 0.2508,
         "nonCacheInput": 0.00067,
@@ -2000,7 +1992,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 90.39,
+      "timeSec": 89.61,
       "costBreakdown": {
         "input": 0.2908,
         "nonCacheInput": 0.00012,
@@ -2083,7 +2075,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 601.33,
+      "timeSec": 601.6,
       "costBreakdown": {
         "input": 0.3081,
         "nonCacheInput": 0.00008,
@@ -2166,7 +2158,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 304.03,
+      "timeSec": 303.65,
       "costBreakdown": {
         "input": 0.34586,
         "nonCacheInput": 0.00001,
@@ -2249,7 +2241,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 270.07,
+      "timeSec": 270.25,
       "costBreakdown": {
         "input": 0.30553,
         "nonCacheInput": 0.00017,
@@ -2334,7 +2326,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 371.81,
+      "timeSec": 367.68,
       "costBreakdown": {
         "input": 0.52194,
         "nonCacheInput": 0.00001,
@@ -2429,7 +2421,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 201.14,
+      "timeSec": 201.5,
       "costBreakdown": {
         "input": 0.35699,
         "nonCacheInput": 0.00019,
@@ -2488,22 +2480,22 @@
         {
           "host": "Microsoft Azure",
           "cost": 0.58676,
-          "timeSec": 181.1
+          "timeSec": 180.8
         },
         {
           "host": "Amazon Bedrock",
           "cost": 0.58822,
-          "timeSec": 191.1
+          "timeSec": 191.5
         },
         {
           "host": "Anthropic",
           "cost": 0.62841,
-          "timeSec": 201.1
+          "timeSec": 201.5
         },
         {
           "host": "Google",
           "cost": 1.27576,
-          "timeSec": 190.5
+          "timeSec": 190.6
         }
       ]
     },
@@ -2534,7 +2526,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 376.85,
+      "timeSec": 376.15,
       "costBreakdown": {
         "input": 0.40974,
         "nonCacheInput": 0.00017,
@@ -2759,7 +2751,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 2747.56,
+      "timeSec": 2737.43,
       "costBreakdown": {
         "input": 0.60793,
         "nonCacheInput": 0,
@@ -2818,17 +2810,17 @@
         {
           "host": "Alibaba Cloud",
           "cost": 0.70825,
-          "timeSec": 2747.6
+          "timeSec": 2737.4
         },
         {
           "host": "Makora",
           "cost": 0.87262,
-          "timeSec": 868.2
+          "timeSec": 860.3
         },
         {
           "host": "DeepInfra",
           "cost": 0.97342,
-          "timeSec": 1069.7
+          "timeSec": 1063.6
         }
       ],
       "livebench": {
@@ -2868,7 +2860,7 @@
         "slug": "inkling-2-mini",
         "name": "Inkling 2 Mini"
       },
-      "timeSec": 2389.69,
+      "timeSec": 2431.57,
       "costBreakdown": {
         "input": 0.59824,
         "nonCacheInput": 0.00001,
@@ -2927,12 +2919,12 @@
         {
           "host": "DeepInfra",
           "cost": 0.59473,
-          "timeSec": 962
+          "timeSec": 972
         },
         {
           "host": "Thinking Machines",
           "cost": 0.7088,
-          "timeSec": 2389.7
+          "timeSec": 2431.6
         }
       ],
       "livebench": {
@@ -2975,7 +2967,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 453,
+      "timeSec": 447.87,
       "costBreakdown": {
         "input": 0.45386,
         "nonCacheInput": 0.00017,
@@ -3060,7 +3052,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2162.14,
+      "timeSec": 2165.03,
       "costBreakdown": {
         "input": 0.74126,
         "nonCacheInput": 0.00001,
@@ -3119,42 +3111,42 @@
         {
           "host": "GMI",
           "cost": 0.42066,
-          "timeSec": 277.4
+          "timeSec": 271.8
         },
         {
           "host": "Bitdeer AI",
           "cost": 0.55384,
-          "timeSec": 546.6
+          "timeSec": 538.2
         },
         {
           "host": "CoreWeave",
           "cost": 0.734,
-          "timeSec": 546.5
+          "timeSec": 540.3
         },
         {
           "host": "Wafer",
           "cost": 0.80081,
-          "timeSec": 657.4
+          "timeSec": 640
         },
         {
           "host": "Z.ai",
           "cost": 0.80806,
-          "timeSec": 2162.1
+          "timeSec": 2165
         },
         {
           "host": "Databricks",
           "cost": 0.80846,
-          "timeSec": 1253.5
+          "timeSec": 1243.1
         },
         {
           "host": "LithosAI (FP4)",
           "cost": 0.81706,
-          "timeSec": 169.1
+          "timeSec": 173.7
         },
         {
           "host": "DigitalOcean",
           "cost": 0.85202,
-          "timeSec": 836.5
+          "timeSec": 827.3
         }
       ],
       "livebench": {
@@ -3197,7 +3189,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 462.02,
+      "timeSec": 465.04,
       "costBreakdown": {
         "input": 0.63423,
         "nonCacheInput": 0.00001,
@@ -3282,7 +3274,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 309.62,
+      "timeSec": 305.09,
       "costBreakdown": {
         "input": 0.8178,
         "nonCacheInput": 0.00001,
@@ -3341,42 +3333,42 @@
         {
           "host": "PrimaLabs (NVFP4)",
           "cost": 0.29305,
-          "timeSec": 342.2
+          "timeSec": 342.5
         },
         {
           "host": "CoreWeave (NVFP4)",
           "cost": 0.45758,
-          "timeSec": 211.5
+          "timeSec": 211.3
         },
         {
           "host": "Baseten",
           "cost": 0.51546,
-          "timeSec": 210
+          "timeSec": 210.5
         },
         {
           "host": "DeepInfra",
           "cost": 0.74455,
-          "timeSec": 309.6
+          "timeSec": 305.1
         },
         {
           "host": "Bitdeer AI",
           "cost": 0.91654,
-          "timeSec": 371.6
+          "timeSec": 373.5
         },
         {
           "host": "Crusoe",
           "cost": 0.94797,
-          "timeSec": 379.8
+          "timeSec": 383.6
         },
         {
           "host": "Together AI (NVFP4)",
           "cost": 1.04909,
-          "timeSec": 288.4
+          "timeSec": 291
         },
         {
           "host": "DigitalOcean",
           "cost": 1.61474,
-          "timeSec": 791.7
+          "timeSec": 787.5
         }
       ],
       "livebench": {
@@ -3421,7 +3413,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 245.83,
+      "timeSec": 246.04,
       "costBreakdown": {
         "input": 0.56797,
         "nonCacheInput": 0.00111,
@@ -3506,7 +3498,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 172.06,
+      "timeSec": 166.76,
       "costBreakdown": {
         "input": 0.57696,
         "nonCacheInput": 0.00013,
@@ -3589,7 +3581,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 269.26,
+      "timeSec": 269.34,
       "costBreakdown": {
         "input": 0.55248,
         "nonCacheInput": 0.00019,
@@ -3670,7 +3662,7 @@
         "slug": "qwen4-35b-a3b",
         "name": "Qwen4 35B A3B"
       },
-      "timeSec": 1138.55,
+      "timeSec": 1140.95,
       "costBreakdown": {
         "input": 0.9056,
         "nonCacheInput": 0,
@@ -3729,12 +3721,12 @@
         {
           "host": "Alibaba Cloud",
           "cost": 0.94192,
-          "timeSec": 1138.6
+          "timeSec": 1141
         },
         {
           "host": "DeepInfra",
           "cost": 1.73709,
-          "timeSec": 349.2
+          "timeSec": 349.3
         }
       ]
     },
@@ -3851,7 +3843,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1010.01,
+      "timeSec": 1004.92,
       "costBreakdown": {
         "input": 0.69229,
         "nonCacheInput": 0.00002,
@@ -3910,12 +3902,12 @@
         {
           "host": "Makora",
           "cost": 0.32723,
-          "timeSec": 1466.4
+          "timeSec": 1492.2
         },
         {
           "host": "SiliconFlow",
           "cost": 0.34152,
-          "timeSec": 1124.4
+          "timeSec": 1148.6
         },
         {
           "host": "PrimaLabs",
@@ -3925,27 +3917,27 @@
         {
           "host": "Bitdeer AI",
           "cost": 0.36508,
-          "timeSec": 737.7
+          "timeSec": 728.7
         },
         {
           "host": "Parasail",
           "cost": 0.36878,
-          "timeSec": 1401.7
+          "timeSec": 1259.6
         },
         {
           "host": "CoreWeave",
           "cost": 0.37361,
-          "timeSec": 870
+          "timeSec": 881.4
         },
         {
           "host": "Fireworks",
           "cost": 0.40455,
-          "timeSec": 869
+          "timeSec": 858.5
         },
         {
           "host": "Wafer",
           "cost": 0.46999,
-          "timeSec": 1363.8
+          "timeSec": 1387
         }
       ],
       "livebench": {
@@ -3990,7 +3982,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 590.96,
+      "timeSec": 613.25,
       "costBreakdown": {
         "input": 0.90967,
         "nonCacheInput": 0.00002,
@@ -4087,7 +4079,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 202.85,
+      "timeSec": 202.74,
       "costBreakdown": {
         "input": 0.63221,
         "nonCacheInput": 0.00027,
@@ -4144,6 +4136,87 @@
       }
     },
     {
+      "id": "7658b3fe-bf11-42c1-a82b-05166eae1755",
+      "slug": "ling-3-2-flash",
+      "name": "Ling 3.2 Flash",
+      "shortName": "Ling 3.2 Flash",
+      "intelligenceIndex": 29.4666538313415,
+      "cost": 1.0479219543822276,
+      "creator": {
+        "name": "InclusionAI",
+        "color": "#4fb5ff"
+      },
+      "isReasoning": true,
+      "isOpenWeights": true,
+      "deprecated": false,
+      "releaseDate": "2026-12-05",
+      "openLicense": "permissive",
+      "parametersB": 560,
+      "modalities": [
+        "image",
+        "video"
+      ],
+      "family": {
+        "slug": "ling-3-2-flash",
+        "name": "Ling 3.2 Flash"
+      },
+      "timeSec": 2744.82,
+      "costBreakdown": {
+        "input": 0.98876,
+        "nonCacheInput": 0.00001,
+        "cacheRead": 0.81856,
+        "cacheWrite": 0.17019,
+        "reasoning": 0.04089,
+        "answer": 0.01827
+      },
+      "outTokens": {
+        "reasoning": 185866,
+        "answer": 83056,
+        "total": 268922
+      },
+      "subscores": {
+        "frontierCode": null,
+        "terminalBench": null,
+        "hleDiamond": 18.5,
+        "critptAgentic": 31.5,
+        "science": 19.05,
+        "omniscience": 31.8,
+        "hallucination": 34.65,
+        "mlcr": 11.67,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 30.2,
+        "frontierCode": null,
+        "terminal4": null,
+        "critptAgent": 31.5,
+        "automation": null,
+        "hleDiamond": 18.5,
+        "science": 19.05,
+        "mlcr": 11.67,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "expertElo": {
+        "gdpval": null,
+        "briefcase": 1532.9,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 43.61,
+        "strategy": 46.45,
+        "legal": 38.12,
+        "healthcare": 36.35,
+        "engineering": 34.32,
+        "economics": 41.46
+      }
+    },
+    {
       "id": "b0c462cf-f2d0-4126-9434-28db9502219f",
       "slug": "gpt-6-1-terra",
       "name": "GPT-6.1 Terra (Max)",
@@ -4170,7 +4243,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1250.12,
+      "timeSec": 1249.14,
       "costBreakdown": {
         "input": 0.75034,
         "nonCacheInput": 0.00008,
@@ -4265,7 +4338,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 722.13,
+      "timeSec": 719.62,
       "costBreakdown": {
         "input": 0.68831,
         "nonCacheInput": 0.00017,
@@ -4324,7 +4397,7 @@
         {
           "host": "OpenAI",
           "cost": 1.1421,
-          "timeSec": 722.1
+          "timeSec": 719.6
         },
         {
           "host": "OpenAI (Fast)",
@@ -4334,7 +4407,7 @@
         {
           "host": "OpenAI (Ultrafast)",
           "cost": 3.41638,
-          "timeSec": 271.4
+          "timeSec": 270.6
         }
       ],
       "livebench": {
@@ -4370,7 +4443,7 @@
         "slug": "solar-mini-4-5",
         "name": "Solar Mini 4.5"
       },
-      "timeSec": 1000.5,
+      "timeSec": 997.34,
       "costBreakdown": {
         "input": 1.06989,
         "nonCacheInput": 0,
@@ -4453,7 +4526,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 219.21,
+      "timeSec": 218.97,
       "costBreakdown": {
         "input": 0.68832,
         "nonCacheInput": 0.00038,
@@ -4512,22 +4585,22 @@
         {
           "host": "Anthropic",
           "cost": 1.16432,
-          "timeSec": 219.2
+          "timeSec": 219
         },
         {
           "host": "Amazon Bedrock",
           "cost": 1.16432,
-          "timeSec": 225.9
+          "timeSec": 226.9
         },
         {
           "host": "Microsoft Azure",
           "cost": 1.27392,
-          "timeSec": 211.8
+          "timeSec": 210.2
         },
         {
           "host": "Google",
           "cost": 3.06347,
-          "timeSec": 218.2
+          "timeSec": 219.6
         }
       ]
     },
@@ -4555,7 +4628,7 @@
         "slug": "tencent-hy4",
         "name": "Tencent Hy4"
       },
-      "timeSec": 892.12,
+      "timeSec": 883.32,
       "costBreakdown": {
         "input": 0.9741,
         "nonCacheInput": 0.00006,
@@ -4640,7 +4713,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 175.01,
+      "timeSec": 174.15,
       "costBreakdown": {
         "input": 0.81084,
         "nonCacheInput": 0.00067,
@@ -4722,7 +4795,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 948.02,
+      "timeSec": 925.48,
       "costBreakdown": {
         "input": 1.12489,
         "nonCacheInput": 0.00001,
@@ -4805,7 +4878,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 682.55,
+      "timeSec": 682.49,
       "costBreakdown": {
         "input": 1.00512,
         "nonCacheInput": 0.00001,
@@ -4885,7 +4958,7 @@
         "slug": "inkling-2-small",
         "name": "Inkling 2 Small"
       },
-      "timeSec": 1434.2,
+      "timeSec": 1435.49,
       "costBreakdown": {
         "input": 1.17431,
         "nonCacheInput": 0.00002,
@@ -4944,32 +5017,32 @@
         {
           "host": "DeepInfra",
           "cost": 1.33872,
-          "timeSec": 676.2
+          "timeSec": 670.1
         },
         {
           "host": "DigitalOcean",
           "cost": 1.36403,
-          "timeSec": 593.4
+          "timeSec": 581
         },
         {
           "host": "Thinking Machines",
           "cost": 1.37309,
-          "timeSec": 1434.2
+          "timeSec": 1435.5
         },
         {
           "host": "Together AI",
           "cost": 1.52633,
-          "timeSec": 647
+          "timeSec": 643
         },
         {
           "host": "Fireworks",
           "cost": 1.99185,
-          "timeSec": 1006.3
+          "timeSec": 1024
         },
         {
           "host": "Nebius",
           "cost": 2.31363,
-          "timeSec": 1918.3
+          "timeSec": 1891.8
         }
       ],
       "livebench": {
@@ -5013,7 +5086,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 1515.76,
+      "timeSec": 1506.89,
       "costBreakdown": {
         "input": 1.11753,
         "nonCacheInput": 0.00009,
@@ -5097,7 +5170,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2139.51,
+      "timeSec": 2115.3,
       "costBreakdown": {
         "input": 1.36621,
         "nonCacheInput": 0.0001,
@@ -5188,7 +5261,7 @@
         "slug": "step-5",
         "name": "Step 5"
       },
-      "timeSec": 467.71,
+      "timeSec": 460.53,
       "costBreakdown": {
         "input": 1.7619,
         "nonCacheInput": 0.00006,
@@ -5271,7 +5344,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 491.01,
+      "timeSec": 493.69,
       "costBreakdown": {
         "input": 1.24883,
         "nonCacheInput": 0.00019,
@@ -5348,7 +5421,7 @@
         "slug": "amazon-ergo",
         "name": "Amazon Ergo"
       },
-      "timeSec": 562.77,
+      "timeSec": 553.07,
       "costBreakdown": {
         "input": 1.5633,
         "nonCacheInput": 0.00005,
@@ -5407,17 +5480,17 @@
         {
           "host": "Wafer",
           "cost": 1.80734,
-          "timeSec": 1244.5
+          "timeSec": 1265.4
         },
         {
           "host": "Amazon Bedrock",
           "cost": 2.1222,
-          "timeSec": 562.8
+          "timeSec": 553.1
         },
         {
           "host": "PrimaLabs",
           "cost": 2.29474,
-          "timeSec": 1232.4
+          "timeSec": 1222
         }
       ],
       "livebench": {
@@ -5462,7 +5535,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 515.49,
+      "timeSec": 513.01,
       "costBreakdown": {
         "input": 1.44334,
         "nonCacheInput": 0.00688,
@@ -5547,7 +5620,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 451.15,
+      "timeSec": 448,
       "costBreakdown": {
         "input": 1.32384,
         "nonCacheInput": 0.00153,
@@ -5632,7 +5705,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 382.42,
+      "timeSec": 368.62,
       "costBreakdown": {
         "input": 1.55284,
         "nonCacheInput": 0.00215,
@@ -5715,7 +5788,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1085.08,
+      "timeSec": 1085.87,
       "costBreakdown": {
         "input": 1.69669,
         "nonCacheInput": 0.00001,
@@ -5812,7 +5885,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 293.17,
+      "timeSec": 293.78,
       "costBreakdown": {
         "input": 1.70918,
         "nonCacheInput": 0.00067,
@@ -5897,7 +5970,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 978.29,
+      "timeSec": 969.18,
       "costBreakdown": {
         "input": 2.56034,
         "nonCacheInput": 0.00005,
@@ -5992,7 +6065,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 490.49,
+      "timeSec": 492.51,
       "costBreakdown": {
         "input": 1.83766,
         "nonCacheInput": 0.00038,
@@ -6077,7 +6150,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 420.06,
+      "timeSec": 419.71,
       "costBreakdown": {
         "input": 2.40938,
         "nonCacheInput": 0.00067,
@@ -6161,7 +6234,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 594.98,
+      "timeSec": 600.5,
       "costBreakdown": {
         "input": 3.25502,
         "nonCacheInput": 0.00011,
@@ -6246,7 +6319,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 897.94,
+      "timeSec": 890.57,
       "costBreakdown": {
         "input": 2.33997,
         "nonCacheInput": 0.03747,
@@ -6342,7 +6415,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1401.77,
+      "timeSec": 1390.56,
       "costBreakdown": {
         "input": 3.17488,
         "nonCacheInput": 0.00012,
@@ -6437,7 +6510,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 413.5,
+      "timeSec": 413.33,
       "costBreakdown": {
         "input": 1.91926,
         "nonCacheInput": 0.00075,
@@ -6522,7 +6595,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 661.1,
+      "timeSec": 633.5,
       "costBreakdown": {
         "input": 2.55605,
         "nonCacheInput": 0.04048,
@@ -6617,7 +6690,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 665.94,
+      "timeSec": 665.96,
       "costBreakdown": {
         "input": 2.69539,
         "nonCacheInput": 0.00038,
@@ -6700,7 +6773,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 502.88,
+      "timeSec": 514.77,
       "costBreakdown": {
         "input": 3.96974,
         "nonCacheInput": 0.00075,
@@ -6785,7 +6858,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 821.97,
+      "timeSec": 820.1,
       "costBreakdown": {
         "input": 2.84626,
         "nonCacheInput": 0.00959,
@@ -6870,7 +6943,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2290.33,
+      "timeSec": 2281.16,
       "costBreakdown": {
         "input": 3.7818,
         "nonCacheInput": 0.00021,
@@ -6929,42 +7002,42 @@
         {
           "host": "PrimaLabs",
           "cost": 3.13022,
-          "timeSec": 427.4
+          "timeSec": 426.3
         },
         {
           "host": "Wafer",
           "cost": 3.92842,
-          "timeSec": 668.6
+          "timeSec": 666.1
         },
         {
           "host": "Fireworks",
           "cost": 3.95243,
-          "timeSec": 1241.8
+          "timeSec": 1240.7
         },
         {
           "host": "Modal",
           "cost": 3.9554,
-          "timeSec": 633.3
+          "timeSec": 623
         },
         {
           "host": "Inco",
           "cost": 3.96503,
-          "timeSec": 544.4
+          "timeSec": 538.4
         },
         {
           "host": "Makora",
           "cost": 3.98188,
-          "timeSec": 1008.5
+          "timeSec": 984.7
         },
         {
           "host": "Baseten",
           "cost": 4.05087,
-          "timeSec": 959.7
+          "timeSec": 962.1
         },
         {
           "host": "Databricks",
           "cost": 4.09267,
-          "timeSec": 753.3
+          "timeSec": 739.8
         }
       ],
       "livebench": {
@@ -7007,7 +7080,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 497.63,
+      "timeSec": 497.69,
       "costBreakdown": {
         "input": 2.42438,
         "nonCacheInput": 0.00075,
@@ -7090,7 +7163,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1064.29,
+      "timeSec": 1065.83,
       "costBreakdown": {
         "input": 3.44608,
         "nonCacheInput": 0.00019,
@@ -7175,7 +7248,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 617.36,
+      "timeSec": 622.21,
       "costBreakdown": {
         "input": 3.64502,
         "nonCacheInput": 0.0003,
@@ -7259,7 +7332,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 944.81,
+      "timeSec": 930.96,
       "costBreakdown": {
         "input": 6.24082,
         "nonCacheInput": 0.00011,
@@ -7302,7 +7375,7 @@
       },
       "expertElo": {
         "gdpval": null,
-        "briefcase": 1652.6,
+        "briefcase": 1652.8,
         "aa3d": 1045.7,
         "code2video": null
       },
@@ -7318,42 +7391,42 @@
         {
           "host": "Mistral",
           "cost": 3.81396,
-          "timeSec": 880.5
+          "timeSec": 870.9
         },
         {
           "host": "Multiverse Computing",
           "cost": 4.10949,
-          "timeSec": 657.5
+          "timeSec": 649.6
         },
         {
           "host": "Baseten",
           "cost": 4.82229,
-          "timeSec": 560.9
+          "timeSec": 559
         },
         {
           "host": "Crusoe",
           "cost": 6.42868,
-          "timeSec": 975.2
+          "timeSec": 967.2
         },
         {
           "host": "Novita",
           "cost": 6.50425,
-          "timeSec": 1046.2
+          "timeSec": 1046.1
         },
         {
           "host": "Modal",
           "cost": 6.50425,
-          "timeSec": 263.6
+          "timeSec": 261
         },
         {
           "host": "Systalyze",
           "cost": 6.50564,
-          "timeSec": 278.2
+          "timeSec": 272.6
         },
         {
           "host": "FriendliAI",
           "cost": 6.51346,
-          "timeSec": 907.5
+          "timeSec": 913.1
         }
       ],
       "livebench": {
@@ -7396,7 +7469,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1122.44,
+      "timeSec": 1122,
       "costBreakdown": {
         "input": 4.88323,
         "nonCacheInput": 0.00038,
@@ -7481,7 +7554,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1288.71,
+      "timeSec": 1276.12,
       "costBreakdown": {
         "input": 5.15232,
         "nonCacheInput": 0.04703,
@@ -7524,7 +7597,7 @@
       },
       "expertElo": {
         "gdpval": null,
-        "briefcase": 1692.5,
+        "briefcase": 1692.4,
         "aa3d": 1219.1,
         "code2video": null
       },
@@ -7578,7 +7651,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 1400.03,
+      "timeSec": 1377.45,
       "costBreakdown": {
         "input": 5.23389,
         "nonCacheInput": 0.011,
@@ -7663,7 +7736,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 861.66,
+      "timeSec": 872.31,
       "costBreakdown": {
         "input": 5.66244,
         "nonCacheInput": 0.0003,
@@ -7760,7 +7833,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 1195.33,
+      "timeSec": 1196.19,
       "costBreakdown": {
         "input": 6.17755,
         "nonCacheInput": 0.01091,
@@ -7845,7 +7918,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 921.97,
+      "timeSec": 930.93,
       "costBreakdown": {
         "input": 5.92549,
         "nonCacheInput": 0.00067,
@@ -7942,7 +8015,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1609.49,
+      "timeSec": 1606.5,
       "costBreakdown": {
         "input": 6.12494,
         "nonCacheInput": 0.02806,
@@ -8037,7 +8110,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1112.38,
+      "timeSec": 1108.92,
       "costBreakdown": {
         "input": 6.16361,
         "nonCacheInput": 0.00075,
@@ -8120,7 +8193,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1051.72,
+      "timeSec": 1058.86,
       "costBreakdown": {
         "input": 10.56816,
         "nonCacheInput": 0.00077,
@@ -8203,7 +8276,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1748.65,
+      "timeSec": 1742.61,
       "costBreakdown": {
         "input": 8.15752,
         "nonCacheInput": 0.00038,
@@ -8262,22 +8335,22 @@
         {
           "host": "Anthropic",
           "cost": 12.22211,
-          "timeSec": 1748.6
+          "timeSec": 1742.6
         },
         {
           "host": "Amazon Bedrock",
           "cost": 12.22211,
-          "timeSec": 1724.1
+          "timeSec": 1724.5
         },
         {
           "host": "Microsoft Azure",
           "cost": 13.93715,
-          "timeSec": 1654.2
+          "timeSec": 1659.2
         },
         {
           "host": "Google",
           "cost": 14.37978,
-          "timeSec": 1706.8
+          "timeSec": 1707.8
         }
       ],
       "livebench": {
@@ -8320,7 +8393,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2335.77,
+      "timeSec": 2338.66,
       "costBreakdown": {
         "input": 8.7735,
         "nonCacheInput": 0.00018,
@@ -8379,22 +8452,22 @@
         {
           "host": "Amazon Bedrock",
           "cost": 10.89148,
-          "timeSec": 2302.7
+          "timeSec": 2297
         },
         {
           "host": "Microsoft Azure",
           "cost": 10.89258,
-          "timeSec": 2173.9
+          "timeSec": 2176
         },
         {
           "host": "Anthropic",
           "cost": 12.24818,
-          "timeSec": 2335.8
+          "timeSec": 2338.7
         },
         {
           "host": "Google",
           "cost": 17.69731,
-          "timeSec": 2167.8
+          "timeSec": 2163.5
         }
       ],
       "livebench": {
@@ -8437,7 +8510,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1250.97,
+      "timeSec": 1258.21,
       "costBreakdown": {
         "input": 13.9635,
         "nonCacheInput": 0.0006,
@@ -8532,7 +8605,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1806.9,
+      "timeSec": 1812.15,
       "costBreakdown": {
         "input": 10.36713,
         "nonCacheInput": 0.00075,
@@ -8615,7 +8688,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 3074.69,
+      "timeSec": 3085.54,
       "costBreakdown": {
         "input": 19.35106,
         "nonCacheInput": 0.00074,
@@ -8658,7 +8731,7 @@
       },
       "expertElo": {
         "gdpval": 1832.8,
-        "briefcase": 1776.1,
+        "briefcase": 1776.2,
         "aa3d": 1208.4,
         "code2video": null
       },
@@ -8679,12 +8752,12 @@
         {
           "host": "Microsoft Azure",
           "cost": 30.53522,
-          "timeSec": 2988.5
+          "timeSec": 2998
         },
         {
           "host": "Anthropic",
           "cost": 32.62961,
-          "timeSec": 3074.7
+          "timeSec": 3085.5
         },
         {
           "host": "Microsoft Azure (Fast)",
@@ -8735,7 +8808,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 29.49,
+      "timeSec": 29.25,
       "frontierIndex": 7.72,
       "intelligenceIndex": 7.72,
       "aaIndex": 8.92,
@@ -8786,7 +8859,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 194.73,
+      "timeSec": 190.85,
       "frontierIndex": 17.93,
       "intelligenceIndex": 17.93,
       "aaIndex": 16.28,
@@ -8839,7 +8912,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 391.01,
+      "timeSec": 391.6,
       "frontierIndex": 25.97,
       "intelligenceIndex": 25.97,
       "aaIndex": 22.25,
@@ -8890,7 +8963,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 107.79,
+      "timeSec": 107.96,
       "frontierIndex": 31.89,
       "intelligenceIndex": 31.89,
       "aaIndex": 25.02,
@@ -8941,7 +9014,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 313.28,
+      "timeSec": 312.68,
       "frontierIndex": 20.24,
       "intelligenceIndex": 20.24,
       "aaIndex": 18.77,
@@ -8992,7 +9065,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 414.42,
+      "timeSec": 406.56,
       "frontierIndex": 24.8,
       "intelligenceIndex": 24.8,
       "aaIndex": 20.57,
@@ -9038,7 +9111,7 @@
         "slug": "gpt-6-luna",
         "name": "GPT-6 Luna"
       },
-      "timeSec": 136.82,
+      "timeSec": 134.21,
       "frontierIndex": 5.05,
       "intelligenceIndex": 5.05,
       "aaIndex": 9,
@@ -9091,7 +9164,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 308.49,
+      "timeSec": 308.38,
       "frontierIndex": 8.85,
       "intelligenceIndex": 8.85,
       "aaIndex": 6.06,
@@ -9142,7 +9215,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 175.19,
+      "timeSec": 175.16,
       "frontierIndex": 16.56,
       "intelligenceIndex": 16.56,
       "aaIndex": 17.17,
@@ -9193,7 +9266,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 267.96,
+      "timeSec": 270.71,
       "frontierIndex": 40.48,
       "intelligenceIndex": 40.48,
       "aaIndex": 33.7,
@@ -9244,7 +9317,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 138.24,
+      "timeSec": 138.56,
       "frontierIndex": 42.59,
       "intelligenceIndex": 42.59,
       "aaIndex": 35.91,
@@ -9290,7 +9363,7 @@
         "slug": "gpt-6-1-terra",
         "name": "GPT-6.1 Terra"
       },
-      "timeSec": 217.88,
+      "timeSec": 217.1,
       "frontierIndex": 28.14,
       "intelligenceIndex": 28.14,
       "aaIndex": 28.21,
@@ -9341,7 +9414,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 634.96,
+      "timeSec": 630.02,
       "frontierIndex": 29.18,
       "intelligenceIndex": 29.18,
       "aaIndex": 24.39,
@@ -9404,7 +9477,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 379.43,
+      "timeSec": 381.82,
       "frontierIndex": 45.21,
       "intelligenceIndex": 45.21,
       "aaIndex": 37.93,
@@ -9454,7 +9527,7 @@
         "slug": "mimo-v2-6-pro",
         "name": "MiMo-V2.6-Pro"
       },
-      "timeSec": 3111.73,
+      "timeSec": 3071.92,
       "frontierIndex": 29.91,
       "intelligenceIndex": 29.91,
       "aaIndex": 27.43,
@@ -9511,7 +9584,7 @@
         "slug": "reflection-beam",
         "name": "Beam 1.0"
       },
-      "timeSec": 103.11,
+      "timeSec": 102.61,
       "frontierIndex": 16.43,
       "intelligenceIndex": 16.43,
       "aaIndex": 15.4,
@@ -9564,7 +9637,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 90.39,
+      "timeSec": 89.61,
       "frontierIndex": 29.69,
       "intelligenceIndex": 29.69,
       "aaIndex": 22.03,
@@ -9615,7 +9688,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 601.33,
+      "timeSec": 601.6,
       "frontierIndex": 47.56,
       "intelligenceIndex": 47.56,
       "aaIndex": 41.07,
@@ -9666,7 +9739,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 304.03,
+      "timeSec": 303.65,
       "frontierIndex": 21.31,
       "intelligenceIndex": 21.31,
       "aaIndex": 22.1,
@@ -9717,7 +9790,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 270.07,
+      "timeSec": 270.25,
       "frontierIndex": 52.99,
       "intelligenceIndex": 52.99,
       "aaIndex": 47.89,
@@ -9768,7 +9841,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 201.14,
+      "timeSec": 201.5,
       "frontierIndex": 23.13,
       "intelligenceIndex": 23.13,
       "aaIndex": 23.09,
@@ -9819,7 +9892,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 376.85,
+      "timeSec": 376.15,
       "frontierIndex": 55.3,
       "intelligenceIndex": 55.3,
       "aaIndex": 51.06,
@@ -9932,7 +10005,7 @@
         "slug": "inkling-2-mini",
         "name": "Inkling 2 Mini"
       },
-      "timeSec": 2389.69,
+      "timeSec": 2431.57,
       "frontierIndex": 17.39,
       "intelligenceIndex": 17.39,
       "aaIndex": 19.01,
@@ -9995,7 +10068,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 453,
+      "timeSec": 447.87,
       "frontierIndex": 56.39,
       "intelligenceIndex": 56.39,
       "aaIndex": 51.79,
@@ -10048,7 +10121,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2162.14,
+      "timeSec": 2165.03,
       "frontierIndex": 26.58,
       "intelligenceIndex": 26.58,
       "aaIndex": 25.9,
@@ -10111,7 +10184,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 462.02,
+      "timeSec": 465.04,
       "frontierIndex": 30,
       "intelligenceIndex": 30,
       "aaIndex": 26.26,
@@ -10164,7 +10237,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 309.62,
+      "timeSec": 305.09,
       "frontierIndex": 9.48,
       "intelligenceIndex": 9.48,
       "aaIndex": 12.51,
@@ -10229,7 +10302,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 245.83,
+      "timeSec": 246.04,
       "frontierIndex": 44.95,
       "intelligenceIndex": 44.95,
       "aaIndex": 35.98,
@@ -10280,7 +10353,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 269.26,
+      "timeSec": 269.34,
       "frontierIndex": 28.68,
       "intelligenceIndex": 28.68,
       "aaIndex": 27.87,
@@ -10333,7 +10406,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 202.85,
+      "timeSec": 202.74,
       "frontierIndex": 48.16,
       "intelligenceIndex": 48.16,
       "aaIndex": 38.8,
@@ -10384,7 +10457,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1250.12,
+      "timeSec": 1249.14,
       "frontierIndex": 53.36,
       "intelligenceIndex": 53.36,
       "aaIndex": 46.99,
@@ -10447,7 +10520,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 722.13,
+      "timeSec": 719.62,
       "frontierIndex": 57.85,
       "intelligenceIndex": 57.85,
       "aaIndex": 53.81,
@@ -10510,7 +10583,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 219.21,
+      "timeSec": 218.97,
       "frontierIndex": 35.45,
       "intelligenceIndex": 35.45,
       "aaIndex": 31.77,
@@ -10558,7 +10631,7 @@
         "slug": "tencent-hy4",
         "name": "Tencent Hy4"
       },
-      "timeSec": 892.12,
+      "timeSec": 883.32,
       "frontierIndex": 37.27,
       "intelligenceIndex": 37.27,
       "aaIndex": 32.22,
@@ -10608,7 +10681,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 948.02,
+      "timeSec": 925.48,
       "frontierIndex": 26.93,
       "intelligenceIndex": 26.93,
       "aaIndex": 28.91,
@@ -10659,7 +10732,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 682.55,
+      "timeSec": 682.49,
       "frontierIndex": 34.8,
       "intelligenceIndex": 34.8,
       "aaIndex": 31.21,
@@ -10707,7 +10780,7 @@
         "slug": "inkling-2-small",
         "name": "Inkling 2 Small"
       },
-      "timeSec": 1434.2,
+      "timeSec": 1435.49,
       "frontierIndex": 27.96,
       "intelligenceIndex": 27.96,
       "aaIndex": 27.76,
@@ -10770,7 +10843,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 491.01,
+      "timeSec": 493.69,
       "frontierIndex": 41.01,
       "intelligenceIndex": 41.01,
       "aaIndex": 37.67,
@@ -10823,7 +10896,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 515.49,
+      "timeSec": 513.01,
       "frontierIndex": 53.06,
       "intelligenceIndex": 53.06,
       "aaIndex": 46.77,
@@ -10876,7 +10949,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 451.15,
+      "timeSec": 448,
       "frontierIndex": 55.71,
       "intelligenceIndex": 55.71,
       "aaIndex": 50.51,
@@ -10927,7 +11000,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1085.08,
+      "timeSec": 1085.87,
       "frontierIndex": 35.43,
       "intelligenceIndex": 35.43,
       "aaIndex": 34.05,
@@ -10992,7 +11065,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 978.29,
+      "timeSec": 969.18,
       "frontierIndex": 25.31,
       "intelligenceIndex": 25.31,
       "aaIndex": 24.4,
@@ -11055,7 +11128,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 490.49,
+      "timeSec": 492.51,
       "frontierIndex": 49.43,
       "intelligenceIndex": 49.43,
       "aaIndex": 44.71,
@@ -11108,7 +11181,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 897.94,
+      "timeSec": 890.57,
       "frontierIndex": 54.08,
       "intelligenceIndex": 54.08,
       "aaIndex": 49.93,
@@ -11172,7 +11245,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1401.77,
+      "timeSec": 1390.56,
       "frontierIndex": 42.84,
       "intelligenceIndex": 42.84,
       "aaIndex": 39.24,
@@ -11235,7 +11308,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 413.5,
+      "timeSec": 413.33,
       "frontierIndex": 53.79,
       "intelligenceIndex": 53.79,
       "aaIndex": 50.64,
@@ -11286,7 +11359,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 665.94,
+      "timeSec": 665.96,
       "frontierIndex": 52.42,
       "intelligenceIndex": 52.42,
       "aaIndex": 47.64,
@@ -11337,7 +11410,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 502.88,
+      "timeSec": 514.77,
       "frontierIndex": 30.09,
       "intelligenceIndex": 30.09,
       "aaIndex": 27.81,
@@ -11390,7 +11463,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 821.97,
+      "timeSec": 820.1,
       "frontierIndex": 57.76,
       "intelligenceIndex": 57.76,
       "aaIndex": 56.83,
@@ -11443,7 +11516,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2290.33,
+      "timeSec": 2281.16,
       "frontierIndex": 51.14,
       "intelligenceIndex": 51.14,
       "aaIndex": 43.06,
@@ -11506,7 +11579,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 497.63,
+      "timeSec": 497.69,
       "frontierIndex": 55.81,
       "intelligenceIndex": 55.81,
       "aaIndex": 53.54,
@@ -11557,7 +11630,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1064.29,
+      "timeSec": 1065.83,
       "frontierIndex": 50.07,
       "intelligenceIndex": 50.07,
       "aaIndex": 46.4,
@@ -11610,7 +11683,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 617.36,
+      "timeSec": 622.21,
       "frontierIndex": 42.02,
       "intelligenceIndex": 42.02,
       "aaIndex": 36.14,
@@ -11661,7 +11734,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1122.44,
+      "timeSec": 1122,
       "frontierIndex": 58.23,
       "intelligenceIndex": 58.23,
       "aaIndex": 53.57,
@@ -11714,7 +11787,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1288.71,
+      "timeSec": 1276.12,
       "frontierIndex": 59.11,
       "intelligenceIndex": 59.11,
       "aaIndex": 59.1,
@@ -11779,7 +11852,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 1400.03,
+      "timeSec": 1377.45,
       "frontierIndex": 58.75,
       "intelligenceIndex": 58.75,
       "aaIndex": 53.39,
@@ -11832,7 +11905,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 861.66,
+      "timeSec": 872.31,
       "frontierIndex": 46.93,
       "intelligenceIndex": 46.93,
       "aaIndex": 39.88,
@@ -11897,7 +11970,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 1195.33,
+      "timeSec": 1196.19,
       "frontierIndex": 58.23,
       "intelligenceIndex": 58.23,
       "aaIndex": 50.22,
@@ -11950,7 +12023,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1609.49,
+      "timeSec": 1606.5,
       "frontierIndex": 61.11,
       "intelligenceIndex": 61.11,
       "aaIndex": 55.12,
@@ -12013,7 +12086,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1112.38,
+      "timeSec": 1108.92,
       "frontierIndex": 62,
       "intelligenceIndex": 62,
       "aaIndex": 58.05,
@@ -12064,7 +12137,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1051.72,
+      "timeSec": 1058.86,
       "frontierIndex": 32.64,
       "intelligenceIndex": 32.64,
       "aaIndex": 33.31,
@@ -12115,7 +12188,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1748.65,
+      "timeSec": 1742.61,
       "frontierIndex": 58.73,
       "intelligenceIndex": 58.73,
       "aaIndex": 55.13,
@@ -12178,7 +12251,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2335.77,
+      "timeSec": 2338.66,
       "frontierIndex": 54.98,
       "intelligenceIndex": 54.98,
       "aaIndex": 51.96,
@@ -12241,7 +12314,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1250.97,
+      "timeSec": 1258.21,
       "frontierIndex": 31.92,
       "intelligenceIndex": 31.92,
       "aaIndex": 34.01,
@@ -12304,7 +12377,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1806.9,
+      "timeSec": 1812.15,
       "frontierIndex": 63.43,
       "intelligenceIndex": 63.43,
       "aaIndex": 58.99,
@@ -12355,7 +12428,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 3074.69,
+      "timeSec": 3085.54,
       "frontierIndex": 64.97,
       "intelligenceIndex": 64.97,
       "aaIndex": 61.62,
@@ -12426,7 +12499,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 391.01,
+      "timeSec": 391.6,
       "humanIndex": 35.82,
       "intelligenceIndex": 35.82,
       "aaIndex": 22.25,
@@ -12507,7 +12580,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 492.46,
+      "timeSec": 484.67,
       "humanIndex": 59.44,
       "intelligenceIndex": 59.44,
       "aaIndex": 37.09,
@@ -12745,7 +12818,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 308.49,
+      "timeSec": 308.38,
       "humanIndex": 25.85,
       "intelligenceIndex": 25.85,
       "aaIndex": 6.06,
@@ -13066,7 +13139,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 634.96,
+      "timeSec": 630.02,
       "humanIndex": 44.47,
       "intelligenceIndex": 44.47,
       "aaIndex": 24.39,
@@ -13146,7 +13219,7 @@
         "slug": "mimo-v2-6-pro",
         "name": "MiMo-V2.6-Pro"
       },
-      "timeSec": 3111.73,
+      "timeSec": 3071.92,
       "humanIndex": 53.57,
       "intelligenceIndex": 53.57,
       "aaIndex": 27.43,
@@ -13715,7 +13788,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 2747.56,
+      "timeSec": 2737.43,
       "humanIndex": 47.76,
       "intelligenceIndex": 47.76,
       "aaIndex": 23.92,
@@ -13793,7 +13866,7 @@
         "slug": "inkling-2-mini",
         "name": "Inkling 2 Mini"
       },
-      "timeSec": 2389.69,
+      "timeSec": 2431.57,
       "humanIndex": 33.15,
       "intelligenceIndex": 33.15,
       "aaIndex": 19.01,
@@ -13876,7 +13949,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2162.14,
+      "timeSec": 2165.03,
       "humanIndex": 51.03,
       "intelligenceIndex": 51.03,
       "aaIndex": 25.9,
@@ -14037,7 +14110,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 309.62,
+      "timeSec": 305.09,
       "humanIndex": 21.49,
       "intelligenceIndex": 21.49,
       "aaIndex": 12.51,
@@ -14119,7 +14192,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1010.01,
+      "timeSec": 1004.92,
       "humanIndex": 64.93,
       "intelligenceIndex": 64.93,
       "aaIndex": 37.67,
@@ -14283,7 +14356,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1250.12,
+      "timeSec": 1249.14,
       "humanIndex": 56.05,
       "intelligenceIndex": 56.05,
       "aaIndex": 46.99,
@@ -14364,7 +14437,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 722.13,
+      "timeSec": 719.62,
       "humanIndex": 69.34,
       "intelligenceIndex": 69.34,
       "aaIndex": 53.81,
@@ -14442,7 +14515,7 @@
         "slug": "tencent-hy4",
         "name": "Tencent Hy4"
       },
-      "timeSec": 892.12,
+      "timeSec": 883.32,
       "humanIndex": 46.41,
       "intelligenceIndex": 46.41,
       "aaIndex": 32.22,
@@ -14601,7 +14674,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 948.02,
+      "timeSec": 925.48,
       "humanIndex": 52.21,
       "intelligenceIndex": 52.21,
       "aaIndex": 28.91,
@@ -14835,7 +14908,7 @@
         "slug": "inkling-2-small",
         "name": "Inkling 2 Small"
       },
-      "timeSec": 1434.2,
+      "timeSec": 1435.49,
       "humanIndex": 48.11,
       "intelligenceIndex": 48.11,
       "aaIndex": 27.76,
@@ -15162,7 +15235,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2139.51,
+      "timeSec": 2115.3,
       "humanIndex": 62.91,
       "intelligenceIndex": 62.91,
       "aaIndex": 42.71,
@@ -15238,7 +15311,7 @@
         "slug": "step-5",
         "name": "Step 5"
       },
-      "timeSec": 467.71,
+      "timeSec": 460.53,
       "humanIndex": 55.53,
       "intelligenceIndex": 55.53,
       "aaIndex": 36.45,
@@ -15318,7 +15391,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 491.01,
+      "timeSec": 493.69,
       "humanIndex": 57.47,
       "intelligenceIndex": 57.47,
       "aaIndex": 37.67,
@@ -15392,7 +15465,7 @@
         "slug": "amazon-ergo",
         "name": "Amazon Ergo"
       },
-      "timeSec": 562.77,
+      "timeSec": 553.07,
       "humanIndex": 58.81,
       "intelligenceIndex": 58.81,
       "aaIndex": 34.83,
@@ -15473,7 +15546,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1085.08,
+      "timeSec": 1085.87,
       "humanIndex": 50.01,
       "intelligenceIndex": 50.01,
       "aaIndex": 34.05,
@@ -15712,7 +15785,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 978.29,
+      "timeSec": 969.18,
       "humanIndex": 38.84,
       "intelligenceIndex": 38.84,
       "aaIndex": 24.4,
@@ -16042,7 +16115,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 897.94,
+      "timeSec": 890.57,
       "humanIndex": 62.33,
       "intelligenceIndex": 62.33,
       "aaIndex": 49.93,
@@ -16124,7 +16197,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1401.77,
+      "timeSec": 1390.56,
       "humanIndex": 68.28,
       "intelligenceIndex": 68.28,
       "aaIndex": 39.24,
@@ -16445,7 +16518,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2290.33,
+      "timeSec": 2281.16,
       "humanIndex": 69.3,
       "intelligenceIndex": 69.3,
       "aaIndex": 43.06,
@@ -16686,7 +16759,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 944.81,
+      "timeSec": 930.96,
       "humanIndex": 60.96,
       "intelligenceIndex": 60.96,
       "aaIndex": 37.17,
@@ -16931,7 +17004,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1288.71,
+      "timeSec": 1276.12,
       "humanIndex": 72.3,
       "intelligenceIndex": 72.3,
       "aaIndex": 59.1,
@@ -17014,7 +17087,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 861.66,
+      "timeSec": 872.31,
       "humanIndex": 68.93,
       "intelligenceIndex": 68.93,
       "aaIndex": 39.88,
@@ -17097,7 +17170,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 921.97,
+      "timeSec": 930.93,
       "humanIndex": 86.88,
       "intelligenceIndex": 86.88,
       "aaIndex": 61.46,
@@ -17180,7 +17253,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1609.49,
+      "timeSec": 1606.5,
       "humanIndex": 71.2,
       "intelligenceIndex": 71.2,
       "aaIndex": 55.12,
@@ -17423,7 +17496,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1748.65,
+      "timeSec": 1742.61,
       "humanIndex": 78.87,
       "intelligenceIndex": 78.87,
       "aaIndex": 55.13,
@@ -17504,7 +17577,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2335.77,
+      "timeSec": 2338.66,
       "humanIndex": 74.39,
       "intelligenceIndex": 74.39,
       "aaIndex": 51.96,
@@ -17666,7 +17739,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1250.97,
+      "timeSec": 1258.21,
       "humanIndex": 55.62,
       "intelligenceIndex": 55.62,
       "aaIndex": 34.01,
@@ -17747,7 +17820,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 3074.69,
+      "timeSec": 3085.54,
       "humanIndex": 80.6,
       "intelligenceIndex": 80.6,
       "aaIndex": 61.62,
@@ -22162,9 +22235,9 @@
       "slug": "antigravity-cli",
       "name": "Antigravity CLI - Gemini Helium (High)",
       "shortName": "Antigravity CLI - Gemini Helium (high)",
-      "codingAgentIndex": 46.711654719235405,
-      "intelligenceIndex": 46.711654719235405,
-      "cost": 1.2703970132595004,
+      "codingAgentIndex": 46.8800048875855,
+      "intelligenceIndex": 46.8800048875855,
+      "cost": 1.2728277737194862,
       "creator": {
         "name": "Google",
         "color": "#34A853"
@@ -22191,11 +22264,11 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 803.23,
+      "timeSec": 806.31,
       "agentStats": {
         "steps": 115.6,
-        "totalTokens": 4835375,
-        "cacheHitRate": 92.46
+        "totalTokens": 4846710,
+        "cacheHitRate": 92.45
       },
       "costPercentiles": {
         "p05": 0.3579,
@@ -22215,7 +22288,7 @@
         },
         {
           "name": "Terminal-Bench v4",
-          "score": 59.09
+          "score": 59.6
         }
       ]
     },
@@ -22410,9 +22483,9 @@
       "slug": "antigravity-cli",
       "name": "Antigravity CLI - Gemini Helium (Xhigh)",
       "shortName": "Antigravity CLI - Gemini Helium (xhigh)",
-      "codingAgentIndex": 49.6904333659172,
-      "intelligenceIndex": 49.6904333659172,
-      "cost": 1.7459333963959625,
+      "codingAgentIndex": 50.1167394373846,
+      "intelligenceIndex": 50.1167394373846,
+      "cost": 1.734469415922226,
       "creator": {
         "name": "Google",
         "color": "#34A853"
@@ -22439,11 +22512,11 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 799.78,
+      "timeSec": 898.43,
       "agentStats": {
-        "steps": 123,
-        "totalTokens": 6416850,
-        "cacheHitRate": 92.28
+        "steps": 122.7,
+        "totalTokens": 6358012,
+        "cacheHitRate": 92.32
       },
       "costPercentiles": {
         "p05": 0.464,
@@ -22459,11 +22532,11 @@
         },
         {
           "name": "SWE-Atlas-QnA",
-          "score": 50.81
+          "score": 51.08
         },
         {
           "name": "Terminal-Bench v4",
-          "score": 58.59
+          "score": 59.6
         }
       ]
     },
@@ -24633,7 +24706,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 634.96,
+      "timeSec": 630.02,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 12.63,
@@ -24679,17 +24752,17 @@
         {
           "host": "OpenAI (Flex)",
           "cost": 0.13479,
-          "timeSec": 2013.2
+          "timeSec": 2006.6
         },
         {
           "host": "OpenAI",
           "cost": 0.26957,
-          "timeSec": 635
+          "timeSec": 630
         },
         {
           "host": "Microsoft Azure",
           "cost": 0.28756,
-          "timeSec": 1111.4
+          "timeSec": 1081.9
         }
       ]
     },
@@ -24721,7 +24794,7 @@
         "slug": "mimo-v2-6-pro",
         "name": "MiMo-V2.6-Pro"
       },
-      "timeSec": 3111.73,
+      "timeSec": 3071.92,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 34.85,
@@ -24772,17 +24845,17 @@
         {
           "host": "Xiaomi",
           "cost": 0.32292,
-          "timeSec": 3111.7
+          "timeSec": 3071.9
         },
         {
           "host": "DeepInfra",
           "cost": 0.32815,
-          "timeSec": 1505
+          "timeSec": 1500.6
         },
         {
           "host": "PrimaLabs",
           "cost": 1.60602,
-          "timeSec": 924.2
+          "timeSec": 899.1
         }
       ]
     },
@@ -24809,7 +24882,7 @@
         "slug": "reflection-beam",
         "name": "Beam 1.0"
       },
-      "timeSec": 103.11,
+      "timeSec": 102.61,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 3.03,
@@ -24855,7 +24928,7 @@
         {
           "host": "CoreWeave (NVFP4)",
           "cost": 0.38244,
-          "timeSec": 91.8
+          "timeSec": 89.8
         },
         {
           "host": "DigitalOcean",
@@ -24865,17 +24938,17 @@
         {
           "host": "Together AI (NVFP4)",
           "cost": 0.40613,
-          "timeSec": 120.2
+          "timeSec": 119.8
         },
         {
           "host": "Baseten (NVFP4)",
           "cost": 0.65557,
-          "timeSec": 93
+          "timeSec": 94.8
         },
         {
           "host": "Nebius (NVFP4)",
           "cost": 0.68278,
-          "timeSec": 103.1
+          "timeSec": 102.6
         }
       ]
     },
@@ -24910,7 +24983,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2162.14,
+      "timeSec": 2165.03,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 32.83,
@@ -24956,42 +25029,42 @@
         {
           "host": "GMI",
           "cost": 0.42066,
-          "timeSec": 277.4
+          "timeSec": 271.8
         },
         {
           "host": "Bitdeer AI",
           "cost": 0.55384,
-          "timeSec": 546.6
+          "timeSec": 538.2
         },
         {
           "host": "CoreWeave",
           "cost": 0.734,
-          "timeSec": 546.5
+          "timeSec": 540.3
         },
         {
           "host": "Wafer",
           "cost": 0.80081,
-          "timeSec": 657.4
+          "timeSec": 640
         },
         {
           "host": "Z.ai",
           "cost": 0.80806,
-          "timeSec": 2162.1
+          "timeSec": 2165
         },
         {
           "host": "Databricks",
           "cost": 0.80846,
-          "timeSec": 1253.5
+          "timeSec": 1243.1
         },
         {
           "host": "LithosAI (FP4)",
           "cost": 0.81706,
-          "timeSec": 169.1
+          "timeSec": 173.7
         },
         {
           "host": "DigitalOcean",
           "cost": 0.85202,
-          "timeSec": 836.5
+          "timeSec": 827.3
         }
       ]
     },
@@ -25026,7 +25099,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 371.81,
+      "timeSec": 367.68,
       "subscores": {
         "frontierCode": null,
         "terminalBench": null,
@@ -25281,7 +25354,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 590.96,
+      "timeSec": 613.25,
       "subscores": {
         "frontierCode": null,
         "terminalBench": null,
@@ -25423,7 +25496,7 @@
         "slug": "tencent-hy4",
         "name": "Tencent Hy4"
       },
-      "timeSec": 892.12,
+      "timeSec": 883.32,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 37.37,
@@ -25491,7 +25564,7 @@
         "slug": "step-5",
         "name": "Step 5"
       },
-      "timeSec": 467.71,
+      "timeSec": 460.53,
       "subscores": {
         "frontierCode": null,
         "terminalBench": null,
@@ -25626,7 +25699,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 978.29,
+      "timeSec": 969.18,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 24.75,
@@ -26085,7 +26158,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2290.33,
+      "timeSec": 2281.16,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 67.17,
@@ -26131,42 +26204,42 @@
         {
           "host": "PrimaLabs",
           "cost": 3.13022,
-          "timeSec": 427.4
+          "timeSec": 426.3
         },
         {
           "host": "Wafer",
           "cost": 3.92842,
-          "timeSec": 668.6
+          "timeSec": 666.1
         },
         {
           "host": "Fireworks",
           "cost": 3.95243,
-          "timeSec": 1241.8
+          "timeSec": 1240.7
         },
         {
           "host": "Modal",
           "cost": 3.9554,
-          "timeSec": 633.3
+          "timeSec": 623
         },
         {
           "host": "Inco",
           "cost": 3.96503,
-          "timeSec": 544.4
+          "timeSec": 538.4
         },
         {
           "host": "Makora",
           "cost": 3.98188,
-          "timeSec": 1008.5
+          "timeSec": 984.7
         },
         {
           "host": "Baseten",
           "cost": 4.05087,
-          "timeSec": 959.7
+          "timeSec": 962.1
         },
         {
           "host": "Databricks",
           "cost": 4.09267,
-          "timeSec": 753.3
+          "timeSec": 739.8
         }
       ]
     },
@@ -26574,7 +26647,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1748.65,
+      "timeSec": 1742.61,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 59.6,
@@ -26620,22 +26693,22 @@
         {
           "host": "Anthropic",
           "cost": 12.22211,
-          "timeSec": 1748.6
+          "timeSec": 1742.6
         },
         {
           "host": "Amazon Bedrock",
           "cost": 12.22211,
-          "timeSec": 1724.1
+          "timeSec": 1724.5
         },
         {
           "host": "Microsoft Azure",
           "cost": 13.93715,
-          "timeSec": 1654.2
+          "timeSec": 1659.2
         },
         {
           "host": "Google",
           "cost": 14.37978,
-          "timeSec": 1706.8
+          "timeSec": 1707.8
         }
       ]
     },
@@ -26668,7 +26741,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1250.97,
+      "timeSec": 1258.21,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 25.76,
@@ -26729,7 +26802,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 13.8,
+      "timeSec": 14.69,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -26744,7 +26817,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1059.6,
         "pricePer1mChars": 0.65,
-        "ttfaMs": 1720,
+        "ttfaMs": 1768,
         "cps": 233.1
       },
       "releaseDate": "2025-01-27"
@@ -26763,7 +26836,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 0.24,
+      "timeSec": 0.23,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -26779,7 +26852,7 @@
         "ttsElo": 884.3,
         "pricePer1mChars": 2.82,
         "ttfaMs": null,
-        "cps": 2.7
+        "cps": 3
       },
       "releaseDate": "2023-06-13"
     },
@@ -26925,7 +26998,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 25.19,
+      "timeSec": 25.85,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -26941,7 +27014,7 @@
         "ttsElo": 915.9,
         "pricePer1mChars": 4,
         "ttfaMs": 668,
-        "cps": 397
+        "cps": 414.1
       },
       "releaseDate": "2016-09-08"
     },
@@ -26959,7 +27032,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 25.68,
+      "timeSec": 25.4,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -26974,7 +27047,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 885,
         "pricePer1mChars": 4,
-        "ttfaMs": 702,
+        "ttfaMs": 675,
         "cps": 418.1
       },
       "releaseDate": "2018-08-28"
@@ -27008,7 +27081,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 826.5,
         "pricePer1mChars": 4,
-        "ttfaMs": 80,
+        "ttfaMs": 81,
         "cps": 970.6
       },
       "releaseDate": "2016-11-30"
@@ -27089,7 +27162,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 12.43,
+      "timeSec": 11.98,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -27104,8 +27177,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1299.5,
         "pricePer1mChars": 6.58,
-        "ttfaMs": 94,
-        "cps": 202.9
+        "ttfaMs": 95,
+        "cps": 187
       },
       "releaseDate": "2026-11-03"
     },
@@ -27123,7 +27196,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.04,
+      "timeSec": 7.21,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -27138,7 +27211,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1256.1,
         "pricePer1mChars": 6.58,
-        "ttfaMs": 95,
+        "ttfaMs": 96,
         "cps": 113.2
       },
       "releaseDate": "2026-07-01"
@@ -27157,7 +27230,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 8.59,
+      "timeSec": 8.48,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -27172,7 +27245,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1108.5,
         "pricePer1mChars": 6.58,
-        "ttfaMs": 101,
+        "ttfaMs": 102,
         "cps": 139.3
       },
       "releaseDate": "2026-02-19"
@@ -27331,7 +27404,7 @@
         "ttsElo": 954.6,
         "pricePer1mChars": 8.33,
         "ttfaMs": null,
-        "cps": 9.7
+        "cps": 9.6
       },
       "releaseDate": "2024-04-01"
     },
@@ -27413,7 +27486,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.17,
+      "timeSec": 2.19,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -27428,7 +27501,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1076.6,
         "pricePer1mChars": 9.15,
-        "ttfaMs": 9760,
+        "ttfaMs": 7204,
         "cps": 34.8
       },
       "releaseDate": "2025-12-10"
@@ -27478,7 +27551,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.05,
+      "timeSec": 6.8,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -27493,8 +27566,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1156.8,
         "pricePer1mChars": 10,
-        "ttfaMs": 126,
-        "cps": 121.4
+        "ttfaMs": 123,
+        "cps": 116.7
       },
       "releaseDate": "2026-07-21"
     },
@@ -27512,7 +27585,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.02,
+      "timeSec": 6.9,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -27528,7 +27601,7 @@
         "ttsElo": 1149.6,
         "pricePer1mChars": 10,
         "ttfaMs": 138,
-        "cps": 112.6
+        "cps": 107.2
       },
       "releaseDate": "2026-10-28"
     },
@@ -27623,8 +27696,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1137.2,
         "pricePer1mChars": 10.1,
-        "ttfaMs": 477,
-        "cps": 103
+        "ttfaMs": 482,
+        "cps": 107.5
       },
       "releaseDate": "2026-05-25"
     },
@@ -27642,7 +27715,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.74,
+      "timeSec": 6.43,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -27657,8 +27730,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1040.9,
         "pricePer1mChars": 10.1,
-        "ttfaMs": 385,
-        "cps": 110.4
+        "ttfaMs": 387,
+        "cps": 100.3
       },
       "releaseDate": "2025-07-08"
     },
@@ -27708,7 +27781,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 14.42,
+      "timeSec": 14.73,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -27724,7 +27797,7 @@
         "ttsElo": 1215,
         "pricePer1mChars": 10.42,
         "ttfaMs": 79,
-        "cps": 233.5
+        "cps": 239.7
       },
       "releaseDate": "2026-08-25"
     },
@@ -27773,7 +27846,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.07,
+      "timeSec": 7.1,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -27788,7 +27861,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1269.9,
         "pricePer1mChars": 11.03,
-        "ttfaMs": 289,
+        "ttfaMs": 286,
         "cps": 111.7
       },
       "releaseDate": "2026-09-23"
@@ -27822,7 +27895,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 941.5,
         "pricePer1mChars": 11.03,
-        "ttfaMs": 650,
+        "ttfaMs": 651,
         "cps": 58.4
       },
       "releaseDate": "2025-09-22"
@@ -27872,7 +27945,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.72,
+      "timeSec": 6.78,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -27887,7 +27960,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1211,
         "pricePer1mChars": 13,
-        "ttfaMs": 515,
+        "ttfaMs": 536,
         "cps": 109.4
       },
       "releaseDate": "2026-10-20"
@@ -28019,7 +28092,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1183.2,
         "pricePer1mChars": 14.23,
-        "ttfaMs": 297,
+        "ttfaMs": 298,
         "cps": 18.1
       },
       "releaseDate": "2026-08-12"
@@ -28087,7 +28160,7 @@
         "ttsElo": 1279.8,
         "pricePer1mChars": 15,
         "ttfaMs": 242,
-        "cps": 94.5
+        "cps": 96.6
       },
       "releaseDate": "2026-10-29"
     },
@@ -28137,7 +28210,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 7.78,
+      "timeSec": 7.55,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -28153,7 +28226,7 @@
         "ttsElo": 1241.2,
         "pricePer1mChars": 15,
         "ttfaMs": 178,
-        "cps": 124.6
+        "cps": 121.6
       },
       "releaseDate": "2026-10-14"
     },
@@ -28171,7 +28244,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 10.28,
+      "timeSec": 10.24,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -28186,8 +28259,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1202.9,
         "pricePer1mChars": 15,
-        "ttfaMs": 226,
-        "cps": 165.6
+        "ttfaMs": 222,
+        "cps": 163
       },
       "releaseDate": "2026-10-28"
     },
@@ -28239,7 +28312,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.66,
+      "timeSec": 4.6,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -28273,7 +28346,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 19.32,
+      "timeSec": 18.9,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -28288,7 +28361,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1166.1,
         "pricePer1mChars": 15,
-        "ttfaMs": 244,
+        "ttfaMs": 240,
         "cps": 326.5
       },
       "releaseDate": "2026-03-16"
@@ -28338,7 +28411,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 7.34,
+      "timeSec": 7.5,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -28353,7 +28426,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1100.1,
         "pricePer1mChars": 15,
-        "ttfaMs": 201,
+        "ttfaMs": 210,
         "cps": 115.1
       },
       "releaseDate": "2026-03-10"
@@ -28406,7 +28479,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 8.18,
+      "timeSec": 9.09,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -28421,8 +28494,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1089,
         "pricePer1mChars": 15,
-        "ttfaMs": 1394,
-        "cps": 131.1
+        "ttfaMs": 1413,
+        "cps": 145.2
       },
       "releaseDate": "2023-11-06"
     },
@@ -28502,7 +28575,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.67,
+      "timeSec": 4.65,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -28517,8 +28590,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1032.8,
         "pricePer1mChars": 15,
-        "ttfaMs": 177,
-        "cps": 74.2
+        "ttfaMs": 185,
+        "cps": 79.8
       },
       "releaseDate": "2018-09-24"
     },
@@ -28536,7 +28609,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 4.72,
+      "timeSec": 4.68,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -28552,7 +28625,7 @@
         "ttsElo": 1029.7,
         "pricePer1mChars": 15,
         "ttfaMs": null,
-        "cps": 69.3
+        "cps": 68.5
       },
       "releaseDate": "2026-06-04"
     },
@@ -28616,7 +28689,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1095.7,
         "pricePer1mChars": 16,
-        "ttfaMs": 516,
+        "ttfaMs": 521,
         "cps": 120
       },
       "releaseDate": "2026-03-26"
@@ -28635,7 +28708,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 47.73,
+      "timeSec": 48.64,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -28650,7 +28723,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 897.9,
         "pricePer1mChars": 16,
-        "ttfaMs": 195,
+        "ttfaMs": 192,
         "cps": 760.5
       },
       "releaseDate": "2019-07-30"
@@ -28684,7 +28757,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 890.8,
         "pricePer1mChars": 16,
-        "ttfaMs": 468,
+        "ttfaMs": 462,
         "cps": 620.2
       },
       "releaseDate": "2022-06-27"
@@ -28703,7 +28776,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.8,
+      "timeSec": 3.81,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -28718,7 +28791,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1287.2,
         "pricePer1mChars": 16.49,
-        "ttfaMs": 592,
+        "ttfaMs": 590,
         "cps": 61.6
       },
       "releaseDate": "2026-09-23"
@@ -28768,7 +28841,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.73,
+      "timeSec": 2.71,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -28784,7 +28857,7 @@
         "ttsElo": 1220,
         "pricePer1mChars": 18.31,
         "ttfaMs": 1018,
-        "cps": 42.1
+        "cps": 41.3
       },
       "releaseDate": "2026-04-15"
     },
@@ -28818,7 +28891,7 @@
         "ttsElo": 1037.8,
         "pricePer1mChars": 18.31,
         "ttfaMs": 10043,
-        "cps": 19.2
+        "cps": 19.4
       },
       "releaseDate": "2025-12-10"
     },
@@ -28999,7 +29072,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 8.55,
+      "timeSec": 8.09,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -29014,7 +29087,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1282,
         "pricePer1mChars": 19.5,
-        "ttfaMs": 186,
+        "ttfaMs": 187,
         "cps": 147
       },
       "releaseDate": "2026-10-28"
@@ -29223,7 +29296,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.35,
+      "timeSec": 5.96,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -29238,8 +29311,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1134.8,
         "pricePer1mChars": 20.2,
-        "ttfaMs": 750,
-        "cps": 104.5
+        "ttfaMs": 751,
+        "cps": 99.3
       },
       "releaseDate": "2026-05-25"
     },
@@ -29257,7 +29330,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 5.23,
+      "timeSec": 5.36,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -29272,8 +29345,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1276.5,
         "pricePer1mChars": 20.83,
-        "ttfaMs": 177,
-        "cps": 80.8
+        "ttfaMs": 179,
+        "cps": 86.2
       },
       "releaseDate": "2026-08-31"
     },
@@ -29337,7 +29410,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1158.3,
         "pricePer1mChars": 22,
-        "ttfaMs": 182,
+        "ttfaMs": 179,
         "cps": 74.4
       },
       "releaseDate": "2026-03-30"
@@ -29387,7 +29460,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.22,
+      "timeSec": 4.07,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -29402,7 +29475,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1033.9,
         "pricePer1mChars": 25,
-        "ttfaMs": 371,
+        "ttfaMs": 385,
         "cps": 73.6
       },
       "releaseDate": "2026-03-24"
@@ -29672,7 +29745,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.36,
+      "timeSec": 6.49,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -29814,8 +29887,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1063.1,
         "pricePer1mChars": 30,
-        "ttfaMs": 229,
-        "cps": 115.7
+        "ttfaMs": 225,
+        "cps": 117.7
       },
       "releaseDate": "2024-05-08"
     },
@@ -29867,7 +29940,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.79,
+      "timeSec": 6.64,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -29882,8 +29955,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1028.9,
         "pricePer1mChars": 30,
-        "ttfaMs": 667,
-        "cps": 107
+        "ttfaMs": 657,
+        "cps": 106.9
       },
       "releaseDate": "2025-01-20"
     },
@@ -29901,7 +29974,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 33.59,
+      "timeSec": 33.93,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -29916,8 +29989,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 904.1,
         "pricePer1mChars": 31.13,
-        "ttfaMs": 369,
-        "cps": 617.4
+        "ttfaMs": 310,
+        "cps": 616.9
       },
       "releaseDate": "2025-03-06"
     },
@@ -30106,7 +30179,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1232.1,
         "pricePer1mChars": 34,
-        "ttfaMs": 531,
+        "ttfaMs": 555,
         "cps": 48.7
       },
       "releaseDate": "2026-08-23"
@@ -30438,7 +30511,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.39,
+      "timeSec": 2.38,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30454,7 +30527,7 @@
         "ttsElo": 1136.4,
         "pricePer1mChars": 40,
         "ttfaMs": 3148,
-        "cps": 35.2
+        "cps": 34.3
       },
       "releaseDate": "2026-02-12"
     },
@@ -30612,7 +30685,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1029,
         "pricePer1mChars": 40,
-        "ttfaMs": 2033,
+        "ttfaMs": 2400,
         "cps": null
       },
       "releaseDate": "2026-08-05"
@@ -30631,7 +30704,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 2.19,
+      "timeSec": 2.2,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30647,7 +30720,7 @@
         "ttsElo": 914.4,
         "pricePer1mChars": 40.44,
         "ttfaMs": null,
-        "cps": 32.8
+        "cps": 33.4
       },
       "releaseDate": "2023-11-08"
     },
@@ -30711,8 +30784,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1046.2,
         "pricePer1mChars": 45,
-        "ttfaMs": 279,
-        "cps": 22.6
+        "ttfaMs": 276,
+        "cps": 22.7
       },
       "releaseDate": "2026-08-12"
     },
@@ -30745,7 +30818,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1179.2,
         "pricePer1mChars": 47.78,
-        "ttfaMs": 75,
+        "ttfaMs": 76,
         "cps": 42.3
       },
       "releaseDate": "2026-09-30"
@@ -30779,8 +30852,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1170.6,
         "pricePer1mChars": 47.78,
-        "ttfaMs": 81,
-        "cps": 42
+        "ttfaMs": 83,
+        "cps": 41.8
       },
       "releaseDate": "2026-09-22"
     },
@@ -30813,8 +30886,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1154.6,
         "pricePer1mChars": 47.78,
-        "ttfaMs": 80,
-        "cps": 44
+        "ttfaMs": 82,
+        "cps": 44.4
       },
       "releaseDate": "2026-08-31"
     },
@@ -30894,7 +30967,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 12.17,
+      "timeSec": 12.28,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30909,7 +30982,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1296,
         "pricePer1mChars": 49,
-        "ttfaMs": 258,
+        "ttfaMs": 259,
         "cps": 198.7
       },
       "releaseDate": "2026-08-17"
@@ -30943,8 +31016,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1197.5,
         "pricePer1mChars": 49,
-        "ttfaMs": 264,
-        "cps": 182.7
+        "ttfaMs": 263,
+        "cps": 177
       },
       "releaseDate": "2026-05-04"
     },
@@ -30962,7 +31035,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.82,
+      "timeSec": 7.73,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30977,7 +31050,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1062,
         "pricePer1mChars": 49,
-        "ttfaMs": 403,
+        "ttfaMs": 411,
         "cps": 136.1
       },
       "releaseDate": "2025-10-29"
@@ -31029,7 +31102,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.77,
+      "timeSec": 4.78,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31044,7 +31117,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1123.4,
         "pricePer1mChars": 50,
-        "ttfaMs": 167,
+        "ttfaMs": 173,
         "cps": 72.6
       },
       "releaseDate": "2026-10-22"
@@ -31144,7 +31217,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1071.8,
         "pricePer1mChars": 50,
-        "ttfaMs": 684,
+        "ttfaMs": 674,
         "cps": 100.3
       },
       "releaseDate": "2025-01-15"
@@ -31178,8 +31251,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1048.1,
         "pricePer1mChars": 50,
-        "ttfaMs": 149,
-        "cps": 78.1
+        "ttfaMs": 151,
+        "cps": 78.9
       },
       "releaseDate": "2026-05-19"
     },
@@ -31228,7 +31301,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.13,
+      "timeSec": 7.29,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31243,8 +31316,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1150.6,
         "pricePer1mChars": 60,
-        "ttfaMs": 427,
-        "cps": 110
+        "ttfaMs": 428,
+        "cps": 113.1
       },
       "releaseDate": "2026-02-14"
     },
@@ -31293,7 +31366,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.67,
+      "timeSec": 7.69,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31308,8 +31381,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1127.5,
         "pricePer1mChars": 60,
-        "ttfaMs": 434,
-        "cps": 116
+        "ttfaMs": 437,
+        "cps": 117.3
       },
       "releaseDate": "2025-10-30"
     },
@@ -31389,7 +31462,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.78,
+      "timeSec": 6.73,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31404,8 +31477,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1086.2,
         "pricePer1mChars": 60,
-        "ttfaMs": 407,
-        "cps": 107.7
+        "ttfaMs": 401,
+        "cps": 107.1
       },
       "releaseDate": "2025-03-31"
     },
@@ -31705,7 +31778,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.4,
+      "timeSec": 2.36,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31721,7 +31794,7 @@
         "ttsElo": 1216.8,
         "pricePer1mChars": 85,
         "ttfaMs": 3208,
-        "cps": 40.9
+        "cps": 40.5
       },
       "releaseDate": "2026-08-26"
     },
@@ -31739,7 +31812,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.41,
+      "timeSec": 2.4,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31755,7 +31828,7 @@
         "ttsElo": 1180.5,
         "pricePer1mChars": 85,
         "ttfaMs": 2952,
-        "cps": 41.5
+        "cps": 41.4
       },
       "releaseDate": "2026-04-30"
     },
@@ -31934,7 +32007,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.04,
+      "timeSec": 7.12,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31949,8 +32022,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1171.4,
         "pricePer1mChars": 100,
-        "ttfaMs": 447,
-        "cps": 103.9
+        "ttfaMs": 448,
+        "cps": 102.7
       },
       "releaseDate": "2026-02-14"
     },
@@ -31999,7 +32072,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.28,
+      "timeSec": 7.14,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -32015,7 +32088,7 @@
         "ttsElo": 1124.5,
         "pricePer1mChars": 100,
         "ttfaMs": 447,
-        "cps": 110.6
+        "cps": 108.9
       },
       "releaseDate": "2025-10-30"
     },
@@ -32211,7 +32284,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 988.3,
         "pricePer1mChars": 100,
-        "ttfaMs": 115,
+        "ttfaMs": 111,
         "cps": 127.3
       },
       "releaseDate": "2024-07-23"
@@ -32357,7 +32430,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 17.32,
+      "timeSec": 17.41,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -32372,8 +32445,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1074.5,
         "pricePer1mChars": 160,
-        "ttfaMs": 1582,
-        "cps": 284.5
+        "ttfaMs": 1589,
+        "cps": 284.8
       },
       "releaseDate": "2023-02-08"
     },
@@ -32406,7 +32479,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1068.5,
         "pricePer1mChars": 160,
-        "ttfaMs": 2048,
+        "ttfaMs": 2108,
         "cps": 72
       },
       "releaseDate": "2023-12-23"
@@ -32473,7 +32546,7 @@
         "ttsElo": 1070.4,
         "pricePer1mChars": 191.56,
         "ttfaMs": 537,
-        "cps": 60.8
+        "cps": 62.9
       },
       "releaseDate": "2026-05-07"
     },
@@ -34224,6 +34297,17 @@
   ],
   "diffEvents": [
     {
+      "date": "2026-12-19",
+      "releaseDate": "2026-12-05",
+      "kind": "new",
+      "tab": "models",
+      "id": "7658b3fe-bf11-42c1-a82b-05166eae1755",
+      "name": "Ling 3.2 Flash",
+      "creator": "InclusionAI",
+      "score": 29.5,
+      "cost": 1.0479
+    },
+    {
       "date": "2026-12-18",
       "releaseDate": "2026-12-18",
       "kind": "new",
@@ -34425,16 +34509,6 @@
       "creator": "Mistral",
       "score": 35.6,
       "cost": 0.4786
-    },
-    {
-      "date": "2026-12-17",
-      "kind": "new",
-      "tab": "coding-agents",
-      "id": "50bbc9b99245e3d4c258a6fbd7af8575",
-      "name": "Claude Code - Claude Opus 5.5 (medium)",
-      "creator": "Anthropic",
-      "score": 46.8,
-      "cost": 1.8813
     }
   ]
 }
