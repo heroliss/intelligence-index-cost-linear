@@ -4,7 +4,7 @@
   "sourceUrl": "https://artificialanalysis.ai/",
   "manifestPath": "/data/b2ca3023f67eb50f.txt",
   "hostsManifestPath": "/data/324ed05c14a0dc8b.txt",
-  "updatedAt": "2026-12-21T12:17:14.620Z",
+  "updatedAt": "2026-12-21T14:17:20.137Z",
   "updateIntervalHours": 2,
   "changelog": [
     {
@@ -26806,7 +26806,7 @@
     }
   ],
   "mediaSourceUrl": "https://artificialanalysis.ai/image",
-  "mediaModelCount": 234,
+  "mediaModelCount": 235,
   "mediaModels": [
     {
       "id": "tts:6de03a42-66ce-484a-9c01-95fe9b4d7422",
@@ -27618,7 +27618,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1156.7,
         "pricePer1mChars": 10,
-        "ttfaMs": 122,
+        "ttfaMs": 124,
         "cps": 93.6
       },
       "releaseDate": "2026-07-21"
@@ -27947,7 +27947,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 941.5,
         "pricePer1mChars": 11.03,
-        "ttfaMs": 646,
+        "ttfaMs": 650,
         "cps": 56.6
       },
       "releaseDate": "2025-09-22"
@@ -27982,6 +27982,39 @@
         "imgEditElo": 1000,
         "pricePer1k": 12
       }
+    },
+    {
+      "id": "tts:d5b70ea1-06c1-4bcf-a77a-dc47f0e81e91",
+      "slug": "voxtral-mini-tts-3-1",
+      "name": "voxtral-mini-tts-3-1",
+      "shortName": "voxtral-mini-tts-3-1",
+      "mediaKind": "tts",
+      "intelligenceIndex": 86.25,
+      "cost": 0.013,
+      "creator": {
+        "name": "Mistral",
+        "color": "#f32e02"
+      },
+      "isReasoning": false,
+      "isOpenWeights": false,
+      "mediaScores": {
+        "t2i": null,
+        "imgEdit": null,
+        "t2v": null,
+        "i2v": null,
+        "vidEdit": null,
+        "tts": 86.25
+      },
+      "mediaRaw": {
+        "kind": "tts",
+        "unitZh": "每千字语音",
+        "unitEn": "/ 1k chars",
+        "ttsElo": 1344.3,
+        "pricePer1mChars": 13,
+        "ttfaMs": null,
+        "cps": null
+      },
+      "releaseDate": "2026-12-21"
     },
     {
       "id": "tts:ec6b1b97-62a5-4bf3-b838-17ab97d632c6",
@@ -28839,7 +28872,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 897.9,
         "pricePer1mChars": 16,
-        "ttfaMs": 178,
+        "ttfaMs": 176,
         "cps": 792.5
       },
       "releaseDate": "2019-07-30"
@@ -29876,7 +29909,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1109,
         "pricePer1mChars": 30,
-        "ttfaMs": 2586,
+        "ttfaMs": 2563,
         "cps": 98.6
       },
       "releaseDate": "2023-11-06"
@@ -34414,6 +34447,18 @@
   "diffEvents": [
     {
       "date": "2026-12-21",
+      "releaseDate": "2026-12-21",
+      "kind": "new",
+      "tab": "media",
+      "id": "tts:d5b70ea1-06c1-4bcf-a77a-dc47f0e81e91",
+      "name": "voxtral-mini-tts-3-1",
+      "creator": "Mistral",
+      "mediaKind": "tts",
+      "score": 86.3,
+      "cost": 0.013
+    },
+    {
+      "date": "2026-12-21",
       "releaseDate": "2026-12-16",
       "kind": "new",
       "tab": "media",
@@ -34617,17 +34662,6 @@
       "oldCost": 0.3085,
       "cost": 0.3621,
       "pct": 17
-    },
-    {
-      "date": "2026-12-18",
-      "kind": "price-up",
-      "tab": "coding-agents",
-      "id": "d2f54148e4c482373e6da4230a464711",
-      "name": "Kimi Code CLI - Kimi K3.1 Pro (high)",
-      "creator": "Kimi",
-      "oldCost": 2.154,
-      "cost": 2.499,
-      "pct": 16
     }
   ]
 }
