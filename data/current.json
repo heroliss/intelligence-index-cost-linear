@@ -4,14 +4,35 @@
   "sourceUrl": "https://artificialanalysis.ai/",
   "manifestPath": "/data/b2ca3023f67eb50f.txt",
   "hostsManifestPath": "/data/324ed05c14a0dc8b.txt",
-  "updatedAt": "2026-12-21T20:17:15.195Z",
+  "updatedAt": "2026-12-21T22:17:14.692Z",
   "updateIntervalHours": 2,
   "changelog": [
     {
       "date": "2026-12-21",
       "type": "articlePublished",
+      "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task of Fable 5.2",
+      "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "articlePublished",
       "title": "SubQ Savant 1.5 scores 51 on the Coding Agent Index",
       "url": "https://artificialanalysis.ai/articles/subq-savant-1-5"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "modelAdded",
+      "title": "Muse Ember 1.1 (Xhigh)",
+      "url": "https://artificialanalysis.ai/models/muse-ember-1-1",
+      "meta": {
+        "modelId": "eeca496e-b9fa-4290-b47c-2ab23e1bfd87",
+        "creator": "Meta",
+        "score": 35.44,
+        "hasPricing": false,
+        "isOpenWeights": false,
+        "releaseDate": "2026-12-08",
+        "variantCount": 2
+      }
     },
     {
       "date": "2026-12-21",
@@ -58,6 +79,24 @@
       }
     },
     {
+      "date": "2026-12-21",
+      "type": "textToSpeechModelAdded",
+      "title": "Mistral Voxtral 3.1 TTS",
+      "url": "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "speechToTextModelAdded",
+      "title": "Mistral Voxtral Mini Transcribe 3.1",
+      "url": "https://artificialanalysis.ai/speech-to-text"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "speechToTextModelAdded",
+      "title": "Mistral Voxtral Small Transcribe 3.1",
+      "url": "https://artificialanalysis.ai/speech-to-text"
+    },
+    {
       "date": "2026-12-18",
       "type": "articlePublished",
       "title": "Muse Glimmer 1.5 is the highest scoring open weights model under 40B parameters",
@@ -68,47 +107,6 @@
       "type": "articlePublished",
       "title": "TinkerBench-AA: how well AI agents fine-tune off-the-shelf models for real-world tasks",
       "url": "https://artificialanalysis.ai/articles/tinkerbench-aa"
-    },
-    {
-      "date": "2026-12-18",
-      "type": "articlePublished",
-      "title": "Google's new Gemini Helium matches Claude Opus 5.5 on the Intelligence Index at about a third of its Cost per Task",
-      "url": "https://artificialanalysis.ai/articles/gemini-helium"
-    },
-    {
-      "date": "2026-12-18",
-      "type": "methodologyUpdated",
-      "title": "Artificial Analysis Intelligence Index v5.1",
-      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
-    },
-    {
-      "date": "2026-12-18",
-      "type": "modelAdded",
-      "title": "Muse Glimmer 1.5 (Xhigh)",
-      "url": "https://artificialanalysis.ai/models/muse-glimmer-1-5",
-      "meta": {
-        "modelId": "79f4d93a-79c0-45cb-a5b0-7435a23ed35a",
-        "creator": "Meta",
-        "score": 30.96,
-        "hasPricing": false,
-        "isOpenWeights": true,
-        "releaseDate": "2026-12-18"
-      }
-    },
-    {
-      "date": "2026-12-18",
-      "type": "modelAdded",
-      "title": "Gemini Helium (Xhigh)",
-      "url": "https://artificialanalysis.ai/models/gemini-helium",
-      "meta": {
-        "modelId": "ea1d8234-bcd1-4106-98dd-e0cc5570011d",
-        "creator": "Google",
-        "score": 54.76,
-        "hasPricing": true,
-        "isOpenWeights": false,
-        "releaseDate": "2026-12-18",
-        "variantCount": 3
-      }
     }
   ],
   "modelIndexVersion": "5.1",
@@ -141,7 +139,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 28.8,
+      "timeSec": 29.38,
       "costBreakdown": {
         "input": 0.00307,
         "nonCacheInput": 0.00001,
@@ -224,7 +222,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 180.02,
+      "timeSec": 183.25,
       "costBreakdown": {
         "input": 0.04051,
         "nonCacheInput": 0.00001,
@@ -309,7 +307,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 384.86,
+      "timeSec": 386.86,
       "costBreakdown": {
         "input": 0.0542,
         "nonCacheInput": 0.00001,
@@ -368,17 +366,17 @@
         {
           "host": "DeepInfra",
           "cost": 0.04371,
-          "timeSec": 439.3
+          "timeSec": 447.8
         },
         {
           "host": "Fireworks",
           "cost": 0.04966,
-          "timeSec": 340.2
+          "timeSec": 342.6
         },
         {
           "host": "Tencent",
           "cost": 0.06746,
-          "timeSec": 384.9
+          "timeSec": 386.9
         }
       ]
     },
@@ -409,7 +407,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 93.71,
+      "timeSec": 95.16,
       "costBreakdown": {
         "input": 0.05039,
         "nonCacheInput": 0.00008,
@@ -492,7 +490,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 376.99,
+      "timeSec": 379.82,
       "costBreakdown": {
         "input": 0.05018,
         "nonCacheInput": 0.00001,
@@ -587,7 +585,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 305.72,
+      "timeSec": 310.11,
       "costBreakdown": {
         "input": 0.08513,
         "nonCacheInput": 0.00001,
@@ -672,7 +670,7 @@
         "label": "minimal",
         "level": 10
       },
-      "timeSec": 48.13,
+      "timeSec": 48.78,
       "costBreakdown": {
         "input": 0.06864,
         "nonCacheInput": 0.00013,
@@ -755,7 +753,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 402.41,
+      "timeSec": 407.55,
       "costBreakdown": {
         "input": 0.13279,
         "nonCacheInput": 0.00001,
@@ -833,7 +831,7 @@
         "slug": "gpt-6-luna",
         "name": "GPT-6 Luna"
       },
-      "timeSec": 123.14,
+      "timeSec": 124.24,
       "costBreakdown": {
         "input": 0.15228,
         "nonCacheInput": 0.00001,
@@ -892,12 +890,12 @@
         {
           "host": "OpenAI",
           "cost": 0.16026,
-          "timeSec": 123.1
+          "timeSec": 124.2
         },
         {
           "host": "Microsoft Azure",
           "cost": 0.17344,
-          "timeSec": 146.2
+          "timeSec": 148.4
         }
       ]
     },
@@ -1025,7 +1023,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 174.35,
+      "timeSec": 174.72,
       "costBreakdown": {
         "input": 0.13407,
         "nonCacheInput": 0.00001,
@@ -1108,7 +1106,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 243.91,
+      "timeSec": 248.64,
       "costBreakdown": {
         "input": 0.13506,
         "nonCacheInput": 0.00008,
@@ -1193,7 +1191,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 63.26,
+      "timeSec": 63.95,
       "costBreakdown": {
         "input": 0.10493,
         "nonCacheInput": 0.00013,
@@ -1276,7 +1274,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 125.35,
+      "timeSec": 126.71,
       "costBreakdown": {
         "input": 0.1392,
         "nonCacheInput": 0.00017,
@@ -1354,7 +1352,7 @@
         "slug": "gpt-6-1-terra",
         "name": "GPT-6.1 Terra"
       },
-      "timeSec": 203.99,
+      "timeSec": 208.18,
       "costBreakdown": {
         "input": 0.20972,
         "nonCacheInput": 0.00008,
@@ -1437,7 +1435,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 622.67,
+      "timeSec": 632.73,
       "costBreakdown": {
         "input": 0.22181,
         "nonCacheInput": 0.00001,
@@ -1496,17 +1494,17 @@
         {
           "host": "OpenAI (Flex)",
           "cost": 0.13479,
-          "timeSec": 1295.3
+          "timeSec": 1339.8
         },
         {
           "host": "OpenAI",
           "cost": 0.26957,
-          "timeSec": 622.7
+          "timeSec": 632.7
         },
         {
           "host": "Microsoft Azure",
           "cost": 0.28756,
-          "timeSec": 769.6
+          "timeSec": 800.1
         }
       ],
       "livebench": {
@@ -1549,7 +1547,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 348.31,
+      "timeSec": 355.39,
       "costBreakdown": {
         "input": 0.20968,
         "nonCacheInput": 0.00008,
@@ -1631,7 +1629,7 @@
         "slug": "mimo-v2-6-pro",
         "name": "MiMo-V2.6-Pro"
       },
-      "timeSec": 2899.9,
+      "timeSec": 2893.77,
       "costBreakdown": {
         "input": 0.19598,
         "nonCacheInput": 0.00003,
@@ -1690,12 +1688,12 @@
         {
           "host": "Xiaomi",
           "cost": 0.32292,
-          "timeSec": 2899.9
+          "timeSec": 2893.8
         },
         {
           "host": "DeepInfra",
           "cost": 0.32815,
-          "timeSec": 1498
+          "timeSec": 1527
         },
         {
           "host": "PrimaLabs",
@@ -1745,7 +1743,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 71.8,
+      "timeSec": 73.12,
       "costBreakdown": {
         "input": 0.2508,
         "nonCacheInput": 0.00067,
@@ -1830,7 +1828,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 85.05,
+      "timeSec": 85.18,
       "costBreakdown": {
         "input": 0.2908,
         "nonCacheInput": 0.00012,
@@ -1913,7 +1911,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 516.67,
+      "timeSec": 528.69,
       "costBreakdown": {
         "input": 0.3081,
         "nonCacheInput": 0.00008,
@@ -1996,7 +1994,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 304.58,
+      "timeSec": 305.77,
       "costBreakdown": {
         "input": 0.34586,
         "nonCacheInput": 0.00001,
@@ -2079,7 +2077,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 243.19,
+      "timeSec": 246.58,
       "costBreakdown": {
         "input": 0.30553,
         "nonCacheInput": 0.00017,
@@ -2156,7 +2154,7 @@
         "slug": "reflection-beam",
         "name": "Beam 1.0"
       },
-      "timeSec": 95.64,
+      "timeSec": 96.54,
       "costBreakdown": {
         "input": 0.45929,
         "nonCacheInput": 0.00002,
@@ -2215,22 +2213,22 @@
         {
           "host": "CoreWeave (NVFP4)",
           "cost": 0.38244,
-          "timeSec": 81.3
+          "timeSec": 81
         },
         {
           "host": "DigitalOcean",
           "cost": 0.3958,
-          "timeSec": 200.4
+          "timeSec": 199.9
         },
         {
           "host": "Baseten (NVFP4)",
           "cost": 0.65557,
-          "timeSec": 98
+          "timeSec": 98.3
         },
         {
           "host": "Nebius (NVFP4)",
           "cost": 0.68278,
-          "timeSec": 93.4
+          "timeSec": 94.8
         }
       ]
     },
@@ -2345,7 +2343,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 432.39,
+      "timeSec": 433.86,
       "costBreakdown": {
         "input": 0.53592,
         "nonCacheInput": 0.00001,
@@ -2440,7 +2438,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 202.77,
+      "timeSec": 203.87,
       "costBreakdown": {
         "input": 0.35699,
         "nonCacheInput": 0.00019,
@@ -2499,22 +2497,22 @@
         {
           "host": "Microsoft Azure",
           "cost": 0.58676,
-          "timeSec": 188.2
+          "timeSec": 191.9
         },
         {
           "host": "Amazon Bedrock",
           "cost": 0.58822,
-          "timeSec": 192.3
+          "timeSec": 192.8
         },
         {
           "host": "Anthropic",
           "cost": 0.62841,
-          "timeSec": 202.8
+          "timeSec": 203.9
         },
         {
           "host": "Google",
           "cost": 1.27576,
-          "timeSec": 188.8
+          "timeSec": 190.1
         }
       ]
     },
@@ -2545,7 +2543,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 347.44,
+      "timeSec": 351.79,
       "costBreakdown": {
         "input": 0.40974,
         "nonCacheInput": 0.00017,
@@ -2770,7 +2768,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 2761.78,
+      "timeSec": 2782.23,
       "costBreakdown": {
         "input": 0.60793,
         "nonCacheInput": 0,
@@ -2829,27 +2827,27 @@
         {
           "host": "CoreWeave",
           "cost": 0.58335,
-          "timeSec": 1016.5
+          "timeSec": 1013.3
         },
         {
           "host": "Alibaba Cloud",
           "cost": 0.70825,
-          "timeSec": 2761.8
+          "timeSec": 2782.2
         },
         {
           "host": "Makora",
           "cost": 0.87262,
-          "timeSec": 854.3
+          "timeSec": 841.9
         },
         {
           "host": "DeepInfra",
           "cost": 0.97342,
-          "timeSec": 1040.8
+          "timeSec": 1053
         },
         {
           "host": "Bitdeer AI",
           "cost": 1.42043,
-          "timeSec": 794.4
+          "timeSec": 799.6
         }
       ],
       "livebench": {
@@ -2889,7 +2887,7 @@
         "slug": "inkling-2-mini",
         "name": "Inkling 2 Mini"
       },
-      "timeSec": 2296.61,
+      "timeSec": 2374.35,
       "costBreakdown": {
         "input": 0.59824,
         "nonCacheInput": 0.00001,
@@ -2948,12 +2946,12 @@
         {
           "host": "DeepInfra",
           "cost": 0.59473,
-          "timeSec": 1048.2
+          "timeSec": 1052.3
         },
         {
           "host": "Thinking Machines",
           "cost": 0.7088,
-          "timeSec": 2296.6
+          "timeSec": 2374.3
         }
       ],
       "livebench": {
@@ -3078,7 +3076,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 403.82,
+      "timeSec": 407.88,
       "costBreakdown": {
         "input": 0.45386,
         "nonCacheInput": 0.00017,
@@ -3163,7 +3161,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2073.26,
+      "timeSec": 2082.57,
       "costBreakdown": {
         "input": 0.74126,
         "nonCacheInput": 0.00001,
@@ -3222,42 +3220,42 @@
         {
           "host": "GMI",
           "cost": 0.42066,
-          "timeSec": 244.3
+          "timeSec": 244.6
         },
         {
           "host": "Bitdeer AI",
           "cost": 0.55384,
-          "timeSec": 549.1
+          "timeSec": 549.9
         },
         {
           "host": "CoreWeave",
           "cost": 0.734,
-          "timeSec": 443.7
+          "timeSec": 445
         },
         {
           "host": "Wafer",
           "cost": 0.80081,
-          "timeSec": 672
+          "timeSec": 691.6
         },
         {
           "host": "Z.ai",
           "cost": 0.80806,
-          "timeSec": 2073.3
+          "timeSec": 2082.6
         },
         {
           "host": "Databricks",
           "cost": 0.80846,
-          "timeSec": 1136.5
+          "timeSec": 1164.9
         },
         {
           "host": "LithosAI (FP4)",
           "cost": 0.81706,
-          "timeSec": 135.8
+          "timeSec": 136.2
         },
         {
           "host": "DigitalOcean",
           "cost": 0.85202,
-          "timeSec": 708.8
+          "timeSec": 713.5
         }
       ],
       "livebench": {
@@ -3300,7 +3298,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 472.99,
+      "timeSec": 475.64,
       "costBreakdown": {
         "input": 0.63423,
         "nonCacheInput": 0.00001,
@@ -3385,7 +3383,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 289.89,
+      "timeSec": 290.94,
       "costBreakdown": {
         "input": 0.8178,
         "nonCacheInput": 0.00001,
@@ -3449,37 +3447,37 @@
         {
           "host": "CoreWeave (NVFP4)",
           "cost": 0.45758,
-          "timeSec": 189.6
+          "timeSec": 190.2
         },
         {
           "host": "Baseten",
           "cost": 0.51546,
-          "timeSec": 205.6
+          "timeSec": 207
         },
         {
           "host": "DeepInfra",
           "cost": 0.74455,
-          "timeSec": 262.5
+          "timeSec": 262.2
         },
         {
           "host": "Bitdeer AI",
           "cost": 0.91654,
-          "timeSec": 383.6
+          "timeSec": 384.2
         },
         {
           "host": "Crusoe",
           "cost": 0.94797,
-          "timeSec": 342.4
+          "timeSec": 345.3
         },
         {
           "host": "Together AI (NVFP4)",
           "cost": 1.04909,
-          "timeSec": 257.3
+          "timeSec": 256.6
         },
         {
           "host": "DigitalOcean",
           "cost": 1.61474,
-          "timeSec": 795.4
+          "timeSec": 794
         }
       ],
       "livebench": {
@@ -3524,7 +3522,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 221.06,
+      "timeSec": 222.81,
       "costBreakdown": {
         "input": 0.56797,
         "nonCacheInput": 0.00111,
@@ -3692,7 +3690,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 181.39,
+      "timeSec": 183.04,
       "costBreakdown": {
         "input": 0.57696,
         "nonCacheInput": 0.00013,
@@ -3775,7 +3773,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 272.04,
+      "timeSec": 276.06,
       "costBreakdown": {
         "input": 0.55248,
         "nonCacheInput": 0.00019,
@@ -3856,7 +3854,7 @@
         "slug": "qwen4-35b-a3b",
         "name": "Qwen4 35B A3B"
       },
-      "timeSec": 1226.47,
+      "timeSec": 1231.77,
       "costBreakdown": {
         "input": 0.9056,
         "nonCacheInput": 0,
@@ -3915,22 +3913,22 @@
         {
           "host": "Alibaba Cloud",
           "cost": 0.94192,
-          "timeSec": 1226.5
+          "timeSec": 1231.8
         },
         {
           "host": "CoreWeave",
           "cost": 1.6255,
-          "timeSec": 402.2
+          "timeSec": 398
         },
         {
           "host": "DeepInfra",
           "cost": 1.73709,
-          "timeSec": 371.7
+          "timeSec": 375.4
         },
         {
           "host": "Bitdeer AI",
           "cost": 2.01701,
-          "timeSec": 340.2
+          "timeSec": 342.6
         }
       ]
     },
@@ -3963,6 +3961,7 @@
         "label": "high",
         "level": 40
       },
+      "timeSec": 1013.57,
       "costBreakdown": {
         "input": 0.69069,
         "nonCacheInput": 0.00002,
@@ -4047,7 +4046,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 981.48,
+      "timeSec": 982.25,
       "costBreakdown": {
         "input": 0.69229,
         "nonCacheInput": 0.00002,
@@ -4106,42 +4105,42 @@
         {
           "host": "Makora",
           "cost": 0.32723,
-          "timeSec": 1505.4
+          "timeSec": 1385.1
         },
         {
           "host": "SiliconFlow",
           "cost": 0.34152,
-          "timeSec": 1288.8
+          "timeSec": 1299.4
         },
         {
           "host": "Bitdeer AI",
           "cost": 0.36508,
-          "timeSec": 662.3
+          "timeSec": 662.4
         },
         {
           "host": "Parasail",
           "cost": 0.36878,
-          "timeSec": 960.2
+          "timeSec": 960
         },
         {
           "host": "CoreWeave",
           "cost": 0.37361,
-          "timeSec": 866.8
+          "timeSec": 869.6
         },
         {
           "host": "Fireworks",
           "cost": 0.40455,
-          "timeSec": 822
+          "timeSec": 841.1
         },
         {
           "host": "Wafer",
           "cost": 0.46999,
-          "timeSec": 1386
+          "timeSec": 1362.8
         },
         {
           "host": "DeepInfra",
           "cost": 0.54157,
-          "timeSec": 2476.5
+          "timeSec": 2409.3
         }
       ],
       "livebench": {
@@ -4186,7 +4185,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 780.84,
+      "timeSec": 793.6,
       "costBreakdown": {
         "input": 0.90967,
         "nonCacheInput": 0.00002,
@@ -4283,7 +4282,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 206.66,
+      "timeSec": 208.41,
       "costBreakdown": {
         "input": 0.63221,
         "nonCacheInput": 0.00027,
@@ -4364,7 +4363,7 @@
         "slug": "ling-3-2-flash",
         "name": "Ling 3.2 Flash"
       },
-      "timeSec": 2397.8,
+      "timeSec": 2378.92,
       "costBreakdown": {
         "input": 0.98876,
         "nonCacheInput": 0.00001,
@@ -4447,7 +4446,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1101.45,
+      "timeSec": 1127.75,
       "costBreakdown": {
         "input": 0.75034,
         "nonCacheInput": 0.00008,
@@ -4542,7 +4541,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 667.46,
+      "timeSec": 684.85,
       "costBreakdown": {
         "input": 0.68831,
         "nonCacheInput": 0.00017,
@@ -4601,17 +4600,17 @@
         {
           "host": "OpenAI",
           "cost": 1.1421,
-          "timeSec": 667.5
+          "timeSec": 684.9
         },
         {
           "host": "OpenAI (Fast)",
           "cost": 2.24988,
-          "timeSec": 391.8
+          "timeSec": 392.5
         },
         {
           "host": "OpenAI (Ultrafast)",
           "cost": 3.41638,
-          "timeSec": 268.2
+          "timeSec": 270.5
         }
       ],
       "livebench": {
@@ -4647,7 +4646,7 @@
         "slug": "solar-mini-4-5",
         "name": "Solar Mini 4.5"
       },
-      "timeSec": 926.16,
+      "timeSec": 922.14,
       "costBreakdown": {
         "input": 1.06989,
         "nonCacheInput": 0,
@@ -4730,7 +4729,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 216.39,
+      "timeSec": 215.84,
       "costBreakdown": {
         "input": 0.68832,
         "nonCacheInput": 0.00038,
@@ -4789,22 +4788,22 @@
         {
           "host": "Anthropic",
           "cost": 1.16432,
-          "timeSec": 216.4
+          "timeSec": 215.8
         },
         {
           "host": "Amazon Bedrock",
           "cost": 1.16432,
-          "timeSec": 227.6
+          "timeSec": 228.6
         },
         {
           "host": "Microsoft Azure",
           "cost": 1.27392,
-          "timeSec": 209.1
+          "timeSec": 211.4
         },
         {
           "host": "Google",
           "cost": 3.06347,
-          "timeSec": 218
+          "timeSec": 219.6
         }
       ]
     },
@@ -4832,7 +4831,7 @@
         "slug": "tencent-hy4",
         "name": "Tencent Hy4"
       },
-      "timeSec": 874.98,
+      "timeSec": 870.66,
       "costBreakdown": {
         "input": 0.9741,
         "nonCacheInput": 0.00006,
@@ -4917,7 +4916,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 173.36,
+      "timeSec": 176.53,
       "costBreakdown": {
         "input": 0.81084,
         "nonCacheInput": 0.00067,
@@ -4999,7 +4998,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 833.9,
+      "timeSec": 829.45,
       "costBreakdown": {
         "input": 1.12489,
         "nonCacheInput": 0.00001,
@@ -5082,7 +5081,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 677.64,
+      "timeSec": 679.11,
       "costBreakdown": {
         "input": 1.00512,
         "nonCacheInput": 0.00001,
@@ -5162,7 +5161,7 @@
         "slug": "inkling-2-small",
         "name": "Inkling 2 Small"
       },
-      "timeSec": 1364.38,
+      "timeSec": 1367.52,
       "costBreakdown": {
         "input": 1.17431,
         "nonCacheInput": 0.00002,
@@ -5221,32 +5220,32 @@
         {
           "host": "DeepInfra",
           "cost": 1.33872,
-          "timeSec": 765.6
+          "timeSec": 775.1
         },
         {
           "host": "DigitalOcean",
           "cost": 1.36403,
-          "timeSec": 608.8
+          "timeSec": 609.1
         },
         {
           "host": "Thinking Machines",
           "cost": 1.37309,
-          "timeSec": 1364.4
+          "timeSec": 1367.5
         },
         {
           "host": "Together AI",
           "cost": 1.52633,
-          "timeSec": 614.3
+          "timeSec": 617
         },
         {
           "host": "Fireworks",
           "cost": 1.99185,
-          "timeSec": 1155.3
+          "timeSec": 1148.4
         },
         {
           "host": "Nebius",
           "cost": 2.31363,
-          "timeSec": 1526.1
+          "timeSec": 1548.2
         }
       ],
       "livebench": {
@@ -5454,7 +5453,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 1496.07,
+      "timeSec": 1503.86,
       "costBreakdown": {
         "input": 1.11753,
         "nonCacheInput": 0.00009,
@@ -5620,7 +5619,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2063.18,
+      "timeSec": 2080.86,
       "costBreakdown": {
         "input": 1.36621,
         "nonCacheInput": 0.0001,
@@ -5711,7 +5710,7 @@
         "slug": "step-5",
         "name": "Step 5"
       },
-      "timeSec": 391.95,
+      "timeSec": 391.56,
       "costBreakdown": {
         "input": 1.7619,
         "nonCacheInput": 0.00006,
@@ -5794,7 +5793,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 513.35,
+      "timeSec": 517.36,
       "costBreakdown": {
         "input": 1.24883,
         "nonCacheInput": 0.00019,
@@ -5953,7 +5952,7 @@
         "slug": "amazon-ergo",
         "name": "Amazon Ergo"
       },
-      "timeSec": 534.76,
+      "timeSec": 540.72,
       "costBreakdown": {
         "input": 1.5633,
         "nonCacheInput": 0.00005,
@@ -6012,12 +6011,12 @@
         {
           "host": "Wafer",
           "cost": 1.80734,
-          "timeSec": 1364.1
+          "timeSec": 1366
         },
         {
           "host": "Amazon Bedrock",
           "cost": 2.1222,
-          "timeSec": 534.8
+          "timeSec": 540.7
         },
         {
           "host": "PrimaLabs",
@@ -6067,7 +6066,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 483.46,
+      "timeSec": 488.06,
       "costBreakdown": {
         "input": 1.44334,
         "nonCacheInput": 0.00688,
@@ -6152,7 +6151,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 441.01,
+      "timeSec": 443.96,
       "costBreakdown": {
         "input": 1.32384,
         "nonCacheInput": 0.00153,
@@ -6237,7 +6236,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 390.49,
+      "timeSec": 392.81,
       "costBreakdown": {
         "input": 1.55284,
         "nonCacheInput": 0.00215,
@@ -6320,7 +6319,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1082.34,
+      "timeSec": 1083.74,
       "costBreakdown": {
         "input": 1.69669,
         "nonCacheInput": 0.00001,
@@ -6417,7 +6416,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 300.05,
+      "timeSec": 304.92,
       "costBreakdown": {
         "input": 1.70918,
         "nonCacheInput": 0.00067,
@@ -6502,7 +6501,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 889.95,
+      "timeSec": 901.54,
       "costBreakdown": {
         "input": 2.56034,
         "nonCacheInput": 0.00005,
@@ -6679,7 +6678,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 479.8,
+      "timeSec": 479.89,
       "costBreakdown": {
         "input": 1.83766,
         "nonCacheInput": 0.00038,
@@ -6846,7 +6845,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 441.04,
+      "timeSec": 448.47,
       "costBreakdown": {
         "input": 2.40938,
         "nonCacheInput": 0.00067,
@@ -6930,7 +6929,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 558.29,
+      "timeSec": 560.11,
       "costBreakdown": {
         "input": 3.25502,
         "nonCacheInput": 0.00011,
@@ -7015,7 +7014,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 790.44,
+      "timeSec": 795.56,
       "costBreakdown": {
         "input": 2.33997,
         "nonCacheInput": 0.03747,
@@ -7111,7 +7110,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1361.74,
+      "timeSec": 1372.18,
       "costBreakdown": {
         "input": 3.17488,
         "nonCacheInput": 0.00012,
@@ -7206,7 +7205,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 415.77,
+      "timeSec": 417.26,
       "costBreakdown": {
         "input": 1.91926,
         "nonCacheInput": 0.00075,
@@ -7291,7 +7290,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 681.06,
+      "timeSec": 687.35,
       "costBreakdown": {
         "input": 2.55605,
         "nonCacheInput": 0.04048,
@@ -7386,7 +7385,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 665.39,
+      "timeSec": 664.56,
       "costBreakdown": {
         "input": 2.69539,
         "nonCacheInput": 0.00038,
@@ -7469,7 +7468,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 647.25,
+      "timeSec": 654.57,
       "costBreakdown": {
         "input": 3.96974,
         "nonCacheInput": 0.00075,
@@ -7554,7 +7553,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 800.06,
+      "timeSec": 809.67,
       "costBreakdown": {
         "input": 2.84626,
         "nonCacheInput": 0.00959,
@@ -7639,7 +7638,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2232.14,
+      "timeSec": 2244.82,
       "costBreakdown": {
         "input": 3.7818,
         "nonCacheInput": 0.00021,
@@ -7703,37 +7702,37 @@
         {
           "host": "Wafer",
           "cost": 3.92842,
-          "timeSec": 572.6
+          "timeSec": 580.4
         },
         {
           "host": "Fireworks",
           "cost": 3.95243,
-          "timeSec": 1185.7
+          "timeSec": 1166.9
         },
         {
           "host": "Modal",
           "cost": 3.9554,
-          "timeSec": 512.7
+          "timeSec": 521.4
         },
         {
           "host": "Inco",
           "cost": 3.96503,
-          "timeSec": 530.2
+          "timeSec": 529.2
         },
         {
           "host": "Makora",
           "cost": 3.98188,
-          "timeSec": 864.6
+          "timeSec": 886.1
         },
         {
           "host": "Baseten",
           "cost": 4.05087,
-          "timeSec": 842.6
+          "timeSec": 847.5
         },
         {
           "host": "Databricks",
           "cost": 4.09267,
-          "timeSec": 624.9
+          "timeSec": 640.1
         }
       ],
       "livebench": {
@@ -7776,7 +7775,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 507.47,
+      "timeSec": 508.77,
       "costBreakdown": {
         "input": 2.42438,
         "nonCacheInput": 0.00075,
@@ -7859,7 +7858,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1068.45,
+      "timeSec": 1081.31,
       "costBreakdown": {
         "input": 3.44608,
         "nonCacheInput": 0.00019,
@@ -7944,7 +7943,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 684.51,
+      "timeSec": 688.6,
       "costBreakdown": {
         "input": 3.64502,
         "nonCacheInput": 0.0003,
@@ -8028,7 +8027,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 857.77,
+      "timeSec": 861.7,
       "costBreakdown": {
         "input": 6.24082,
         "nonCacheInput": 0.00011,
@@ -8087,42 +8086,42 @@
         {
           "host": "Mistral",
           "cost": 3.81396,
-          "timeSec": 878.2
+          "timeSec": 888.4
         },
         {
           "host": "Multiverse Computing",
           "cost": 4.10949,
-          "timeSec": 539.2
+          "timeSec": 542.3
         },
         {
           "host": "Baseten",
           "cost": 4.82229,
-          "timeSec": 620.5
+          "timeSec": 648.1
         },
         {
           "host": "Crusoe",
           "cost": 6.42868,
-          "timeSec": 889
+          "timeSec": 887
         },
         {
           "host": "Novita",
           "cost": 6.50425,
-          "timeSec": 1051.4
+          "timeSec": 1063.9
         },
         {
           "host": "Modal",
           "cost": 6.50425,
-          "timeSec": 253.6
+          "timeSec": 254.2
         },
         {
           "host": "Systalyze",
           "cost": 6.50564,
-          "timeSec": 233.2
+          "timeSec": 234.8
         },
         {
           "host": "FriendliAI",
           "cost": 6.51346,
-          "timeSec": 669.5
+          "timeSec": 667.4
         }
       ],
       "livebench": {
@@ -8165,7 +8164,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1100.01,
+      "timeSec": 1108.32,
       "costBreakdown": {
         "input": 4.88323,
         "nonCacheInput": 0.00038,
@@ -8250,7 +8249,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1202.65,
+      "timeSec": 1217.56,
       "costBreakdown": {
         "input": 5.15232,
         "nonCacheInput": 0.04703,
@@ -8293,7 +8292,7 @@
       },
       "expertElo": {
         "gdpval": null,
-        "briefcase": 1692.4,
+        "briefcase": 1691.1,
         "aa3d": 1219.1,
         "code2video": null
       },
@@ -8347,7 +8346,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 1236.32,
+      "timeSec": 1269.06,
       "costBreakdown": {
         "input": 5.23389,
         "nonCacheInput": 0.011,
@@ -8514,7 +8513,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1012.21,
+      "timeSec": 1009.74,
       "costBreakdown": {
         "input": 5.66244,
         "nonCacheInput": 0.0003,
@@ -8611,7 +8610,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 1154.09,
+      "timeSec": 1162,
       "costBreakdown": {
         "input": 6.17755,
         "nonCacheInput": 0.01091,
@@ -8696,7 +8695,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 961.97,
+      "timeSec": 977.35,
       "costBreakdown": {
         "input": 5.92549,
         "nonCacheInput": 0.00067,
@@ -8793,7 +8792,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1434.99,
+      "timeSec": 1464.36,
       "costBreakdown": {
         "input": 6.12494,
         "nonCacheInput": 0.02806,
@@ -8888,7 +8887,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1103.5,
+      "timeSec": 1109.39,
       "costBreakdown": {
         "input": 6.16361,
         "nonCacheInput": 0.00075,
@@ -8971,7 +8970,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1227.23,
+      "timeSec": 1211.9,
       "costBreakdown": {
         "input": 10.56816,
         "nonCacheInput": 0.00077,
@@ -9136,7 +9135,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1690.77,
+      "timeSec": 1697.26,
       "costBreakdown": {
         "input": 8.15752,
         "nonCacheInput": 0.00038,
@@ -9195,22 +9194,22 @@
         {
           "host": "Anthropic",
           "cost": 12.22211,
-          "timeSec": 1690.8
+          "timeSec": 1697.3
         },
         {
           "host": "Amazon Bedrock",
           "cost": 12.22211,
-          "timeSec": 1745.1
+          "timeSec": 1754.4
         },
         {
           "host": "Microsoft Azure",
           "cost": 13.93715,
-          "timeSec": 1658.8
+          "timeSec": 1691.7
         },
         {
           "host": "Google",
           "cost": 14.37978,
-          "timeSec": 1680.7
+          "timeSec": 1688.9
         }
       ],
       "livebench": {
@@ -9253,7 +9252,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2265.09,
+      "timeSec": 2268.63,
       "costBreakdown": {
         "input": 8.7735,
         "nonCacheInput": 0.00018,
@@ -9312,22 +9311,22 @@
         {
           "host": "Amazon Bedrock",
           "cost": 10.89148,
-          "timeSec": 2260.5
+          "timeSec": 2265.4
         },
         {
           "host": "Microsoft Azure",
           "cost": 10.89258,
-          "timeSec": 2185.6
+          "timeSec": 2205.2
         },
         {
           "host": "Anthropic",
           "cost": 12.24818,
-          "timeSec": 2265.1
+          "timeSec": 2268.6
         },
         {
           "host": "Google",
           "cost": 17.69731,
-          "timeSec": 2129.6
+          "timeSec": 2137.7
         }
       ],
       "livebench": {
@@ -9370,7 +9369,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1516.61,
+      "timeSec": 1518.56,
       "costBreakdown": {
         "input": 13.9635,
         "nonCacheInput": 0.0006,
@@ -9465,7 +9464,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1802.11,
+      "timeSec": 1808.49,
       "costBreakdown": {
         "input": 10.36713,
         "nonCacheInput": 0.00075,
@@ -9548,7 +9547,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 3033.79,
+      "timeSec": 3063.84,
       "costBreakdown": {
         "input": 19.35106,
         "nonCacheInput": 0.00074,
@@ -9591,7 +9590,7 @@
       },
       "expertElo": {
         "gdpval": 1832.8,
-        "briefcase": 1776.2,
+        "briefcase": 1775.1,
         "aa3d": 1208.4,
         "code2video": null
       },
@@ -9612,12 +9611,12 @@
         {
           "host": "Microsoft Azure",
           "cost": 30.53522,
-          "timeSec": 2993.7
+          "timeSec": 3031.4
         },
         {
           "host": "Anthropic",
           "cost": 32.62961,
-          "timeSec": 3033.8
+          "timeSec": 3063.8
         },
         {
           "host": "Microsoft Azure (Fast)",
@@ -9668,7 +9667,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 28.8,
+      "timeSec": 29.38,
       "frontierIndex": 7.72,
       "intelligenceIndex": 7.72,
       "aaIndex": 8.92,
@@ -9719,7 +9718,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 180.02,
+      "timeSec": 183.25,
       "frontierIndex": 17.93,
       "intelligenceIndex": 17.93,
       "aaIndex": 16.28,
@@ -9772,7 +9771,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 384.86,
+      "timeSec": 386.86,
       "frontierIndex": 25.97,
       "intelligenceIndex": 25.97,
       "aaIndex": 22.25,
@@ -9823,7 +9822,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 93.71,
+      "timeSec": 95.16,
       "frontierIndex": 31.89,
       "intelligenceIndex": 31.89,
       "aaIndex": 25.02,
@@ -9874,7 +9873,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 305.72,
+      "timeSec": 310.11,
       "frontierIndex": 20.24,
       "intelligenceIndex": 20.24,
       "aaIndex": 18.77,
@@ -9925,7 +9924,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 402.41,
+      "timeSec": 407.55,
       "frontierIndex": 24.8,
       "intelligenceIndex": 24.8,
       "aaIndex": 20.57,
@@ -9971,7 +9970,7 @@
         "slug": "gpt-6-luna",
         "name": "GPT-6 Luna"
       },
-      "timeSec": 123.14,
+      "timeSec": 124.24,
       "frontierIndex": 5.05,
       "intelligenceIndex": 5.05,
       "aaIndex": 9,
@@ -10075,7 +10074,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 174.35,
+      "timeSec": 174.72,
       "frontierIndex": 16.56,
       "intelligenceIndex": 16.56,
       "aaIndex": 17.17,
@@ -10126,7 +10125,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 243.91,
+      "timeSec": 248.64,
       "frontierIndex": 40.48,
       "intelligenceIndex": 40.48,
       "aaIndex": 33.7,
@@ -10177,7 +10176,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 125.35,
+      "timeSec": 126.71,
       "frontierIndex": 42.59,
       "intelligenceIndex": 42.59,
       "aaIndex": 35.91,
@@ -10223,7 +10222,7 @@
         "slug": "gpt-6-1-terra",
         "name": "GPT-6.1 Terra"
       },
-      "timeSec": 203.99,
+      "timeSec": 208.18,
       "frontierIndex": 28.14,
       "intelligenceIndex": 28.14,
       "aaIndex": 28.21,
@@ -10274,7 +10273,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 622.67,
+      "timeSec": 632.73,
       "frontierIndex": 29.18,
       "intelligenceIndex": 29.18,
       "aaIndex": 24.39,
@@ -10337,7 +10336,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 348.31,
+      "timeSec": 355.39,
       "frontierIndex": 45.21,
       "intelligenceIndex": 45.21,
       "aaIndex": 37.93,
@@ -10387,7 +10386,7 @@
         "slug": "mimo-v2-6-pro",
         "name": "MiMo-V2.6-Pro"
       },
-      "timeSec": 2899.9,
+      "timeSec": 2893.77,
       "frontierIndex": 29.91,
       "intelligenceIndex": 29.91,
       "aaIndex": 27.43,
@@ -10452,7 +10451,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 85.05,
+      "timeSec": 85.18,
       "frontierIndex": 29.69,
       "intelligenceIndex": 29.69,
       "aaIndex": 22.03,
@@ -10503,7 +10502,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 516.67,
+      "timeSec": 528.69,
       "frontierIndex": 47.56,
       "intelligenceIndex": 47.56,
       "aaIndex": 41.07,
@@ -10554,7 +10553,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 304.58,
+      "timeSec": 305.77,
       "frontierIndex": 21.31,
       "intelligenceIndex": 21.31,
       "aaIndex": 22.1,
@@ -10605,7 +10604,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 243.19,
+      "timeSec": 246.58,
       "frontierIndex": 52.99,
       "intelligenceIndex": 52.99,
       "aaIndex": 47.89,
@@ -10650,7 +10649,7 @@
         "slug": "reflection-beam",
         "name": "Beam 1.0"
       },
-      "timeSec": 95.64,
+      "timeSec": 96.54,
       "frontierIndex": 16.43,
       "intelligenceIndex": 16.43,
       "aaIndex": 15.4,
@@ -10701,7 +10700,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 202.77,
+      "timeSec": 203.87,
       "frontierIndex": 23.13,
       "intelligenceIndex": 23.13,
       "aaIndex": 23.09,
@@ -10752,7 +10751,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 347.44,
+      "timeSec": 351.79,
       "frontierIndex": 55.3,
       "intelligenceIndex": 55.3,
       "aaIndex": 51.06,
@@ -10865,7 +10864,7 @@
         "slug": "inkling-2-mini",
         "name": "Inkling 2 Mini"
       },
-      "timeSec": 2296.61,
+      "timeSec": 2374.35,
       "frontierIndex": 17.39,
       "intelligenceIndex": 17.39,
       "aaIndex": 19.01,
@@ -10928,7 +10927,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 403.82,
+      "timeSec": 407.88,
       "frontierIndex": 56.39,
       "intelligenceIndex": 56.39,
       "aaIndex": 51.79,
@@ -10981,7 +10980,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2073.26,
+      "timeSec": 2082.57,
       "frontierIndex": 26.58,
       "intelligenceIndex": 26.58,
       "aaIndex": 25.9,
@@ -11044,7 +11043,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 472.99,
+      "timeSec": 475.64,
       "frontierIndex": 30,
       "intelligenceIndex": 30,
       "aaIndex": 26.26,
@@ -11097,7 +11096,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 289.89,
+      "timeSec": 290.94,
       "frontierIndex": 9.48,
       "intelligenceIndex": 9.48,
       "aaIndex": 12.51,
@@ -11162,7 +11161,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 221.06,
+      "timeSec": 222.81,
       "frontierIndex": 44.95,
       "intelligenceIndex": 44.95,
       "aaIndex": 35.98,
@@ -11213,7 +11212,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 272.04,
+      "timeSec": 276.06,
       "frontierIndex": 28.68,
       "intelligenceIndex": 28.68,
       "aaIndex": 27.87,
@@ -11266,7 +11265,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 206.66,
+      "timeSec": 208.41,
       "frontierIndex": 48.16,
       "intelligenceIndex": 48.16,
       "aaIndex": 38.8,
@@ -11317,7 +11316,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1101.45,
+      "timeSec": 1127.75,
       "frontierIndex": 53.36,
       "intelligenceIndex": 53.36,
       "aaIndex": 46.99,
@@ -11380,7 +11379,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 667.46,
+      "timeSec": 684.85,
       "frontierIndex": 57.85,
       "intelligenceIndex": 57.85,
       "aaIndex": 53.81,
@@ -11443,7 +11442,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 216.39,
+      "timeSec": 215.84,
       "frontierIndex": 35.45,
       "intelligenceIndex": 35.45,
       "aaIndex": 31.77,
@@ -11491,7 +11490,7 @@
         "slug": "tencent-hy4",
         "name": "Tencent Hy4"
       },
-      "timeSec": 874.98,
+      "timeSec": 870.66,
       "frontierIndex": 37.27,
       "intelligenceIndex": 37.27,
       "aaIndex": 32.22,
@@ -11541,7 +11540,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 833.9,
+      "timeSec": 829.45,
       "frontierIndex": 26.93,
       "intelligenceIndex": 26.93,
       "aaIndex": 28.91,
@@ -11592,7 +11591,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 677.64,
+      "timeSec": 679.11,
       "frontierIndex": 34.8,
       "intelligenceIndex": 34.8,
       "aaIndex": 31.21,
@@ -11640,7 +11639,7 @@
         "slug": "inkling-2-small",
         "name": "Inkling 2 Small"
       },
-      "timeSec": 1364.38,
+      "timeSec": 1367.52,
       "frontierIndex": 27.96,
       "intelligenceIndex": 27.96,
       "aaIndex": 27.76,
@@ -11703,7 +11702,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 513.35,
+      "timeSec": 517.36,
       "frontierIndex": 41.01,
       "intelligenceIndex": 41.01,
       "aaIndex": 37.67,
@@ -11756,7 +11755,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 483.46,
+      "timeSec": 488.06,
       "frontierIndex": 53.06,
       "intelligenceIndex": 53.06,
       "aaIndex": 46.77,
@@ -11809,7 +11808,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 441.01,
+      "timeSec": 443.96,
       "frontierIndex": 55.71,
       "intelligenceIndex": 55.71,
       "aaIndex": 50.51,
@@ -11860,7 +11859,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1082.34,
+      "timeSec": 1083.74,
       "frontierIndex": 35.43,
       "intelligenceIndex": 35.43,
       "aaIndex": 34.05,
@@ -11925,7 +11924,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 889.95,
+      "timeSec": 901.54,
       "frontierIndex": 25.31,
       "intelligenceIndex": 25.31,
       "aaIndex": 24.4,
@@ -11988,7 +11987,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 479.8,
+      "timeSec": 479.89,
       "frontierIndex": 49.43,
       "intelligenceIndex": 49.43,
       "aaIndex": 44.71,
@@ -12041,7 +12040,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 790.44,
+      "timeSec": 795.56,
       "frontierIndex": 54.08,
       "intelligenceIndex": 54.08,
       "aaIndex": 49.93,
@@ -12105,7 +12104,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1361.74,
+      "timeSec": 1372.18,
       "frontierIndex": 42.84,
       "intelligenceIndex": 42.84,
       "aaIndex": 39.24,
@@ -12168,7 +12167,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 415.77,
+      "timeSec": 417.26,
       "frontierIndex": 53.79,
       "intelligenceIndex": 53.79,
       "aaIndex": 50.64,
@@ -12219,7 +12218,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 665.39,
+      "timeSec": 664.56,
       "frontierIndex": 52.42,
       "intelligenceIndex": 52.42,
       "aaIndex": 47.64,
@@ -12270,7 +12269,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 647.25,
+      "timeSec": 654.57,
       "frontierIndex": 30.09,
       "intelligenceIndex": 30.09,
       "aaIndex": 27.81,
@@ -12323,7 +12322,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 800.06,
+      "timeSec": 809.67,
       "frontierIndex": 57.76,
       "intelligenceIndex": 57.76,
       "aaIndex": 56.83,
@@ -12376,7 +12375,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2232.14,
+      "timeSec": 2244.82,
       "frontierIndex": 51.14,
       "intelligenceIndex": 51.14,
       "aaIndex": 43.06,
@@ -12439,7 +12438,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 507.47,
+      "timeSec": 508.77,
       "frontierIndex": 55.81,
       "intelligenceIndex": 55.81,
       "aaIndex": 53.54,
@@ -12490,7 +12489,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1068.45,
+      "timeSec": 1081.31,
       "frontierIndex": 50.07,
       "intelligenceIndex": 50.07,
       "aaIndex": 46.4,
@@ -12543,7 +12542,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 684.51,
+      "timeSec": 688.6,
       "frontierIndex": 42.02,
       "intelligenceIndex": 42.02,
       "aaIndex": 36.14,
@@ -12594,7 +12593,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1100.01,
+      "timeSec": 1108.32,
       "frontierIndex": 58.23,
       "intelligenceIndex": 58.23,
       "aaIndex": 53.57,
@@ -12647,7 +12646,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1202.65,
+      "timeSec": 1217.56,
       "frontierIndex": 59.11,
       "intelligenceIndex": 59.11,
       "aaIndex": 59.1,
@@ -12712,7 +12711,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 1236.32,
+      "timeSec": 1269.06,
       "frontierIndex": 58.75,
       "intelligenceIndex": 58.75,
       "aaIndex": 53.39,
@@ -12765,7 +12764,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1012.21,
+      "timeSec": 1009.74,
       "frontierIndex": 46.93,
       "intelligenceIndex": 46.93,
       "aaIndex": 39.88,
@@ -12830,7 +12829,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 1154.09,
+      "timeSec": 1162,
       "frontierIndex": 58.23,
       "intelligenceIndex": 58.23,
       "aaIndex": 50.22,
@@ -12883,7 +12882,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1434.99,
+      "timeSec": 1464.36,
       "frontierIndex": 61.11,
       "intelligenceIndex": 61.11,
       "aaIndex": 55.12,
@@ -12946,7 +12945,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1103.5,
+      "timeSec": 1109.39,
       "frontierIndex": 62,
       "intelligenceIndex": 62,
       "aaIndex": 58.05,
@@ -12997,7 +12996,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1227.23,
+      "timeSec": 1211.9,
       "frontierIndex": 32.64,
       "intelligenceIndex": 32.64,
       "aaIndex": 33.31,
@@ -13048,7 +13047,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1690.77,
+      "timeSec": 1697.26,
       "frontierIndex": 58.73,
       "intelligenceIndex": 58.73,
       "aaIndex": 55.13,
@@ -13111,7 +13110,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2265.09,
+      "timeSec": 2268.63,
       "frontierIndex": 54.98,
       "intelligenceIndex": 54.98,
       "aaIndex": 51.96,
@@ -13174,7 +13173,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1516.61,
+      "timeSec": 1518.56,
       "frontierIndex": 31.92,
       "intelligenceIndex": 31.92,
       "aaIndex": 34.01,
@@ -13237,7 +13236,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1802.11,
+      "timeSec": 1808.49,
       "frontierIndex": 63.43,
       "intelligenceIndex": 63.43,
       "aaIndex": 58.99,
@@ -13288,7 +13287,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 3033.79,
+      "timeSec": 3063.84,
       "frontierIndex": 64.97,
       "intelligenceIndex": 64.97,
       "aaIndex": 61.62,
@@ -13359,7 +13358,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 384.86,
+      "timeSec": 386.86,
       "humanIndex": 35.82,
       "intelligenceIndex": 35.82,
       "aaIndex": 22.25,
@@ -13440,7 +13439,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 376.99,
+      "timeSec": 379.82,
       "humanIndex": 59.44,
       "intelligenceIndex": 59.44,
       "aaIndex": 37.09,
@@ -13999,7 +13998,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 622.67,
+      "timeSec": 632.73,
       "humanIndex": 44.47,
       "intelligenceIndex": 44.47,
       "aaIndex": 24.39,
@@ -14079,7 +14078,7 @@
         "slug": "mimo-v2-6-pro",
         "name": "MiMo-V2.6-Pro"
       },
-      "timeSec": 2899.9,
+      "timeSec": 2893.77,
       "humanIndex": 53.57,
       "intelligenceIndex": 53.57,
       "aaIndex": 27.43,
@@ -14648,7 +14647,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 2761.78,
+      "timeSec": 2782.23,
       "humanIndex": 47.76,
       "intelligenceIndex": 47.76,
       "aaIndex": 23.92,
@@ -14726,7 +14725,7 @@
         "slug": "inkling-2-mini",
         "name": "Inkling 2 Mini"
       },
-      "timeSec": 2296.61,
+      "timeSec": 2374.35,
       "humanIndex": 33.15,
       "intelligenceIndex": 33.15,
       "aaIndex": 19.01,
@@ -14809,7 +14808,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2073.26,
+      "timeSec": 2082.57,
       "humanIndex": 51.03,
       "intelligenceIndex": 51.03,
       "aaIndex": 25.9,
@@ -14970,7 +14969,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 289.89,
+      "timeSec": 290.94,
       "humanIndex": 21.49,
       "intelligenceIndex": 21.49,
       "aaIndex": 12.51,
@@ -15052,7 +15051,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 981.48,
+      "timeSec": 982.25,
       "humanIndex": 64.93,
       "intelligenceIndex": 64.93,
       "aaIndex": 37.67,
@@ -15216,7 +15215,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1101.45,
+      "timeSec": 1127.75,
       "humanIndex": 56.05,
       "intelligenceIndex": 56.05,
       "aaIndex": 46.99,
@@ -15297,7 +15296,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 667.46,
+      "timeSec": 684.85,
       "humanIndex": 69.34,
       "intelligenceIndex": 69.34,
       "aaIndex": 53.81,
@@ -15375,7 +15374,7 @@
         "slug": "tencent-hy4",
         "name": "Tencent Hy4"
       },
-      "timeSec": 874.98,
+      "timeSec": 870.66,
       "humanIndex": 46.41,
       "intelligenceIndex": 46.41,
       "aaIndex": 32.22,
@@ -15534,7 +15533,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 833.9,
+      "timeSec": 829.45,
       "humanIndex": 52.21,
       "intelligenceIndex": 52.21,
       "aaIndex": 28.91,
@@ -15768,7 +15767,7 @@
         "slug": "inkling-2-small",
         "name": "Inkling 2 Small"
       },
-      "timeSec": 1364.38,
+      "timeSec": 1367.52,
       "humanIndex": 48.11,
       "intelligenceIndex": 48.11,
       "aaIndex": 27.76,
@@ -16095,7 +16094,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2063.18,
+      "timeSec": 2080.86,
       "humanIndex": 62.91,
       "intelligenceIndex": 62.91,
       "aaIndex": 42.71,
@@ -16171,7 +16170,7 @@
         "slug": "step-5",
         "name": "Step 5"
       },
-      "timeSec": 391.95,
+      "timeSec": 391.56,
       "humanIndex": 55.53,
       "intelligenceIndex": 55.53,
       "aaIndex": 36.45,
@@ -16251,7 +16250,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 513.35,
+      "timeSec": 517.36,
       "humanIndex": 57.47,
       "intelligenceIndex": 57.47,
       "aaIndex": 37.67,
@@ -16325,7 +16324,7 @@
         "slug": "amazon-ergo",
         "name": "Amazon Ergo"
       },
-      "timeSec": 534.76,
+      "timeSec": 540.72,
       "humanIndex": 58.81,
       "intelligenceIndex": 58.81,
       "aaIndex": 34.83,
@@ -16406,7 +16405,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1082.34,
+      "timeSec": 1083.74,
       "humanIndex": 50.01,
       "intelligenceIndex": 50.01,
       "aaIndex": 34.05,
@@ -16645,7 +16644,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 889.95,
+      "timeSec": 901.54,
       "humanIndex": 38.84,
       "intelligenceIndex": 38.84,
       "aaIndex": 24.4,
@@ -16975,7 +16974,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 790.44,
+      "timeSec": 795.56,
       "humanIndex": 62.33,
       "intelligenceIndex": 62.33,
       "aaIndex": 49.93,
@@ -17057,7 +17056,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1361.74,
+      "timeSec": 1372.18,
       "humanIndex": 68.28,
       "intelligenceIndex": 68.28,
       "aaIndex": 39.24,
@@ -17378,7 +17377,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2232.14,
+      "timeSec": 2244.82,
       "humanIndex": 69.3,
       "intelligenceIndex": 69.3,
       "aaIndex": 43.06,
@@ -17619,7 +17618,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 857.77,
+      "timeSec": 861.7,
       "humanIndex": 60.96,
       "intelligenceIndex": 60.96,
       "aaIndex": 37.17,
@@ -17864,7 +17863,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1202.65,
+      "timeSec": 1217.56,
       "humanIndex": 72.3,
       "intelligenceIndex": 72.3,
       "aaIndex": 59.1,
@@ -17947,7 +17946,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1012.21,
+      "timeSec": 1009.74,
       "humanIndex": 68.93,
       "intelligenceIndex": 68.93,
       "aaIndex": 39.88,
@@ -18030,7 +18029,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 961.97,
+      "timeSec": 977.35,
       "humanIndex": 86.88,
       "intelligenceIndex": 86.88,
       "aaIndex": 61.46,
@@ -18113,7 +18112,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1434.99,
+      "timeSec": 1464.36,
       "humanIndex": 71.2,
       "intelligenceIndex": 71.2,
       "aaIndex": 55.12,
@@ -18356,7 +18355,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1690.77,
+      "timeSec": 1697.26,
       "humanIndex": 78.87,
       "intelligenceIndex": 78.87,
       "aaIndex": 55.13,
@@ -18437,7 +18436,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2265.09,
+      "timeSec": 2268.63,
       "humanIndex": 74.39,
       "intelligenceIndex": 74.39,
       "aaIndex": 51.96,
@@ -18599,7 +18598,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1516.61,
+      "timeSec": 1518.56,
       "humanIndex": 55.62,
       "intelligenceIndex": 55.62,
       "aaIndex": 34.01,
@@ -18680,7 +18679,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 3033.79,
+      "timeSec": 3063.84,
       "humanIndex": 80.6,
       "intelligenceIndex": 80.6,
       "aaIndex": 61.62,
@@ -21489,7 +21488,7 @@
   "codingAgentSourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
   "codingAgentMethodologyUrl": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
   "codingAgentIndexVersion": "2.1",
-  "codingAgentCount": 67,
+  "codingAgentCount": 77,
   "codingAgentExcludedCount": 2,
   "codingAgents": [
     {
@@ -21561,7 +21560,7 @@
       "shortName": "Codex - GPT-6 Luna (max)",
       "codingAgentIndex": 25.893788421853,
       "intelligenceIndex": 25.893788421853,
-      "cost": 0.19217143913195675,
+      "cost": 0.19217143913196935,
       "creator": {
         "name": "OpenAI",
         "color": "#1f1f1f"
@@ -22232,6 +22231,68 @@
       ]
     },
     {
+      "id": "413c350e8c40ccca2c696ebb8fdc11a4",
+      "slug": "claude-code",
+      "name": "Claude Code - Claude Sonnet 5.6 (Low, Default Fallback)",
+      "shortName": "Claude Code - Claude Sonnet 5.6 (low)",
+      "codingAgentIndex": 48.488712392744596,
+      "intelligenceIndex": 48.488712392744596,
+      "cost": 0.5137490205116599,
+      "creator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "agentCreator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "agentName": "Claude Code",
+      "agentSlug": "claude-code",
+      "modelName": "Claude Sonnet 5.6 (Low, Default Fallback)",
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "isDefault": false,
+      "isRouter": false,
+      "isUnavailable": false,
+      "benchmarkCount": 3,
+      "family": {
+        "slug": "Claude Code:claude-sonnet-5-6",
+        "name": "Claude Code - Claude Sonnet 5.6"
+      },
+      "effort": {
+        "slug": "low",
+        "label": "low",
+        "level": 20
+      },
+      "timeSec": 774.94,
+      "agentStats": {
+        "steps": 15.8,
+        "totalTokens": 980003,
+        "cacheHitRate": 88.41
+      },
+      "costPercentiles": {
+        "p05": 0.1707,
+        "p25": 0.289,
+        "p50": 0.4416,
+        "p75": 0.5952,
+        "p95": 0.9873
+      },
+      "evalScores": [
+        {
+          "name": "FrontierCode 2.0",
+          "score": 43.04
+        },
+        {
+          "name": "SWE-Atlas-QnA",
+          "score": 48.39
+        },
+        {
+          "name": "Terminal-Bench v4",
+          "score": 54.04
+        }
+      ]
+    },
+    {
       "id": "bfc98a2316b83cc166359582d5a49452",
       "slug": "codex",
       "name": "Codex - GPT-6.3 Astra (Low)",
@@ -22604,6 +22665,68 @@
       ]
     },
     {
+      "id": "333c3f22d166b7e39dfd2a5337b3721d",
+      "slug": "claude-code",
+      "name": "Claude Code - Claude Sonnet 5.6 (Medium, Default Fallback)",
+      "shortName": "Claude Code - Claude Sonnet 5.6 (medium)",
+      "codingAgentIndex": 50.226058976865495,
+      "intelligenceIndex": 50.226058976865495,
+      "cost": 0.6567977370490614,
+      "creator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "agentCreator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "agentName": "Claude Code",
+      "agentSlug": "claude-code",
+      "modelName": "Claude Sonnet 5.6 (Medium, Default Fallback)",
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "isDefault": false,
+      "isRouter": false,
+      "isUnavailable": false,
+      "benchmarkCount": 3,
+      "family": {
+        "slug": "Claude Code:claude-sonnet-5-6",
+        "name": "Claude Code - Claude Sonnet 5.6"
+      },
+      "effort": {
+        "slug": "medium",
+        "label": "medium",
+        "level": 30
+      },
+      "timeSec": 923.75,
+      "agentStats": {
+        "steps": 18.6,
+        "totalTokens": 1404601,
+        "cacheHitRate": 89.21
+      },
+      "costPercentiles": {
+        "p05": 0.2069,
+        "p25": 0.33,
+        "p50": 0.5101,
+        "p75": 0.7129,
+        "p95": 1.3369
+      },
+      "evalScores": [
+        {
+          "name": "FrontierCode 2.0",
+          "score": 42.77
+        },
+        {
+          "name": "SWE-Atlas-QnA",
+          "score": 51.34
+        },
+        {
+          "name": "Terminal-Bench v4",
+          "score": 56.57
+        }
+      ]
+    },
+    {
       "id": "e901ef6a925017029331f3708efa9146",
       "slug": "mistral-vibe",
       "name": "Mistral Vibe - Mistral 5 Flash (Max)",
@@ -22848,6 +22971,68 @@
         {
           "name": "Terminal-Bench v4",
           "score": 57.58
+        }
+      ]
+    },
+    {
+      "id": "7512b515aa88cceb4d900a083846043f",
+      "slug": "claude-code",
+      "name": "Claude Code - Claude Sonnet 5.6 (High, Default Fallback)",
+      "shortName": "Claude Code - Claude Sonnet 5.6 (high)",
+      "codingAgentIndex": 53.605715216683,
+      "intelligenceIndex": 53.605715216683,
+      "cost": 0.9984793296201674,
+      "creator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "agentCreator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "agentName": "Claude Code",
+      "agentSlug": "claude-code",
+      "modelName": "Claude Sonnet 5.6 (High, Default Fallback)",
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "isDefault": false,
+      "isRouter": false,
+      "isUnavailable": false,
+      "benchmarkCount": 3,
+      "family": {
+        "slug": "Claude Code:claude-sonnet-5-6",
+        "name": "Claude Code - Claude Sonnet 5.6"
+      },
+      "effort": {
+        "slug": "high",
+        "label": "high",
+        "level": 40
+      },
+      "timeSec": 1057.24,
+      "agentStats": {
+        "steps": 24,
+        "totalTokens": 2436744,
+        "cacheHitRate": 90.61
+      },
+      "costPercentiles": {
+        "p05": 0.2703,
+        "p25": 0.4999,
+        "p50": 0.7924,
+        "p75": 1.0813,
+        "p95": 2.4193
+      },
+      "evalScores": [
+        {
+          "name": "FrontierCode 2.0",
+          "score": 51.12
+        },
+        {
+          "name": "SWE-Atlas-QnA",
+          "score": 51.61
+        },
+        {
+          "name": "Terminal-Bench v4",
+          "score": 58.08
         }
       ]
     },
@@ -23401,6 +23586,192 @@
       ]
     },
     {
+      "id": "df3dd3abed9b61ea287b058078ad63a6",
+      "slug": "claude-code",
+      "name": "Claude Code - Claude Opus 5.6 (Low, Default Fallback)",
+      "shortName": "Claude Code - Claude Opus 5.6 (low)",
+      "codingAgentIndex": 57.4741663951342,
+      "intelligenceIndex": 57.4741663951342,
+      "cost": 1.5609660142908475,
+      "creator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "agentCreator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "agentName": "Claude Code",
+      "agentSlug": "claude-code",
+      "modelName": "Claude Opus 5.6 (Low, Default Fallback)",
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "isDefault": false,
+      "isRouter": false,
+      "isUnavailable": false,
+      "benchmarkCount": 3,
+      "family": {
+        "slug": "Claude Code:claude-opus-5-6",
+        "name": "Claude Code - Claude Opus 5.6"
+      },
+      "effort": {
+        "slug": "low",
+        "label": "low",
+        "level": 20
+      },
+      "timeSec": 802.87,
+      "agentStats": {
+        "steps": 17.9,
+        "totalTokens": 1671130,
+        "cacheHitRate": 87.16
+      },
+      "costPercentiles": {
+        "p05": 0.3663,
+        "p25": 0.7118,
+        "p50": 1.0686,
+        "p75": 1.4883,
+        "p95": 3.5337
+      },
+      "evalScores": [
+        {
+          "name": "FrontierCode 2.0",
+          "score": 53.89
+        },
+        {
+          "name": "SWE-Atlas-QnA",
+          "score": 59.95
+        },
+        {
+          "name": "Terminal-Bench v4",
+          "score": 58.59
+        }
+      ]
+    },
+    {
+      "id": "7e60c926e3624461a40cc4da6a521621",
+      "slug": "claude-code",
+      "name": "Claude Code - Claude Opus 5.6 (Medium, Default Fallback)",
+      "shortName": "Claude Code - Claude Opus 5.6 (medium)",
+      "codingAgentIndex": 57.6145652764201,
+      "intelligenceIndex": 57.6145652764201,
+      "cost": 1.6390013027293497,
+      "creator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "agentCreator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "agentName": "Claude Code",
+      "agentSlug": "claude-code",
+      "modelName": "Claude Opus 5.6 (Medium, Default Fallback)",
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "isDefault": false,
+      "isRouter": false,
+      "isUnavailable": false,
+      "benchmarkCount": 3,
+      "family": {
+        "slug": "Claude Code:claude-opus-5-6",
+        "name": "Claude Code - Claude Opus 5.6"
+      },
+      "effort": {
+        "slug": "medium",
+        "label": "medium",
+        "level": 30
+      },
+      "timeSec": 894.58,
+      "agentStats": {
+        "steps": 17.6,
+        "totalTokens": 1744687,
+        "cacheHitRate": 87.68
+      },
+      "costPercentiles": {
+        "p05": 0.3795,
+        "p25": 0.7742,
+        "p50": 1.1339,
+        "p75": 1.6521,
+        "p95": 3.6769
+      },
+      "evalScores": [
+        {
+          "name": "FrontierCode 2.0",
+          "score": 52.96
+        },
+        {
+          "name": "SWE-Atlas-QnA",
+          "score": 57.26
+        },
+        {
+          "name": "Terminal-Bench v4",
+          "score": 62.63
+        }
+      ]
+    },
+    {
+      "id": "cf365b3f8db5cf7fd6d9806f1dd07691",
+      "slug": "claude-code",
+      "name": "Claude Code - Claude Sonnet 5.6 (Xhigh, Default Fallback)",
+      "shortName": "Claude Code - Claude Sonnet 5.6 (xhigh)",
+      "codingAgentIndex": 57.1679493863365,
+      "intelligenceIndex": 57.1679493863365,
+      "cost": 1.6781186259059755,
+      "creator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "agentCreator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "agentName": "Claude Code",
+      "agentSlug": "claude-code",
+      "modelName": "Claude Sonnet 5.6 (Xhigh, Default Fallback)",
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "isDefault": false,
+      "isRouter": false,
+      "isUnavailable": false,
+      "benchmarkCount": 3,
+      "family": {
+        "slug": "Claude Code:claude-sonnet-5-6",
+        "name": "Claude Code - Claude Sonnet 5.6"
+      },
+      "effort": {
+        "slug": "xhigh",
+        "label": "xhigh",
+        "level": 50
+      },
+      "timeSec": 1448.58,
+      "agentStats": {
+        "steps": 34,
+        "totalTokens": 4853009,
+        "cacheHitRate": 92.2
+      },
+      "costPercentiles": {
+        "p05": 0.4057,
+        "p25": 0.7984,
+        "p50": 1.2349,
+        "p75": 1.8963,
+        "p95": 4.3721
+      },
+      "evalScores": [
+        {
+          "name": "FrontierCode 2.0",
+          "score": 51.21
+        },
+        {
+          "name": "SWE-Atlas-QnA",
+          "score": 55.65
+        },
+        {
+          "name": "Terminal-Bench v4",
+          "score": 64.65
+        }
+      ]
+    },
+    {
       "id": "e6d81713c081507d87f06f0f1f530544",
       "slug": "antigravity-cli",
       "name": "Antigravity CLI - Gemini Helium (Xhigh)",
@@ -23521,6 +23892,68 @@
         {
           "name": "Terminal-Bench v4",
           "score": 54.04
+        }
+      ]
+    },
+    {
+      "id": "96588ad2db5805efa3a5d87f331bedd8",
+      "slug": "claude-code",
+      "name": "Claude Code - Claude Opus 5.6 (High, Default Fallback)",
+      "shortName": "Claude Code - Claude Opus 5.6 (high)",
+      "codingAgentIndex": 58.714458564135995,
+      "intelligenceIndex": 58.714458564135995,
+      "cost": 2.0646599688936,
+      "creator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "agentCreator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "agentName": "Claude Code",
+      "agentSlug": "claude-code",
+      "modelName": "Claude Opus 5.6 (High, Default Fallback)",
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "isDefault": false,
+      "isRouter": false,
+      "isUnavailable": false,
+      "benchmarkCount": 3,
+      "family": {
+        "slug": "Claude Code:claude-opus-5-6",
+        "name": "Claude Code - Claude Opus 5.6"
+      },
+      "effort": {
+        "slug": "high",
+        "label": "high",
+        "level": 40
+      },
+      "timeSec": 1093.25,
+      "agentStats": {
+        "steps": 21.1,
+        "totalTokens": 2562581,
+        "cacheHitRate": 88.86
+      },
+      "costPercentiles": {
+        "p05": 0.4495,
+        "p25": 0.9539,
+        "p50": 1.4444,
+        "p75": 2.099,
+        "p95": 4.9894
+      },
+      "evalScores": [
+        {
+          "name": "FrontierCode 2.0",
+          "score": 53.7
+        },
+        {
+          "name": "SWE-Atlas-QnA",
+          "score": 57.8
+        },
+        {
+          "name": "Terminal-Bench v4",
+          "score": 64.65
         }
       ]
     },
@@ -24021,6 +24454,68 @@
       ]
     },
     {
+      "id": "7cc53b18fb8799f9f9d94206e0a1e756",
+      "slug": "claude-code",
+      "name": "Claude Code - Claude Opus 5.6 (Xhigh, Default Fallback)",
+      "shortName": "Claude Code - Claude Opus 5.6 (xhigh)",
+      "codingAgentIndex": 59.7458824807212,
+      "intelligenceIndex": 59.7458824807212,
+      "cost": 3.1102066880239922,
+      "creator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "agentCreator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "agentName": "Claude Code",
+      "agentSlug": "claude-code",
+      "modelName": "Claude Opus 5.6 (Xhigh, Default Fallback)",
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "isDefault": false,
+      "isRouter": false,
+      "isUnavailable": false,
+      "benchmarkCount": 3,
+      "family": {
+        "slug": "Claude Code:claude-opus-5-6",
+        "name": "Claude Code - Claude Opus 5.6"
+      },
+      "effort": {
+        "slug": "xhigh",
+        "label": "xhigh",
+        "level": 50
+      },
+      "timeSec": 1457.11,
+      "agentStats": {
+        "steps": 28.4,
+        "totalTokens": 4508714,
+        "cacheHitRate": 90.78
+      },
+      "costPercentiles": {
+        "p05": 0.6711,
+        "p25": 1.4158,
+        "p50": 2.1805,
+        "p75": 3.2006,
+        "p95": 8.343
+      },
+      "evalScores": [
+        {
+          "name": "FrontierCode 2.0",
+          "score": 54.51
+        },
+        {
+          "name": "SWE-Atlas-QnA",
+          "score": 58.06
+        },
+        {
+          "name": "Terminal-Bench v4",
+          "score": 66.67
+        }
+      ]
+    },
+    {
       "id": "d2d75a8abf0ca8d8888f99cff7bee543",
       "slug": "codex",
       "name": "Codex - GPT-6.2 Astra (Xhigh)",
@@ -24141,6 +24636,68 @@
         {
           "name": "Terminal-Bench v4",
           "score": 65.66
+        }
+      ]
+    },
+    {
+      "id": "8fb6f172797411ec0ea6e2460f1531b7",
+      "slug": "claude-code",
+      "name": "Claude Code - Claude Sonnet 5.6 (Max, Default Fallback)",
+      "shortName": "Claude Code - Claude Sonnet 5.6 (max)",
+      "codingAgentIndex": 57.2853668404475,
+      "intelligenceIndex": 57.2853668404475,
+      "cost": 3.927239950190337,
+      "creator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "agentCreator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "agentName": "Claude Code",
+      "agentSlug": "claude-code",
+      "modelName": "Claude Sonnet 5.6 (Max, Default Fallback)",
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "isDefault": true,
+      "isRouter": false,
+      "isUnavailable": false,
+      "benchmarkCount": 3,
+      "family": {
+        "slug": "Claude Code:claude-sonnet-5-6",
+        "name": "Claude Code - Claude Sonnet 5.6"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
+      "timeSec": 2526.58,
+      "agentStats": {
+        "steps": 64.9,
+        "totalTokens": 14854636,
+        "cacheHitRate": 94.96
+      },
+      "costPercentiles": {
+        "p05": 0.8256,
+        "p25": 1.7293,
+        "p50": 2.76,
+        "p75": 4.2396,
+        "p95": 11.1709
+      },
+      "evalScores": [
+        {
+          "name": "FrontierCode 2.0",
+          "score": 49.88
+        },
+        {
+          "name": "SWE-Atlas-QnA",
+          "score": 54.3
+        },
+        {
+          "name": "Terminal-Bench v4",
+          "score": 67.68
         }
       ]
     },
@@ -25162,6 +25719,68 @@
       ]
     },
     {
+      "id": "9115a87edbd87b7b2f995af821cfd076",
+      "slug": "claude-code",
+      "name": "Claude Code - Claude Opus 5.6 (Max, Default Fallback)",
+      "shortName": "Claude Code - Claude Opus 5.6 (max)",
+      "codingAgentIndex": 59.7972770717932,
+      "intelligenceIndex": 59.7972770717932,
+      "cost": 10.923574164270978,
+      "creator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "agentCreator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "agentName": "Claude Code",
+      "agentSlug": "claude-code",
+      "modelName": "Claude Opus 5.6 (Max, Default Fallback)",
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "isDefault": true,
+      "isRouter": false,
+      "isUnavailable": false,
+      "benchmarkCount": 3,
+      "family": {
+        "slug": "Claude Code:claude-opus-5-6",
+        "name": "Claude Code - Claude Opus 5.6"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
+      "timeSec": 3913.42,
+      "agentStats": {
+        "steps": 69.9,
+        "totalTokens": 21884595,
+        "cacheHitRate": 94.17
+      },
+      "costPercentiles": {
+        "p05": 2.4312,
+        "p25": 5.0669,
+        "p50": 7.5092,
+        "p75": 12.982,
+        "p95": 30.6224
+      },
+      "evalScores": [
+        {
+          "name": "FrontierCode 2.0",
+          "score": 53.18
+        },
+        {
+          "name": "SWE-Atlas-QnA",
+          "score": 57.53
+        },
+        {
+          "name": "Terminal-Bench v4",
+          "score": 68.69
+        }
+      ]
+    },
+    {
       "id": "4d278d53a18fbdcb5138d11466ea0b1b",
       "slug": "claude-code",
       "name": "Claude Code - Claude Sonnet 5.5 (Max, Default Fallback)",
@@ -25182,7 +25801,7 @@
       "modelName": "Claude Sonnet 5.5 (Max, Default Fallback)",
       "isReasoning": true,
       "isOpenWeights": false,
-      "isDefault": true,
+      "isDefault": false,
       "isRouter": false,
       "isUnavailable": false,
       "benchmarkCount": 3,
@@ -25306,7 +25925,7 @@
       "modelName": "Claude Opus 5.5 (Max, Default Fallback)",
       "isReasoning": true,
       "isOpenWeights": false,
-      "isDefault": true,
+      "isDefault": false,
       "isRouter": false,
       "isUnavailable": false,
       "benchmarkCount": 3,
@@ -25628,7 +26247,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 622.67,
+      "timeSec": 632.73,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 12.63,
@@ -25674,17 +26293,17 @@
         {
           "host": "OpenAI (Flex)",
           "cost": 0.13479,
-          "timeSec": 1295.3
+          "timeSec": 1339.8
         },
         {
           "host": "OpenAI",
           "cost": 0.26957,
-          "timeSec": 622.7
+          "timeSec": 632.7
         },
         {
           "host": "Microsoft Azure",
           "cost": 0.28756,
-          "timeSec": 769.6
+          "timeSec": 800.1
         }
       ]
     },
@@ -25716,7 +26335,7 @@
         "slug": "mimo-v2-6-pro",
         "name": "MiMo-V2.6-Pro"
       },
-      "timeSec": 2899.9,
+      "timeSec": 2893.77,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 34.85,
@@ -25762,12 +26381,12 @@
         {
           "host": "Xiaomi",
           "cost": 0.32292,
-          "timeSec": 2899.9
+          "timeSec": 2893.8
         },
         {
           "host": "DeepInfra",
           "cost": 0.32815,
-          "timeSec": 1498
+          "timeSec": 1527
         },
         {
           "host": "PrimaLabs",
@@ -25799,7 +26418,7 @@
         "slug": "reflection-beam",
         "name": "Beam 1.0"
       },
-      "timeSec": 95.64,
+      "timeSec": 96.54,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 3.03,
@@ -25845,22 +26464,22 @@
         {
           "host": "CoreWeave (NVFP4)",
           "cost": 0.38244,
-          "timeSec": 81.3
+          "timeSec": 81
         },
         {
           "host": "DigitalOcean",
           "cost": 0.3958,
-          "timeSec": 200.4
+          "timeSec": 199.9
         },
         {
           "host": "Baseten (NVFP4)",
           "cost": 0.65557,
-          "timeSec": 98
+          "timeSec": 98.3
         },
         {
           "host": "Nebius (NVFP4)",
           "cost": 0.68278,
-          "timeSec": 93.4
+          "timeSec": 94.8
         }
       ]
     },
@@ -25895,7 +26514,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2073.26,
+      "timeSec": 2082.57,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 32.83,
@@ -25941,42 +26560,42 @@
         {
           "host": "GMI",
           "cost": 0.42066,
-          "timeSec": 244.3
+          "timeSec": 244.6
         },
         {
           "host": "Bitdeer AI",
           "cost": 0.55384,
-          "timeSec": 549.1
+          "timeSec": 549.9
         },
         {
           "host": "CoreWeave",
           "cost": 0.734,
-          "timeSec": 443.7
+          "timeSec": 445
         },
         {
           "host": "Wafer",
           "cost": 0.80081,
-          "timeSec": 672
+          "timeSec": 691.6
         },
         {
           "host": "Z.ai",
           "cost": 0.80806,
-          "timeSec": 2073.3
+          "timeSec": 2082.6
         },
         {
           "host": "Databricks",
           "cost": 0.80846,
-          "timeSec": 1136.5
+          "timeSec": 1164.9
         },
         {
           "host": "LithosAI (FP4)",
           "cost": 0.81706,
-          "timeSec": 135.8
+          "timeSec": 136.2
         },
         {
           "host": "DigitalOcean",
           "cost": 0.85202,
-          "timeSec": 708.8
+          "timeSec": 713.5
         }
       ]
     },
@@ -26011,7 +26630,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 432.39,
+      "timeSec": 433.86,
       "subscores": {
         "frontierCode": null,
         "terminalBench": null,
@@ -26266,7 +26885,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 780.84,
+      "timeSec": 793.6,
       "subscores": {
         "frontierCode": null,
         "terminalBench": null,
@@ -26408,7 +27027,7 @@
         "slug": "tencent-hy4",
         "name": "Tencent Hy4"
       },
-      "timeSec": 874.98,
+      "timeSec": 870.66,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 37.37,
@@ -26476,7 +27095,7 @@
         "slug": "step-5",
         "name": "Step 5"
       },
-      "timeSec": 391.95,
+      "timeSec": 391.56,
       "subscores": {
         "frontierCode": null,
         "terminalBench": null,
@@ -26611,7 +27230,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 889.95,
+      "timeSec": 901.54,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 24.75,
@@ -27070,7 +27689,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2232.14,
+      "timeSec": 2244.82,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 67.17,
@@ -27121,37 +27740,37 @@
         {
           "host": "Wafer",
           "cost": 3.92842,
-          "timeSec": 572.6
+          "timeSec": 580.4
         },
         {
           "host": "Fireworks",
           "cost": 3.95243,
-          "timeSec": 1185.7
+          "timeSec": 1166.9
         },
         {
           "host": "Modal",
           "cost": 3.9554,
-          "timeSec": 512.7
+          "timeSec": 521.4
         },
         {
           "host": "Inco",
           "cost": 3.96503,
-          "timeSec": 530.2
+          "timeSec": 529.2
         },
         {
           "host": "Makora",
           "cost": 3.98188,
-          "timeSec": 864.6
+          "timeSec": 886.1
         },
         {
           "host": "Baseten",
           "cost": 4.05087,
-          "timeSec": 842.6
+          "timeSec": 847.5
         },
         {
           "host": "Databricks",
           "cost": 4.09267,
-          "timeSec": 624.9
+          "timeSec": 640.1
         }
       ]
     },
@@ -27559,7 +28178,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1690.77,
+      "timeSec": 1697.26,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 59.6,
@@ -27605,22 +28224,22 @@
         {
           "host": "Anthropic",
           "cost": 12.22211,
-          "timeSec": 1690.8
+          "timeSec": 1697.3
         },
         {
           "host": "Amazon Bedrock",
           "cost": 12.22211,
-          "timeSec": 1745.1
+          "timeSec": 1754.4
         },
         {
           "host": "Microsoft Azure",
           "cost": 13.93715,
-          "timeSec": 1658.8
+          "timeSec": 1691.7
         },
         {
           "host": "Google",
           "cost": 14.37978,
-          "timeSec": 1680.7
+          "timeSec": 1688.9
         }
       ]
     },
@@ -27653,7 +28272,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1516.61,
+      "timeSec": 1518.56,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 25.76,
@@ -27698,7 +28317,7 @@
     }
   ],
   "mediaSourceUrl": "https://artificialanalysis.ai/image",
-  "mediaModelCount": 235,
+  "mediaModelCount": 234,
   "mediaModels": [
     {
       "id": "tts:6de03a42-66ce-484a-9c01-95fe9b4d7422",
@@ -34204,38 +34823,6 @@
       }
     },
     {
-      "id": "vid:747aed35-d2f4-44ca-b74d-e02ba0039595",
-      "slug": "hidream-o1-video-1-0",
-      "name": "HiDream-O1-Video-1.0",
-      "shortName": "HiDream-O1-Video-1.0",
-      "mediaKind": "video",
-      "intelligenceIndex": 63.51,
-      "cost": 0.48333,
-      "creator": {
-        "name": "HiDream",
-        "color": "#1d8eff"
-      },
-      "isReasoning": false,
-      "isOpenWeights": false,
-      "mediaScores": {
-        "t2i": null,
-        "imgEdit": null,
-        "t2v": null,
-        "i2v": 63.51,
-        "vidEdit": null,
-        "tts": null
-      },
-      "mediaRaw": {
-        "kind": "video",
-        "unitZh": "每 5 秒视频",
-        "unitEn": "/ 5s clip",
-        "t2vElo": null,
-        "i2vElo": 1100.56,
-        "vidEditElo": null,
-        "pricePerMin": 5.8
-      }
-    },
-    {
       "id": "vid:62bcfc85-c517-4e66-be96-9a130187273b",
       "slug": "hidream-o1-video-1-1",
       "name": "HiDream-O1-Video-1.1",
@@ -35361,6 +35948,16 @@
     },
     {
       "date": "2026-12-21",
+      "kind": "new",
+      "tab": "coding-agents",
+      "id": "9115a87edbd87b7b2f995af821cfd076",
+      "name": "Claude Code - Claude Opus 5.6 (max)",
+      "creator": "Anthropic",
+      "score": 59.8,
+      "cost": 10.9236
+    },
+    {
+      "date": "2026-12-21",
       "releaseDate": "2026-12-21",
       "kind": "new",
       "tab": "models",
@@ -35369,6 +35966,16 @@
       "creator": "Subquadratic",
       "score": 37.4,
       "cost": 0.9073
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "new",
+      "tab": "coding-agents",
+      "id": "8fb6f172797411ec0ea6e2460f1531b7",
+      "name": "Claude Code - Claude Sonnet 5.6 (max)",
+      "creator": "Anthropic",
+      "score": 57.3,
+      "cost": 3.9272
     },
     {
       "date": "2026-12-21",
@@ -35532,26 +36139,6 @@
       "creator": "Google",
       "score": 49.7,
       "cost": 1.7459
-    },
-    {
-      "date": "2026-12-18",
-      "kind": "new",
-      "tab": "coding-agents",
-      "id": "f2a45db5e76fe3bbb8d860dd7a5d63a2",
-      "name": "DSH - DeepSeek V4.1 Flash 1214 (high)",
-      "creator": "DeepSeek",
-      "score": 46.5,
-      "cost": 0.3085
-    },
-    {
-      "date": "2026-12-18",
-      "kind": "new",
-      "tab": "coding-agents",
-      "id": "d2f54148e4c482373e6da4230a464711",
-      "name": "Kimi Code CLI - Kimi K3.1 Pro (high)",
-      "creator": "Kimi",
-      "score": 39.1,
-      "cost": 2.154
     }
   ]
 }
