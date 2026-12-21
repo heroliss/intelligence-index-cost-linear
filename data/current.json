@@ -4,9 +4,59 @@
   "sourceUrl": "https://artificialanalysis.ai/",
   "manifestPath": "/data/b2ca3023f67eb50f.txt",
   "hostsManifestPath": "/data/324ed05c14a0dc8b.txt",
-  "updatedAt": "2026-12-21T14:17:20.137Z",
+  "updatedAt": "2026-12-21T20:17:15.195Z",
   "updateIntervalHours": 2,
   "changelog": [
+    {
+      "date": "2026-12-21",
+      "type": "articlePublished",
+      "title": "SubQ Savant 1.5 scores 51 on the Coding Agent Index",
+      "url": "https://artificialanalysis.ai/articles/subq-savant-1-5"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "modelAdded",
+      "title": "Claude Opus 5.6 (Max, Default Fallback)",
+      "url": "https://artificialanalysis.ai/models/claude-opus-5-6",
+      "meta": {
+        "modelId": "a2357475-4e83-47bf-91a7-bf69f9c24c90",
+        "creator": "Anthropic",
+        "score": 64.82,
+        "hasPricing": true,
+        "isOpenWeights": false,
+        "releaseDate": "2026-12-21",
+        "variantCount": 5
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "type": "modelAdded",
+      "title": "Claude Sonnet 5.6 (Max, Default Fallback)",
+      "url": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
+      "meta": {
+        "modelId": "33fa44c1-6be4-4eb6-9543-bca3a6f6a132",
+        "creator": "Anthropic",
+        "score": 59.14,
+        "hasPricing": true,
+        "isOpenWeights": false,
+        "releaseDate": "2026-12-21",
+        "variantCount": 5
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "type": "modelAdded",
+      "title": "SubQ Savant 1.5",
+      "url": "https://artificialanalysis.ai/models/subq-savant-1-5",
+      "meta": {
+        "modelId": "73d020ae-d00f-4285-b185-d163d464b33c",
+        "creator": "Subquadratic",
+        "score": 37.42,
+        "hasPricing": true,
+        "isOpenWeights": false,
+        "releaseDate": "2026-12-21"
+      }
+    },
     {
       "date": "2026-12-18",
       "type": "articlePublished",
@@ -57,110 +107,12 @@
         "hasPricing": true,
         "isOpenWeights": false,
         "releaseDate": "2026-12-18",
-        "variantCount": 5
+        "variantCount": 3
       }
-    },
-    {
-      "date": "2026-12-17",
-      "type": "articlePublished",
-      "title": "Introducing the Optima CLI: build and run evals from your terminal or coding agent",
-      "url": "https://artificialanalysis.ai/articles/optima-cli"
-    },
-    {
-      "date": "2026-12-17",
-      "type": "articlePublished",
-      "title": "Mistral 5 Flash scores 40 on the Intelligence Index, the leading open weights model developed outside China",
-      "url": "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano"
-    },
-    {
-      "date": "2026-12-17",
-      "type": "articlePublished",
-      "title": "Perplexity CLI ties GitHub Copilot Fusion to lead the Artificial Analysis Coding Agent Index",
-      "url": "https://artificialanalysis.ai/articles/perplexity-cli-ties-github-copilot-fusion-to-lead-the-coding-agent-index"
-    },
-    {
-      "date": "2026-12-17",
-      "type": "articlePublished",
-      "title": "Salesforce's Koa Decisions (Preview) debuts at #1 on the Decision Index",
-      "url": "https://artificialanalysis.ai/articles/salesforce-koa-decisions-preview"
-    },
-    {
-      "date": "2026-12-17",
-      "type": "modelAdded",
-      "title": "Kimi K3.1 Pro (High)",
-      "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
-      "meta": {
-        "modelId": "2b290c78-dce3-433a-b75b-567399a84909",
-        "creator": "Kimi",
-        "hasPricing": false,
-        "isOpenWeights": true,
-        "releaseDate": "2026-10-23"
-      }
-    },
-    {
-      "date": "2026-12-17",
-      "type": "modelAdded",
-      "title": "DeepSeek V4.1 Flash 1214 (High)",
-      "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
-      "meta": {
-        "modelId": "e7a54873-24ad-4b27-b49e-b8f3c6a4d7b0",
-        "creator": "DeepSeek",
-        "score": 35.59,
-        "hasPricing": true,
-        "isOpenWeights": true,
-        "releaseDate": "2026-12-14"
-      }
-    },
-    {
-      "date": "2026-12-17",
-      "type": "modelAdded",
-      "title": "Inkling Interaction",
-      "url": "https://artificialanalysis.ai/models/inkling-interaction",
-      "meta": {
-        "modelId": "86143cec-92ed-42dc-98ab-222062133229",
-        "creator": "Thinking Machines",
-        "hasPricing": false,
-        "isOpenWeights": false,
-        "releaseDate": "2026-12-17"
-      }
-    },
-    {
-      "date": "2026-12-17",
-      "type": "modelAdded",
-      "title": "Mistral 5 Flash (Max)",
-      "url": "https://artificialanalysis.ai/models/mistral-5-0-flash",
-      "meta": {
-        "modelId": "44cb7922-27b5-4333-b054-108e6178a519",
-        "creator": "Mistral",
-        "score": 36.67,
-        "hasPricing": true,
-        "isOpenWeights": true,
-        "releaseDate": "2026-12-17"
-      }
-    },
-    {
-      "date": "2026-12-17",
-      "type": "modelAdded",
-      "title": "Mistral 5 Nano (Max)",
-      "url": "https://artificialanalysis.ai/models/mistral-5-0-nano",
-      "meta": {
-        "modelId": "50945556-858a-4154-83e5-8a9d0a211eae",
-        "creator": "Mistral",
-        "score": 33.28,
-        "hasPricing": true,
-        "isOpenWeights": true,
-        "releaseDate": "2026-12-17"
-      }
-    },
-    {
-      "date": "2026-12-15",
-      "type": "articlePublished",
-      "title": "NVIDIA's Nemotron 3.5 Decision lands on the open weights Decision Index frontier",
-      "url": "https://artificialanalysis.ai/articles/nvidia-nemotron-3-5-decision"
     }
   ],
   "modelIndexVersion": "5.1",
-  "modelCount": 92,
+  "modelCount": 103,
   "models": [
     {
       "id": "bf9708d8-933d-44f6-affa-b696a7a650c9",
@@ -189,7 +141,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 29.26,
+      "timeSec": 28.8,
       "costBreakdown": {
         "input": 0.00307,
         "nonCacheInput": 0.00001,
@@ -272,7 +224,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 181.67,
+      "timeSec": 180.02,
       "costBreakdown": {
         "input": 0.04051,
         "nonCacheInput": 0.00001,
@@ -357,7 +309,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 385.85,
+      "timeSec": 384.86,
       "costBreakdown": {
         "input": 0.0542,
         "nonCacheInput": 0.00001,
@@ -416,17 +368,17 @@
         {
           "host": "DeepInfra",
           "cost": 0.04371,
-          "timeSec": 434.1
+          "timeSec": 439.3
         },
         {
           "host": "Fireworks",
           "cost": 0.04966,
-          "timeSec": 338.4
+          "timeSec": 340.2
         },
         {
           "host": "Tencent",
           "cost": 0.06746,
-          "timeSec": 385.9
+          "timeSec": 384.9
         }
       ]
     },
@@ -457,7 +409,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 94.2,
+      "timeSec": 93.71,
       "costBreakdown": {
         "input": 0.05039,
         "nonCacheInput": 0.00008,
@@ -540,7 +492,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 377.57,
+      "timeSec": 376.99,
       "costBreakdown": {
         "input": 0.05018,
         "nonCacheInput": 0.00001,
@@ -635,7 +587,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 311.39,
+      "timeSec": 305.72,
       "costBreakdown": {
         "input": 0.08513,
         "nonCacheInput": 0.00001,
@@ -720,7 +672,7 @@
         "label": "minimal",
         "level": 10
       },
-      "timeSec": 48.24,
+      "timeSec": 48.13,
       "costBreakdown": {
         "input": 0.06864,
         "nonCacheInput": 0.00013,
@@ -803,7 +755,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 403.48,
+      "timeSec": 402.41,
       "costBreakdown": {
         "input": 0.13279,
         "nonCacheInput": 0.00001,
@@ -881,7 +833,7 @@
         "slug": "gpt-6-luna",
         "name": "GPT-6 Luna"
       },
-      "timeSec": 126.34,
+      "timeSec": 123.14,
       "costBreakdown": {
         "input": 0.15228,
         "nonCacheInput": 0.00001,
@@ -940,12 +892,12 @@
         {
           "host": "OpenAI",
           "cost": 0.16026,
-          "timeSec": 126.3
+          "timeSec": 123.1
         },
         {
           "host": "Microsoft Azure",
           "cost": 0.17344,
-          "timeSec": 147
+          "timeSec": 146.2
         }
       ]
     },
@@ -955,7 +907,7 @@
       "name": "Muse Glimmer (High)",
       "shortName": "Muse Glimmer (high)",
       "intelligenceIndex": 6.06190459558912,
-      "cost": 0.17159231482294302,
+      "cost": 0.1685109966983786,
       "creator": {
         "name": "Meta",
         "color": "#0089f4"
@@ -978,14 +930,14 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 304.67,
+      "timeSec": 266.55,
       "costBreakdown": {
-        "input": 0.13759,
-        "nonCacheInput": 0.00002,
-        "cacheRead": 0.09827,
-        "cacheWrite": 0.03929,
-        "reasoning": 0.01719,
-        "answer": 0.01681
+        "input": 0.13026,
+        "nonCacheInput": 0.00003,
+        "cacheRead": 0.09976,
+        "cacheWrite": 0.03047,
+        "reasoning": 0.01934,
+        "answer": 0.01891
       },
       "outTokens": {
         "reasoning": 14326,
@@ -1043,11 +995,6 @@
           "host": "Together AI",
           "cost": 0.18665,
           "timeSec": 304.7
-        },
-        {
-          "host": "Modular",
-          "cost": 0.43214,
-          "timeSec": 364.8
         }
       ]
     },
@@ -1078,7 +1025,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 174.99,
+      "timeSec": 174.35,
       "costBreakdown": {
         "input": 0.13407,
         "nonCacheInput": 0.00001,
@@ -1161,7 +1108,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 245.11,
+      "timeSec": 243.91,
       "costBreakdown": {
         "input": 0.13506,
         "nonCacheInput": 0.00008,
@@ -1246,7 +1193,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 63.73,
+      "timeSec": 63.26,
       "costBreakdown": {
         "input": 0.10493,
         "nonCacheInput": 0.00013,
@@ -1329,7 +1276,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 124.35,
+      "timeSec": 125.35,
       "costBreakdown": {
         "input": 0.1392,
         "nonCacheInput": 0.00017,
@@ -1407,7 +1354,7 @@
         "slug": "gpt-6-1-terra",
         "name": "GPT-6.1 Terra"
       },
-      "timeSec": 203.08,
+      "timeSec": 203.99,
       "costBreakdown": {
         "input": 0.20972,
         "nonCacheInput": 0.00008,
@@ -1490,7 +1437,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 626.51,
+      "timeSec": 622.67,
       "costBreakdown": {
         "input": 0.22181,
         "nonCacheInput": 0.00001,
@@ -1549,17 +1496,17 @@
         {
           "host": "OpenAI (Flex)",
           "cost": 0.13479,
-          "timeSec": 1265.9
+          "timeSec": 1295.3
         },
         {
           "host": "OpenAI",
           "cost": 0.26957,
-          "timeSec": 626.5
+          "timeSec": 622.7
         },
         {
           "host": "Microsoft Azure",
           "cost": 0.28756,
-          "timeSec": 768.4
+          "timeSec": 769.6
         }
       ],
       "livebench": {
@@ -1602,7 +1549,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 348.79,
+      "timeSec": 348.31,
       "costBreakdown": {
         "input": 0.20968,
         "nonCacheInput": 0.00008,
@@ -1684,7 +1631,7 @@
         "slug": "mimo-v2-6-pro",
         "name": "MiMo-V2.6-Pro"
       },
-      "timeSec": 2884.86,
+      "timeSec": 2899.9,
       "costBreakdown": {
         "input": 0.19598,
         "nonCacheInput": 0.00003,
@@ -1741,19 +1688,14 @@
       },
       "providers": [
         {
-          "host": "GMI (BF16)",
-          "cost": 0.23589,
-          "timeSec": null
-        },
-        {
           "host": "Xiaomi",
           "cost": 0.32292,
-          "timeSec": 2884.9
+          "timeSec": 2899.9
         },
         {
           "host": "DeepInfra",
           "cost": 0.32815,
-          "timeSec": 1526.2
+          "timeSec": 1498
         },
         {
           "host": "PrimaLabs",
@@ -1773,110 +1715,6 @@
         "research": 84.8,
         "design": 73.5
       }
-    },
-    {
-      "id": "69468cce-7b5c-414a-b498-41df4c34df85",
-      "slug": "reflection-beam",
-      "name": "Beam 1.0",
-      "shortName": "Beam 1.0",
-      "intelligenceIndex": 15.3987763518086,
-      "cost": 0.4061308234205052,
-      "creator": {
-        "name": "Reflection",
-        "color": "#195428"
-      },
-      "isReasoning": true,
-      "isOpenWeights": true,
-      "deprecated": false,
-      "releaseDate": "2026-10-16",
-      "openLicense": "permissive",
-      "parametersB": 501,
-      "family": {
-        "slug": "reflection-beam",
-        "name": "Beam 1.0"
-      },
-      "timeSec": 99.05,
-      "costBreakdown": {
-        "input": 0.36031,
-        "nonCacheInput": 0.00002,
-        "cacheRead": 0.31201,
-        "cacheWrite": 0.04828,
-        "reasoning": 0.02728,
-        "answer": 0.01855
-      },
-      "outTokens": {
-        "reasoning": 22731,
-        "answer": 15455,
-        "total": 38186
-      },
-      "subscores": {
-        "frontierCode": null,
-        "terminalBench": 3.03,
-        "hleDiamond": 12.8,
-        "critptAgentic": 26.5,
-        "science": 0.48,
-        "omniscience": 30.73,
-        "hallucination": 41,
-        "mlcr": 17.78,
-        "mmmuPro": null,
-        "ifbench": null
-      },
-      "frontierScores": {
-        "gdpPdf": 23.4,
-        "frontierCode": null,
-        "terminal4": 3.03,
-        "critptAgent": 26.5,
-        "automation": null,
-        "hleDiamond": 12.8,
-        "science": 0.48,
-        "mlcr": 17.78,
-        "itBenchSre": null,
-        "critptClosed": 13.14,
-        "harveyLaw": null,
-        "analystAgent": null,
-        "healthPro": null
-      },
-      "expertElo": {
-        "gdpval": 1177.1,
-        "briefcase": 976.2,
-        "aa3d": null,
-        "code2video": 675
-      },
-      "domainScores": {
-        "finance": 30.49,
-        "strategy": 33.55,
-        "legal": 28.7,
-        "healthcare": 28.82,
-        "engineering": 22.58,
-        "economics": 28.92
-      },
-      "providers": [
-        {
-          "host": "CoreWeave (NVFP4)",
-          "cost": 0.38244,
-          "timeSec": 81.9
-        },
-        {
-          "host": "DigitalOcean",
-          "cost": 0.3958,
-          "timeSec": 200.4
-        },
-        {
-          "host": "Together AI (NVFP4)",
-          "cost": 0.40613,
-          "timeSec": 128.2
-        },
-        {
-          "host": "Baseten (NVFP4)",
-          "cost": 0.65557,
-          "timeSec": 99.1
-        },
-        {
-          "host": "Nebius (NVFP4)",
-          "cost": 0.68278,
-          "timeSec": 94
-        }
-      ]
     },
     {
       "id": "0d39b2e4-5c40-4357-a086-3e13895cfadc",
@@ -1907,7 +1745,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 71.41,
+      "timeSec": 71.8,
       "costBreakdown": {
         "input": 0.2508,
         "nonCacheInput": 0.00067,
@@ -1992,7 +1830,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 86.44,
+      "timeSec": 85.05,
       "costBreakdown": {
         "input": 0.2908,
         "nonCacheInput": 0.00012,
@@ -2075,7 +1913,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 515.55,
+      "timeSec": 516.67,
       "costBreakdown": {
         "input": 0.3081,
         "nonCacheInput": 0.00008,
@@ -2158,7 +1996,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 306.39,
+      "timeSec": 304.58,
       "costBreakdown": {
         "input": 0.34586,
         "nonCacheInput": 0.00001,
@@ -2241,7 +2079,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 243.64,
+      "timeSec": 243.19,
       "costBreakdown": {
         "input": 0.30553,
         "nonCacheInput": 0.00017,
@@ -2298,6 +2136,187 @@
       }
     },
     {
+      "id": "69468cce-7b5c-414a-b498-41df4c34df85",
+      "slug": "reflection-beam",
+      "name": "Beam 1.0",
+      "shortName": "Beam 1.0",
+      "intelligenceIndex": 15.3987763518086,
+      "cost": 0.501297745044219,
+      "creator": {
+        "name": "Reflection",
+        "color": "#195428"
+      },
+      "isReasoning": true,
+      "isOpenWeights": true,
+      "deprecated": false,
+      "releaseDate": "2026-10-16",
+      "openLicense": "permissive",
+      "parametersB": 501,
+      "family": {
+        "slug": "reflection-beam",
+        "name": "Beam 1.0"
+      },
+      "timeSec": 95.64,
+      "costBreakdown": {
+        "input": 0.45929,
+        "nonCacheInput": 0.00002,
+        "cacheRead": 0.29845,
+        "cacheWrite": 0.16082,
+        "reasoning": 0.025,
+        "answer": 0.017
+      },
+      "outTokens": {
+        "reasoning": 22731,
+        "answer": 15455,
+        "total": 38186
+      },
+      "subscores": {
+        "frontierCode": null,
+        "terminalBench": 3.03,
+        "hleDiamond": 12.8,
+        "critptAgentic": 26.5,
+        "science": 0.48,
+        "omniscience": 30.73,
+        "hallucination": 41,
+        "mlcr": 17.78,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 23.4,
+        "frontierCode": null,
+        "terminal4": 3.03,
+        "critptAgent": 26.5,
+        "automation": null,
+        "hleDiamond": 12.8,
+        "science": 0.48,
+        "mlcr": 17.78,
+        "itBenchSre": null,
+        "critptClosed": 13.14,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "expertElo": {
+        "gdpval": 1177.1,
+        "briefcase": 976.2,
+        "aa3d": null,
+        "code2video": 675
+      },
+      "domainScores": {
+        "finance": 30.49,
+        "strategy": 33.55,
+        "legal": 28.7,
+        "healthcare": 28.82,
+        "engineering": 22.58,
+        "economics": 28.92
+      },
+      "providers": [
+        {
+          "host": "CoreWeave (NVFP4)",
+          "cost": 0.38244,
+          "timeSec": 81.3
+        },
+        {
+          "host": "DigitalOcean",
+          "cost": 0.3958,
+          "timeSec": 200.4
+        },
+        {
+          "host": "Baseten (NVFP4)",
+          "cost": 0.65557,
+          "timeSec": 98
+        },
+        {
+          "host": "Nebius (NVFP4)",
+          "cost": 0.68278,
+          "timeSec": 93.4
+        }
+      ]
+    },
+    {
+      "id": "16a28c51-9618-4dda-9924-da1c3a9aa219",
+      "slug": "claude-sonnet-5-6-low",
+      "name": "Claude Sonnet 5.6 (Low, Default Fallback)",
+      "shortName": "Claude Sonnet 5.6 (low)",
+      "intelligenceIndex": 45.9235210984581,
+      "cost": 0.552712577679632,
+      "creator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "deprecated": false,
+      "releaseDate": "2026-12-21",
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "claude-sonnet-5-6",
+        "name": "Claude Sonnet 5.6"
+      },
+      "effort": {
+        "slug": "low",
+        "label": "low",
+        "level": 20
+      },
+      "costBreakdown": {
+        "input": 0.30651,
+        "nonCacheInput": 0.00019,
+        "cacheRead": 0.09738,
+        "cacheWrite": 0.20894,
+        "reasoning": 0.09088,
+        "answer": 0.15532
+      },
+      "outTokens": {
+        "reasoning": 9088,
+        "answer": 15532,
+        "total": 24620
+      },
+      "subscores": {
+        "frontierCode": null,
+        "terminalBench": null,
+        "hleDiamond": 51,
+        "critptAgentic": 57.5,
+        "science": 38.1,
+        "omniscience": 69.1,
+        "hallucination": 41.75,
+        "mlcr": null,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 39.6,
+        "frontierCode": null,
+        "terminal4": null,
+        "critptAgent": 57.5,
+        "automation": null,
+        "hleDiamond": 51,
+        "science": 38.1,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": 6.94,
+        "analystAgent": null,
+        "healthPro": 73.65
+      },
+      "expertElo": {
+        "gdpval": 1565.4,
+        "briefcase": 1427.6,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 58.09,
+        "strategy": 60.11,
+        "legal": 55.86,
+        "healthcare": null,
+        "engineering": 50.57,
+        "economics": 55.44
+      }
+    },
+    {
       "id": "50945556-858a-4154-83e5-8a9d0a211eae",
       "slug": "mistral-5-0-nano",
       "name": "Mistral 5 Nano (Max)",
@@ -2326,7 +2345,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 431.87,
+      "timeSec": 432.39,
       "costBreakdown": {
         "input": 0.53592,
         "nonCacheInput": 0.00001,
@@ -2421,7 +2440,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 203.83,
+      "timeSec": 202.77,
       "costBreakdown": {
         "input": 0.35699,
         "nonCacheInput": 0.00019,
@@ -2480,22 +2499,22 @@
         {
           "host": "Microsoft Azure",
           "cost": 0.58676,
-          "timeSec": 188.3
+          "timeSec": 188.2
         },
         {
           "host": "Amazon Bedrock",
           "cost": 0.58822,
-          "timeSec": 193.1
+          "timeSec": 192.3
         },
         {
           "host": "Anthropic",
           "cost": 0.62841,
-          "timeSec": 203.8
+          "timeSec": 202.8
         },
         {
           "host": "Google",
           "cost": 1.27576,
-          "timeSec": 189.3
+          "timeSec": 188.8
         }
       ]
     },
@@ -2526,7 +2545,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 347.28,
+      "timeSec": 347.44,
       "costBreakdown": {
         "input": 0.40974,
         "nonCacheInput": 0.00017,
@@ -2751,7 +2770,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 2762.63,
+      "timeSec": 2761.78,
       "costBreakdown": {
         "input": 0.60793,
         "nonCacheInput": 0,
@@ -2810,27 +2829,27 @@
         {
           "host": "CoreWeave",
           "cost": 0.58335,
-          "timeSec": 1028.5
+          "timeSec": 1016.5
         },
         {
           "host": "Alibaba Cloud",
           "cost": 0.70825,
-          "timeSec": 2762.6
+          "timeSec": 2761.8
         },
         {
           "host": "Makora",
           "cost": 0.87262,
-          "timeSec": 864.5
+          "timeSec": 854.3
         },
         {
           "host": "DeepInfra",
           "cost": 0.97342,
-          "timeSec": 1079
+          "timeSec": 1040.8
         },
         {
           "host": "Bitdeer AI",
           "cost": 1.42043,
-          "timeSec": 803.7
+          "timeSec": 794.4
         }
       ],
       "livebench": {
@@ -2870,7 +2889,7 @@
         "slug": "inkling-2-mini",
         "name": "Inkling 2 Mini"
       },
-      "timeSec": 2257.88,
+      "timeSec": 2296.61,
       "costBreakdown": {
         "input": 0.59824,
         "nonCacheInput": 0.00001,
@@ -2929,12 +2948,12 @@
         {
           "host": "DeepInfra",
           "cost": 0.59473,
-          "timeSec": 1046.8
+          "timeSec": 1048.2
         },
         {
           "host": "Thinking Machines",
           "cost": 0.7088,
-          "timeSec": 2257.9
+          "timeSec": 2296.6
         }
       ],
       "livebench": {
@@ -2948,6 +2967,88 @@
         "dataAnalysis": 71.6,
         "research": 71.8,
         "design": 73.8
+      }
+    },
+    {
+      "id": "ba23f5c7-86e7-4292-913b-f6602720d8cd",
+      "slug": "claude-sonnet-5-6-medium",
+      "name": "Claude Sonnet 5.6 (Medium, Default Fallback)",
+      "shortName": "Claude Sonnet 5.6 (medium)",
+      "intelligenceIndex": 49.0657375386896,
+      "cost": 0.7302983840656481,
+      "creator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "deprecated": false,
+      "releaseDate": "2026-12-21",
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "claude-sonnet-5-6",
+        "name": "Claude Sonnet 5.6"
+      },
+      "effort": {
+        "slug": "medium",
+        "label": "medium",
+        "level": 30
+      },
+      "costBreakdown": {
+        "input": 0.40971,
+        "nonCacheInput": 0.00019,
+        "cacheRead": 0.14949,
+        "cacheWrite": 0.26003,
+        "reasoning": 0.13022,
+        "answer": 0.19037
+      },
+      "outTokens": {
+        "reasoning": 13022,
+        "answer": 19037,
+        "total": 32059
+      },
+      "subscores": {
+        "frontierCode": null,
+        "terminalBench": null,
+        "hleDiamond": 53.8,
+        "critptAgentic": 60,
+        "science": 43.33,
+        "omniscience": 69.7,
+        "hallucination": 42.68,
+        "mlcr": null,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 40.2,
+        "frontierCode": null,
+        "terminal4": null,
+        "critptAgent": 60,
+        "automation": null,
+        "hleDiamond": 53.8,
+        "science": 43.33,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": 5.83,
+        "analystAgent": null,
+        "healthPro": 72.79
+      },
+      "expertElo": {
+        "gdpval": 1609.3,
+        "briefcase": 1496.4,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 59.16,
+        "strategy": 61.21,
+        "legal": 57.14,
+        "healthcare": null,
+        "engineering": 53.66,
+        "economics": 57.06
       }
     },
     {
@@ -2977,7 +3078,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 400.48,
+      "timeSec": 403.82,
       "costBreakdown": {
         "input": 0.45386,
         "nonCacheInput": 0.00017,
@@ -3062,7 +3163,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2090.92,
+      "timeSec": 2073.26,
       "costBreakdown": {
         "input": 0.74126,
         "nonCacheInput": 0.00001,
@@ -3121,42 +3222,42 @@
         {
           "host": "GMI",
           "cost": 0.42066,
-          "timeSec": 249.3
+          "timeSec": 244.3
         },
         {
           "host": "Bitdeer AI",
           "cost": 0.55384,
-          "timeSec": 565.5
+          "timeSec": 549.1
         },
         {
           "host": "CoreWeave",
           "cost": 0.734,
-          "timeSec": 447.3
+          "timeSec": 443.7
         },
         {
           "host": "Wafer",
           "cost": 0.80081,
-          "timeSec": 658.8
+          "timeSec": 672
         },
         {
           "host": "Z.ai",
           "cost": 0.80806,
-          "timeSec": 2090.9
+          "timeSec": 2073.3
         },
         {
           "host": "Databricks",
           "cost": 0.80846,
-          "timeSec": 1140
+          "timeSec": 1136.5
         },
         {
           "host": "LithosAI (FP4)",
           "cost": 0.81706,
-          "timeSec": 131.7
+          "timeSec": 135.8
         },
         {
           "host": "DigitalOcean",
           "cost": 0.85202,
-          "timeSec": 703.7
+          "timeSec": 708.8
         }
       ],
       "livebench": {
@@ -3199,7 +3300,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 473.61,
+      "timeSec": 472.99,
       "costBreakdown": {
         "input": 0.63423,
         "nonCacheInput": 0.00001,
@@ -3284,7 +3385,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 290.93,
+      "timeSec": 289.89,
       "costBreakdown": {
         "input": 0.8178,
         "nonCacheInput": 0.00001,
@@ -3348,37 +3449,37 @@
         {
           "host": "CoreWeave (NVFP4)",
           "cost": 0.45758,
-          "timeSec": 190.2
+          "timeSec": 189.6
         },
         {
           "host": "Baseten",
           "cost": 0.51546,
-          "timeSec": 207.2
+          "timeSec": 205.6
         },
         {
           "host": "DeepInfra",
           "cost": 0.74455,
-          "timeSec": 265.8
+          "timeSec": 262.5
         },
         {
           "host": "Bitdeer AI",
           "cost": 0.91654,
-          "timeSec": 385.2
+          "timeSec": 383.6
         },
         {
           "host": "Crusoe",
           "cost": 0.94797,
-          "timeSec": 343.2
+          "timeSec": 342.4
         },
         {
           "host": "Together AI (NVFP4)",
           "cost": 1.04909,
-          "timeSec": 257.9
+          "timeSec": 257.3
         },
         {
           "host": "DigitalOcean",
           "cost": 1.61474,
-          "timeSec": 798.9
+          "timeSec": 795.4
         }
       ],
       "livebench": {
@@ -3423,7 +3524,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 224.18,
+      "timeSec": 221.06,
       "costBreakdown": {
         "input": 0.56797,
         "nonCacheInput": 0.00111,
@@ -3480,6 +3581,89 @@
       }
     },
     {
+      "id": "73d020ae-d00f-4285-b185-d163d464b33c",
+      "slug": "subq-savant-1-5",
+      "name": "SubQ Savant 1.5",
+      "shortName": "SubQ Savant 1.5",
+      "intelligenceIndex": 37.4212601659118,
+      "cost": 0.9072986940057095,
+      "creator": {
+        "name": "Subquadratic",
+        "color": "#000000"
+      },
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "deprecated": false,
+      "releaseDate": "2026-12-21",
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "subq-savant-1-5",
+        "name": "SubQ Savant 1.5"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
+      "timeSec": 1030.98,
+      "costBreakdown": {
+        "input": 0.76955,
+        "nonCacheInput": 0.00001,
+        "cacheRead": 0.69452,
+        "cacheWrite": 0.07502,
+        "reasoning": 0.08521,
+        "answer": 0.05254
+      },
+      "outTokens": {
+        "reasoning": 170422,
+        "answer": 105080,
+        "total": 275501
+      },
+      "subscores": {
+        "frontierCode": null,
+        "terminalBench": null,
+        "hleDiamond": 30.6,
+        "critptAgentic": null,
+        "science": 32.86,
+        "omniscience": 39.77,
+        "hallucination": 63.75,
+        "mlcr": null,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 37.2,
+        "frontierCode": null,
+        "terminal4": null,
+        "critptAgent": null,
+        "automation": null,
+        "hleDiamond": 30.6,
+        "science": 32.86,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "expertElo": {
+        "gdpval": null,
+        "briefcase": 1605.8,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 45.83,
+        "strategy": 54.77,
+        "legal": 41.16,
+        "healthcare": null,
+        "engineering": 39.62,
+        "economics": 44.05
+      }
+    },
+    {
       "id": "93e0c33d-1f89-4533-897a-0ec4a428eabc",
       "slug": "gemini-helium-medium",
       "name": "Gemini Helium (Medium)",
@@ -3508,7 +3692,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 182.95,
+      "timeSec": 181.39,
       "costBreakdown": {
         "input": 0.57696,
         "nonCacheInput": 0.00013,
@@ -3591,7 +3775,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 272.68,
+      "timeSec": 272.04,
       "costBreakdown": {
         "input": 0.55248,
         "nonCacheInput": 0.00019,
@@ -3672,7 +3856,7 @@
         "slug": "qwen4-35b-a3b",
         "name": "Qwen4 35B A3B"
       },
-      "timeSec": 1222.32,
+      "timeSec": 1226.47,
       "costBreakdown": {
         "input": 0.9056,
         "nonCacheInput": 0,
@@ -3731,22 +3915,22 @@
         {
           "host": "Alibaba Cloud",
           "cost": 0.94192,
-          "timeSec": 1222.3
+          "timeSec": 1226.5
         },
         {
           "host": "CoreWeave",
           "cost": 1.6255,
-          "timeSec": 409.1
+          "timeSec": 402.2
         },
         {
           "host": "DeepInfra",
           "cost": 1.73709,
-          "timeSec": 395.9
+          "timeSec": 371.7
         },
         {
           "host": "Bitdeer AI",
           "cost": 2.01701,
-          "timeSec": 346.2
+          "timeSec": 340.2
         }
       ]
     },
@@ -3863,7 +4047,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 984.12,
+      "timeSec": 981.48,
       "costBreakdown": {
         "input": 0.69229,
         "nonCacheInput": 0.00002,
@@ -3922,42 +4106,42 @@
         {
           "host": "Makora",
           "cost": 0.32723,
-          "timeSec": 1517.5
+          "timeSec": 1505.4
         },
         {
           "host": "SiliconFlow",
           "cost": 0.34152,
-          "timeSec": 1290.7
+          "timeSec": 1288.8
         },
         {
           "host": "Bitdeer AI",
           "cost": 0.36508,
-          "timeSec": 660
+          "timeSec": 662.3
         },
         {
           "host": "Parasail",
           "cost": 0.36878,
-          "timeSec": 984.7
+          "timeSec": 960.2
         },
         {
           "host": "CoreWeave",
           "cost": 0.37361,
-          "timeSec": 870.7
+          "timeSec": 866.8
         },
         {
           "host": "Fireworks",
           "cost": 0.40455,
-          "timeSec": 817.1
+          "timeSec": 822
         },
         {
           "host": "Wafer",
           "cost": 0.46999,
-          "timeSec": 1373.3
+          "timeSec": 1386
         },
         {
           "host": "DeepInfra",
           "cost": 0.54157,
-          "timeSec": 2599.4
+          "timeSec": 2476.5
         }
       ],
       "livebench": {
@@ -4002,7 +4186,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 777.1,
+      "timeSec": 780.84,
       "costBreakdown": {
         "input": 0.90967,
         "nonCacheInput": 0.00002,
@@ -4099,7 +4283,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 208.45,
+      "timeSec": 206.66,
       "costBreakdown": {
         "input": 0.63221,
         "nonCacheInput": 0.00027,
@@ -4180,7 +4364,7 @@
         "slug": "ling-3-2-flash",
         "name": "Ling 3.2 Flash"
       },
-      "timeSec": 2406.7,
+      "timeSec": 2397.8,
       "costBreakdown": {
         "input": 0.98876,
         "nonCacheInput": 0.00001,
@@ -4263,7 +4447,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1097.21,
+      "timeSec": 1101.45,
       "costBreakdown": {
         "input": 0.75034,
         "nonCacheInput": 0.00008,
@@ -4358,7 +4542,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 663.33,
+      "timeSec": 667.46,
       "costBreakdown": {
         "input": 0.68831,
         "nonCacheInput": 0.00017,
@@ -4417,17 +4601,17 @@
         {
           "host": "OpenAI",
           "cost": 1.1421,
-          "timeSec": 663.3
+          "timeSec": 667.5
         },
         {
           "host": "OpenAI (Fast)",
           "cost": 2.24988,
-          "timeSec": 391.7
+          "timeSec": 391.8
         },
         {
           "host": "OpenAI (Ultrafast)",
           "cost": 3.41638,
-          "timeSec": 269.7
+          "timeSec": 268.2
         }
       ],
       "livebench": {
@@ -4463,7 +4647,7 @@
         "slug": "solar-mini-4-5",
         "name": "Solar Mini 4.5"
       },
-      "timeSec": 918.5,
+      "timeSec": 926.16,
       "costBreakdown": {
         "input": 1.06989,
         "nonCacheInput": 0,
@@ -4546,7 +4730,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 217.15,
+      "timeSec": 216.39,
       "costBreakdown": {
         "input": 0.68832,
         "nonCacheInput": 0.00038,
@@ -4605,22 +4789,22 @@
         {
           "host": "Anthropic",
           "cost": 1.16432,
-          "timeSec": 217.2
+          "timeSec": 216.4
         },
         {
           "host": "Amazon Bedrock",
           "cost": 1.16432,
-          "timeSec": 228.2
+          "timeSec": 227.6
         },
         {
           "host": "Microsoft Azure",
           "cost": 1.27392,
-          "timeSec": 209.7
+          "timeSec": 209.1
         },
         {
           "host": "Google",
           "cost": 3.06347,
-          "timeSec": 218.5
+          "timeSec": 218
         }
       ]
     },
@@ -4648,7 +4832,7 @@
         "slug": "tencent-hy4",
         "name": "Tencent Hy4"
       },
-      "timeSec": 871.51,
+      "timeSec": 874.98,
       "costBreakdown": {
         "input": 0.9741,
         "nonCacheInput": 0.00006,
@@ -4733,7 +4917,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 172.8,
+      "timeSec": 173.36,
       "costBreakdown": {
         "input": 0.81084,
         "nonCacheInput": 0.00067,
@@ -4815,7 +4999,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 841.34,
+      "timeSec": 833.9,
       "costBreakdown": {
         "input": 1.12489,
         "nonCacheInput": 0.00001,
@@ -4898,7 +5082,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 679.83,
+      "timeSec": 677.64,
       "costBreakdown": {
         "input": 1.00512,
         "nonCacheInput": 0.00001,
@@ -4978,7 +5162,7 @@
         "slug": "inkling-2-small",
         "name": "Inkling 2 Small"
       },
-      "timeSec": 1359.52,
+      "timeSec": 1364.38,
       "costBreakdown": {
         "input": 1.17431,
         "nonCacheInput": 0.00002,
@@ -5037,32 +5221,32 @@
         {
           "host": "DeepInfra",
           "cost": 1.33872,
-          "timeSec": 790
+          "timeSec": 765.6
         },
         {
           "host": "DigitalOcean",
           "cost": 1.36403,
-          "timeSec": 602.1
+          "timeSec": 608.8
         },
         {
           "host": "Thinking Machines",
           "cost": 1.37309,
-          "timeSec": 1359.5
+          "timeSec": 1364.4
         },
         {
           "host": "Together AI",
           "cost": 1.52633,
-          "timeSec": 604.6
+          "timeSec": 614.3
         },
         {
           "host": "Fireworks",
           "cost": 1.99185,
-          "timeSec": 1070.5
+          "timeSec": 1155.3
         },
         {
           "host": "Nebius",
           "cost": 2.31363,
-          "timeSec": 1561.9
+          "timeSec": 1526.1
         }
       ],
       "livebench": {
@@ -5076,6 +5260,170 @@
         "dataAnalysis": 78.2,
         "research": 88.5,
         "design": 65.9
+      }
+    },
+    {
+      "id": "4e04b9e9-385d-4660-8645-a29301d6eca6",
+      "slug": "claude-sonnet-5-6-high",
+      "name": "Claude Sonnet 5.6 (High, Default Fallback)",
+      "shortName": "Claude Sonnet 5.6 (high)",
+      "intelligenceIndex": 54.2498241094267,
+      "cost": 1.4044975794236005,
+      "creator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "deprecated": false,
+      "releaseDate": "2026-12-21",
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "claude-sonnet-5-6",
+        "name": "Claude Sonnet 5.6"
+      },
+      "effort": {
+        "slug": "high",
+        "label": "high",
+        "level": 40
+      },
+      "costBreakdown": {
+        "input": 0.83717,
+        "nonCacheInput": 0.00019,
+        "cacheRead": 0.39566,
+        "cacheWrite": 0.44133,
+        "reasoning": 0.27594,
+        "answer": 0.29139
+      },
+      "outTokens": {
+        "reasoning": 27594,
+        "answer": 29139,
+        "total": 56733
+      },
+      "subscores": {
+        "frontierCode": null,
+        "terminalBench": null,
+        "hleDiamond": 60.5,
+        "critptAgentic": 62.5,
+        "science": 55.24,
+        "omniscience": 70.57,
+        "hallucination": 39.18,
+        "mlcr": null,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 38.8,
+        "frontierCode": null,
+        "terminal4": null,
+        "critptAgent": 62.5,
+        "automation": null,
+        "hleDiamond": 60.5,
+        "science": 55.24,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": 8.06,
+        "analystAgent": null,
+        "healthPro": 73.36
+      },
+      "expertElo": {
+        "gdpval": 1708.9,
+        "briefcase": 1605.1,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 62.72,
+        "strategy": 64.69,
+        "legal": 59.99,
+        "healthcare": null,
+        "engineering": 58.67,
+        "economics": 60.42
+      }
+    },
+    {
+      "id": "a4420f12-6102-455f-a699-d3fd4487be86",
+      "slug": "claude-opus-5-6-low",
+      "name": "Claude Opus 5.6 (Low, Default Fallback)",
+      "shortName": "Claude Opus 5.6 (low)",
+      "intelligenceIndex": 58.7071304407288,
+      "cost": 1.4167031659158091,
+      "creator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "deprecated": false,
+      "releaseDate": "2026-12-21",
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "claude-opus-5-6",
+        "name": "Claude Opus 5.6"
+      },
+      "effort": {
+        "slug": "low",
+        "label": "low",
+        "level": 20
+      },
+      "costBreakdown": {
+        "input": 0.79806,
+        "nonCacheInput": 0.00038,
+        "cacheRead": 0.24918,
+        "cacheWrite": 0.5485,
+        "reasoning": 0.20164,
+        "answer": 0.417
+      },
+      "outTokens": {
+        "reasoning": 10082,
+        "answer": 20850,
+        "total": 30932
+      },
+      "subscores": {
+        "frontierCode": null,
+        "terminalBench": null,
+        "hleDiamond": 68.6,
+        "critptAgentic": 72.5,
+        "science": 65.71,
+        "omniscience": 74.17,
+        "hallucination": 36.26,
+        "mlcr": null,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 42,
+        "frontierCode": null,
+        "terminal4": null,
+        "critptAgent": 72.5,
+        "automation": null,
+        "hleDiamond": 68.6,
+        "science": 65.71,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": 7.5,
+        "analystAgent": null,
+        "healthPro": 73.02
+      },
+      "expertElo": {
+        "gdpval": 1655.2,
+        "briefcase": 1615.6,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 64.36,
+        "strategy": 65.73,
+        "legal": 64.99,
+        "healthcare": null,
+        "engineering": 63.67,
+        "economics": 63.35
       }
     },
     {
@@ -5106,7 +5454,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 1521.1,
+      "timeSec": 1496.07,
       "costBreakdown": {
         "input": 1.11753,
         "nonCacheInput": 0.00009,
@@ -5163,6 +5511,88 @@
       }
     },
     {
+      "id": "1eb28e69-c8b9-46bb-b40e-0faf2b8c8ed9",
+      "slug": "claude-opus-5-6-medium",
+      "name": "Claude Opus 5.6 (Medium, Default Fallback)",
+      "shortName": "Claude Opus 5.6 (medium)",
+      "intelligenceIndex": 58.9123694324357,
+      "cost": 1.5772212910247205,
+      "creator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "deprecated": false,
+      "releaseDate": "2026-12-21",
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "claude-opus-5-6",
+        "name": "Claude Opus 5.6"
+      },
+      "effort": {
+        "slug": "medium",
+        "label": "medium",
+        "level": 30
+      },
+      "costBreakdown": {
+        "input": 0.88869,
+        "nonCacheInput": 0.00038,
+        "cacheRead": 0.2983,
+        "cacheWrite": 0.59001,
+        "reasoning": 0.23465,
+        "answer": 0.45389
+      },
+      "outTokens": {
+        "reasoning": 11732,
+        "answer": 22694,
+        "total": 34427
+      },
+      "subscores": {
+        "frontierCode": null,
+        "terminalBench": null,
+        "hleDiamond": 70.9,
+        "critptAgentic": 72,
+        "science": 62.38,
+        "omniscience": 74.17,
+        "hallucination": 35.23,
+        "mlcr": null,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 41,
+        "frontierCode": null,
+        "terminal4": null,
+        "critptAgent": 72,
+        "automation": null,
+        "hleDiamond": 70.9,
+        "science": 62.38,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": 5.28,
+        "analystAgent": null,
+        "healthPro": 74.3
+      },
+      "expertElo": {
+        "gdpval": 1655.4,
+        "briefcase": 1646.7,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 65.94,
+        "strategy": 67.5,
+        "legal": 65.59,
+        "healthcare": null,
+        "engineering": 64.07,
+        "economics": 64.61
+      }
+    },
+    {
       "id": "016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
       "slug": "minimax-m4",
       "name": "MiniMax-M4 (Max)",
@@ -5190,7 +5620,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2072.59,
+      "timeSec": 2063.18,
       "costBreakdown": {
         "input": 1.36621,
         "nonCacheInput": 0.0001,
@@ -5281,7 +5711,7 @@
         "slug": "step-5",
         "name": "Step 5"
       },
-      "timeSec": 388.61,
+      "timeSec": 391.95,
       "costBreakdown": {
         "input": 1.7619,
         "nonCacheInput": 0.00006,
@@ -5364,7 +5794,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 515.57,
+      "timeSec": 513.35,
       "costBreakdown": {
         "input": 1.24883,
         "nonCacheInput": 0.00019,
@@ -5421,6 +5851,88 @@
       }
     },
     {
+      "id": "8dbfd68d-413f-4bfa-85e2-f862679a7268",
+      "slug": "claude-opus-5-6-high",
+      "name": "Claude Opus 5.6 (High, Default Fallback)",
+      "shortName": "Claude Opus 5.6 (high)",
+      "intelligenceIndex": 61.2017898455013,
+      "cost": 2.1218829370946524,
+      "creator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "deprecated": false,
+      "releaseDate": "2026-12-21",
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "claude-opus-5-6",
+        "name": "Claude Opus 5.6"
+      },
+      "effort": {
+        "slug": "high",
+        "label": "high",
+        "level": 40
+      },
+      "costBreakdown": {
+        "input": 1.22581,
+        "nonCacheInput": 0.00038,
+        "cacheRead": 0.49742,
+        "cacheWrite": 0.728,
+        "reasoning": 0.33859,
+        "answer": 0.55749
+      },
+      "outTokens": {
+        "reasoning": 16929,
+        "answer": 27874,
+        "total": 44804
+      },
+      "subscores": {
+        "frontierCode": null,
+        "terminalBench": null,
+        "hleDiamond": 73.4,
+        "critptAgentic": 70.5,
+        "science": 71.9,
+        "omniscience": 74.93,
+        "hallucination": 34.71,
+        "mlcr": null,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 42.2,
+        "frontierCode": null,
+        "terminal4": null,
+        "critptAgent": 70.5,
+        "automation": null,
+        "hleDiamond": 73.4,
+        "science": 71.9,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": 6.94,
+        "analystAgent": null,
+        "healthPro": 72.33
+      },
+      "expertElo": {
+        "gdpval": 1682.3,
+        "briefcase": 1678.3,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 67.67,
+        "strategy": 69.06,
+        "legal": 66.85,
+        "healthcare": null,
+        "engineering": 65.91,
+        "economics": 66.22
+      }
+    },
+    {
       "id": "d17d37b6-218d-4933-a82e-02a44da5d142",
       "slug": "amazon-ergo",
       "name": "Amazon Ergo",
@@ -5441,7 +5953,7 @@
         "slug": "amazon-ergo",
         "name": "Amazon Ergo"
       },
-      "timeSec": 533.55,
+      "timeSec": 534.76,
       "costBreakdown": {
         "input": 1.5633,
         "nonCacheInput": 0.00005,
@@ -5500,12 +6012,12 @@
         {
           "host": "Wafer",
           "cost": 1.80734,
-          "timeSec": 1370.3
+          "timeSec": 1364.1
         },
         {
           "host": "Amazon Bedrock",
           "cost": 2.1222,
-          "timeSec": 533.6
+          "timeSec": 534.8
         },
         {
           "host": "PrimaLabs",
@@ -5555,7 +6067,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 488.98,
+      "timeSec": 483.46,
       "costBreakdown": {
         "input": 1.44334,
         "nonCacheInput": 0.00688,
@@ -5640,7 +6152,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 443.99,
+      "timeSec": 441.01,
       "costBreakdown": {
         "input": 1.32384,
         "nonCacheInput": 0.00153,
@@ -5725,7 +6237,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 390.86,
+      "timeSec": 390.49,
       "costBreakdown": {
         "input": 1.55284,
         "nonCacheInput": 0.00215,
@@ -5808,7 +6320,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1085.63,
+      "timeSec": 1082.34,
       "costBreakdown": {
         "input": 1.69669,
         "nonCacheInput": 0.00001,
@@ -5905,7 +6417,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 299.13,
+      "timeSec": 300.05,
       "costBreakdown": {
         "input": 1.70918,
         "nonCacheInput": 0.00067,
@@ -5990,7 +6502,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 879.93,
+      "timeSec": 889.95,
       "costBreakdown": {
         "input": 2.56034,
         "nonCacheInput": 0.00005,
@@ -6059,6 +6571,88 @@
       }
     },
     {
+      "id": "48835014-e7ce-46c1-b892-c0c32a1cb157",
+      "slug": "claude-sonnet-5-6-xhigh",
+      "name": "Claude Sonnet 5.6 (Xhigh, Default Fallback)",
+      "shortName": "Claude Sonnet 5.6 (xhigh)",
+      "intelligenceIndex": 57.3980468690018,
+      "cost": 2.795148868242641,
+      "creator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "deprecated": false,
+      "releaseDate": "2026-12-21",
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "claude-sonnet-5-6",
+        "name": "Claude Sonnet 5.6"
+      },
+      "effort": {
+        "slug": "xhigh",
+        "label": "xhigh",
+        "level": 50
+      },
+      "costBreakdown": {
+        "input": 1.79319,
+        "nonCacheInput": 0.00019,
+        "cacheRead": 1.01558,
+        "cacheWrite": 0.77742,
+        "reasoning": 0.56202,
+        "answer": 0.43994
+      },
+      "outTokens": {
+        "reasoning": 56202,
+        "answer": 43994,
+        "total": 100196
+      },
+      "subscores": {
+        "frontierCode": null,
+        "terminalBench": null,
+        "hleDiamond": 63.9,
+        "critptAgentic": 63.5,
+        "science": 65.24,
+        "omniscience": 71.13,
+        "hallucination": 38.91,
+        "mlcr": null,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 40.2,
+        "frontierCode": null,
+        "terminal4": null,
+        "critptAgent": 63.5,
+        "automation": null,
+        "hleDiamond": 63.9,
+        "science": 65.24,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": 6.11,
+        "analystAgent": null,
+        "healthPro": 73.35
+      },
+      "expertElo": {
+        "gdpval": 1750.8,
+        "briefcase": 1665.8,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 64.7,
+        "strategy": 66.04,
+        "legal": 62.08,
+        "healthcare": null,
+        "engineering": 61.47,
+        "economics": 62.6
+      }
+    },
+    {
       "id": "ea9e0da6-169f-43c6-92f5-730a10d6ff8d",
       "slug": "claude-opus-5-5-medium",
       "name": "Claude Opus 5.5 (Medium, Default Fallback)",
@@ -6085,7 +6679,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 480.91,
+      "timeSec": 479.8,
       "costBreakdown": {
         "input": 1.83766,
         "nonCacheInput": 0.00038,
@@ -6142,6 +6736,88 @@
       }
     },
     {
+      "id": "54a371c8-20a4-4ea9-a615-61d0cc549c63",
+      "slug": "claude-opus-5-6-xhigh",
+      "name": "Claude Opus 5.6 (Xhigh, Default Fallback)",
+      "shortName": "Claude Opus 5.6 (xhigh)",
+      "intelligenceIndex": 61.9853089762242,
+      "cost": 3.350451146545223,
+      "creator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "deprecated": false,
+      "releaseDate": "2026-12-21",
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "claude-opus-5-6",
+        "name": "Claude Opus 5.6"
+      },
+      "effort": {
+        "slug": "xhigh",
+        "label": "xhigh",
+        "level": 50
+      },
+      "costBreakdown": {
+        "input": 1.98632,
+        "nonCacheInput": 0.00038,
+        "cacheRead": 0.9895,
+        "cacheWrite": 0.99644,
+        "reasoning": 0.6065,
+        "answer": 0.75763
+      },
+      "outTokens": {
+        "reasoning": 30325,
+        "answer": 37882,
+        "total": 68207
+      },
+      "subscores": {
+        "frontierCode": null,
+        "terminalBench": null,
+        "hleDiamond": 74.8,
+        "critptAgentic": 73.5,
+        "science": 72.86,
+        "omniscience": 76.1,
+        "hallucination": 36.12,
+        "mlcr": null,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 41.8,
+        "frontierCode": null,
+        "terminal4": null,
+        "critptAgent": 73.5,
+        "automation": null,
+        "hleDiamond": 74.8,
+        "science": 72.86,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": 7.22,
+        "analystAgent": null,
+        "healthPro": 73.04
+      },
+      "expertElo": {
+        "gdpval": 1716.8,
+        "briefcase": 1701.7,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 68.75,
+        "strategy": 69.62,
+        "legal": 67.55,
+        "healthcare": null,
+        "engineering": 66.93,
+        "economics": 66.9
+      }
+    },
+    {
       "id": "259b56fc-e0f5-47e6-9021-6ee474af7520",
       "slug": "gpt-6-3-astra-xhigh",
       "name": "GPT-6.3 Astra (Xhigh)",
@@ -6170,7 +6846,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 440.59,
+      "timeSec": 441.04,
       "costBreakdown": {
         "input": 2.40938,
         "nonCacheInput": 0.00067,
@@ -6254,7 +6930,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 565.27,
+      "timeSec": 558.29,
       "costBreakdown": {
         "input": 3.25502,
         "nonCacheInput": 0.00011,
@@ -6339,7 +7015,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 797.53,
+      "timeSec": 790.44,
       "costBreakdown": {
         "input": 2.33997,
         "nonCacheInput": 0.03747,
@@ -6435,7 +7111,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1360.27,
+      "timeSec": 1361.74,
       "costBreakdown": {
         "input": 3.17488,
         "nonCacheInput": 0.00012,
@@ -6530,7 +7206,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 416.88,
+      "timeSec": 415.77,
       "costBreakdown": {
         "input": 1.91926,
         "nonCacheInput": 0.00075,
@@ -6615,7 +7291,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 683.5,
+      "timeSec": 681.06,
       "costBreakdown": {
         "input": 2.55605,
         "nonCacheInput": 0.04048,
@@ -6710,7 +7386,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 666.74,
+      "timeSec": 665.39,
       "costBreakdown": {
         "input": 2.69539,
         "nonCacheInput": 0.00038,
@@ -6793,7 +7469,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 647.91,
+      "timeSec": 647.25,
       "costBreakdown": {
         "input": 3.96974,
         "nonCacheInput": 0.00075,
@@ -6878,7 +7554,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 806.54,
+      "timeSec": 800.06,
       "costBreakdown": {
         "input": 2.84626,
         "nonCacheInput": 0.00959,
@@ -6963,7 +7639,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2218.65,
+      "timeSec": 2232.14,
       "costBreakdown": {
         "input": 3.7818,
         "nonCacheInput": 0.00021,
@@ -7027,37 +7703,37 @@
         {
           "host": "Wafer",
           "cost": 3.92842,
-          "timeSec": 567.7
+          "timeSec": 572.6
         },
         {
           "host": "Fireworks",
           "cost": 3.95243,
-          "timeSec": 1208.5
+          "timeSec": 1185.7
         },
         {
           "host": "Modal",
           "cost": 3.9554,
-          "timeSec": 504.7
+          "timeSec": 512.7
         },
         {
           "host": "Inco",
           "cost": 3.96503,
-          "timeSec": 527.4
+          "timeSec": 530.2
         },
         {
           "host": "Makora",
           "cost": 3.98188,
-          "timeSec": 838.4
+          "timeSec": 864.6
         },
         {
           "host": "Baseten",
           "cost": 4.05087,
-          "timeSec": 845.2
+          "timeSec": 842.6
         },
         {
           "host": "Databricks",
           "cost": 4.09267,
-          "timeSec": 622
+          "timeSec": 624.9
         }
       ],
       "livebench": {
@@ -7100,7 +7776,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 508.95,
+      "timeSec": 507.47,
       "costBreakdown": {
         "input": 2.42438,
         "nonCacheInput": 0.00075,
@@ -7183,7 +7859,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1071.58,
+      "timeSec": 1068.45,
       "costBreakdown": {
         "input": 3.44608,
         "nonCacheInput": 0.00019,
@@ -7268,7 +7944,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 683.52,
+      "timeSec": 684.51,
       "costBreakdown": {
         "input": 3.64502,
         "nonCacheInput": 0.0003,
@@ -7352,7 +8028,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 864.64,
+      "timeSec": 857.77,
       "costBreakdown": {
         "input": 6.24082,
         "nonCacheInput": 0.00011,
@@ -7411,42 +8087,42 @@
         {
           "host": "Mistral",
           "cost": 3.81396,
-          "timeSec": 875.8
+          "timeSec": 878.2
         },
         {
           "host": "Multiverse Computing",
           "cost": 4.10949,
-          "timeSec": 535.5
+          "timeSec": 539.2
         },
         {
           "host": "Baseten",
           "cost": 4.82229,
-          "timeSec": 614.3
+          "timeSec": 620.5
         },
         {
           "host": "Crusoe",
           "cost": 6.42868,
-          "timeSec": 900.9
+          "timeSec": 889
         },
         {
           "host": "Novita",
           "cost": 6.50425,
-          "timeSec": 1057.4
+          "timeSec": 1051.4
         },
         {
           "host": "Modal",
           "cost": 6.50425,
-          "timeSec": 259.9
+          "timeSec": 253.6
         },
         {
           "host": "Systalyze",
           "cost": 6.50564,
-          "timeSec": 237.5
+          "timeSec": 233.2
         },
         {
           "host": "FriendliAI",
           "cost": 6.51346,
-          "timeSec": 683.2
+          "timeSec": 669.5
         }
       ],
       "livebench": {
@@ -7489,7 +8165,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1104.06,
+      "timeSec": 1100.01,
       "costBreakdown": {
         "input": 4.88323,
         "nonCacheInput": 0.00038,
@@ -7574,7 +8250,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1207.93,
+      "timeSec": 1202.65,
       "costBreakdown": {
         "input": 5.15232,
         "nonCacheInput": 0.04703,
@@ -7671,7 +8347,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 1230.73,
+      "timeSec": 1236.32,
       "costBreakdown": {
         "input": 5.23389,
         "nonCacheInput": 0.011,
@@ -7728,6 +8404,88 @@
       }
     },
     {
+      "id": "33fa44c1-6be4-4eb6-9543-bca3a6f6a132",
+      "slug": "claude-sonnet-5-6",
+      "name": "Claude Sonnet 5.6 (Max, Default Fallback)",
+      "shortName": "Claude Sonnet 5.6 (max)",
+      "intelligenceIndex": 59.1400012794192,
+      "cost": 7.818412496032229,
+      "creator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "deprecated": false,
+      "releaseDate": "2026-12-21",
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "claude-sonnet-5-6",
+        "name": "Claude Sonnet 5.6"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
+      "costBreakdown": {
+        "input": 5.60743,
+        "nonCacheInput": 0.00018,
+        "cacheRead": 3.63982,
+        "cacheWrite": 1.96744,
+        "reasoning": 1.38016,
+        "answer": 0.83082
+      },
+      "outTokens": {
+        "reasoning": 138016,
+        "answer": 83082,
+        "total": 221098
+      },
+      "subscores": {
+        "frontierCode": null,
+        "terminalBench": null,
+        "hleDiamond": 65.7,
+        "critptAgentic": 66,
+        "science": 70.48,
+        "omniscience": 71.6,
+        "hallucination": 34.62,
+        "mlcr": null,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 39.2,
+        "frontierCode": null,
+        "terminal4": null,
+        "critptAgent": 66,
+        "automation": null,
+        "hleDiamond": 65.7,
+        "science": 70.48,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": 6.39,
+        "analystAgent": null,
+        "healthPro": 73.59
+      },
+      "expertElo": {
+        "gdpval": 1801.3,
+        "briefcase": 1732.3,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 66.53,
+        "strategy": 68.48,
+        "legal": 63.87,
+        "healthcare": null,
+        "engineering": 63.37,
+        "economics": 64
+      }
+    },
+    {
       "id": "ff2f3f3d-783f-4e27-8a39-47237501a313",
       "slug": "muse-wonder",
       "name": "Muse Wonder (Max)",
@@ -7756,7 +8514,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1022.5,
+      "timeSec": 1012.21,
       "costBreakdown": {
         "input": 5.66244,
         "nonCacheInput": 0.0003,
@@ -7853,7 +8611,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 1168.02,
+      "timeSec": 1154.09,
       "costBreakdown": {
         "input": 6.17755,
         "nonCacheInput": 0.01091,
@@ -7938,7 +8696,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 954.83,
+      "timeSec": 961.97,
       "costBreakdown": {
         "input": 5.92549,
         "nonCacheInput": 0.00067,
@@ -8035,7 +8793,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1427.43,
+      "timeSec": 1434.99,
       "costBreakdown": {
         "input": 6.12494,
         "nonCacheInput": 0.02806,
@@ -8130,7 +8888,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1106.88,
+      "timeSec": 1103.5,
       "costBreakdown": {
         "input": 6.16361,
         "nonCacheInput": 0.00075,
@@ -8213,7 +8971,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1249.78,
+      "timeSec": 1227.23,
       "costBreakdown": {
         "input": 10.56816,
         "nonCacheInput": 0.00077,
@@ -8270,6 +9028,88 @@
       }
     },
     {
+      "id": "a2357475-4e83-47bf-91a7-bf69f9c24c90",
+      "slug": "claude-opus-5-6",
+      "name": "Claude Opus 5.6 (Max, Default Fallback)",
+      "shortName": "Claude Opus 5.6 (max)",
+      "intelligenceIndex": 64.8220829086377,
+      "cost": 11.371138948543853,
+      "creator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "deprecated": false,
+      "releaseDate": "2026-12-21",
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "claude-opus-5-6",
+        "name": "Claude Opus 5.6"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
+      "costBreakdown": {
+        "input": 7.38323,
+        "nonCacheInput": 0.00037,
+        "cacheRead": 4.70552,
+        "cacheWrite": 2.67735,
+        "reasoning": 2.31224,
+        "answer": 1.67566
+      },
+      "outTokens": {
+        "reasoning": 115612,
+        "answer": 83783,
+        "total": 199395
+      },
+      "subscores": {
+        "frontierCode": null,
+        "terminalBench": null,
+        "hleDiamond": 75.9,
+        "critptAgentic": 70.5,
+        "science": 77.62,
+        "omniscience": 76.2,
+        "hallucination": 30.95,
+        "mlcr": null,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 42,
+        "frontierCode": null,
+        "terminal4": null,
+        "critptAgent": 70.5,
+        "automation": null,
+        "hleDiamond": 75.9,
+        "science": 77.62,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": 6.67,
+        "analystAgent": null,
+        "healthPro": 73.87
+      },
+      "expertElo": {
+        "gdpval": 1765.8,
+        "briefcase": 1758.2,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 70.46,
+        "strategy": 74.24,
+        "legal": 69.24,
+        "healthcare": null,
+        "engineering": 69.32,
+        "economics": 68.52
+      }
+    },
+    {
       "id": "2f3c4dc9-a450-4303-8697-0237257cf08f",
       "slug": "claude-opus-5-5",
       "name": "Claude Opus 5.5 (Max, Default Fallback)",
@@ -8296,7 +9136,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1696.46,
+      "timeSec": 1690.77,
       "costBreakdown": {
         "input": 8.15752,
         "nonCacheInput": 0.00038,
@@ -8355,22 +9195,22 @@
         {
           "host": "Anthropic",
           "cost": 12.22211,
-          "timeSec": 1696.5
+          "timeSec": 1690.8
         },
         {
           "host": "Amazon Bedrock",
           "cost": 12.22211,
-          "timeSec": 1751.1
+          "timeSec": 1745.1
         },
         {
           "host": "Microsoft Azure",
           "cost": 13.93715,
-          "timeSec": 1662.5
+          "timeSec": 1658.8
         },
         {
           "host": "Google",
           "cost": 14.37978,
-          "timeSec": 1684.4
+          "timeSec": 1680.7
         }
       ],
       "livebench": {
@@ -8413,7 +9253,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2271.54,
+      "timeSec": 2265.09,
       "costBreakdown": {
         "input": 8.7735,
         "nonCacheInput": 0.00018,
@@ -8472,22 +9312,22 @@
         {
           "host": "Amazon Bedrock",
           "cost": 10.89148,
-          "timeSec": 2266
+          "timeSec": 2260.5
         },
         {
           "host": "Microsoft Azure",
           "cost": 10.89258,
-          "timeSec": 2194
+          "timeSec": 2185.6
         },
         {
           "host": "Anthropic",
           "cost": 12.24818,
-          "timeSec": 2271.5
+          "timeSec": 2265.1
         },
         {
           "host": "Google",
           "cost": 17.69731,
-          "timeSec": 2134.3
+          "timeSec": 2129.6
         }
       ],
       "livebench": {
@@ -8530,7 +9370,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1515.05,
+      "timeSec": 1516.61,
       "costBreakdown": {
         "input": 13.9635,
         "nonCacheInput": 0.0006,
@@ -8625,7 +9465,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1804.99,
+      "timeSec": 1802.11,
       "costBreakdown": {
         "input": 10.36713,
         "nonCacheInput": 0.00075,
@@ -8708,7 +9548,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 3036.81,
+      "timeSec": 3033.79,
       "costBreakdown": {
         "input": 19.35106,
         "nonCacheInput": 0.00074,
@@ -8772,12 +9612,12 @@
         {
           "host": "Microsoft Azure",
           "cost": 30.53522,
-          "timeSec": 2996
+          "timeSec": 2993.7
         },
         {
           "host": "Anthropic",
           "cost": 32.62961,
-          "timeSec": 3036.8
+          "timeSec": 3033.8
         },
         {
           "host": "Microsoft Azure (Fast)",
@@ -8828,7 +9668,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 29.26,
+      "timeSec": 28.8,
       "frontierIndex": 7.72,
       "intelligenceIndex": 7.72,
       "aaIndex": 8.92,
@@ -8879,7 +9719,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 181.67,
+      "timeSec": 180.02,
       "frontierIndex": 17.93,
       "intelligenceIndex": 17.93,
       "aaIndex": 16.28,
@@ -8932,7 +9772,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 385.85,
+      "timeSec": 384.86,
       "frontierIndex": 25.97,
       "intelligenceIndex": 25.97,
       "aaIndex": 22.25,
@@ -8983,7 +9823,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 94.2,
+      "timeSec": 93.71,
       "frontierIndex": 31.89,
       "intelligenceIndex": 31.89,
       "aaIndex": 25.02,
@@ -9034,7 +9874,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 311.39,
+      "timeSec": 305.72,
       "frontierIndex": 20.24,
       "intelligenceIndex": 20.24,
       "aaIndex": 18.77,
@@ -9085,7 +9925,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 403.48,
+      "timeSec": 402.41,
       "frontierIndex": 24.8,
       "intelligenceIndex": 24.8,
       "aaIndex": 20.57,
@@ -9131,7 +9971,7 @@
         "slug": "gpt-6-luna",
         "name": "GPT-6 Luna"
       },
-      "timeSec": 126.34,
+      "timeSec": 123.14,
       "frontierIndex": 5.05,
       "intelligenceIndex": 5.05,
       "aaIndex": 9,
@@ -9161,7 +10001,7 @@
       "slug": "muse-glimmer",
       "name": "Muse Glimmer (High)",
       "shortName": "Muse Glimmer (high)",
-      "cost": 0.17159231482294302,
+      "cost": 0.1685109966983786,
       "creator": {
         "name": "Meta",
         "color": "#0089f4"
@@ -9184,7 +10024,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 304.67,
+      "timeSec": 266.55,
       "frontierIndex": 8.85,
       "intelligenceIndex": 8.85,
       "aaIndex": 6.06,
@@ -9235,7 +10075,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 174.99,
+      "timeSec": 174.35,
       "frontierIndex": 16.56,
       "intelligenceIndex": 16.56,
       "aaIndex": 17.17,
@@ -9286,7 +10126,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 245.11,
+      "timeSec": 243.91,
       "frontierIndex": 40.48,
       "intelligenceIndex": 40.48,
       "aaIndex": 33.7,
@@ -9337,7 +10177,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 124.35,
+      "timeSec": 125.35,
       "frontierIndex": 42.59,
       "intelligenceIndex": 42.59,
       "aaIndex": 35.91,
@@ -9383,7 +10223,7 @@
         "slug": "gpt-6-1-terra",
         "name": "GPT-6.1 Terra"
       },
-      "timeSec": 203.08,
+      "timeSec": 203.99,
       "frontierIndex": 28.14,
       "intelligenceIndex": 28.14,
       "aaIndex": 28.21,
@@ -9434,7 +10274,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 626.51,
+      "timeSec": 622.67,
       "frontierIndex": 29.18,
       "intelligenceIndex": 29.18,
       "aaIndex": 24.39,
@@ -9497,7 +10337,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 348.79,
+      "timeSec": 348.31,
       "frontierIndex": 45.21,
       "intelligenceIndex": 45.21,
       "aaIndex": 37.93,
@@ -9547,7 +10387,7 @@
         "slug": "mimo-v2-6-pro",
         "name": "MiMo-V2.6-Pro"
       },
-      "timeSec": 2884.86,
+      "timeSec": 2899.9,
       "frontierIndex": 29.91,
       "intelligenceIndex": 29.91,
       "aaIndex": 27.43,
@@ -9585,51 +10425,6 @@
       }
     },
     {
-      "id": "69468cce-7b5c-414a-b498-41df4c34df85",
-      "slug": "reflection-beam",
-      "name": "Beam 1.0",
-      "shortName": "Beam 1.0",
-      "cost": 0.4061308234205052,
-      "creator": {
-        "name": "Reflection",
-        "color": "#195428"
-      },
-      "isReasoning": true,
-      "isOpenWeights": true,
-      "deprecated": false,
-      "releaseDate": "2026-10-16",
-      "openLicense": "permissive",
-      "parametersB": 501,
-      "family": {
-        "slug": "reflection-beam",
-        "name": "Beam 1.0"
-      },
-      "timeSec": 99.05,
-      "frontierIndex": 16.43,
-      "intelligenceIndex": 16.43,
-      "aaIndex": 15.4,
-      "indexDelta": 1.03,
-      "coreCount": 4,
-      "frontierScores": {
-        "gdpPdf": 23.4,
-        "frontierCode": null,
-        "terminal4": 3.03,
-        "critptAgent": 26.5,
-        "automation": null,
-        "hleDiamond": 12.8,
-        "science": 0.48,
-        "mlcr": 17.78,
-        "itBenchSre": null,
-        "critptClosed": 13.14,
-        "harveyLaw": null,
-        "analystAgent": null,
-        "healthPro": null
-      },
-      "aaRank": 63,
-      "frontierRank": 63,
-      "rankDelta": 0
-    },
-    {
       "id": "88c68c50-03c1-458a-9292-bd398c27adc5",
       "slug": "gemini-4-hydrogen-low",
       "name": "Gemini 4 Hydrogen (Low)",
@@ -9657,7 +10452,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 86.44,
+      "timeSec": 85.05,
       "frontierIndex": 29.69,
       "intelligenceIndex": 29.69,
       "aaIndex": 22.03,
@@ -9708,7 +10503,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 515.55,
+      "timeSec": 516.67,
       "frontierIndex": 47.56,
       "intelligenceIndex": 47.56,
       "aaIndex": 41.07,
@@ -9759,7 +10554,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 306.39,
+      "timeSec": 304.58,
       "frontierIndex": 21.31,
       "intelligenceIndex": 21.31,
       "aaIndex": 22.1,
@@ -9810,7 +10605,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 243.64,
+      "timeSec": 243.19,
       "frontierIndex": 52.99,
       "intelligenceIndex": 52.99,
       "aaIndex": 47.89,
@@ -9834,6 +10629,51 @@
       "aaRank": 19,
       "frontierRank": 21,
       "rankDelta": -2
+    },
+    {
+      "id": "69468cce-7b5c-414a-b498-41df4c34df85",
+      "slug": "reflection-beam",
+      "name": "Beam 1.0",
+      "shortName": "Beam 1.0",
+      "cost": 0.501297745044219,
+      "creator": {
+        "name": "Reflection",
+        "color": "#195428"
+      },
+      "isReasoning": true,
+      "isOpenWeights": true,
+      "deprecated": false,
+      "releaseDate": "2026-10-16",
+      "openLicense": "permissive",
+      "parametersB": 501,
+      "family": {
+        "slug": "reflection-beam",
+        "name": "Beam 1.0"
+      },
+      "timeSec": 95.64,
+      "frontierIndex": 16.43,
+      "intelligenceIndex": 16.43,
+      "aaIndex": 15.4,
+      "indexDelta": 1.03,
+      "coreCount": 4,
+      "frontierScores": {
+        "gdpPdf": 23.4,
+        "frontierCode": null,
+        "terminal4": 3.03,
+        "critptAgent": 26.5,
+        "automation": null,
+        "hleDiamond": 12.8,
+        "science": 0.48,
+        "mlcr": 17.78,
+        "itBenchSre": null,
+        "critptClosed": 13.14,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "aaRank": 63,
+      "frontierRank": 63,
+      "rankDelta": 0
     },
     {
       "id": "bbc2ffea-cf6b-43be-8c41-1769347e234d",
@@ -9861,7 +10701,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 203.83,
+      "timeSec": 202.77,
       "frontierIndex": 23.13,
       "intelligenceIndex": 23.13,
       "aaIndex": 23.09,
@@ -9912,7 +10752,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 347.28,
+      "timeSec": 347.44,
       "frontierIndex": 55.3,
       "intelligenceIndex": 55.3,
       "aaIndex": 51.06,
@@ -10025,7 +10865,7 @@
         "slug": "inkling-2-mini",
         "name": "Inkling 2 Mini"
       },
-      "timeSec": 2257.88,
+      "timeSec": 2296.61,
       "frontierIndex": 17.39,
       "intelligenceIndex": 17.39,
       "aaIndex": 19.01,
@@ -10088,7 +10928,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 400.48,
+      "timeSec": 403.82,
       "frontierIndex": 56.39,
       "intelligenceIndex": 56.39,
       "aaIndex": 51.79,
@@ -10141,7 +10981,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2090.92,
+      "timeSec": 2073.26,
       "frontierIndex": 26.58,
       "intelligenceIndex": 26.58,
       "aaIndex": 25.9,
@@ -10204,7 +11044,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 473.61,
+      "timeSec": 472.99,
       "frontierIndex": 30,
       "intelligenceIndex": 30,
       "aaIndex": 26.26,
@@ -10257,7 +11097,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 290.93,
+      "timeSec": 289.89,
       "frontierIndex": 9.48,
       "intelligenceIndex": 9.48,
       "aaIndex": 12.51,
@@ -10322,7 +11162,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 224.18,
+      "timeSec": 221.06,
       "frontierIndex": 44.95,
       "intelligenceIndex": 44.95,
       "aaIndex": 35.98,
@@ -10373,7 +11213,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 272.68,
+      "timeSec": 272.04,
       "frontierIndex": 28.68,
       "intelligenceIndex": 28.68,
       "aaIndex": 27.87,
@@ -10426,7 +11266,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 208.45,
+      "timeSec": 206.66,
       "frontierIndex": 48.16,
       "intelligenceIndex": 48.16,
       "aaIndex": 38.8,
@@ -10477,7 +11317,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1097.21,
+      "timeSec": 1101.45,
       "frontierIndex": 53.36,
       "intelligenceIndex": 53.36,
       "aaIndex": 46.99,
@@ -10540,7 +11380,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 663.33,
+      "timeSec": 667.46,
       "frontierIndex": 57.85,
       "intelligenceIndex": 57.85,
       "aaIndex": 53.81,
@@ -10603,7 +11443,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 217.15,
+      "timeSec": 216.39,
       "frontierIndex": 35.45,
       "intelligenceIndex": 35.45,
       "aaIndex": 31.77,
@@ -10651,7 +11491,7 @@
         "slug": "tencent-hy4",
         "name": "Tencent Hy4"
       },
-      "timeSec": 871.51,
+      "timeSec": 874.98,
       "frontierIndex": 37.27,
       "intelligenceIndex": 37.27,
       "aaIndex": 32.22,
@@ -10701,7 +11541,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 841.34,
+      "timeSec": 833.9,
       "frontierIndex": 26.93,
       "intelligenceIndex": 26.93,
       "aaIndex": 28.91,
@@ -10752,7 +11592,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 679.83,
+      "timeSec": 677.64,
       "frontierIndex": 34.8,
       "intelligenceIndex": 34.8,
       "aaIndex": 31.21,
@@ -10800,7 +11640,7 @@
         "slug": "inkling-2-small",
         "name": "Inkling 2 Small"
       },
-      "timeSec": 1359.52,
+      "timeSec": 1364.38,
       "frontierIndex": 27.96,
       "intelligenceIndex": 27.96,
       "aaIndex": 27.76,
@@ -10863,7 +11703,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 515.57,
+      "timeSec": 513.35,
       "frontierIndex": 41.01,
       "intelligenceIndex": 41.01,
       "aaIndex": 37.67,
@@ -10916,7 +11756,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 488.98,
+      "timeSec": 483.46,
       "frontierIndex": 53.06,
       "intelligenceIndex": 53.06,
       "aaIndex": 46.77,
@@ -10969,7 +11809,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 443.99,
+      "timeSec": 441.01,
       "frontierIndex": 55.71,
       "intelligenceIndex": 55.71,
       "aaIndex": 50.51,
@@ -11020,7 +11860,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1085.63,
+      "timeSec": 1082.34,
       "frontierIndex": 35.43,
       "intelligenceIndex": 35.43,
       "aaIndex": 34.05,
@@ -11085,7 +11925,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 879.93,
+      "timeSec": 889.95,
       "frontierIndex": 25.31,
       "intelligenceIndex": 25.31,
       "aaIndex": 24.4,
@@ -11148,7 +11988,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 480.91,
+      "timeSec": 479.8,
       "frontierIndex": 49.43,
       "intelligenceIndex": 49.43,
       "aaIndex": 44.71,
@@ -11201,7 +12041,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 797.53,
+      "timeSec": 790.44,
       "frontierIndex": 54.08,
       "intelligenceIndex": 54.08,
       "aaIndex": 49.93,
@@ -11265,7 +12105,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1360.27,
+      "timeSec": 1361.74,
       "frontierIndex": 42.84,
       "intelligenceIndex": 42.84,
       "aaIndex": 39.24,
@@ -11328,7 +12168,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 416.88,
+      "timeSec": 415.77,
       "frontierIndex": 53.79,
       "intelligenceIndex": 53.79,
       "aaIndex": 50.64,
@@ -11379,7 +12219,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 666.74,
+      "timeSec": 665.39,
       "frontierIndex": 52.42,
       "intelligenceIndex": 52.42,
       "aaIndex": 47.64,
@@ -11430,7 +12270,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 647.91,
+      "timeSec": 647.25,
       "frontierIndex": 30.09,
       "intelligenceIndex": 30.09,
       "aaIndex": 27.81,
@@ -11483,7 +12323,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 806.54,
+      "timeSec": 800.06,
       "frontierIndex": 57.76,
       "intelligenceIndex": 57.76,
       "aaIndex": 56.83,
@@ -11536,7 +12376,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2218.65,
+      "timeSec": 2232.14,
       "frontierIndex": 51.14,
       "intelligenceIndex": 51.14,
       "aaIndex": 43.06,
@@ -11599,7 +12439,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 508.95,
+      "timeSec": 507.47,
       "frontierIndex": 55.81,
       "intelligenceIndex": 55.81,
       "aaIndex": 53.54,
@@ -11650,7 +12490,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1071.58,
+      "timeSec": 1068.45,
       "frontierIndex": 50.07,
       "intelligenceIndex": 50.07,
       "aaIndex": 46.4,
@@ -11703,7 +12543,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 683.52,
+      "timeSec": 684.51,
       "frontierIndex": 42.02,
       "intelligenceIndex": 42.02,
       "aaIndex": 36.14,
@@ -11754,7 +12594,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1104.06,
+      "timeSec": 1100.01,
       "frontierIndex": 58.23,
       "intelligenceIndex": 58.23,
       "aaIndex": 53.57,
@@ -11807,7 +12647,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1207.93,
+      "timeSec": 1202.65,
       "frontierIndex": 59.11,
       "intelligenceIndex": 59.11,
       "aaIndex": 59.1,
@@ -11872,7 +12712,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 1230.73,
+      "timeSec": 1236.32,
       "frontierIndex": 58.75,
       "intelligenceIndex": 58.75,
       "aaIndex": 53.39,
@@ -11925,7 +12765,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1022.5,
+      "timeSec": 1012.21,
       "frontierIndex": 46.93,
       "intelligenceIndex": 46.93,
       "aaIndex": 39.88,
@@ -11990,7 +12830,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 1168.02,
+      "timeSec": 1154.09,
       "frontierIndex": 58.23,
       "intelligenceIndex": 58.23,
       "aaIndex": 50.22,
@@ -12043,7 +12883,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1427.43,
+      "timeSec": 1434.99,
       "frontierIndex": 61.11,
       "intelligenceIndex": 61.11,
       "aaIndex": 55.12,
@@ -12106,7 +12946,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1106.88,
+      "timeSec": 1103.5,
       "frontierIndex": 62,
       "intelligenceIndex": 62,
       "aaIndex": 58.05,
@@ -12157,7 +12997,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1249.78,
+      "timeSec": 1227.23,
       "frontierIndex": 32.64,
       "intelligenceIndex": 32.64,
       "aaIndex": 33.31,
@@ -12208,7 +13048,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1696.46,
+      "timeSec": 1690.77,
       "frontierIndex": 58.73,
       "intelligenceIndex": 58.73,
       "aaIndex": 55.13,
@@ -12271,7 +13111,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2271.54,
+      "timeSec": 2265.09,
       "frontierIndex": 54.98,
       "intelligenceIndex": 54.98,
       "aaIndex": 51.96,
@@ -12334,7 +13174,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1515.05,
+      "timeSec": 1516.61,
       "frontierIndex": 31.92,
       "intelligenceIndex": 31.92,
       "aaIndex": 34.01,
@@ -12397,7 +13237,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1804.99,
+      "timeSec": 1802.11,
       "frontierIndex": 63.43,
       "intelligenceIndex": 63.43,
       "aaIndex": 58.99,
@@ -12448,7 +13288,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 3036.81,
+      "timeSec": 3033.79,
       "frontierIndex": 64.97,
       "intelligenceIndex": 64.97,
       "aaIndex": 61.62,
@@ -12519,7 +13359,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 385.85,
+      "timeSec": 384.86,
       "humanIndex": 35.82,
       "intelligenceIndex": 35.82,
       "aaIndex": 22.25,
@@ -12600,7 +13440,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 377.57,
+      "timeSec": 376.99,
       "humanIndex": 59.44,
       "intelligenceIndex": 59.44,
       "aaIndex": 37.09,
@@ -12815,7 +13655,7 @@
       "slug": "muse-glimmer",
       "name": "Muse Glimmer (High)",
       "shortName": "Muse Glimmer (high)",
-      "cost": 0.17159231482294302,
+      "cost": 0.1685109966983786,
       "creator": {
         "name": "Meta",
         "color": "#0089f4"
@@ -12838,7 +13678,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 304.67,
+      "timeSec": 266.55,
       "humanIndex": 25.85,
       "intelligenceIndex": 25.85,
       "aaIndex": 6.06,
@@ -13159,7 +13999,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 626.51,
+      "timeSec": 622.67,
       "humanIndex": 44.47,
       "intelligenceIndex": 44.47,
       "aaIndex": 24.39,
@@ -13239,7 +14079,7 @@
         "slug": "mimo-v2-6-pro",
         "name": "MiMo-V2.6-Pro"
       },
-      "timeSec": 2884.86,
+      "timeSec": 2899.9,
       "humanIndex": 53.57,
       "intelligenceIndex": 53.57,
       "aaIndex": 27.43,
@@ -13808,7 +14648,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 2762.63,
+      "timeSec": 2761.78,
       "humanIndex": 47.76,
       "intelligenceIndex": 47.76,
       "aaIndex": 23.92,
@@ -13886,7 +14726,7 @@
         "slug": "inkling-2-mini",
         "name": "Inkling 2 Mini"
       },
-      "timeSec": 2257.88,
+      "timeSec": 2296.61,
       "humanIndex": 33.15,
       "intelligenceIndex": 33.15,
       "aaIndex": 19.01,
@@ -13969,7 +14809,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2090.92,
+      "timeSec": 2073.26,
       "humanIndex": 51.03,
       "intelligenceIndex": 51.03,
       "aaIndex": 25.9,
@@ -14130,7 +14970,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 290.93,
+      "timeSec": 289.89,
       "humanIndex": 21.49,
       "intelligenceIndex": 21.49,
       "aaIndex": 12.51,
@@ -14212,7 +15052,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 984.12,
+      "timeSec": 981.48,
       "humanIndex": 64.93,
       "intelligenceIndex": 64.93,
       "aaIndex": 37.67,
@@ -14376,7 +15216,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1097.21,
+      "timeSec": 1101.45,
       "humanIndex": 56.05,
       "intelligenceIndex": 56.05,
       "aaIndex": 46.99,
@@ -14457,7 +15297,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 663.33,
+      "timeSec": 667.46,
       "humanIndex": 69.34,
       "intelligenceIndex": 69.34,
       "aaIndex": 53.81,
@@ -14535,7 +15375,7 @@
         "slug": "tencent-hy4",
         "name": "Tencent Hy4"
       },
-      "timeSec": 871.51,
+      "timeSec": 874.98,
       "humanIndex": 46.41,
       "intelligenceIndex": 46.41,
       "aaIndex": 32.22,
@@ -14694,7 +15534,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 841.34,
+      "timeSec": 833.9,
       "humanIndex": 52.21,
       "intelligenceIndex": 52.21,
       "aaIndex": 28.91,
@@ -14928,7 +15768,7 @@
         "slug": "inkling-2-small",
         "name": "Inkling 2 Small"
       },
-      "timeSec": 1359.52,
+      "timeSec": 1364.38,
       "humanIndex": 48.11,
       "intelligenceIndex": 48.11,
       "aaIndex": 27.76,
@@ -15255,7 +16095,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2072.59,
+      "timeSec": 2063.18,
       "humanIndex": 62.91,
       "intelligenceIndex": 62.91,
       "aaIndex": 42.71,
@@ -15331,7 +16171,7 @@
         "slug": "step-5",
         "name": "Step 5"
       },
-      "timeSec": 388.61,
+      "timeSec": 391.95,
       "humanIndex": 55.53,
       "intelligenceIndex": 55.53,
       "aaIndex": 36.45,
@@ -15411,7 +16251,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 515.57,
+      "timeSec": 513.35,
       "humanIndex": 57.47,
       "intelligenceIndex": 57.47,
       "aaIndex": 37.67,
@@ -15485,7 +16325,7 @@
         "slug": "amazon-ergo",
         "name": "Amazon Ergo"
       },
-      "timeSec": 533.55,
+      "timeSec": 534.76,
       "humanIndex": 58.81,
       "intelligenceIndex": 58.81,
       "aaIndex": 34.83,
@@ -15566,7 +16406,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1085.63,
+      "timeSec": 1082.34,
       "humanIndex": 50.01,
       "intelligenceIndex": 50.01,
       "aaIndex": 34.05,
@@ -15805,7 +16645,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 879.93,
+      "timeSec": 889.95,
       "humanIndex": 38.84,
       "intelligenceIndex": 38.84,
       "aaIndex": 24.4,
@@ -16135,7 +16975,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 797.53,
+      "timeSec": 790.44,
       "humanIndex": 62.33,
       "intelligenceIndex": 62.33,
       "aaIndex": 49.93,
@@ -16217,7 +17057,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1360.27,
+      "timeSec": 1361.74,
       "humanIndex": 68.28,
       "intelligenceIndex": 68.28,
       "aaIndex": 39.24,
@@ -16538,7 +17378,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2218.65,
+      "timeSec": 2232.14,
       "humanIndex": 69.3,
       "intelligenceIndex": 69.3,
       "aaIndex": 43.06,
@@ -16779,7 +17619,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 864.64,
+      "timeSec": 857.77,
       "humanIndex": 60.96,
       "intelligenceIndex": 60.96,
       "aaIndex": 37.17,
@@ -17024,7 +17864,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1207.93,
+      "timeSec": 1202.65,
       "humanIndex": 72.3,
       "intelligenceIndex": 72.3,
       "aaIndex": 59.1,
@@ -17107,7 +17947,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1022.5,
+      "timeSec": 1012.21,
       "humanIndex": 68.93,
       "intelligenceIndex": 68.93,
       "aaIndex": 39.88,
@@ -17190,7 +18030,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 954.83,
+      "timeSec": 961.97,
       "humanIndex": 86.88,
       "intelligenceIndex": 86.88,
       "aaIndex": 61.46,
@@ -17273,7 +18113,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1427.43,
+      "timeSec": 1434.99,
       "humanIndex": 71.2,
       "intelligenceIndex": 71.2,
       "aaIndex": 55.12,
@@ -17516,7 +18356,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1696.46,
+      "timeSec": 1690.77,
       "humanIndex": 78.87,
       "intelligenceIndex": 78.87,
       "aaIndex": 55.13,
@@ -17597,7 +18437,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2271.54,
+      "timeSec": 2265.09,
       "humanIndex": 74.39,
       "intelligenceIndex": 74.39,
       "aaIndex": 51.96,
@@ -17759,7 +18599,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1515.05,
+      "timeSec": 1516.61,
       "humanIndex": 55.62,
       "intelligenceIndex": 55.62,
       "aaIndex": 34.01,
@@ -17840,7 +18680,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 3036.81,
+      "timeSec": 3033.79,
       "humanIndex": 80.6,
       "intelligenceIndex": 80.6,
       "aaIndex": 61.62,
@@ -20649,7 +21489,7 @@
   "codingAgentSourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
   "codingAgentMethodologyUrl": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
   "codingAgentIndexVersion": "2.1",
-  "codingAgentCount": 66,
+  "codingAgentCount": 67,
   "codingAgentExcludedCount": 2,
   "codingAgents": [
     {
@@ -20721,7 +21561,7 @@
       "shortName": "Codex - GPT-6 Luna (max)",
       "codingAgentIndex": 25.893788421853,
       "intelligenceIndex": 25.893788421853,
-      "cost": 0.19217143913196935,
+      "cost": 0.19217143913195675,
       "creator": {
         "name": "OpenAI",
         "color": "#1f1f1f"
@@ -20897,63 +21737,6 @@
         {
           "name": "Terminal-Bench v4",
           "score": 13.64
-        }
-      ]
-    },
-    {
-      "id": "e00a520b90336304cd56ead289bb59f2",
-      "slug": "mirror",
-      "name": "Mirror - Beam 1.0",
-      "shortName": "Mirror - Beam 1.0",
-      "codingAgentIndex": 15.4770250896058,
-      "intelligenceIndex": 15.4770250896058,
-      "cost": 0.30843081634837477,
-      "creator": {
-        "name": "Reflection",
-        "color": "#195428"
-      },
-      "agentCreator": {
-        "name": "Reflection",
-        "color": "#195428"
-      },
-      "agentName": "Mirror",
-      "agentSlug": "mirror",
-      "modelName": "Beam 1.0",
-      "isReasoning": true,
-      "isOpenWeights": true,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "Mirror:reflection-beam",
-        "name": "Mirror - Beam 1.0"
-      },
-      "timeSec": 2427.06,
-      "agentStats": {
-        "steps": 97.6,
-        "totalTokens": 5566504,
-        "cacheHitRate": 92.3
-      },
-      "costPercentiles": {
-        "p05": 0.0503,
-        "p25": 0.1109,
-        "p50": 0.1878,
-        "p75": 0.2972,
-        "p95": 0.7687
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 4.76
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 37.63
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 4.04
         }
       ]
     },
@@ -21206,6 +21989,63 @@
       ]
     },
     {
+      "id": "e00a520b90336304cd56ead289bb59f2",
+      "slug": "mirror",
+      "name": "Mirror - Beam 1.0",
+      "shortName": "Mirror - Beam 1.0",
+      "codingAgentIndex": 15.4770250896058,
+      "intelligenceIndex": 15.4770250896058,
+      "cost": 0.37187672512526615,
+      "creator": {
+        "name": "Reflection",
+        "color": "#195428"
+      },
+      "agentCreator": {
+        "name": "Reflection",
+        "color": "#195428"
+      },
+      "agentName": "Mirror",
+      "agentSlug": "mirror",
+      "modelName": "Beam 1.0",
+      "isReasoning": true,
+      "isOpenWeights": true,
+      "isDefault": false,
+      "isRouter": false,
+      "isUnavailable": false,
+      "benchmarkCount": 3,
+      "family": {
+        "slug": "Mirror:reflection-beam",
+        "name": "Mirror - Beam 1.0"
+      },
+      "timeSec": 2427.06,
+      "agentStats": {
+        "steps": 97.6,
+        "totalTokens": 5566504,
+        "cacheHitRate": 92.3
+      },
+      "costPercentiles": {
+        "p05": 0.0543,
+        "p25": 0.1276,
+        "p50": 0.2244,
+        "p75": 0.3593,
+        "p95": 0.9326
+      },
+      "evalScores": [
+        {
+          "name": "FrontierCode 2.0",
+          "score": 4.76
+        },
+        {
+          "name": "SWE-Atlas-QnA",
+          "score": 37.63
+        },
+        {
+          "name": "Terminal-Bench v4",
+          "score": 4.04
+        }
+      ]
+    },
+    {
       "id": "d20d174e8840a19217422250b19d1368",
       "slug": "deepseek-harness",
       "name": "DSH - DeepSeek V4.1 Flash 1214 (Max)",
@@ -21264,6 +22104,68 @@
         {
           "name": "Terminal-Bench v4",
           "score": 54.04
+        }
+      ]
+    },
+    {
+      "id": "6f91d25e5a8e759b2db3d0ec09f1a915",
+      "slug": "claude-code",
+      "name": "Claude Code - SubQ Savant 1.5",
+      "shortName": "Claude Code - SubQ Savant 1.5",
+      "codingAgentIndex": 51.2576110568046,
+      "intelligenceIndex": 51.2576110568046,
+      "cost": 0.4988379997734843,
+      "creator": {
+        "name": "Subquadratic",
+        "color": "#000000"
+      },
+      "agentCreator": {
+        "name": "Anthropic",
+        "color": "#cc785c"
+      },
+      "agentName": "Claude Code",
+      "agentSlug": "claude-code",
+      "modelName": "SubQ Savant 1.5",
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "isDefault": true,
+      "isRouter": false,
+      "isUnavailable": false,
+      "benchmarkCount": 3,
+      "family": {
+        "slug": "Claude Code:subq-savant-1-5",
+        "name": "Claude Code - SubQ Savant 1.5"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
+      "timeSec": 1909.21,
+      "agentStats": {
+        "steps": 139,
+        "totalTokens": 34953476,
+        "cacheHitRate": 97.72
+      },
+      "costPercentiles": {
+        "p05": 0.0548,
+        "p25": 0.1514,
+        "p50": 0.3055,
+        "p75": 0.5188,
+        "p95": 1.2264
+      },
+      "evalScores": [
+        {
+          "name": "FrontierCode 2.0",
+          "score": 31.13
+        },
+        {
+          "name": "SWE-Atlas-QnA",
+          "score": 73.66
+        },
+        {
+          "name": "Terminal-Bench v4",
+          "score": 48.99
         }
       ]
     },
@@ -23306,7 +24208,7 @@
       "shortName": "Antigravity CLI - Gemini 4 Neon (high)",
       "codingAgentIndex": 55.1578505484957,
       "intelligenceIndex": 55.1578505484957,
-      "cost": 4.0974895299519,
+      "cost": 4.0974895299519005,
       "creator": {
         "name": "Google",
         "color": "#34A853"
@@ -24726,7 +25628,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 626.51,
+      "timeSec": 622.67,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 12.63,
@@ -24772,17 +25674,17 @@
         {
           "host": "OpenAI (Flex)",
           "cost": 0.13479,
-          "timeSec": 1265.9
+          "timeSec": 1295.3
         },
         {
           "host": "OpenAI",
           "cost": 0.26957,
-          "timeSec": 626.5
+          "timeSec": 622.7
         },
         {
           "host": "Microsoft Azure",
           "cost": 0.28756,
-          "timeSec": 768.4
+          "timeSec": 769.6
         }
       ]
     },
@@ -24814,7 +25716,7 @@
         "slug": "mimo-v2-6-pro",
         "name": "MiMo-V2.6-Pro"
       },
-      "timeSec": 2884.86,
+      "timeSec": 2899.9,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 34.85,
@@ -24858,19 +25760,14 @@
       },
       "providers": [
         {
-          "host": "GMI (BF16)",
-          "cost": 0.23589,
-          "timeSec": null
-        },
-        {
           "host": "Xiaomi",
           "cost": 0.32292,
-          "timeSec": 2884.9
+          "timeSec": 2899.9
         },
         {
           "host": "DeepInfra",
           "cost": 0.32815,
-          "timeSec": 1526.2
+          "timeSec": 1498
         },
         {
           "host": "PrimaLabs",
@@ -24886,7 +25783,7 @@
       "shortName": "Beam 1.0",
       "cyberIndex": 33.6992432071682,
       "intelligenceIndex": 33.6992432071682,
-      "cost": 0.2026455414995283,
+      "cost": 0.24278966035658076,
       "creator": {
         "name": "Reflection",
         "color": "#195428"
@@ -24902,7 +25799,7 @@
         "slug": "reflection-beam",
         "name": "Beam 1.0"
       },
-      "timeSec": 99.05,
+      "timeSec": 95.64,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 3.03,
@@ -24948,7 +25845,7 @@
         {
           "host": "CoreWeave (NVFP4)",
           "cost": 0.38244,
-          "timeSec": 81.9
+          "timeSec": 81.3
         },
         {
           "host": "DigitalOcean",
@@ -24956,19 +25853,14 @@
           "timeSec": 200.4
         },
         {
-          "host": "Together AI (NVFP4)",
-          "cost": 0.40613,
-          "timeSec": 128.2
-        },
-        {
           "host": "Baseten (NVFP4)",
           "cost": 0.65557,
-          "timeSec": 99.1
+          "timeSec": 98
         },
         {
           "host": "Nebius (NVFP4)",
           "cost": 0.68278,
-          "timeSec": 94
+          "timeSec": 93.4
         }
       ]
     },
@@ -25003,7 +25895,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2090.92,
+      "timeSec": 2073.26,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 32.83,
@@ -25049,42 +25941,42 @@
         {
           "host": "GMI",
           "cost": 0.42066,
-          "timeSec": 249.3
+          "timeSec": 244.3
         },
         {
           "host": "Bitdeer AI",
           "cost": 0.55384,
-          "timeSec": 565.5
+          "timeSec": 549.1
         },
         {
           "host": "CoreWeave",
           "cost": 0.734,
-          "timeSec": 447.3
+          "timeSec": 443.7
         },
         {
           "host": "Wafer",
           "cost": 0.80081,
-          "timeSec": 658.8
+          "timeSec": 672
         },
         {
           "host": "Z.ai",
           "cost": 0.80806,
-          "timeSec": 2090.9
+          "timeSec": 2073.3
         },
         {
           "host": "Databricks",
           "cost": 0.80846,
-          "timeSec": 1140
+          "timeSec": 1136.5
         },
         {
           "host": "LithosAI (FP4)",
           "cost": 0.81706,
-          "timeSec": 131.7
+          "timeSec": 135.8
         },
         {
           "host": "DigitalOcean",
           "cost": 0.85202,
-          "timeSec": 703.7
+          "timeSec": 708.8
         }
       ]
     },
@@ -25119,7 +26011,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 431.87,
+      "timeSec": 432.39,
       "subscores": {
         "frontierCode": null,
         "terminalBench": null,
@@ -25374,7 +26266,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 777.1,
+      "timeSec": 780.84,
       "subscores": {
         "frontierCode": null,
         "terminalBench": null,
@@ -25516,7 +26408,7 @@
         "slug": "tencent-hy4",
         "name": "Tencent Hy4"
       },
-      "timeSec": 871.51,
+      "timeSec": 874.98,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 37.37,
@@ -25584,7 +26476,7 @@
         "slug": "step-5",
         "name": "Step 5"
       },
-      "timeSec": 388.61,
+      "timeSec": 391.95,
       "subscores": {
         "frontierCode": null,
         "terminalBench": null,
@@ -25719,7 +26611,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 879.93,
+      "timeSec": 889.95,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 24.75,
@@ -26178,7 +27070,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2218.65,
+      "timeSec": 2232.14,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 67.17,
@@ -26229,37 +27121,37 @@
         {
           "host": "Wafer",
           "cost": 3.92842,
-          "timeSec": 567.7
+          "timeSec": 572.6
         },
         {
           "host": "Fireworks",
           "cost": 3.95243,
-          "timeSec": 1208.5
+          "timeSec": 1185.7
         },
         {
           "host": "Modal",
           "cost": 3.9554,
-          "timeSec": 504.7
+          "timeSec": 512.7
         },
         {
           "host": "Inco",
           "cost": 3.96503,
-          "timeSec": 527.4
+          "timeSec": 530.2
         },
         {
           "host": "Makora",
           "cost": 3.98188,
-          "timeSec": 838.4
+          "timeSec": 864.6
         },
         {
           "host": "Baseten",
           "cost": 4.05087,
-          "timeSec": 845.2
+          "timeSec": 842.6
         },
         {
           "host": "Databricks",
           "cost": 4.09267,
-          "timeSec": 622
+          "timeSec": 624.9
         }
       ]
     },
@@ -26667,7 +27559,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1696.46,
+      "timeSec": 1690.77,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 59.6,
@@ -26713,22 +27605,22 @@
         {
           "host": "Anthropic",
           "cost": 12.22211,
-          "timeSec": 1696.5
+          "timeSec": 1690.8
         },
         {
           "host": "Amazon Bedrock",
           "cost": 12.22211,
-          "timeSec": 1751.1
+          "timeSec": 1745.1
         },
         {
           "host": "Microsoft Azure",
           "cost": 13.93715,
-          "timeSec": 1662.5
+          "timeSec": 1658.8
         },
         {
           "host": "Google",
           "cost": 14.37978,
-          "timeSec": 1684.4
+          "timeSec": 1680.7
         }
       ]
     },
@@ -26761,7 +27653,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1515.05,
+      "timeSec": 1516.61,
       "subscores": {
         "frontierCode": null,
         "terminalBench": 25.76,
@@ -26822,7 +27714,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 7.99,
+      "timeSec": 11.91,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -26837,8 +27729,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1059.6,
         "pricePer1mChars": 0.65,
-        "ttfaMs": 2165,
-        "cps": 115.3
+        "ttfaMs": 2229,
+        "cps": 192.7
       },
       "releaseDate": "2025-01-27"
     },
@@ -26872,7 +27764,7 @@
         "ttsElo": 884.3,
         "pricePer1mChars": 2.82,
         "ttfaMs": null,
-        "cps": 3.3
+        "cps": 3.2
       },
       "releaseDate": "2023-06-13"
     },
@@ -27018,7 +27910,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 28.94,
+      "timeSec": 29.54,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -27033,8 +27925,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 915.9,
         "pricePer1mChars": 4,
-        "ttfaMs": 667,
-        "cps": 478.8
+        "ttfaMs": 670,
+        "cps": 494.6
       },
       "releaseDate": "2016-09-08"
     },
@@ -27068,7 +27960,7 @@
         "ttsElo": 885,
         "pricePer1mChars": 4,
         "ttfaMs": 640,
-        "cps": 499.1
+        "cps": 484.4
       },
       "releaseDate": "2018-08-28"
     },
@@ -27086,7 +27978,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 62.2,
+      "timeSec": 59.7,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -27101,8 +27993,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 826.5,
         "pricePer1mChars": 4,
-        "ttfaMs": 80,
-        "cps": 984.8
+        "ttfaMs": 79,
+        "cps": 956.7
       },
       "releaseDate": "2016-11-30"
     },
@@ -27182,7 +28074,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 12.65,
+      "timeSec": 14.24,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -27197,8 +28089,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1300.3,
         "pricePer1mChars": 6.58,
-        "ttfaMs": 96,
-        "cps": 221
+        "ttfaMs": 97,
+        "cps": 232.6
       },
       "releaseDate": "2026-11-03"
     },
@@ -27231,7 +28123,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1257.3,
         "pricePer1mChars": 6.58,
-        "ttfaMs": 95,
+        "ttfaMs": 96,
         "cps": 130.1
       },
       "releaseDate": "2026-07-01"
@@ -27250,7 +28142,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 8.81,
+      "timeSec": 8.9,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -27265,8 +28157,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1108.5,
         "pricePer1mChars": 6.58,
-        "ttfaMs": 104,
-        "cps": 152
+        "ttfaMs": 105,
+        "cps": 156.6
       },
       "releaseDate": "2026-02-19"
     },
@@ -27506,7 +28398,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.38,
+      "timeSec": 2.27,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -27521,8 +28413,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1076.6,
         "pricePer1mChars": 9.15,
-        "ttfaMs": 7815,
-        "cps": 36.3
+        "ttfaMs": 7869,
+        "cps": 36
       },
       "releaseDate": "2025-12-10"
     },
@@ -27733,7 +28625,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.57,
+      "timeSec": 7.27,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -27748,7 +28640,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1138.6,
         "pricePer1mChars": 10.1,
-        "ttfaMs": 482,
+        "ttfaMs": 481,
         "cps": 119.1
       },
       "releaseDate": "2026-05-25"
@@ -27782,7 +28674,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1040.9,
         "pricePer1mChars": 10.1,
-        "ttfaMs": 387,
+        "ttfaMs": 389,
         "cps": 151.5
       },
       "releaseDate": "2025-07-08"
@@ -27833,7 +28725,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 15.42,
+      "timeSec": 15.59,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -27913,7 +28805,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1269.9,
         "pricePer1mChars": 11.03,
-        "ttfaMs": 290,
+        "ttfaMs": 291,
         "cps": 116.2
       },
       "releaseDate": "2026-09-23"
@@ -27948,7 +28840,7 @@
         "ttsElo": 941.5,
         "pricePer1mChars": 11.03,
         "ttfaMs": 650,
-        "cps": 56.6
+        "cps": 57.5
       },
       "releaseDate": "2025-09-22"
     },
@@ -27986,8 +28878,8 @@
     {
       "id": "tts:d5b70ea1-06c1-4bcf-a77a-dc47f0e81e91",
       "slug": "voxtral-mini-tts-3-1",
-      "name": "voxtral-mini-tts-3-1",
-      "shortName": "voxtral-mini-tts-3-1",
+      "name": "Mistral Voxtral 3.1 TTS",
+      "shortName": "Mistral Voxtral 3.1 TTS",
       "mediaKind": "tts",
       "intelligenceIndex": 86.25,
       "cost": 0.013,
@@ -28019,8 +28911,8 @@
     {
       "id": "tts:ec6b1b97-62a5-4bf3-b838-17ab97d632c6",
       "slug": "voxtral-3-tts",
-      "name": "Voxtral 3 TTS",
-      "shortName": "Voxtral 3 TTS",
+      "name": "Mistral Voxtral 3 TTS",
+      "shortName": "Mistral Voxtral 3 TTS",
       "mediaKind": "tts",
       "intelligenceIndex": 69.38,
       "cost": 0.013,
@@ -28045,7 +28937,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1211.6,
         "pricePer1mChars": 13,
-        "ttfaMs": 524,
+        "ttfaMs": 519,
         "cps": 111.5
       },
       "releaseDate": "2026-10-20"
@@ -28097,7 +28989,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.15,
+      "timeSec": 4.25,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -28113,7 +29005,7 @@
         "ttsElo": 1309.3,
         "pricePer1mChars": 14,
         "ttfaMs": 1669,
-        "cps": 69.3
+        "cps": 70.4
       },
       "releaseDate": "2026-11-19"
     },
@@ -28177,7 +29069,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1182.4,
         "pricePer1mChars": 14.23,
-        "ttfaMs": 301,
+        "ttfaMs": 306,
         "cps": 18
       },
       "releaseDate": "2026-08-12"
@@ -28326,7 +29218,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 7.48,
+      "timeSec": 7.23,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -28341,8 +29233,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1241.4,
         "pricePer1mChars": 15,
-        "ttfaMs": 185,
-        "cps": 119.9
+        "ttfaMs": 186,
+        "cps": 117.8
       },
       "releaseDate": "2026-10-14"
     },
@@ -28360,7 +29252,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 10.12,
+      "timeSec": 10.16,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -28375,8 +29267,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1202.4,
         "pricePer1mChars": 15,
-        "ttfaMs": 218,
-        "cps": 163.7
+        "ttfaMs": 223,
+        "cps": 163.1
       },
       "releaseDate": "2026-10-28"
     },
@@ -28443,7 +29335,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1177.5,
         "pricePer1mChars": 15,
-        "ttfaMs": 264,
+        "ttfaMs": 262,
         "cps": 83.9
       },
       "releaseDate": "2026-10-14"
@@ -28462,7 +29354,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 20.14,
+      "timeSec": 19.23,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -28477,8 +29369,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1165.5,
         "pricePer1mChars": 15,
-        "ttfaMs": 246,
-        "cps": 343.7
+        "ttfaMs": 248,
+        "cps": 333.5
       },
       "releaseDate": "2026-03-16"
     },
@@ -28575,7 +29467,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1100.8,
         "pricePer1mChars": 15,
-        "ttfaMs": 214,
+        "ttfaMs": 200,
         "cps": 129.3
       },
       "releaseDate": "2026-03-10"
@@ -28643,7 +29535,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1089,
         "pricePer1mChars": 15,
-        "ttfaMs": 1397,
+        "ttfaMs": 1406,
         "cps": 186
       },
       "releaseDate": "2023-11-06"
@@ -28724,7 +29616,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.94,
+      "timeSec": 4.84,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -28739,8 +29631,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1032.8,
         "pricePer1mChars": 15,
-        "ttfaMs": 201,
-        "cps": 108.5
+        "ttfaMs": 212,
+        "cps": 83.9
       },
       "releaseDate": "2018-09-24"
     },
@@ -28823,7 +29715,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 6.63,
+      "timeSec": 6.73,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -28839,7 +29731,7 @@
         "ttsElo": 1095.7,
         "pricePer1mChars": 16,
         "ttfaMs": 578,
-        "cps": 115.2
+        "cps": 115.9
       },
       "releaseDate": "2026-03-26"
     },
@@ -28906,7 +29798,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 890.8,
         "pricePer1mChars": 16,
-        "ttfaMs": 438,
+        "ttfaMs": 435,
         "cps": 624.5
       },
       "releaseDate": "2022-06-27"
@@ -28940,8 +29832,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1287.1,
         "pricePer1mChars": 16.49,
-        "ttfaMs": 596,
-        "cps": 61.1
+        "ttfaMs": 598,
+        "cps": 61.4
       },
       "releaseDate": "2026-09-23"
     },
@@ -28990,7 +29882,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.66,
+      "timeSec": 2.67,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -29005,8 +29897,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1220.6,
         "pricePer1mChars": 18.31,
-        "ttfaMs": 1024,
-        "cps": 40
+        "ttfaMs": 1023,
+        "cps": 40.4
       },
       "releaseDate": "2026-04-15"
     },
@@ -29039,8 +29931,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1037.8,
         "pricePer1mChars": 18.31,
-        "ttfaMs": 11097,
-        "cps": 18.9
+        "ttfaMs": 12952,
+        "cps": 18.7
       },
       "releaseDate": "2025-12-10"
     },
@@ -29236,8 +30128,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1281.9,
         "pricePer1mChars": 19.5,
-        "ttfaMs": 187,
-        "cps": 148.7
+        "ttfaMs": 186,
+        "cps": 150
       },
       "releaseDate": "2026-10-28"
     },
@@ -29460,7 +30352,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1135,
         "pricePer1mChars": 20.2,
-        "ttfaMs": 740,
+        "ttfaMs": 739,
         "cps": 98.1
       },
       "releaseDate": "2026-05-25"
@@ -29494,7 +30386,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1276.2,
         "pricePer1mChars": 20.83,
-        "ttfaMs": 185,
+        "ttfaMs": 187,
         "cps": 88.8
       },
       "releaseDate": "2026-08-31"
@@ -29559,7 +30451,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1158.2,
         "pricePer1mChars": 22,
-        "ttfaMs": 188,
+        "ttfaMs": 190,
         "cps": 69
       },
       "releaseDate": "2026-03-30"
@@ -29609,7 +30501,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.95,
+      "timeSec": 3.92,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -29624,8 +30516,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1034.2,
         "pricePer1mChars": 25,
-        "ttfaMs": 390,
-        "cps": 66.7
+        "ttfaMs": 392,
+        "cps": 69
       },
       "releaseDate": "2026-03-24"
     },
@@ -30089,7 +30981,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.66,
+      "timeSec": 6.75,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30104,8 +30996,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1029,
         "pricePer1mChars": 30,
-        "ttfaMs": 698,
-        "cps": 109.9
+        "ttfaMs": 671,
+        "cps": 111.6
       },
       "releaseDate": "2025-01-20"
     },
@@ -30138,7 +31030,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 904.1,
         "pricePer1mChars": 31.13,
-        "ttfaMs": 244,
+        "ttfaMs": 243,
         "cps": 596.3
       },
       "releaseDate": "2025-03-06"
@@ -30329,7 +31221,7 @@
         "ttsElo": 1232.3,
         "pricePer1mChars": 34,
         "ttfaMs": 563,
-        "cps": 51.9
+        "cps": 50.5
       },
       "releaseDate": "2026-08-23"
     },
@@ -30676,7 +31568,7 @@
         "ttsElo": 1135.8,
         "pricePer1mChars": 40,
         "ttfaMs": 3169,
-        "cps": 34.9
+        "cps": 34.5
       },
       "releaseDate": "2026-02-12"
     },
@@ -30869,7 +31761,7 @@
         "ttsElo": 914.4,
         "pricePer1mChars": 40.44,
         "ttfaMs": null,
-        "cps": 33.3
+        "cps": 33.1
       },
       "releaseDate": "2023-11-08"
     },
@@ -30933,8 +31825,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1045.6,
         "pricePer1mChars": 45,
-        "ttfaMs": 262,
-        "cps": 20.6
+        "ttfaMs": 270,
+        "cps": 20.2
       },
       "releaseDate": "2026-08-12"
     },
@@ -30952,7 +31844,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.19,
+      "timeSec": 3.27,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30968,7 +31860,7 @@
         "ttsElo": 1178.1,
         "pricePer1mChars": 47.78,
         "ttfaMs": 81,
-        "cps": 53.6
+        "cps": 53.3
       },
       "releaseDate": "2026-09-30"
     },
@@ -30986,7 +31878,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.32,
+      "timeSec": 3.94,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31002,7 +31894,7 @@
         "ttsElo": 1171.4,
         "pricePer1mChars": 47.78,
         "ttfaMs": 87,
-        "cps": 54
+        "cps": 63.6
       },
       "releaseDate": "2026-09-22"
     },
@@ -31035,8 +31927,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1155.3,
         "pricePer1mChars": 47.78,
-        "ttfaMs": 84,
-        "cps": 55.7
+        "ttfaMs": 82,
+        "cps": 54.8
       },
       "releaseDate": "2026-08-31"
     },
@@ -31200,7 +32092,7 @@
         "ttsElo": 1062,
         "pricePer1mChars": 49,
         "ttfaMs": 388,
-        "cps": 137.7
+        "cps": 140
       },
       "releaseDate": "2025-10-29"
     },
@@ -31266,7 +32158,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1123.3,
         "pricePer1mChars": 50,
-        "ttfaMs": 156,
+        "ttfaMs": 155,
         "cps": 79.5
       },
       "releaseDate": "2026-10-22"
@@ -31366,8 +32258,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1071.8,
         "pricePer1mChars": 50,
-        "ttfaMs": 675,
-        "cps": 99
+        "ttfaMs": 682,
+        "cps": 99.3
       },
       "releaseDate": "2025-01-15"
     },
@@ -31450,7 +32342,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.38,
+      "timeSec": 7.54,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31465,7 +32357,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1150.6,
         "pricePer1mChars": 60,
-        "ttfaMs": 429,
+        "ttfaMs": 427,
         "cps": 108.1
       },
       "releaseDate": "2026-02-14"
@@ -31515,7 +32407,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.65,
+      "timeSec": 7.74,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31530,7 +32422,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1127.5,
         "pricePer1mChars": 60,
-        "ttfaMs": 439,
+        "ttfaMs": 428,
         "cps": 120
       },
       "releaseDate": "2025-10-30"
@@ -31611,7 +32503,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.43,
+      "timeSec": 6.51,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31627,7 +32519,7 @@
         "ttsElo": 1086.2,
         "pricePer1mChars": 60,
         "ttfaMs": 405,
-        "cps": 106.1
+        "cps": 106.5
       },
       "releaseDate": "2025-03-31"
     },
@@ -31927,7 +32819,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.25,
+      "timeSec": 2.24,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31942,8 +32834,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1217.1,
         "pricePer1mChars": 85,
-        "ttfaMs": 3174,
-        "cps": 40.5
+        "ttfaMs": 3308,
+        "cps": 39.9
       },
       "releaseDate": "2026-08-26"
     },
@@ -31961,7 +32853,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.39,
+      "timeSec": 2.34,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31977,7 +32869,7 @@
         "ttsElo": 1180.5,
         "pricePer1mChars": 85,
         "ttfaMs": 3250,
-        "cps": 41.8
+        "cps": 41.4
       },
       "releaseDate": "2026-04-30"
     },
@@ -32171,8 +33063,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1171.5,
         "pricePer1mChars": 100,
-        "ttfaMs": 449,
-        "cps": 103
+        "ttfaMs": 450,
+        "cps": 103.5
       },
       "releaseDate": "2026-02-14"
     },
@@ -32221,7 +33113,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.64,
+      "timeSec": 7.51,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -32236,8 +33128,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1124.5,
         "pricePer1mChars": 100,
-        "ttfaMs": 447,
-        "cps": 108.7
+        "ttfaMs": 442,
+        "cps": 111.6
       },
       "releaseDate": "2025-10-30"
     },
@@ -32317,7 +33209,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.61,
+      "timeSec": 6.87,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -32332,8 +33224,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1099.5,
         "pricePer1mChars": 100,
-        "ttfaMs": 421,
-        "cps": 103.5
+        "ttfaMs": 423,
+        "cps": 108.2
       },
       "releaseDate": "2025-03-31"
     },
@@ -32399,7 +33291,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1033.8,
         "pricePer1mChars": 100,
-        "ttfaMs": 1887,
+        "ttfaMs": 1889,
         "cps": 70.4
       },
       "releaseDate": "2023-11-16"
@@ -32433,7 +33325,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 988.3,
         "pricePer1mChars": 100,
-        "ttfaMs": 120,
+        "ttfaMs": 121,
         "cps": 132.6
       },
       "releaseDate": "2024-07-23"
@@ -32594,7 +33486,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1074.5,
         "pricePer1mChars": 160,
-        "ttfaMs": 1575,
+        "ttfaMs": 1559,
         "cps": 284
       },
       "releaseDate": "2023-02-08"
@@ -32679,7 +33571,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.3,
+      "timeSec": 4.26,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -32694,8 +33586,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1069.8,
         "pricePer1mChars": 191.56,
-        "ttfaMs": 519,
-        "cps": 62.7
+        "ttfaMs": 525,
+        "cps": 62.8
       },
       "releaseDate": "2026-05-07"
     },
@@ -34449,6 +35341,49 @@
       "date": "2026-12-21",
       "releaseDate": "2026-12-21",
       "kind": "new",
+      "tab": "models",
+      "id": "a2357475-4e83-47bf-91a7-bf69f9c24c90",
+      "name": "Claude Opus 5.6 (max)",
+      "creator": "Anthropic",
+      "score": 64.8,
+      "cost": 11.3711
+    },
+    {
+      "date": "2026-12-21",
+      "releaseDate": "2026-12-21",
+      "kind": "new",
+      "tab": "models",
+      "id": "33fa44c1-6be4-4eb6-9543-bca3a6f6a132",
+      "name": "Claude Sonnet 5.6 (max)",
+      "creator": "Anthropic",
+      "score": 59.1,
+      "cost": 7.8184
+    },
+    {
+      "date": "2026-12-21",
+      "releaseDate": "2026-12-21",
+      "kind": "new",
+      "tab": "models",
+      "id": "73d020ae-d00f-4285-b185-d163d464b33c",
+      "name": "SubQ Savant 1.5",
+      "creator": "Subquadratic",
+      "score": 37.4,
+      "cost": 0.9073
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "new",
+      "tab": "coding-agents",
+      "id": "6f91d25e5a8e759b2db3d0ec09f1a915",
+      "name": "Claude Code - SubQ Savant 1.5",
+      "creator": "Subquadratic",
+      "score": 51.3,
+      "cost": 0.4988
+    },
+    {
+      "date": "2026-12-21",
+      "releaseDate": "2026-12-21",
+      "kind": "new",
       "tab": "media",
       "id": "tts:d5b70ea1-06c1-4bcf-a77a-dc47f0e81e91",
       "name": "voxtral-mini-tts-3-1",
@@ -34468,6 +35403,39 @@
       "mediaKind": "image",
       "score": 76.5,
       "cost": 0.01
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "price-up",
+      "tab": "models",
+      "id": "69468cce-7b5c-414a-b498-41df4c34df85",
+      "name": "Beam 1.0",
+      "creator": "Reflection",
+      "oldCost": 0.4061,
+      "cost": 0.5013,
+      "pct": 23
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "price-up",
+      "tab": "coding-agents",
+      "id": "e00a520b90336304cd56ead289bb59f2",
+      "name": "Mirror - Beam 1.0",
+      "creator": "Reflection",
+      "oldCost": 0.3084,
+      "cost": 0.3719,
+      "pct": 21
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "price-up",
+      "tab": "cyber",
+      "id": "69468cce-7b5c-414a-b498-41df4c34df85",
+      "name": "Beam 1.0",
+      "creator": "Reflection",
+      "oldCost": 0.2026,
+      "cost": 0.2428,
+      "pct": 20
     },
     {
       "date": "2026-12-20",
@@ -34584,84 +35552,6 @@
       "creator": "Kimi",
       "score": 39.1,
       "cost": 2.154
-    },
-    {
-      "date": "2026-12-18",
-      "releaseDate": "2026-08-10",
-      "kind": "new",
-      "tab": "models",
-      "id": "583f98fb-c4b8-4df3-8d40-60ac0ed69882",
-      "name": "Muse Glimmer (high)",
-      "creator": "Meta",
-      "score": 6.1,
-      "cost": 0.1716
-    },
-    {
-      "date": "2026-12-18",
-      "releaseDate": "2026-12-15",
-      "kind": "new",
-      "tab": "media",
-      "id": "tts:2b4a0975-2444-413e-a68d-8085651556b5",
-      "name": "MOSS-TTS-2.0-Pro-Preview",
-      "creator": "MOSS AI",
-      "mediaKind": "tts",
-      "score": 82.6,
-      "cost": 0.003
-    },
-    {
-      "date": "2026-12-18",
-      "kind": "price-up",
-      "tab": "models",
-      "id": "e2c0623e-c855-4a61-bb66-be1f1ed43234",
-      "name": "Nemotron 3.5 Super VL",
-      "creator": "NVIDIA",
-      "oldCost": 0.5088,
-      "cost": 0.873,
-      "pct": 72
-    },
-    {
-      "date": "2026-12-18",
-      "kind": "price-up",
-      "tab": "models",
-      "id": "63cb48ea-0b0c-4e07-8ded-6d28dec4fa28",
-      "name": "GPT-6 Luna (non-reasoning)",
-      "creator": "OpenAI",
-      "oldCost": 0.0985,
-      "cost": 0.1603,
-      "pct": 63
-    },
-    {
-      "date": "2026-12-18",
-      "kind": "price-up",
-      "tab": "models",
-      "id": "42908ae3-d3bd-4934-be19-fbff93d3fde8",
-      "name": "Claude Haiku 5.5 (low)",
-      "creator": "Anthropic",
-      "oldCost": 0.1247,
-      "cost": 0.1844,
-      "pct": 48
-    },
-    {
-      "date": "2026-12-18",
-      "kind": "price-up",
-      "tab": "models",
-      "id": "d3592abd-9b12-48be-abef-69e77074771c",
-      "name": "Qwen4 35B A3B (non-reasoning)",
-      "creator": "Alibaba",
-      "oldCost": 0.6499,
-      "cost": 0.9419,
-      "pct": 45
-    },
-    {
-      "date": "2026-12-18",
-      "kind": "price-up",
-      "tab": "coding-agents",
-      "id": "f2a45db5e76fe3bbb8d860dd7a5d63a2",
-      "name": "DSH - DeepSeek V4.1 Flash 1214 (high)",
-      "creator": "DeepSeek",
-      "oldCost": 0.3085,
-      "cost": 0.3621,
-      "pct": 17
     }
   ]
 }
