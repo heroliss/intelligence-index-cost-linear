@@ -4,7 +4,7 @@
   "sourceUrl": "https://artificialanalysis.ai/",
   "manifestPath": "/data/b2ca3023f67eb50f.txt",
   "hostsManifestPath": "/data/324ed05c14a0dc8b.txt",
-  "updatedAt": "2026-12-22T16:17:15.095Z",
+  "updatedAt": "2026-12-22T18:17:16.056Z",
   "updateIntervalHours": 2,
   "changelog": [
     {
@@ -34,7 +34,7 @@
         "modelId": "9c369cb1-c6e7-4d29-a3a4-bd937efa02ce",
         "creator": "Kimi",
         "score": 42.86,
-        "hasPricing": false,
+        "hasPricing": true,
         "isOpenWeights": false,
         "releaseDate": "2026-12-21"
       }
@@ -125,7 +125,7 @@
     }
   ],
   "modelIndexVersion": "5.1",
-  "modelCount": 105,
+  "modelCount": 106,
   "models": [
     {
       "id": "bf9708d8-933d-44f6-affa-b696a7a650c9",
@@ -3677,6 +3677,89 @@
       }
     },
     {
+      "id": "73d020ae-d00f-4285-b185-d163d464b33c",
+      "slug": "subq-savant-1-5",
+      "name": "SubQ Savant 1.5",
+      "shortName": "SubQ Savant 1.5",
+      "intelligenceIndex": 37.4212601659118,
+      "cost": 0.890360734023126,
+      "creator": {
+        "name": "Subquadratic",
+        "color": "#000000"
+      },
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "deprecated": false,
+      "releaseDate": "2026-12-21",
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "subq-savant-1-5",
+        "name": "SubQ Savant 1.5"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
+      "timeSec": 1375.76,
+      "costBreakdown": {
+        "input": 0.75425,
+        "nonCacheInput": 0.00001,
+        "cacheRead": 0.68044,
+        "cacheWrite": 0.07381,
+        "reasoning": 0.08342,
+        "answer": 0.05269
+      },
+      "outTokens": {
+        "reasoning": 166842,
+        "answer": 105371,
+        "total": 272214
+      },
+      "subscores": {
+        "frontierCode": null,
+        "terminalBench": null,
+        "hleDiamond": 30.6,
+        "critptAgentic": null,
+        "science": 32.86,
+        "omniscience": 39.77,
+        "hallucination": 63.75,
+        "mlcr": 18.89,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 37.2,
+        "frontierCode": null,
+        "terminal4": null,
+        "critptAgent": null,
+        "automation": null,
+        "hleDiamond": 30.6,
+        "science": 32.86,
+        "mlcr": 18.89,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "expertElo": {
+        "gdpval": null,
+        "briefcase": 1605.4,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 45.83,
+        "strategy": 54.77,
+        "legal": 41.16,
+        "healthcare": 41.34,
+        "engineering": 39.62,
+        "economics": 44.05
+      }
+    },
+    {
       "id": "f0537484-af30-4a8a-bf34-368c552e5cfd",
       "slug": "gemini-4-hydrogen-medium",
       "name": "Gemini 4 Hydrogen (Medium)",
@@ -3759,89 +3842,6 @@
         "healthcare": 44.82,
         "engineering": 43.56,
         "economics": 49.8
-      }
-    },
-    {
-      "id": "73d020ae-d00f-4285-b185-d163d464b33c",
-      "slug": "subq-savant-1-5",
-      "name": "SubQ Savant 1.5",
-      "shortName": "SubQ Savant 1.5",
-      "intelligenceIndex": 37.4212601659118,
-      "cost": 0.9068161452301782,
-      "creator": {
-        "name": "Subquadratic",
-        "color": "#000000"
-      },
-      "isReasoning": true,
-      "isOpenWeights": false,
-      "deprecated": false,
-      "releaseDate": "2026-12-21",
-      "modalities": [
-        "image"
-      ],
-      "family": {
-        "slug": "subq-savant-1-5",
-        "name": "SubQ Savant 1.5"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 1396.4,
-      "costBreakdown": {
-        "input": 0.76867,
-        "nonCacheInput": 0.00001,
-        "cacheRead": 0.69371,
-        "cacheWrite": 0.07495,
-        "reasoning": 0.08521,
-        "answer": 0.05294
-      },
-      "outTokens": {
-        "reasoning": 170425,
-        "answer": 105871,
-        "total": 276296
-      },
-      "subscores": {
-        "frontierCode": null,
-        "terminalBench": null,
-        "hleDiamond": 30.6,
-        "critptAgentic": null,
-        "science": 32.86,
-        "omniscience": 39.77,
-        "hallucination": 63.75,
-        "mlcr": 18.89,
-        "mmmuPro": null,
-        "ifbench": null
-      },
-      "frontierScores": {
-        "gdpPdf": 37.2,
-        "frontierCode": null,
-        "terminal4": null,
-        "critptAgent": null,
-        "automation": null,
-        "hleDiamond": 30.6,
-        "science": 32.86,
-        "mlcr": 18.89,
-        "itBenchSre": null,
-        "critptClosed": null,
-        "harveyLaw": null,
-        "analystAgent": null,
-        "healthPro": null
-      },
-      "expertElo": {
-        "gdpval": null,
-        "briefcase": 1605.4,
-        "aa3d": null,
-        "code2video": null
-      },
-      "domainScores": {
-        "finance": 45.83,
-        "strategy": 54.77,
-        "legal": 41.16,
-        "healthcare": 41.34,
-        "engineering": 39.62,
-        "economics": 44.05
       }
     },
     {
@@ -5626,6 +5626,88 @@
         "healthcare": null,
         "engineering": 39.54,
         "economics": 41.7
+      }
+    },
+    {
+      "id": "9c369cb1-c6e7-4d29-a3a4-bd937efa02ce",
+      "slug": "kimi-k3-2-flash",
+      "name": "Kimi K3.2 Flash",
+      "shortName": "Kimi K3.2 Flash",
+      "intelligenceIndex": 42.8581305411021,
+      "cost": 1.5424642104972146,
+      "creator": {
+        "name": "Kimi",
+        "color": "#047AFE"
+      },
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "deprecated": false,
+      "releaseDate": "2026-12-21",
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "kimi-k3-2-flash",
+        "name": "Kimi K3.2 Flash"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
+      "costBreakdown": {
+        "input": 1.21061,
+        "nonCacheInput": 0.00003,
+        "cacheRead": 0.26306,
+        "cacheWrite": 0.94753,
+        "reasoning": 0.1896,
+        "answer": 0.14225
+      },
+      "outTokens": {
+        "reasoning": 158002,
+        "answer": 118541,
+        "total": 276543
+      },
+      "subscores": {
+        "frontierCode": null,
+        "terminalBench": null,
+        "hleDiamond": 39.3,
+        "critptAgentic": 35.5,
+        "science": 33.33,
+        "omniscience": 35.8,
+        "hallucination": 30.79,
+        "mlcr": null,
+        "mmmuPro": 82.77,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 49,
+        "frontierCode": null,
+        "terminal4": null,
+        "critptAgent": 35.5,
+        "automation": null,
+        "hleDiamond": 39.3,
+        "science": 33.33,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "expertElo": {
+        "gdpval": null,
+        "briefcase": 1746.6,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 52.91,
+        "strategy": 58.6,
+        "legal": 47.88,
+        "healthcare": null,
+        "engineering": 46.79,
+        "economics": 52.52
       }
     },
     {
@@ -28616,7 +28698,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 8.22,
+      "timeSec": 6.44,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -28632,7 +28714,7 @@
         "ttsElo": 1059.6,
         "pricePer1mChars": 0.65,
         "ttfaMs": 2194,
-        "cps": 139.4
+        "cps": 114.2
       },
       "releaseDate": "2025-01-27"
     },
@@ -28812,7 +28894,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 28.72,
+      "timeSec": 29.33,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -28828,7 +28910,7 @@
         "ttsElo": 915.9,
         "pricePer1mChars": 4,
         "ttfaMs": 644,
-        "cps": 476.5
+        "cps": 492.4
       },
       "releaseDate": "2016-09-08"
     },
@@ -28880,7 +28962,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 51.55,
+      "timeSec": 59.12,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -28896,7 +28978,7 @@
         "ttsElo": 826.5,
         "pricePer1mChars": 4,
         "ttfaMs": 78,
-        "cps": 892.4
+        "cps": 962.3
       },
       "releaseDate": "2016-11-30"
     },
@@ -28992,7 +29074,7 @@
         "ttsElo": 1300.3,
         "pricePer1mChars": 6.58,
         "ttfaMs": 95,
-        "cps": 246
+        "cps": 246.4
       },
       "releaseDate": "2026-11-03"
     },
@@ -29010,7 +29092,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.68,
+      "timeSec": 7.54,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -29026,7 +29108,7 @@
         "ttsElo": 1257.3,
         "pricePer1mChars": 6.58,
         "ttfaMs": 94,
-        "cps": 123.6
+        "cps": 120.6
       },
       "releaseDate": "2026-07-01"
     },
@@ -29044,7 +29126,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 8.82,
+      "timeSec": 8.55,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -29447,7 +29529,7 @@
         "ttsElo": 1149.6,
         "pricePer1mChars": 10,
         "ttfaMs": 138,
-        "cps": 91.6
+        "cps": 92
       },
       "releaseDate": "2026-10-28"
     },
@@ -29527,7 +29609,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.89,
+      "timeSec": 7.79,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -29543,7 +29625,7 @@
         "ttsElo": 1138.6,
         "pricePer1mChars": 10.1,
         "ttfaMs": 489,
-        "cps": 135.4
+        "cps": 136.2
       },
       "releaseDate": "2026-05-25"
     },
@@ -29561,7 +29643,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 9.71,
+      "timeSec": 8.96,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -29577,7 +29659,7 @@
         "ttsElo": 1040.9,
         "pricePer1mChars": 10.1,
         "ttfaMs": 401,
-        "cps": 154.6
+        "cps": 151.5
       },
       "releaseDate": "2025-07-08"
     },
@@ -29708,7 +29790,7 @@
         "ttsElo": 1269.9,
         "pricePer1mChars": 11.03,
         "ttfaMs": 290,
-        "cps": 114.6
+        "cps": 115
       },
       "releaseDate": "2026-09-23"
     },
@@ -29742,7 +29824,7 @@
         "ttsElo": 941.5,
         "pricePer1mChars": 11.03,
         "ttfaMs": 649,
-        "cps": 56.8
+        "cps": 57.4
       },
       "releaseDate": "2025-09-22"
     },
@@ -29840,7 +29922,7 @@
         "ttsElo": 1211.6,
         "pricePer1mChars": 13,
         "ttfaMs": 534,
-        "cps": 111.5
+        "cps": 112.5
       },
       "releaseDate": "2026-10-20"
     },
@@ -29891,7 +29973,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.26,
+      "timeSec": 4.29,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -29907,7 +29989,7 @@
         "ttsElo": 1309.3,
         "pricePer1mChars": 14,
         "ttfaMs": 1669,
-        "cps": 70.4
+        "cps": 73.1
       },
       "releaseDate": "2026-11-19"
     },
@@ -30120,7 +30202,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 7.23,
+      "timeSec": 7.14,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30136,7 +30218,7 @@
         "ttsElo": 1241.4,
         "pricePer1mChars": 15,
         "ttfaMs": 191,
-        "cps": 117.3
+        "cps": 115.1
       },
       "releaseDate": "2026-10-14"
     },
@@ -30170,7 +30252,7 @@
         "ttsElo": 1202.4,
         "pricePer1mChars": 15,
         "ttfaMs": 221,
-        "cps": 165.2
+        "cps": 164.8
       },
       "releaseDate": "2026-10-28"
     },
@@ -30188,7 +30270,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 10.48,
+      "timeSec": 10.34,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30204,7 +30286,7 @@
         "ttsElo": 1181.6,
         "pricePer1mChars": 15,
         "ttfaMs": null,
-        "cps": 161.7
+        "cps": 163.8
       },
       "releaseDate": "2026-06-18"
     },
@@ -30256,7 +30338,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 19.93,
+      "timeSec": 20.14,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30272,7 +30354,7 @@
         "ttsElo": 1165.5,
         "pricePer1mChars": 15,
         "ttfaMs": 244,
-        "cps": 335.3
+        "cps": 356.1
       },
       "releaseDate": "2026-03-16"
     },
@@ -30354,7 +30436,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 7.67,
+      "timeSec": 7.66,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30370,7 +30452,7 @@
         "ttsElo": 1100.8,
         "pricePer1mChars": 15,
         "ttfaMs": 188,
-        "cps": 128.1
+        "cps": 127.8
       },
       "releaseDate": "2026-03-10"
     },
@@ -30388,7 +30470,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.62,
+      "timeSec": 3.55,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30404,7 +30486,7 @@
         "ttsElo": 1091.7,
         "pricePer1mChars": 15,
         "ttfaMs": null,
-        "cps": 60.6
+        "cps": 58.8
       },
       "releaseDate": "2025-06-03"
     },
@@ -30518,7 +30600,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.65,
+      "timeSec": 4.53,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30534,7 +30616,7 @@
         "ttsElo": 1032.8,
         "pricePer1mChars": 15,
         "ttfaMs": 212,
-        "cps": 75.3
+        "cps": 72.6
       },
       "releaseDate": "2018-09-24"
     },
@@ -30617,7 +30699,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 6.73,
+      "timeSec": 6.63,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30651,7 +30733,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 49.67,
+      "timeSec": 49.63,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30719,7 +30801,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.83,
+      "timeSec": 3.84,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30800,7 +30882,7 @@
         "ttsElo": 1220.6,
         "pricePer1mChars": 18.31,
         "ttfaMs": 1023,
-        "cps": 40.7
+        "cps": 40.5
       },
       "releaseDate": "2026-04-15"
     },
@@ -30818,7 +30900,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 1.5,
+      "timeSec": 1.4,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30834,7 +30916,7 @@
         "ttsElo": 1037.8,
         "pricePer1mChars": 18.31,
         "ttfaMs": 13073,
-        "cps": 20.4
+        "cps": 18.5
       },
       "releaseDate": "2025-12-10"
     },
@@ -31015,7 +31097,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 8.58,
+      "timeSec": 8.43,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31031,7 +31113,7 @@
         "ttsElo": 1281.9,
         "pricePer1mChars": 19.5,
         "ttfaMs": 179,
-        "cps": 151.3
+        "cps": 148.4
       },
       "releaseDate": "2026-10-28"
     },
@@ -31239,7 +31321,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.21,
+      "timeSec": 5.91,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31255,7 +31337,7 @@
         "ttsElo": 1135,
         "pricePer1mChars": 20.2,
         "ttfaMs": 754,
-        "cps": 100.2
+        "cps": 99.8
       },
       "releaseDate": "2026-05-25"
     },
@@ -31289,7 +31371,7 @@
         "ttsElo": 1276.2,
         "pricePer1mChars": 20.83,
         "ttfaMs": 188,
-        "cps": 85.1
+        "cps": 87.3
       },
       "releaseDate": "2026-08-31"
     },
@@ -31338,7 +31420,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.52,
+      "timeSec": 4.41,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31354,7 +31436,7 @@
         "ttsElo": 1158.2,
         "pricePer1mChars": 22,
         "ttfaMs": 186,
-        "cps": 69.3
+        "cps": 68.1
       },
       "releaseDate": "2026-03-30"
     },
@@ -31403,7 +31485,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.89,
+      "timeSec": 3.92,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31831,7 +31913,7 @@
         "ttsElo": 1063.1,
         "pricePer1mChars": 30,
         "ttfaMs": 224,
-        "cps": 117.4
+        "cps": 117.8
       },
       "releaseDate": "2024-05-08"
     },
@@ -31865,7 +31947,7 @@
         "ttsElo": 1061.8,
         "pricePer1mChars": 30,
         "ttfaMs": 1579,
-        "cps": 127.9
+        "cps": 129.6
       },
       "releaseDate": "2025-03-12"
     },
@@ -31933,7 +32015,7 @@
         "ttsElo": 904.1,
         "pricePer1mChars": 31.13,
         "ttfaMs": 240,
-        "cps": 596.3
+        "cps": 605.3
       },
       "releaseDate": "2025-03-06"
     },
@@ -32107,7 +32189,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 3.33,
+      "timeSec": 3.35,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -32123,7 +32205,7 @@
         "ttsElo": 1232.3,
         "pricePer1mChars": 34,
         "ttfaMs": 555,
-        "cps": 48.4
+        "cps": 48.6
       },
       "releaseDate": "2026-08-23"
     },
@@ -32454,7 +32536,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.43,
+      "timeSec": 2.42,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -32470,7 +32552,7 @@
         "ttsElo": 1135.8,
         "pricePer1mChars": 40,
         "ttfaMs": 3169,
-        "cps": 34.4
+        "cps": 34.2
       },
       "releaseDate": "2026-02-12"
     },
@@ -32663,7 +32745,7 @@
         "ttsElo": 914.4,
         "pricePer1mChars": 40.44,
         "ttfaMs": null,
-        "cps": 33.3
+        "cps": 34.3
       },
       "releaseDate": "2023-11-08"
     },
@@ -32728,7 +32810,7 @@
         "ttsElo": 1045.6,
         "pricePer1mChars": 45,
         "ttfaMs": 264,
-        "cps": 20.2
+        "cps": 20.6
       },
       "releaseDate": "2026-08-12"
     },
@@ -32762,7 +32844,7 @@
         "ttsElo": 1178.1,
         "pricePer1mChars": 47.78,
         "ttfaMs": 79,
-        "cps": 42.9
+        "cps": 41.9
       },
       "releaseDate": "2026-09-30"
     },
@@ -32796,7 +32878,7 @@
         "ttsElo": 1171.4,
         "pricePer1mChars": 47.78,
         "ttfaMs": 87,
-        "cps": 43.4
+        "cps": 42.7
       },
       "releaseDate": "2026-09-22"
     },
@@ -32830,7 +32912,7 @@
         "ttsElo": 1155.3,
         "pricePer1mChars": 47.78,
         "ttfaMs": 82,
-        "cps": 42.9
+        "cps": 43.3
       },
       "releaseDate": "2026-08-31"
     },
@@ -32944,7 +33026,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 11.08,
+      "timeSec": 10.79,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -33045,7 +33127,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 5.26,
+      "timeSec": 5.44,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -33061,7 +33143,7 @@
         "ttsElo": 1123.3,
         "pricePer1mChars": 50,
         "ttfaMs": 153,
-        "cps": 85.3
+        "cps": 90.9
       },
       "releaseDate": "2026-10-22"
     },
@@ -33195,7 +33277,7 @@
         "ttsElo": 1048.1,
         "pricePer1mChars": 50,
         "ttfaMs": 143,
-        "cps": 81.7
+        "cps": 82.8
       },
       "releaseDate": "2026-05-19"
     },
@@ -33309,7 +33391,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.68,
+      "timeSec": 7.75,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -33325,7 +33407,7 @@
         "ttsElo": 1127.5,
         "pricePer1mChars": 60,
         "ttfaMs": 427,
-        "cps": 118.3
+        "cps": 120
       },
       "releaseDate": "2025-10-30"
     },
@@ -33405,7 +33487,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.85,
+      "timeSec": 6.81,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -33421,7 +33503,7 @@
         "ttsElo": 1086.2,
         "pricePer1mChars": 60,
         "ttfaMs": 400,
-        "cps": 112
+        "cps": 108.6
       },
       "releaseDate": "2025-03-31"
     },
@@ -33721,7 +33803,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.24,
+      "timeSec": 2.23,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -33737,7 +33819,7 @@
         "ttsElo": 1217.1,
         "pricePer1mChars": 85,
         "ttfaMs": 3308,
-        "cps": 40
+        "cps": 39.2
       },
       "releaseDate": "2026-08-26"
     },
@@ -33755,7 +33837,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.35,
+      "timeSec": 2.38,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -33771,7 +33853,7 @@
         "ttsElo": 1180.5,
         "pricePer1mChars": 85,
         "ttfaMs": 3250,
-        "cps": 40.6
+        "cps": 41.4
       },
       "releaseDate": "2026-04-30"
     },
@@ -33950,7 +34032,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.02,
+      "timeSec": 6.92,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -33966,7 +34048,7 @@
         "ttsElo": 1171.5,
         "pricePer1mChars": 100,
         "ttfaMs": 458,
-        "cps": 111
+        "cps": 110.8
       },
       "releaseDate": "2026-02-14"
     },
@@ -34015,7 +34097,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.64,
+      "timeSec": 7.51,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -34031,7 +34113,7 @@
         "ttsElo": 1124.5,
         "pricePer1mChars": 100,
         "ttfaMs": 437,
-        "cps": 110
+        "cps": 108.4
       },
       "releaseDate": "2025-10-30"
     },
@@ -34111,7 +34193,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.14,
+      "timeSec": 7.3,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -34127,7 +34209,7 @@
         "ttsElo": 1099.5,
         "pricePer1mChars": 100,
         "ttfaMs": 397,
-        "cps": 112.2
+        "cps": 114.4
       },
       "releaseDate": "2025-03-31"
     },
@@ -34178,7 +34260,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.93,
+      "timeSec": 4.81,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -34194,7 +34276,7 @@
         "ttsElo": 1033.8,
         "pricePer1mChars": 100,
         "ttfaMs": 1750,
-        "cps": 72.2
+        "cps": 71.7
       },
       "releaseDate": "2023-11-16"
     },
@@ -34228,7 +34310,7 @@
         "ttsElo": 988.3,
         "pricePer1mChars": 100,
         "ttfaMs": 124,
-        "cps": 131.2
+        "cps": 130.9
       },
       "releaseDate": "2024-07-23"
     },
@@ -34473,7 +34555,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.24,
+      "timeSec": 4.29,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -36209,6 +36291,17 @@
   "diffEvents": [
     {
       "date": "2026-12-22",
+      "releaseDate": "2026-12-21",
+      "kind": "new",
+      "tab": "models",
+      "id": "9c369cb1-c6e7-4d29-a3a4-bd937efa02ce",
+      "name": "Kimi K3.2 Flash",
+      "creator": "Kimi",
+      "score": 42.9,
+      "cost": 1.5425
+    },
+    {
+      "date": "2026-12-22",
       "releaseDate": "2026-12-08",
       "kind": "new",
       "tab": "models",
@@ -36415,17 +36508,6 @@
       "creator": "Google",
       "score": 54.8,
       "cost": 3.7997
-    },
-    {
-      "date": "2026-12-18",
-      "releaseDate": "2026-12-14",
-      "kind": "new",
-      "tab": "models",
-      "id": "e7a54873-24ad-4b27-b49e-b8f3c6a4d7b0",
-      "name": "DeepSeek V4.1 Flash 1214 (high)",
-      "creator": "DeepSeek",
-      "score": 35.6,
-      "cost": 0.9594
     }
   ]
 }
