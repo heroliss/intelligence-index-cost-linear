@@ -4,7 +4,7 @@
   "sourceUrl": "https://artificialanalysis.ai/",
   "manifestPath": "/data/b2ca3023f67eb50f.txt",
   "hostsManifestPath": "/data/324ed05c14a0dc8b.txt",
-  "updatedAt": "2026-12-26T18:17:31.513Z",
+  "updatedAt": "2026-12-27T00:17:17.597Z",
   "updateIntervalHours": 2,
   "changelog": [
     {
@@ -22249,13 +22249,75 @@
       ]
     },
     {
+      "id": "e00a520b90336304cd56ead289bb59f2",
+      "slug": "mirror",
+      "name": "Mirror - Beam 1.0",
+      "shortName": "Mirror - Beam 1.0",
+      "codingAgentIndex": 15.4770250896058,
+      "intelligenceIndex": 15.4770250896058,
+      "cost": 0.29118985194799446,
+      "creator": {
+        "name": "Reflection",
+        "color": "#195428"
+      },
+      "agentCreator": {
+        "name": "Reflection",
+        "color": "#195428"
+      },
+      "agentName": "Mirror",
+      "agentSlug": "mirror",
+      "modelName": "Beam 1.0",
+      "isReasoning": true,
+      "isOpenWeights": true,
+      "isDefault": false,
+      "isRouter": false,
+      "isUnavailable": false,
+      "benchmarkCount": 3,
+      "family": {
+        "slug": "Mirror:reflection-beam",
+        "name": "Mirror - Beam 1.0"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
+      "timeSec": 2427.06,
+      "agentStats": {
+        "steps": 97.6,
+        "totalTokens": 5566504,
+        "cacheHitRate": 92.3
+      },
+      "costPercentiles": {
+        "p05": 0.0462,
+        "p25": 0.1037,
+        "p50": 0.1771,
+        "p75": 0.2809,
+        "p95": 0.7275
+      },
+      "evalScores": [
+        {
+          "name": "FrontierCode 2.0",
+          "score": 4.76
+        },
+        {
+          "name": "SWE-Atlas-QnA",
+          "score": 37.63
+        },
+        {
+          "name": "Terminal-Bench v4",
+          "score": 4.04
+        }
+      ]
+    },
+    {
       "id": "3ce0ef67d90f20b548ea364d86088124",
       "slug": "antigravity-cli",
       "name": "Antigravity CLI - Gemini Helium (Low)",
       "shortName": "Antigravity CLI - Gemini Helium (low)",
       "codingAgentIndex": 13.7695576735093,
       "intelligenceIndex": 13.7695576735093,
-      "cost": 0.2235714534443355,
+      "cost": 0.29902112200337105,
       "creator": {
         "name": "Google",
         "color": "#34A853"
@@ -22289,11 +22351,11 @@
         "cacheHitRate": 83.01
       },
       "costPercentiles": {
-        "p05": 0.0772,
-        "p25": 0.1054,
-        "p50": 0.1499,
-        "p75": 0.2553,
-        "p95": 0.4853
+        "p05": 0.0886,
+        "p25": 0.1253,
+        "p50": 0.1919,
+        "p75": 0.3462,
+        "p95": 0.7091
       },
       "evalScores": [
         {
@@ -22493,68 +22555,6 @@
         {
           "name": "Terminal-Bench v4",
           "score": 55.05
-        }
-      ]
-    },
-    {
-      "id": "e00a520b90336304cd56ead289bb59f2",
-      "slug": "mirror",
-      "name": "Mirror - Beam 1.0",
-      "shortName": "Mirror - Beam 1.0",
-      "codingAgentIndex": 15.4770250896058,
-      "intelligenceIndex": 15.4770250896058,
-      "cost": 0.37187672512526615,
-      "creator": {
-        "name": "Reflection",
-        "color": "#195428"
-      },
-      "agentCreator": {
-        "name": "Reflection",
-        "color": "#195428"
-      },
-      "agentName": "Mirror",
-      "agentSlug": "mirror",
-      "modelName": "Beam 1.0",
-      "isReasoning": true,
-      "isOpenWeights": true,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "Mirror:reflection-beam",
-        "name": "Mirror - Beam 1.0"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 2427.06,
-      "agentStats": {
-        "steps": 97.6,
-        "totalTokens": 5566504,
-        "cacheHitRate": 92.3
-      },
-      "costPercentiles": {
-        "p05": 0.0543,
-        "p25": 0.1276,
-        "p50": 0.2244,
-        "p75": 0.3593,
-        "p95": 0.9326
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 4.76
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 37.63
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 4.04
         }
       ]
     },
@@ -22993,68 +22993,6 @@
       ]
     },
     {
-      "id": "d04b23380964b9c6f01543ad9c6ae5cf",
-      "slug": "zcode",
-      "name": "ZCode - GLM-5.3-Flash (Max)",
-      "shortName": "ZCode - GLM-5.3-Flash (max)",
-      "codingAgentIndex": 36.8214624742044,
-      "intelligenceIndex": 36.8214624742044,
-      "cost": 0.5474760528192402,
-      "creator": {
-        "name": "Z.ai",
-        "color": "#1c7ff8"
-      },
-      "agentCreator": {
-        "name": "Z.ai",
-        "color": "#1c7ff8"
-      },
-      "agentName": "ZCode",
-      "agentSlug": "zcode",
-      "modelName": "GLM-5.3-Flash (Max)",
-      "isReasoning": true,
-      "isOpenWeights": true,
-      "isDefault": false,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "ZCode:glm-5-3-flash",
-        "name": "ZCode - GLM-5.3-Flash"
-      },
-      "effort": {
-        "slug": "max",
-        "label": "max",
-        "level": 60
-      },
-      "timeSec": 2733.92,
-      "agentStats": {
-        "steps": 105.1,
-        "totalTokens": 15223140,
-        "cacheHitRate": 96.31
-      },
-      "costPercentiles": {
-        "p05": 0.0522,
-        "p25": 0.134,
-        "p50": 0.2523,
-        "p75": 0.5514,
-        "p95": 1.7386
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 17.51
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 54.57
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 38.38
-        }
-      ]
-    },
-    {
       "id": "2827f8a25558cdb94dfada79c70b0d8c",
       "slug": "codex",
       "name": "Codex - GPT-6.2 Sol (Medium)",
@@ -23485,6 +23423,68 @@
         {
           "name": "Terminal-Bench v4",
           "score": 53.54
+        }
+      ]
+    },
+    {
+      "id": "d04b23380964b9c6f01543ad9c6ae5cf",
+      "slug": "zcode",
+      "name": "ZCode - GLM-5.3-Flash (Max)",
+      "shortName": "ZCode - GLM-5.3-Flash (max)",
+      "codingAgentIndex": 36.8214624742044,
+      "intelligenceIndex": 36.8214624742044,
+      "cost": 0.8328085824849132,
+      "creator": {
+        "name": "Z.ai",
+        "color": "#1c7ff8"
+      },
+      "agentCreator": {
+        "name": "Z.ai",
+        "color": "#1c7ff8"
+      },
+      "agentName": "ZCode",
+      "agentSlug": "zcode",
+      "modelName": "GLM-5.3-Flash (Max)",
+      "isReasoning": true,
+      "isOpenWeights": true,
+      "isDefault": false,
+      "isRouter": false,
+      "isUnavailable": false,
+      "benchmarkCount": 3,
+      "family": {
+        "slug": "ZCode:glm-5-3-flash",
+        "name": "ZCode - GLM-5.3-Flash"
+      },
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
+      "timeSec": 2733.92,
+      "agentStats": {
+        "steps": 105.1,
+        "totalTokens": 15223140,
+        "cacheHitRate": 96.31
+      },
+      "costPercentiles": {
+        "p05": 0.0739,
+        "p25": 0.1998,
+        "p50": 0.3835,
+        "p75": 0.8503,
+        "p95": 2.6899
+      },
+      "evalScores": [
+        {
+          "name": "FrontierCode 2.0",
+          "score": 17.51
+        },
+        {
+          "name": "SWE-Atlas-QnA",
+          "score": 54.57
+        },
+        {
+          "name": "Terminal-Bench v4",
+          "score": 38.38
         }
       ]
     },
@@ -25879,68 +25879,6 @@
       ]
     },
     {
-      "id": "f547ba043e9627fd184c2e7e5fb35998",
-      "slug": "antigravity-cli",
-      "name": "Antigravity CLI - Gemini 4 Neon (Xhigh)",
-      "shortName": "Antigravity CLI - Gemini 4 Neon (xhigh)",
-      "codingAgentIndex": 58.8079094710547,
-      "intelligenceIndex": 58.8079094710547,
-      "cost": 6.864887618650215,
-      "creator": {
-        "name": "Google",
-        "color": "#34A853"
-      },
-      "agentCreator": {
-        "name": "Google",
-        "color": "#34A853"
-      },
-      "agentName": "Antigravity CLI",
-      "agentSlug": "antigravity-cli",
-      "modelName": "Gemini 4 Neon (Xhigh)",
-      "isReasoning": true,
-      "isOpenWeights": false,
-      "isDefault": true,
-      "isRouter": false,
-      "isUnavailable": false,
-      "benchmarkCount": 3,
-      "family": {
-        "slug": "Antigravity CLI:gemini-4-neon",
-        "name": "Antigravity CLI - Gemini 4 Neon"
-      },
-      "effort": {
-        "slug": "xhigh",
-        "label": "xhigh",
-        "level": 50
-      },
-      "timeSec": 1828.76,
-      "agentStats": {
-        "steps": 177.2,
-        "totalTokens": 13871537,
-        "cacheHitRate": 95.27
-      },
-      "costPercentiles": {
-        "p05": 1.9737,
-        "p25": 3.5963,
-        "p50": 5.4937,
-        "p75": 8.7629,
-        "p95": 16.1991
-      },
-      "evalScores": [
-        {
-          "name": "FrontierCode 2.0",
-          "score": 43.03
-        },
-        {
-          "name": "SWE-Atlas-QnA",
-          "score": 67.74
-        },
-        {
-          "name": "Terminal-Bench v4",
-          "score": 65.66
-        }
-      ]
-    },
-    {
       "id": "37d7db5622db33bcc5c6824d564246e7",
       "slug": "claude-code",
       "name": "Claude Code - Claude Fable 5.2 (High, Default Fallback)",
@@ -26300,6 +26238,68 @@
         {
           "name": "Terminal-Bench v4",
           "score": 64.65
+        }
+      ]
+    },
+    {
+      "id": "f547ba043e9627fd184c2e7e5fb35998",
+      "slug": "antigravity-cli",
+      "name": "Antigravity CLI - Gemini 4 Neon (Xhigh)",
+      "shortName": "Antigravity CLI - Gemini 4 Neon (xhigh)",
+      "codingAgentIndex": 58.8079094710547,
+      "intelligenceIndex": 58.8079094710547,
+      "cost": 9.958996318481217,
+      "creator": {
+        "name": "Google",
+        "color": "#34A853"
+      },
+      "agentCreator": {
+        "name": "Google",
+        "color": "#34A853"
+      },
+      "agentName": "Antigravity CLI",
+      "agentSlug": "antigravity-cli",
+      "modelName": "Gemini 4 Neon (Xhigh)",
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "isDefault": true,
+      "isRouter": false,
+      "isUnavailable": false,
+      "benchmarkCount": 3,
+      "family": {
+        "slug": "Antigravity CLI:gemini-4-neon",
+        "name": "Antigravity CLI - Gemini 4 Neon"
+      },
+      "effort": {
+        "slug": "xhigh",
+        "label": "xhigh",
+        "level": 50
+      },
+      "timeSec": 1828.76,
+      "agentStats": {
+        "steps": 177.2,
+        "totalTokens": 13871537,
+        "cacheHitRate": 95.27
+      },
+      "costPercentiles": {
+        "p05": 2.5227,
+        "p25": 4.9446,
+        "p50": 7.7624,
+        "p75": 12.8269,
+        "p95": 24.9179
+      },
+      "evalScores": [
+        {
+          "name": "FrontierCode 2.0",
+          "score": 43.03
+        },
+        {
+          "name": "SWE-Atlas-QnA",
+          "score": 67.74
+        },
+        {
+          "name": "Terminal-Bench v4",
+          "score": 65.66
         }
       ]
     },
@@ -29071,7 +29071,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1059.5,
         "pricePer1mChars": 0.65,
-        "ttfaMs": 1618,
+        "ttfaMs": 1634,
         "cps": 205.8
       },
       "releaseDate": "2025-01-27"
@@ -29090,7 +29090,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 0.21,
+      "timeSec": 0.23,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -29106,7 +29106,7 @@
         "ttsElo": 884.6,
         "pricePer1mChars": 2.82,
         "ttfaMs": null,
-        "cps": 2.9
+        "cps": 3.2
       },
       "releaseDate": "2023-06-13"
     },
@@ -29252,7 +29252,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 23.88,
+      "timeSec": 23.07,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -29267,8 +29267,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 916.2,
         "pricePer1mChars": 4,
-        "ttfaMs": 646,
-        "cps": 403
+        "ttfaMs": 650,
+        "cps": 385.7
       },
       "releaseDate": "2016-09-08"
     },
@@ -29286,7 +29286,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 26.4,
+      "timeSec": 27.29,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -29301,8 +29301,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 885.2,
         "pricePer1mChars": 4,
-        "ttfaMs": 585,
-        "cps": 433.3
+        "ttfaMs": 593,
+        "cps": 458.5
       },
       "releaseDate": "2018-08-28"
     },
@@ -29431,8 +29431,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1300.1,
         "pricePer1mChars": 6.58,
-        "ttfaMs": 95,
-        "cps": 242.3
+        "ttfaMs": 94,
+        "cps": 254.4
       },
       "releaseDate": "2026-11-03"
     },
@@ -29450,7 +29450,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.95,
+      "timeSec": 7.86,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -29465,7 +29465,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1257.1,
         "pricePer1mChars": 6.58,
-        "ttfaMs": 91,
+        "ttfaMs": 92,
         "cps": 125.9
       },
       "releaseDate": "2026-07-01"
@@ -29484,7 +29484,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 8.59,
+      "timeSec": 8.45,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -29499,8 +29499,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1110.4,
         "pricePer1mChars": 6.58,
-        "ttfaMs": 104,
-        "cps": 138.1
+        "ttfaMs": 102,
+        "cps": 134.3
       },
       "releaseDate": "2026-02-19"
     },
@@ -29740,7 +29740,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.61,
+      "timeSec": 2.41,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -29756,7 +29756,7 @@
         "ttsElo": 1076.5,
         "pricePer1mChars": 9.15,
         "ttfaMs": 5944,
-        "cps": 41.6
+        "cps": 39
       },
       "releaseDate": "2025-12-10"
     },
@@ -29852,7 +29852,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1156.7,
         "pricePer1mChars": 10,
-        "ttfaMs": 124,
+        "ttfaMs": 125,
         "cps": 110
       },
       "releaseDate": "2026-07-21"
@@ -29886,7 +29886,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1149.4,
         "pricePer1mChars": 10,
-        "ttfaMs": 139,
+        "ttfaMs": 137,
         "cps": 96.6
       },
       "releaseDate": "2026-10-28"
@@ -29967,7 +29967,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.97,
+      "timeSec": 7.12,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -29982,8 +29982,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1138.4,
         "pricePer1mChars": 10.1,
-        "ttfaMs": 477,
-        "cps": 108.6
+        "ttfaMs": 473,
+        "cps": 112.6
       },
       "releaseDate": "2026-05-25"
     },
@@ -30001,7 +30001,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.98,
+      "timeSec": 7.59,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30016,8 +30016,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1041.1,
         "pricePer1mChars": 10.1,
-        "ttfaMs": 438,
-        "cps": 115.9
+        "ttfaMs": 411,
+        "cps": 118.7
       },
       "releaseDate": "2025-07-08"
     },
@@ -30067,7 +30067,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 15.16,
+      "timeSec": 15.15,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30082,8 +30082,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1216.2,
         "pricePer1mChars": 10.42,
-        "ttfaMs": 79,
-        "cps": 251.2
+        "ttfaMs": 80,
+        "cps": 256.5
       },
       "releaseDate": "2026-08-25"
     },
@@ -30147,8 +30147,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1270.2,
         "pricePer1mChars": 11.03,
-        "ttfaMs": 293,
-        "cps": 114.3
+        "ttfaMs": 291,
+        "cps": 115.1
       },
       "releaseDate": "2026-09-23"
     },
@@ -30166,7 +30166,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.77,
+      "timeSec": 3.74,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30181,8 +30181,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 941.8,
         "pricePer1mChars": 11.03,
-        "ttfaMs": 648,
-        "cps": 59.9
+        "ttfaMs": 643,
+        "cps": 61.3
       },
       "releaseDate": "2025-09-22"
     },
@@ -30279,7 +30279,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1211.1,
         "pricePer1mChars": 13,
-        "ttfaMs": 530,
+        "ttfaMs": 554,
         "cps": 107.4
       },
       "releaseDate": "2026-10-20"
@@ -30347,7 +30347,7 @@
         "ttsElo": 1308.7,
         "pricePer1mChars": 14,
         "ttfaMs": 1422,
-        "cps": 82.8
+        "cps": 83.4
       },
       "releaseDate": "2026-11-19"
     },
@@ -30412,7 +30412,7 @@
         "ttsElo": 1182,
         "pricePer1mChars": 14.23,
         "ttfaMs": 300,
-        "cps": 19
+        "cps": 19.2
       },
       "releaseDate": "2026-08-12"
     },
@@ -30509,8 +30509,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1281.3,
         "pricePer1mChars": 15,
-        "ttfaMs": 252,
-        "cps": 95.6
+        "ttfaMs": 251,
+        "cps": 97.7
       },
       "releaseDate": "2026-10-29"
     },
@@ -30560,7 +30560,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 6.68,
+      "timeSec": 6.76,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30575,8 +30575,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1239.9,
         "pricePer1mChars": 15,
-        "ttfaMs": 186,
-        "cps": 107
+        "ttfaMs": 181,
+        "cps": 110.6
       },
       "releaseDate": "2026-10-14"
     },
@@ -30594,7 +30594,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 10.18,
+      "timeSec": 10.19,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30610,7 +30610,7 @@
         "ttsElo": 1205,
         "pricePer1mChars": 15,
         "ttfaMs": 224,
-        "cps": 168.6
+        "cps": 169.9
       },
       "releaseDate": "2026-10-28"
     },
@@ -30628,7 +30628,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 10.53,
+      "timeSec": 10.61,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30662,7 +30662,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.65,
+      "timeSec": 4.56,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30678,7 +30678,7 @@
         "ttsElo": 1177.8,
         "pricePer1mChars": 15,
         "ttfaMs": 243,
-        "cps": 80
+        "cps": 79.6
       },
       "releaseDate": "2026-10-14"
     },
@@ -30696,7 +30696,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 20.35,
+      "timeSec": 21.29,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30711,8 +30711,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1166.2,
         "pricePer1mChars": 15,
-        "ttfaMs": 260,
-        "cps": 346.6
+        "ttfaMs": 265,
+        "cps": 352.5
       },
       "releaseDate": "2026-03-16"
     },
@@ -30809,8 +30809,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1101.2,
         "pricePer1mChars": 15,
-        "ttfaMs": 175,
-        "cps": 130.5
+        "ttfaMs": 177,
+        "cps": 132.2
       },
       "releaseDate": "2026-03-10"
     },
@@ -30828,7 +30828,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.93,
+      "timeSec": 4.05,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30844,7 +30844,7 @@
         "ttsElo": 1092.9,
         "pricePer1mChars": 15,
         "ttfaMs": null,
-        "cps": 64.8
+        "cps": 67
       },
       "releaseDate": "2025-06-03"
     },
@@ -30877,7 +30877,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1089.2,
         "pricePer1mChars": 15,
-        "ttfaMs": 1485,
+        "ttfaMs": 1422,
         "cps": 150.7
       },
       "releaseDate": "2023-11-06"
@@ -30958,7 +30958,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 5.26,
+      "timeSec": 5.48,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -30974,7 +30974,7 @@
         "ttsElo": 1033,
         "pricePer1mChars": 15,
         "ttfaMs": 283,
-        "cps": 79.1
+        "cps": 80.1
       },
       "releaseDate": "2018-09-24"
     },
@@ -30992,7 +30992,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 4.69,
+      "timeSec": 4.66,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31008,7 +31008,7 @@
         "ttsElo": 1031,
         "pricePer1mChars": 15,
         "ttfaMs": null,
-        "cps": 68.3
+        "cps": 66.6
       },
       "releaseDate": "2026-06-04"
     },
@@ -31057,7 +31057,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 6.77,
+      "timeSec": 6.69,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31072,7 +31072,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1095.4,
         "pricePer1mChars": 16,
-        "ttfaMs": 636,
+        "ttfaMs": 659,
         "cps": 110.2
       },
       "releaseDate": "2026-03-26"
@@ -31106,7 +31106,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 898.2,
         "pricePer1mChars": 16,
-        "ttfaMs": 186,
+        "ttfaMs": 190,
         "cps": 768.3
       },
       "releaseDate": "2019-07-30"
@@ -31125,7 +31125,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 40.53,
+      "timeSec": 41.14,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31141,7 +31141,7 @@
         "ttsElo": 891,
         "pricePer1mChars": 16,
         "ttfaMs": 413,
-        "cps": 648.5
+        "cps": 651
       },
       "releaseDate": "2022-06-27"
     },
@@ -31159,7 +31159,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.84,
+      "timeSec": 3.83,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31174,8 +31174,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1288.5,
         "pricePer1mChars": 16.49,
-        "ttfaMs": 605,
-        "cps": 64.8
+        "ttfaMs": 599,
+        "cps": 65
       },
       "releaseDate": "2026-09-23"
     },
@@ -31224,7 +31224,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.68,
+      "timeSec": 2.7,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31239,8 +31239,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1221.4,
         "pricePer1mChars": 18.31,
-        "ttfaMs": 1020,
-        "cps": 40.8
+        "ttfaMs": 1013,
+        "cps": 41.8
       },
       "releaseDate": "2026-04-15"
     },
@@ -31389,7 +31389,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 9.59,
+      "timeSec": 9.56,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31405,7 +31405,7 @@
         "ttsElo": 1300.6,
         "pricePer1mChars": 19.5,
         "ttfaMs": 177,
-        "cps": 164.5
+        "cps": 163.2
       },
       "releaseDate": "2026-10-29"
     },
@@ -31628,8 +31628,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1133.8,
         "pricePer1mChars": 20.2,
-        "ttfaMs": 738,
-        "cps": 78.9
+        "ttfaMs": 731,
+        "cps": 81.1
       },
       "releaseDate": "2026-05-25"
     },
@@ -31662,8 +31662,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1277.1,
         "pricePer1mChars": 20.83,
-        "ttfaMs": 182,
-        "cps": 87.2
+        "ttfaMs": 185,
+        "cps": 87.8
       },
       "releaseDate": "2026-08-31"
     },
@@ -31712,7 +31712,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 5.2,
+      "timeSec": 5.14,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31727,8 +31727,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1157.9,
         "pricePer1mChars": 22,
-        "ttfaMs": 183,
-        "cps": 82.8
+        "ttfaMs": 176,
+        "cps": 84.2
       },
       "releaseDate": "2026-03-30"
     },
@@ -31777,7 +31777,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.07,
+      "timeSec": 4.01,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -31792,8 +31792,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1033.6,
         "pricePer1mChars": 25,
-        "ttfaMs": 411,
-        "cps": 69.6
+        "ttfaMs": 414,
+        "cps": 67.3
       },
       "releaseDate": "2026-03-24"
     },
@@ -32077,8 +32077,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1108.5,
         "pricePer1mChars": 30,
-        "ttfaMs": 2481,
-        "cps": 102.3
+        "ttfaMs": 2554,
+        "cps": 102.1
       },
       "releaseDate": "2023-11-06"
     },
@@ -32189,7 +32189,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.23,
+      "timeSec": 7.24,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -32223,7 +32223,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.63,
+      "timeSec": 7.64,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -32238,8 +32238,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1061.8,
         "pricePer1mChars": 30,
-        "ttfaMs": 1521,
-        "cps": 130
+        "ttfaMs": 1702,
+        "cps": 130.6
       },
       "releaseDate": "2025-03-12"
     },
@@ -32272,8 +32272,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1029.2,
         "pricePer1mChars": 30,
-        "ttfaMs": 643,
-        "cps": 99.6
+        "ttfaMs": 616,
+        "cps": 97.4
       },
       "releaseDate": "2025-01-20"
     },
@@ -32291,7 +32291,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 33.01,
+      "timeSec": 32.63,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -32306,8 +32306,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 904.4,
         "pricePer1mChars": 31.13,
-        "ttfaMs": 242,
-        "cps": 569.7
+        "ttfaMs": 241,
+        "cps": 568.4
       },
       "releaseDate": "2025-03-06"
     },
@@ -32496,7 +32496,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1233.5,
         "pricePer1mChars": 34,
-        "ttfaMs": 333,
+        "ttfaMs": 291,
         "cps": 53.4
       },
       "releaseDate": "2026-08-23"
@@ -32764,7 +32764,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 9.4,
+      "timeSec": 8.06,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -32779,8 +32779,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1343.5,
         "pricePer1mChars": 40,
-        "ttfaMs": null,
-        "cps": 141.6
+        "ttfaMs": 163,
+        "cps": 125.5
       },
       "releaseDate": "2026-09-28"
     },
@@ -32845,7 +32845,7 @@
         "ttsElo": 1135.8,
         "pricePer1mChars": 40,
         "ttfaMs": 2884,
-        "cps": 34.3
+        "cps": 34.6
       },
       "releaseDate": "2026-02-12"
     },
@@ -33022,7 +33022,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": true,
-      "timeSec": 2.1,
+      "timeSec": 2.14,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -33038,7 +33038,7 @@
         "ttsElo": 914.6,
         "pricePer1mChars": 40.44,
         "ttfaMs": null,
-        "cps": 31.4
+        "cps": 32.4
       },
       "releaseDate": "2023-11-08"
     },
@@ -33103,7 +33103,7 @@
         "ttsElo": 1045.7,
         "pricePer1mChars": 45,
         "ttfaMs": 306,
-        "cps": 22
+        "cps": 23.2
       },
       "releaseDate": "2026-08-12"
     },
@@ -33136,8 +33136,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1180.5,
         "pricePer1mChars": 47.78,
-        "ttfaMs": 86,
-        "cps": 43.4
+        "ttfaMs": 87,
+        "cps": 43.3
       },
       "releaseDate": "2026-09-30"
     },
@@ -33189,7 +33189,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 3.04,
+      "timeSec": 2.6,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -33204,8 +33204,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1154.6,
         "pricePer1mChars": 47.78,
-        "ttfaMs": 87,
-        "cps": 51.6
+        "ttfaMs": 84,
+        "cps": 47
       },
       "releaseDate": "2026-08-31"
     },
@@ -33300,8 +33300,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1297.4,
         "pricePer1mChars": 49,
-        "ttfaMs": 267,
-        "cps": 203.5
+        "ttfaMs": 262,
+        "cps": 206.7
       },
       "releaseDate": "2026-08-17"
     },
@@ -33334,7 +33334,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1198.4,
         "pricePer1mChars": 49,
-        "ttfaMs": 257,
+        "ttfaMs": 263,
         "cps": 187.6
       },
       "releaseDate": "2026-05-04"
@@ -33368,7 +33368,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1063.3,
         "pricePer1mChars": 49,
-        "ttfaMs": 411,
+        "ttfaMs": 396,
         "cps": 131.3
       },
       "releaseDate": "2025-10-29"
@@ -33387,7 +33387,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.61,
+      "timeSec": 4.94,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -33402,8 +33402,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1217.4,
         "pricePer1mChars": 50,
-        "ttfaMs": null,
-        "cps": 68
+        "ttfaMs": 310,
+        "cps": 73.2
       },
       "releaseDate": "2026-08-19"
     },
@@ -33421,7 +33421,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 5.43,
+      "timeSec": 5.49,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -33436,8 +33436,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1123.8,
         "pricePer1mChars": 50,
-        "ttfaMs": 143,
-        "cps": 90.4
+        "ttfaMs": 145,
+        "cps": 91.4
       },
       "releaseDate": "2026-10-22"
     },
@@ -33455,7 +33455,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 51.98,
+      "timeSec": 49.43,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -33470,8 +33470,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1093.3,
         "pricePer1mChars": 50,
-        "ttfaMs": null,
-        "cps": 746.7
+        "ttfaMs": 214,
+        "cps": 748.4
       },
       "releaseDate": "2024-07-19"
     },
@@ -33489,7 +33489,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 46.86,
+      "timeSec": 43.37,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -33504,8 +33504,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1074.4,
         "pricePer1mChars": 50,
-        "ttfaMs": null,
-        "cps": 743.3
+        "ttfaMs": 151,
+        "cps": 726.8
       },
       "releaseDate": "2024-12-18"
     },
@@ -33538,8 +33538,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1072,
         "pricePer1mChars": 50,
-        "ttfaMs": 716,
-        "cps": 99.5
+        "ttfaMs": 730,
+        "cps": 98.4
       },
       "releaseDate": "2025-01-15"
     },
@@ -33557,7 +33557,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 5.5,
+      "timeSec": 5.51,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -33573,7 +33573,7 @@
         "ttsElo": 1047.5,
         "pricePer1mChars": 50,
         "ttfaMs": 147,
-        "cps": 91.7
+        "cps": 91.8
       },
       "releaseDate": "2026-05-19"
     },
@@ -33622,7 +33622,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.92,
+      "timeSec": 7.03,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -33637,8 +33637,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1151.1,
         "pricePer1mChars": 60,
-        "ttfaMs": 418,
-        "cps": 107
+        "ttfaMs": 423,
+        "cps": 109.3
       },
       "releaseDate": "2026-02-14"
     },
@@ -33702,8 +33702,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1127.8,
         "pricePer1mChars": 60,
-        "ttfaMs": 418,
-        "cps": 112.4
+        "ttfaMs": 427,
+        "cps": 116.6
       },
       "releaseDate": "2025-10-30"
     },
@@ -33798,8 +33798,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1086.1,
         "pricePer1mChars": 60,
-        "ttfaMs": 414,
-        "cps": 110.2
+        "ttfaMs": 407,
+        "cps": 109.7
       },
       "releaseDate": "2025-03-31"
     },
@@ -34035,7 +34035,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.24,
+      "timeSec": 4.38,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -34050,8 +34050,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1342,
         "pricePer1mChars": 80,
-        "ttfaMs": null,
-        "cps": 60.4
+        "ttfaMs": 580,
+        "cps": 67.1
       },
       "releaseDate": "2026-09-28"
     },
@@ -34100,7 +34100,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 2.36,
+      "timeSec": 2.37,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -34116,7 +34116,7 @@
         "ttsElo": 1218.8,
         "pricePer1mChars": 85,
         "ttfaMs": 3159,
-        "cps": 39.8
+        "cps": 40.5
       },
       "releaseDate": "2026-08-26"
     },
@@ -34262,7 +34262,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.13,
+      "timeSec": 4.27,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -34277,8 +34277,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1198.5,
         "pricePer1mChars": 100,
-        "ttfaMs": null,
-        "cps": 61.9
+        "ttfaMs": 435,
+        "cps": 60.8
       },
       "releaseDate": "2026-02-02"
     },
@@ -34296,7 +34296,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 7.49,
+      "timeSec": 7.8,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -34312,7 +34312,7 @@
         "ttsElo": 1171.8,
         "pricePer1mChars": 100,
         "ttfaMs": 464,
-        "cps": 105.4
+        "cps": 110.3
       },
       "releaseDate": "2026-02-14"
     },
@@ -34361,7 +34361,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.91,
+      "timeSec": 7.34,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -34376,8 +34376,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1124.7,
         "pricePer1mChars": 100,
-        "ttfaMs": 449,
-        "cps": 104.7
+        "ttfaMs": 450,
+        "cps": 108.4
       },
       "releaseDate": "2025-10-30"
     },
@@ -34457,7 +34457,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 6.18,
+      "timeSec": 6.11,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -34472,8 +34472,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1099.2,
         "pricePer1mChars": 100,
-        "ttfaMs": 394,
-        "cps": 101.6
+        "ttfaMs": 439,
+        "cps": 100.8
       },
       "releaseDate": "2025-03-31"
     },
@@ -34491,7 +34491,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 15.14,
+      "timeSec": 14.63,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -34506,8 +34506,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1090.6,
         "pricePer1mChars": 100,
-        "ttfaMs": null,
-        "cps": 223.5
+        "ttfaMs": 636,
+        "cps": 233.1
       },
       "releaseDate": "2023-08-22"
     },
@@ -34525,7 +34525,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.98,
+      "timeSec": 4.83,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -34540,8 +34540,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1034,
         "pricePer1mChars": 100,
-        "ttfaMs": 1709,
-        "cps": 76.7
+        "ttfaMs": 1676,
+        "cps": 74.2
       },
       "releaseDate": "2023-11-16"
     },
@@ -34559,7 +34559,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 8.17,
+      "timeSec": 8.33,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -34575,7 +34575,7 @@
         "ttsElo": 988.5,
         "pricePer1mChars": 100,
         "ttfaMs": 125,
-        "cps": 126.4
+        "cps": 127.2
       },
       "releaseDate": "2024-07-23"
     },
@@ -34720,7 +34720,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 17.19,
+      "timeSec": 17.16,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -34735,8 +34735,8 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1074.5,
         "pricePer1mChars": 160,
-        "ttfaMs": 1543,
-        "cps": 284.5
+        "ttfaMs": 1539,
+        "cps": 285.3
       },
       "releaseDate": "2023-02-08"
     },
@@ -34754,7 +34754,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.37,
+      "timeSec": 4.4,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -34770,7 +34770,7 @@
         "ttsElo": 1068.7,
         "pricePer1mChars": 160,
         "ttfaMs": 2054,
-        "cps": 73.2
+        "cps": 73.4
       },
       "releaseDate": "2023-12-23"
     },
@@ -34820,7 +34820,7 @@
       },
       "isReasoning": false,
       "isOpenWeights": false,
-      "timeSec": 4.51,
+      "timeSec": 4.47,
       "mediaScores": {
         "t2i": null,
         "imgEdit": null,
@@ -34835,7 +34835,7 @@
         "unitEn": "/ 1k chars",
         "ttsElo": 1071.5,
         "pricePer1mChars": 191.56,
-        "ttfaMs": 530,
+        "ttfaMs": 516,
         "cps": 64.3
       },
       "releaseDate": "2026-05-07"
@@ -36618,6 +36618,50 @@
   ],
   "diffEvents": [
     {
+      "date": "2026-12-27",
+      "kind": "price-drop",
+      "tab": "coding-agents",
+      "id": "e00a520b90336304cd56ead289bb59f2",
+      "name": "Mirror - Beam 1.0",
+      "creator": "Reflection",
+      "oldCost": 0.3719,
+      "cost": 0.2912,
+      "pct": -22
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "price-up",
+      "tab": "coding-agents",
+      "id": "d04b23380964b9c6f01543ad9c6ae5cf",
+      "name": "ZCode - GLM-5.3-Flash (max)",
+      "creator": "Z.ai",
+      "oldCost": 0.5475,
+      "cost": 0.8328,
+      "pct": 52
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "price-up",
+      "tab": "coding-agents",
+      "id": "f547ba043e9627fd184c2e7e5fb35998",
+      "name": "Antigravity CLI - Gemini 4 Neon (xhigh)",
+      "creator": "Google",
+      "oldCost": 6.8649,
+      "cost": 9.959,
+      "pct": 45
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "price-up",
+      "tab": "coding-agents",
+      "id": "3ce0ef67d90f20b548ea364d86088124",
+      "name": "Antigravity CLI - Gemini Helium (low)",
+      "creator": "Google",
+      "oldCost": 0.2236,
+      "cost": 0.299,
+      "pct": 34
+    },
+    {
       "date": "2026-12-24",
       "releaseDate": "2026-12-11",
       "kind": "new",
@@ -36792,51 +36836,6 @@
       "creator": "Meta",
       "score": 31,
       "cost": 2.7712
-    },
-    {
-      "date": "2026-12-23",
-      "releaseDate": "2026-12-18",
-      "kind": "new",
-      "tab": "cyber",
-      "id": "79f4d93a-79c0-45cb-a5b0-7435a23ed35a",
-      "name": "Muse Glimmer 1.5 (xhigh)",
-      "creator": "Meta",
-      "score": 54.8,
-      "cost": 1.8868
-    },
-    {
-      "date": "2026-12-23",
-      "releaseDate": "2026-12-14",
-      "kind": "new",
-      "tab": "media",
-      "id": "vid:24560c8e-f93a-4e8b-b58c-fe9f3590294d",
-      "name": "Kling 4.5 Preview",
-      "creator": "KlingAI",
-      "mediaKind": "video",
-      "score": 90.6,
-      "cost": 1.23
-    },
-    {
-      "date": "2026-12-23",
-      "kind": "price-drop",
-      "tab": "cyber",
-      "id": "5b52def2-ac9b-4465-ad80-91ea8079e253",
-      "name": "Nemotron 3 Ultra",
-      "creator": "NVIDIA",
-      "oldCost": 4.1572,
-      "cost": 3.1046,
-      "pct": -25
-    },
-    {
-      "date": "2026-12-23",
-      "kind": "price-up",
-      "tab": "models",
-      "id": "73d020ae-d00f-4285-b185-d163d464b33c",
-      "name": "SubQ Savant 1.5",
-      "creator": "Subquadratic",
-      "oldCost": 0.8904,
-      "cost": 0.922,
-      "pct": 4
     }
   ]
 }
