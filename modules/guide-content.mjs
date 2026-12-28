@@ -18,8 +18,8 @@ export const GUIDE_TAB_META = {
     badgeEn: 'Baseline · Widest Coverage',
     titleZh: '综合智能（Artificial Analysis v5）',
     titleEn: 'Intelligence Index (Artificial Analysis v5)',
-    descZh: '将代码、科学推理、百万长上下文、全科闭卷等 10 项标准化任务合成为 0–100 总分，并同口径记录真实跑完一套任务的美元 API 花费与平均耗时，是新手对比“花多少钱买多少智商”的第一入口。',
-    descEn: 'Combines 10 standardized tasks (coding, reasoning, long context, closed-book knowledge) into a 0–100 score paired with real USD API cost and wall time — the best starting point for value comparisons.',
+    descZh: 'AA 综合分汇集知识工作、编程、科学和通识评测，同一任务集提供成本与耗时。需要看实际多轮工作时，可切换到 Agent Arena 全榜百分位。',
+    descEn: 'AA measures knowledge work, coding, science and general ability with comparable cost and duration. Switch to the Agent Arena percentile for user sessions.',
     trapZh: '单榜总分高不等于实测体感好，也可能伴随高盲区幻觉率或高单次成本（常规月卡多不含）；点选任意圆点可在锁定卡查看风险提示，或去「机构分榜 → 争议分歧榜」核验硬考与盲测口碑差。',
     trapEn: 'High overall scores don’t guarantee great real-world feel and can mask high blind-spot hallucination or API-only burn. Click any dot to inspect caveat badges or check the Org Divergence board.',
     recipes: [
@@ -56,12 +56,12 @@ export const GUIDE_TAB_META = {
   frontier: {
     shortZh: '前沿极限',
     shortEn: 'Frontier Hard',
-    badgeZh: '去水份硬考 · 专测旗舰分差',
+    badgeZh: '风格控制硬考 · 专测旗舰分差',
     badgeEn: 'Unsaturated Hard Suites',
     titleZh: '前沿极限（剔除已饱和旧题）',
     titleEn: 'Frontier Hard (Strips Saturated Legacy Suites)',
-    descZh: '很多常见基准在顶级模型上已经考到 90%+ 失去区分度。本榜只保留 GDP-PDF 全过、FrontierCode 2.0、Terminal 4.0、CritPt、Automation 与 HLE 六大未饱和难题，专门拉开旗舰硬实力差距。',
-    descEn: 'Legacy tests hit 90%+ ceilings on top models. This tab keeps only 6 unsaturated hard suites (GDP-PDF, FrontierCode 2.0, Terminal 4.0, CritPt, Automation, HLE) to reveal true SOTA separation.',
+    descZh: '本站以六项完整实测计算。GDP.pdf 和 HLE-Diamond 各占 25%，FrontierCode 2.0、Terminal-Bench 4.1、FrontierPhysics 与 Terminal-Bench-Science 各占 12.5%。名次变化与同批 AA 综合排名比较。',
+    descEn: 'Site score using complete records. GDP.pdf and HLE-Diamond each weigh 25%. FrontierCode 2.0, Terminal-Bench 4.1, FrontierPhysics and Terminal-Bench-Science each weigh 12.5%. Rank change compares the same AA cohort.',
     trapZh: '难题本身高度依赖深度思考 Token，成本跨度极大；别忘了结合「抗刷榜跃升」标签找出低价却在难题逆袭的黑马。',
     trapEn: 'Hard suites burn heavy reasoning tokens; watch the rank-riser filter to catch lower-priced models that jump ahead when easy questions are removed.',
     recipes: [
@@ -74,10 +74,10 @@ export const GUIDE_TAB_META = {
       },
       {
         id: 'frontier-mlcr',
-        titleZh: '百万长上下文压力测试 (MLCR)',
-        titleEn: 'Million-Token Long-Context Stress Test (MLCR)',
-        descZh: '把纵轴切为 MLCR 超长上下文，许多短文本高分模型在百万字多文档检索里会断崖下跌。',
-        descEn: 'Switch Y-axis to MLCR long-context retrieval — many strong short-context models drop sharply at massive document scales.'
+        titleZh: '医学长上下文 (MLCR)',
+        titleEn: 'Medical long-context reasoning (MLCR)',
+        descZh: '查看模型处理长篇医学材料的实测表现。只显示有该项成绩的模型。',
+        descEn: 'See results on long medical documents. Models without a measured result are omitted.'
       },
       {
         id: 'frontier-law',
@@ -96,13 +96,13 @@ export const GUIDE_TAB_META = {
     ]
   },
   'human-arena': {
-    shortZh: '人类审美',
+    shortZh: '人类偏好',
     shortEn: 'Human Arena',
     badgeZh: '真人盲测 · 体感与审美',
     badgeEn: 'Blind Human Taste & Vibe',
-    titleZh: '人类与审美（体感 · 视觉 · 办公交付）',
-    titleEn: 'Human & Aesthetic Arena (Chat · Design · Deliverables)',
-    descZh: '客观题高分常常伴随“AI 味太重、满屏套话、页面很土”。本榜融合 Arena.ai 去水份盲投人味、Design Arena 五维审美与 GDPval 44 职业专家交付，专门衡量“真实人类用起来爽不爽”。',
+    titleZh: '人类偏好（体感 · 视觉 · 办公交付）',
+    titleEn: 'Human Preference Arena (Chat · Design · Deliverables)',
+    descZh: '客观题高分常常伴随“AI 味太重、满屏套话、页面很土”。本榜融合 Arena.ai 风格控制盲投人味、Design Arena 五维审美与 GDPval 44 职业专家交付，专门衡量“真实人类用起来爽不爽”。',
     descEn: 'High test scores often come with robotic prose and generic UIs. This tab blends Arena.ai style-controlled chat, Design Arena 5D aesthetics, and GDPval 44-job expert deliverables.',
     trapZh: '人类盲测偏重第一眼观感与流畅度：部分模型靠后训练模板在单轮视觉或闲聊榜冲高，但综合智能偏低或 AI 套话率极高（50%+），日常复杂开发容易露馅——务必交叉核验「综合智能」与「WebDev 交互前端」。',
     trapEn: 'Blind crowd votes reward first-impression polish: some style-tuned models score high on single-shot aesthetics or chat while lagging in core reasoning or carrying heavy AI-slop (50%+) — always cross-check Core Intelligence & WebDev.',
@@ -315,12 +315,12 @@ export const GUIDE_TAB_META = {
   orgs: {
     shortZh: '机构分榜',
     shortEn: 'Org Boards',
-    badgeZh: '6 份权威原榜 · 绝不混算改序',
-    badgeEn: '6 Official Un-Blended Boards',
+    badgeZh: '独立分榜 · 保留各自量表',
+    badgeEn: 'Independent score scales',
     titleZh: '机构分榜（跨机构交叉验证）',
     titleEn: 'Organization Leaderboards (Cross-Agency Verification)',
-    descZh: '任何单一榜单都有盲区。这里严格保留 Artificial Analysis、LiveBench 2.0、Arena.ai 聊天/WebDev、Design Arena 与 GDPval 6 份官方原始排名，帮你一眼拆穿“单榜刷分王”，找出全维度稳健模型。',
-    descEn: 'Every benchmark has blind spots. This view preserves 6 official leaderboards untouched so you can spot specialists vs. true all-rounders at a glance.',
+    descZh: '分别查阅 AA 综合与 GDPval、LiveBench、Agent Arena、聊天、文档、WebDev 和 Design Arena。点选模型可对齐不同榜的名次，来源标有区间时可进入单榜核对。',
+    descEn: 'Compare AA, GDPval, LiveBench, Agent Arena, Chat, Document, WebDev and Design Arena. Select a model to align ranks and inspect source intervals.',
     trapZh: '如果某模型在自动化榜排前 3，但在真人聊天或防污染榜掉出前 15，说明它存在明显偏科或旧题库红利——用「争议分歧榜」与「跨机构轨迹图」最直观。',
     trapEn: 'If a model ranks top-3 on automated tests but drops past #15 on live or human boards, it’s either specialized or overfit — inspect Divergence or the Bump Chart.',
     recipes: [
@@ -347,10 +347,10 @@ export const GUIDE_TAB_META = {
       },
       {
         id: 'orgs-pin-top',
-        titleZh: '一键锁定榜首模型，同步对齐全部 6 榜位置',
-        titleEn: 'Pin Top Model to Auto-Align All 6 Lists',
-        descZh: '在 6 机构并排视图中自动锁定当前综合榜首（琥珀金），其余 5 张榜单立刻自动滚动对齐它的排名。',
-        descEn: 'Lock the #1 overall model in Amber to auto-scroll and highlight its exact standing across all 6 org cards.'
+        titleZh: '锁定榜首，对齐各榜名次',
+        titleEn: 'Follow the leader across boards',
+        descZh: '在并排视图中锁定 AA 综合榜首，查看可匹配的同档及同系列成绩。',
+        descEn: 'Pin the AA leader to inspect its direct and family matches.'
       }
     ]
   }

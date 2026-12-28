@@ -113,11 +113,17 @@ function buildSnapshotDiff(output, previous, dateStr = new Date().toISOString().
     }
   };
 
-  if (previous) {
-    compareSuite(output.models, previous.models, 'models');
-    compareSuite(output.codingAgents, previous.codingAgents, 'coding-agents');
-    compareSuite(output.cyberModels, previous.cyberModels, 'cyber');
-    compareSuite(output.mediaModels, previous.mediaModels, 'media');
+  // A benchmark release changes both its task mix and unit cost. Starting a
+  // new series prevents a benchmark migration being reported as a price cut.
+  const changed = new Set();
+  for (const [tab, key, version] of [
+    ['models', 'models', 'modelIndexVersion'],
+    ['coding-agents', 'codingAgents', 'codingAgentIndexVersion'],
+    ['cyber', 'cyberModels', 'cyberVersion'],
+    ['media', 'mediaModels', 'mediaVersion']
+  ]) {
+    if (previous?.[version] !== output[version]) changed.add(tab);
+    else compareSuite(output[key], previous?.[key], tab);
   }
 
   const eventPriority = ev => {
@@ -130,7 +136,7 @@ function buildSnapshotDiff(output, previous, dateStr = new Date().toISOString().
   const priorEvents = Array.isArray(previous?.diffEvents) ? previous.diffEvents : [];
   const deduped = [];
   const seen = new Set();
-  for (const ev of [...events, ...priorEvents]) {
+  for (const ev of [...events, ...priorEvents.filter(e => !changed.has(e?.tab))]) {
     if (!ev?.id || !ev?.kind) continue;
     const key = `${ev.date}:${ev.tab}:${ev.id}:${ev.kind}`;
     if (seen.has(key)) continue;
@@ -139,35 +145,6 @@ function buildSnapshotDiff(output, previous, dateStr = new Date().toISOString().
   }
   deduped.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || eventPriority(b) - eventPriority(a));
   const merged = deduped.slice(0, 20);
-
-  if (merged.length < 5 && Array.isArray(output.models) && output.models.length) {
-    const dated = output.models.filter(m => m.releaseDate).sort((a, b) => b.releaseDate.localeCompare(a.releaseDate) || b.intelligenceIndex - a.intelligenceIndex);
-    if (dated.length) {
-      const latestMs = Date.parse(dated[0].releaseDate + 'T00:00:00Z');
-      const seenFamilies = new Set();
-      for (const m of dated) {
-        const ms = Date.parse(m.releaseDate + 'T00:00:00Z');
-        if (!Number.isFinite(ms) || (latestMs - ms) > 21 * 86400 * 1000) break;
-        const famKey = m.family?.slug || m.id;
-        if (seenFamilies.has(famKey)) continue;
-        seenFamilies.add(famKey);
-        const key = `${m.releaseDate}:models:${m.id}:new`;
-        if (seen.has(key)) continue;
-        seen.add(key);
-        merged.push({
-          date: m.releaseDate,
-          kind: 'new',
-          tab: 'models',
-          id: m.id,
-          name: m.shortName || m.name,
-          ...rowMeta(m),
-          score: Number(m.intelligenceIndex.toFixed(1)),
-          cost: Number(m.cost.toFixed(4))
-        });
-        if (merged.length >= 8) break;
-      }
-    }
-  }
 
   return merged;
 }

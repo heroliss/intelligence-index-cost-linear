@@ -53,7 +53,7 @@ jobs:
         with:
           node-version: 24
 
-      - name: Fetch latest Artificial Analysis data
+      - name: Refresh and validate source snapshots
         id: refresh
         if: github.event_name != 'push'
         run: node scripts/fetch_data.cjs
@@ -61,27 +61,38 @@ jobs:
       - name: Verify chart math, data normalization and snapshot integrity
         run: node --test scripts/*.test.*
 
+      - name: Check for a newer main revision
+        id: revision
+        run: |
+          git fetch --no-tags --depth=1 origin main
+          if [ "$(git rev-parse FETCH_HEAD)" != "$(git rev-parse HEAD)" ]; then
+            echo "::notice::A newer revision has superseded this run. Leaving main and Pages untouched."
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Commit refreshed data
-        if: github.event_name != 'push' && steps.refresh.outputs.changed == 'true'
+        if: steps.revision.outputs.stale != 'true' && github.event_name != 'push' && steps.refresh.outputs.changed == 'true'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/current.json
           if ! git diff --cached --quiet; then
             git commit -m "data: refresh intelligence and coding agent charts"
-            git fetch --depth=5 origin main
-            git rebase -X theirs origin/main
+            # A concurrent push must fail safely. Never rebase a generated snapshot onto untested code.
             git push origin HEAD:main
           fi
 
       - name: Determine deploy gate
         id: deploy_gate
         env:
+          STALE: ${{ steps.revision.outputs.stale }}
           EVENT_NAME: ${{ github.event_name }}
           SKIP_IF_UNCHANGED: ${{ github.event.inputs.skip_deploy_if_unchanged }}
           DATA_CHANGED: ${{ steps.refresh.outputs.changed }}
         run: |
-          if [ "$DATA_CHANGED" = "true" ] || { [ "$EVENT_NAME" != "schedule" ] && [ "$SKIP_IF_UNCHANGED" != "true" ]; }; then
+          if [ "$STALE" = "true" ]; then
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+          elif [ "$DATA_CHANGED" = "true" ] || { [ "$EVENT_NAME" != "schedule" ] && [ "$SKIP_IF_UNCHANGED" != "true" ]; }; then
             echo "should_deploy=true" >> "$GITHUB_OUTPUT"
           else
             echo "should_deploy=false" >> "$GITHUB_OUTPUT"

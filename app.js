@@ -1,3 +1,5 @@
+import {FRONTIER_SUITES, rankScores} from './modules/benchmarks.mjs?v=20261228-01';
+import {joinEvidence, EVIDENCE_LENSES, EXTRA_ARENA_BOARDS} from './modules/evidence.mjs?v=20261228-01';
 import {
   ticks,
   paretoFrontier,
@@ -29,23 +31,23 @@ import {
   SUBSCRIPTION_TIERS,
   MONTHLY_USAGE,
   TASK_VOLUME_PRESETS
-} from './chart-math.mjs?v=20261217-01';
+} from './chart-math.mjs?v=20261228-01';
 import {
   RECOMMEND_USE_CASES,
   RECOMMEND_BILLING,
   RECOMMEND_LICENSES,
   recommendModels,
   getRowCaveats
-} from './modules/recommend.mjs?v=20261217-01';
-import {computeOrgDivergence} from './modules/divergence.mjs?v=20261217-01';
-import {createNavHistory} from './modules/nav-history.mjs?v=20261217-01';
-import {GUIDE_PROFILE_ORDER, GUIDE_TAB_META, GUIDE_GLOSSARY} from './modules/guide-content.mjs?v=20261217-01';
+} from './modules/recommend.mjs?v=20261228-01';
+import {computeOrgDivergence} from './modules/divergence.mjs?v=20261228-01';
+import {createNavHistory} from './modules/nav-history.mjs?v=20261228-01';
+import {GUIDE_PROFILE_ORDER, GUIDE_TAB_META, GUIDE_GLOSSARY} from './modules/guide-content.mjs?v=20261228-01';
 import {
   UPDATE_FILTERS,
   buildUpdateFeed,
   filterUpdateFeed,
   resolveUpdateDetail
-} from './modules/updates.mjs?v=20261217-01';
+} from './modules/updates.mjs?v=20261228-01';
 
 const $ = selector => document.querySelector(selector);
 const svg = $('#svg'), host = $('#chart'), tip = $('#tip');
@@ -70,32 +72,32 @@ const BENCHMARKS = {
   },
   frontier: {
     key: 'frontierModels',
-    zhTitle: '未饱和前沿极限基准与每任务成本',
-    enTitle: 'Unsaturated Frontier Hard Index vs. Cost per Task',
-    zhSub: '剔除 90%+ 已饱和旧题集 · 聚焦 GDP-PDF 全过 / FrontierCode 2.0 / Terminal 4.0 / CritPt / HLE 六大高区分度测试',
-    enSub: 'Strips 90%+ saturated legacy tests · 6 high-spread suites (GDP-PDF / FrontierCode / Terminal 4 / CritPt / Automation / HLE)',
-    zhAxis: '未饱和前沿极限指数',
-    enAxis: 'Frontier Hard Index',
+    zhTitle: '高难任务与每任务成本',
+    enTitle: 'Hard tasks vs. cost',
+    zhSub: '本站指数 · 六项完整实测，文档、工程、科学、推理各占 25%',
+    enSub: 'Site index · Six required tests, four equally weighted domains',
+    zhAxis: '高难任务分（本站）',
+    enAxis: 'Hard tasks (site score)',
     zhUnit: '个前沿实测模型',
     enUnit: 'frontier models',
-    zhCostNote: '横轴对齐标准化单任务 API 成本；专门拉开顶尖旗舰真实硬实力差距',
-    enCostNote: 'Standardized API cost per task; isolates unsaturated SOTA capability spread',
+    zhCostNote: '沿用 AA 综合任务均价，六项高难测试未单独计价',
+    enCostNote: 'AA average task cost. The six tests are not priced separately.',
     source: 'https://artificialanalysis.ai/methodology/intelligence-benchmarking',
     defaultX: 5,
     defaultTimeMin: 25
   },
   'human-arena': {
     key: 'humanArenaModels',
-    zhTitle: '人类体感、审美与真实交付与每任务成本',
-    enTitle: 'Human Blind Preference, Aesthetic Taste & Deliverable Arena vs. Cost',
-    zhSub: '融合 Arena.ai (LMArena) 去水份盲测人味 + Design Arena 网页/UI 视觉审美 + GDPval/Briefcase 44 职业真实交付盲评',
-    enSub: 'Arena.ai (LMArena) style-controlled blind votes + Design Arena UI/web aesthetics + GDPval/Briefcase expert deliverables',
-    zhAxis: '人类审美与体感指数',
-    enAxis: 'Human & Aesthetic Index',
+    zhTitle: '人类偏好',
+    enTitle: 'Human preference',
+    zhSub: '本站综合分 · 聊天、网页开发和视觉设计',
+    enSub: 'Site score · Chat, WebDev and design',
+    zhAxis: '人类偏好指数',
+    enAxis: 'Human Preference Index',
     zhUnit: '个真人盲测模型',
     enUnit: 'blind-tested models',
-    zhCostNote: '横轴为统一单任务 API 成本；悬停与剖析对比可查看各竞技场原始 Elo 与对决胜率',
-    enCostNote: 'Standardized API cost/task on X-axis; hover & Compare show raw Elo & win rates',
+    zhCostNote: '采用 AA 综合任务均价，盲测无对应单次账单',
+    enCostNote: 'Prices are AA task averages, independent of preference data.',
     source: 'https://arena.ai/leaderboard',
     defaultX: 8,
     defaultTimeMin: 25
@@ -151,16 +153,16 @@ const BENCHMARKS = {
   orgs: {
     key: 'models',
     isOrgs: true,
-    zhTitle: '各测评机构独立原榜对照',
-    enTitle: 'Independent Evaluation Organization Leaderboards',
-    zhSub: '6 份权威榜单原序原分呈现 · 悬停或点击任意模型跨机构同步高亮排名',
-    enSub: '6 un-blended official org leaderboards · Hover or click any model to spotlight ranks across orgs',
+    zhTitle: '评测分榜',
+    enTitle: 'Source leaderboards',
+    zhSub: '各榜独立计分 · 点选模型对照名次',
+    enSub: 'Select a model to compare positions on distinct scales',
     zhAxis: '官方原榜分',
     enAxis: 'Official Score',
     zhUnit: '份独立机构原榜',
     enUnit: 'org boards',
-    zhCostNote: '各机构原榜严格保留官方原始排名与计分口径，绝不混算改序',
-    enCostNote: 'Each org leaderboard preserves its exact official ranking & scoring methodology without blending',
+    zhCostNote: '各榜独立计分，价格来自 AA 综合任务，LB 标注为其自测成本',
+    enCostNote: 'Scores use native scales. Costs use AA unless marked LB.',
     source: 'https://livebench.ai/',
     defaultX: 4.5,
     defaultTimeMin: 25
@@ -324,43 +326,47 @@ const MEDIA_Y_LENSES = {
 const Y_LENSES = {
   models: [
     {id: '', zh: '纵轴：综合智能总分', en: 'Y: Overall Index', axisZh: '综合智能指数', axisEn: 'Intelligence Index', get: r => r._baseIndex},
-    {id: 'livebench', zh: '纵轴：LiveBench 2.0 防污染总分', en: 'Y: LiveBench 2.0 Overall', axisZh: 'LiveBench 2.0 防污染加权分', axisEn: 'LiveBench 2.0 Overall Score', get: r => r.livebench?.overall ?? null},
+    {id: 'livebench', zh: '纵轴：LiveBench 2.0 总分', en: 'Y: LiveBench 2.0 Overall', axisZh: 'LiveBench 2.0 加权分', axisEn: 'LiveBench 2.0 Overall Score', get: r => r.livebench?.overall ?? null},
+    ...EVIDENCE_LENSES,
+    {id: 'physics', zh: '纵轴：FrontierPhysics', en: 'Y: FrontierPhysics', axisZh: 'FrontierPhysics (%)', axisEn: 'FrontierPhysics (%)', get: r => r.subscores?.physics},
+    {id: 'frontierCode', zh: '纵轴：FrontierCode 2.0', en: 'Y: FrontierCode 2.0', axisZh: 'FrontierCode 2.0 (%)', axisEn: 'FrontierCode 2.0 (%)', get: r => r.subscores?.frontierCode},
+    {id: 'terminal4', zh: '纵轴：Terminal-Bench 4.1', en: 'Y: Terminal-Bench 4.1', axisZh: 'Terminal-Bench 4.1 (%)', axisEn: 'Terminal-Bench 4.1 (%)', get: r => r.subscores?.terminalBench},
     {id: 'mmmuPro', zh: '纵轴：视觉多模态 (MMMU-Pro)', en: 'Y: Vision MMMU-Pro', axisZh: 'MMMU-Pro 视觉推理 (%)', axisEn: 'MMMU-Pro Vision (%)', get: r => r.subscores?.mmmuPro ?? null},
-    {id: 'mlcr', zh: '纵轴：百万长上下文 (MLCR)', en: 'Y: Million-Ctx MLCR', axisZh: 'MLCR 超长上下文 (%)', axisEn: 'MLCR Long-Context (%)', get: r => r.subscores?.mlcr ?? null},
+    {id: 'mlcr', zh: '纵轴：医学长上下文 (MLCR)', en: 'Y: Medical long-context MLCR', axisZh: 'MLCR 医学长上下文 (%)', axisEn: 'MLCR Long-Context (%)', get: r => r.subscores?.mlcr ?? null},
     {id: 'omniscience', zh: '纵轴：全科闭卷准确率', en: 'Y: Omniscience Acc.', axisZh: '全科闭卷准确率 (%)', axisEn: 'Omniscience Accuracy (%)', get: r => r.subscores?.omniscience ?? null},
-    {id: 'finance', zh: '纵轴：金融财务 (GDPval)', en: 'Y: Finance (GDPval)', axisZh: '金融财务专业分', axisEn: 'Finance & Accounting', get: r => r.domainScores?.finance ?? null},
-    {id: 'legal', zh: '纵轴：法律合规 (GDPval)', en: 'Y: Legal (GDPval)', axisZh: '法律合规专业分', axisEn: 'Legal Domain', get: r => r.domainScores?.legal ?? null},
-    {id: 'healthcare', zh: '纵轴：医疗健康 (GDPval)', en: 'Y: Healthcare (GDPval)', axisZh: '医疗健康专业分', axisEn: 'Healthcare Domain', get: r => r.domainScores?.healthcare ?? null},
-    {id: 'engineering', zh: '纵轴：工程研发 (GDPval)', en: 'Y: Engineering (GDPval)', axisZh: '工程研发专业分', axisEn: 'Engineering Domain', get: r => r.domainScores?.engineering ?? null}
+    {id: 'finance', zh: '纵轴：金融财务 (AA)', en: 'Y: Finance (AA)', axisZh: '金融财务专业分', axisEn: 'Finance & Accounting', get: r => r.domainScores?.finance ?? null},
+    {id: 'legal', zh: '纵轴：法律合规 (AA)', en: 'Y: Legal (AA)', axisZh: '法律合规专业分', axisEn: 'Legal Domain', get: r => r.domainScores?.legal ?? null},
+    {id: 'healthcare', zh: '纵轴：医疗健康 (AA)', en: 'Y: Healthcare (AA)', axisZh: '医疗健康专业分', axisEn: 'Healthcare Domain', get: r => r.domainScores?.healthcare ?? null},
+    {id: 'engineering', zh: '纵轴：工程研发 (AA)', en: 'Y: Engineering (AA)', axisZh: '工程研发专业分', axisEn: 'Engineering Domain', get: r => r.domainScores?.engineering ?? null}
   ],
   frontier: [
-    {id: '', zh: '纵轴：未饱和硬核总分', en: 'Y: Frontier Hard Index', axisZh: '未饱和前沿极限指数', axisEn: 'Frontier Hard Index', get: r => r._baseIndex},
-    {id: 'livebench', zh: '纵轴：LiveBench 2.0 防污染总分', en: 'Y: LiveBench 2.0 Overall', axisZh: 'LiveBench 2.0 防污染加权分', axisEn: 'LiveBench 2.0 Overall Score', get: r => r.livebench?.overall ?? null},
+    {id: '', zh: '纵轴：高难任务分（本站）', en: 'Y: Hard tasks (site score)', axisZh: '高难任务分', axisEn: 'Hard tasks', get: r => r._baseIndex},
+    ...EVIDENCE_LENSES,
+    {id: 'livebench', zh: '纵轴：LiveBench 2.0 总分', en: 'Y: LiveBench 2.0 Overall', axisZh: 'LiveBench 2.0 加权分', axisEn: 'LiveBench 2.0 Overall Score', get: r => r.livebench?.overall ?? null},
     {id: 'lbLongAgentic', zh: '纵轴：LiveBench 长程智能体', en: 'Y: LiveBench Long Agentic', axisZh: 'LiveBench 2.0 长程智能体 (%)', axisEn: 'LiveBench 2.0 Long Agentic (%)', get: r => r.livebench?.longAgentic ?? null},
-    {id: 'gdpPdf', zh: '纵轴：GDP-PDF 一次全过', en: 'Y: GDP-PDF All-Pass', axisZh: 'GDP-PDF 全过率 (%)', axisEn: 'GDP-PDF All-Pass (%)', get: r => r.frontierScores?.gdpPdf ?? null},
-    {id: 'frontierCode', zh: '纵轴：FrontierCode 2.0', en: 'Y: FrontierCode 2.0', axisZh: 'FrontierCode 2.0 (%)', axisEn: 'FrontierCode 2.0 (%)', get: r => r.frontierScores?.frontierCode ?? null},
-    {id: 'mlcr', zh: '纵轴：MLCR 百万长上下文', en: 'Y: MLCR Long-Context', axisZh: 'MLCR 百万长上下文 (%)', axisEn: 'MLCR Long-Context (%)', get: r => r.frontierScores?.mlcr ?? null},
+    ...FRONTIER_SUITES.map(({key, name}) => ({id: key, zh: '纵轴：' + name, en: 'Y: ' + name, axisZh: name + ' (%)', axisEn: name + ' (%)', get: r => r.frontierScores?.[key]})),
+    {id: 'mlcr', zh: '纵轴：MLCR 医学长上下文', en: 'Y: MLCR Long-Context', axisZh: 'MLCR 医学长上下文 (%)', axisEn: 'MLCR Long-Context (%)', get: r => r.frontierScores?.mlcr ?? null},
     {id: 'itBenchSre', zh: '纵轴：IT-Bench SRE 故障排障', en: 'Y: IT-Bench SRE', axisZh: 'IT-Bench SRE (%)', axisEn: 'IT-Bench SRE (%)', get: r => r.frontierScores?.itBenchSre ?? null},
-    {id: 'terminal4', zh: '纵轴：Terminal-Bench 4.0', en: 'Y: Terminal-Bench 4.0', axisZh: 'Terminal-Bench 4.0 (%)', axisEn: 'Terminal-Bench 4.0 (%)', get: r => r.frontierScores?.terminal4 ?? null},
+    {id: 'automation', zh: '纵轴：AutomationBench', en: 'Y: AutomationBench', axisZh: '流程自动化 (%)', axisEn: 'AutomationBench (%)', get: r => r.frontierScores?.automation},
     {id: 'critptAgent', zh: '纵轴：CritPt 深度研究', en: 'Y: CritPt Research', axisZh: 'CritPt 深度研究 (%)', axisEn: 'CritPt Agentic Hard (%)', get: r => r.frontierScores?.critptAgent ?? null},
-    {id: 'hleDiamond', zh: '纵轴：HLE 人类终极考', en: 'Y: HLE Diamond', axisZh: 'HLE 人类终极考 (%)', axisEn: 'HLE Diamond (%)', get: r => r.frontierScores?.hleDiamond ?? null},
+
     {id: 'harveyLaw', zh: '纵轴：Harvey 顶尖律所', en: 'Y: Harvey BigLaw', axisZh: 'Harvey 律所实测 (%)', axisEn: 'Harvey BigLaw (%)', get: r => r.frontierScores?.harveyLaw ?? null}
   ],
   'human-arena': [
-    {id: '', zh: '纵轴：人类与审美总分', en: 'Y: Human & Taste Index', axisZh: '人类审美与体感指数', axisEn: 'Human & Aesthetic Index', get: r => r._baseIndex},
-    {id: 'chatVibe', zh: '纵轴：交流人味 (Arena.ai 去水份)', en: 'Y: Chat Vibe (Arena.ai)', axisZh: 'Arena.ai (LMArena) 交流人味校准分', axisEn: 'Arena.ai (LMArena) Chat Vibe Score', get: r => r.humanScores?.chatVibe ?? null},
+    {id: '', zh: '纵轴：人类偏好总分', en: 'Y: Human Preference Index', axisZh: '人类偏好指数', axisEn: 'Human Preference Index', get: r => r._baseIndex},
+    {id: 'chatVibe', zh: '纵轴：交流人味 (Arena.ai 风格控制)', en: 'Y: Chat Vibe (Arena.ai)', axisZh: 'Arena.ai (LMArena) 交流人味校准分', axisEn: 'Arena.ai (LMArena) Chat Vibe Score', get: r => r.humanScores?.chatVibe ?? null},
     {id: 'antiSlop', zh: '纵轴：去 AI 套话自然度', en: 'Y: Anti-Slop Naturalness', axisZh: '去 AI 套话自然度 (%)', axisEn: 'Anti-Slop Score (%)', get: r => r.humanScores?.antiSlop ?? null},
     {id: 'pureVisual', zh: '纵轴：视觉审美五维总分', en: 'Y: Design Arena 5D', axisZh: 'Design Arena 五维审美分', axisEn: 'Design Arena 5D Aesthetic', get: r => r.humanScores?.pureVisual ?? null},
     {id: 'creativeCraft', zh: '纵轴：SVG 矢量与游戏创意', en: 'Y: SVG & GameDev Craft', axisZh: 'SVG与游戏交互创意分', axisEn: 'SVG & GameDev Craft Score', get: r => r.humanScores?.creativeCraft ?? null},
     {id: 'spatialMotion', zh: '纵轴：3D 造型与代码动效', en: 'Y: 3D & Code2Video', axisZh: '3D与代码动效盲测分', axisEn: '3D & Code2Video Score', get: r => r.humanScores?.spatialMotion ?? null},
-    {id: 'deliverable', zh: '纵轴：专家办公交付 (GDPval)', en: 'Y: Expert Deliverables', axisZh: '44职业真实交付盲评分', axisEn: 'Expert Deliverable Score', get: r => r.humanScores?.deliverable ?? null},
+    {id: 'deliverable', zh: '纵轴：专家办公交付 (AA)', en: 'Y: Expert Deliverables', axisZh: '44职业真实交付盲评分', axisEn: 'Expert Deliverable Score', get: r => r.humanScores?.deliverable ?? null},
     {id: 'webdev', zh: '纵轴：Web全栈体感 (Arena.ai WebDev)', en: 'Y: WebDev Arena (Arena.ai)', axisZh: 'Arena.ai WebDev 全栈体感分', axisEn: 'Arena.ai WebDev Score', get: r => r.humanScores?.webdev ?? null}
   ],
   'coding-agents': [
     {id: '', zh: '纵轴：编程智能体总分', en: 'Y: Coding Agent Index', axisZh: '编程智能体指数', axisEn: 'Coding Agent Index', get: r => r._baseIndex},
     {id: 'fc2', zh: '纵轴：FrontierCode 2.0', en: 'Y: FrontierCode 2.0', axisZh: 'FrontierCode 2.0 (%)', axisEn: 'FrontierCode 2.0 (%)', get: r => r.evalScores?.find(e => /frontiercode/i.test(e.name))?.score ?? null},
     {id: 'swe', zh: '纵轴：SWE-Atlas 仓库修复', en: 'Y: SWE-Atlas', axisZh: 'SWE-Atlas (%)', axisEn: 'SWE-Atlas (%)', get: r => r.evalScores?.find(e => /swe-atlas/i.test(e.name))?.score ?? null},
-    {id: 'tb4', zh: '纵轴：Terminal-Bench 4.0', en: 'Y: Terminal-Bench 4.0', axisZh: 'Terminal-Bench 4.0 (%)', axisEn: 'Terminal-Bench 4.0 (%)', get: r => r.evalScores?.find(e => /terminal-bench/i.test(e.name))?.score ?? null}
+    {id: 'tb4', zh: '纵轴：Terminal-Bench v4', en: 'Y: Terminal-Bench v4', axisZh: 'Terminal-Bench v4 (%)', axisEn: 'Terminal-Bench v4 (%)', get: r => r.evalScores?.find(e => /terminal-bench/i.test(e.name))?.score ?? null}
   ],
   cyber: [
     {id: '', zh: '纵轴：网络安全总指数', en: 'Y: Cyber Index', axisZh: '网络安全指数', axisEn: 'Cyber Index', get: r => r._baseIndex}
@@ -368,8 +374,11 @@ const Y_LENSES = {
 };
 
 function lensesFor(target = state, key = activeKey) {
-  if (key === 'media') return MEDIA_Y_LENSES[target?.mediaTrack || 'image'] || MEDIA_Y_LENSES.image;
-  return Y_LENSES[key] || Y_LENSES.models;
+  const list = key === 'media' ? MEDIA_Y_LENSES[target?.mediaTrack || 'image'] || MEDIA_Y_LENSES.image : Y_LENSES[key] || Y_LENSES.models;
+  if (!target?.baseRows?.length) return list;
+  return list.filter(lens => !lens.id || target.baseRows.some(row =>
+    (key !== 'media' || row.mediaKind === target.mediaTrack) && Number.isFinite(lens.get(row))));
+
 }
 
 function currentLensObj(target = state, key = activeKey) {
@@ -1277,7 +1286,7 @@ function navSnapshotLabel(snap) {
   const tabNames = {
     models: ['综合智能', 'Intelligence'],
     frontier: ['前沿极限', 'Frontier Hard'],
-    'human-arena': ['人类与审美', 'Human & Taste'],
+    'human-arena': ['人类偏好', 'Human Preference'],
     'coding-agents': ['编程智能体', 'Coding Agents'],
     cyber: ['网络安全', 'Cyber'],
     media: ['多模态', 'Media'],
@@ -1292,7 +1301,7 @@ function navSnapshotLabel(snap) {
       const b = orgBoards.find(x => x.id === snap.orgFocus);
       if (b) parts.push(t(b.pillZh, b.pillEn));
     } else {
-      parts.push(t('6 机构并排', 'Side-by-Side'));
+      parts.push(t('并排对照', 'Side-by-Side'));
     }
     return parts.join(' · ');
   }
@@ -1895,7 +1904,7 @@ function renderModelTelemetryBlocks(frag, ctx, {showSiblings = true} = {}) {
   const crossDefs = [
     ['models', '综合智能', 'Intelligence'],
     ['frontier', '前沿极限', 'Frontier'],
-    ['human-arena', '人类审美', 'Human Arena'],
+    ['human-arena', '人类偏好', 'Human Arena'],
     ['cyber', '网络安全', 'Cyber']
   ];
   const crossEntries = ctx.crossInfo
@@ -1929,7 +1938,7 @@ function renderModelTelemetryBlocks(frag, ctx, {showSiblings = true} = {}) {
       pills.append(lbBtn);
     }
     if (orgRankIndex.has(row.id)) {
-      const orgBtn = html('button', t('6 家机构原榜对照 →', '6 Org Boards →'), 'cross-tab-pill');
+      const orgBtn = html('button', t('各榜对照 →', 'Source Boards →'), 'cross-tab-pill');
       orgBtn.type = 'button';
       orgBtn.addEventListener('click', () => {
         setChangelogOpen(false, {restoreFocus: false});
@@ -2723,17 +2732,17 @@ function syncStaticText() {
   $('#appSubtitle').textContent = t('Intelligence vs. Cost · 线性成本基准', 'Linear-cost AI benchmark explorer');
   $('#tab-models').textContent = t('综合智能', 'Intelligence');
   $('#tab-models').title = t(
-    'Artificial Analysis 综合智能 v5：代码、推理、长文本、全科知识等 10 项标准化任务总分与真实单任务成本',
-    'Artificial Analysis Intelligence Index v5: 10 standardized coding, reasoning, long-context & knowledge suites vs. real API task cost'
+    'AA 官方综合指数与任务均价，可切换为 Agent Arena、LiveBench 等专项表现。',
+    'AA overall score and cost. Switch to Agent Arena or LiveBench for individual benchmarks.'
   );
   $('#tab-frontier').textContent = t('前沿极限', 'Frontier Hard');
   $('#tab-frontier').title = t(
-    '剔除 90%+ 已饱和旧题，聚焦 GDP-PDF、FrontierCode 2.0、Terminal 4.0、HLE 等高区分度难题，看顶尖旗舰真实分差',
-    'Strips 90%+ saturated legacy tests to expose real SOTA capability spread across 6 unsaturated hard suites'
+    '六项完整实测，文档、工程、科学、跨学科推理各占四分之一。可与 AA 同批名次比较。',
+    'Six required tests with equal weight by domain. Compare positions within the same AA cohort.'
   );
-  $('#tab-human-arena').textContent = t('人类与审美', 'Human & Taste');
+  $('#tab-human-arena').textContent = t('人类偏好', 'Human Preference');
   $('#tab-human-arena').title = t(
-    '真人双盲投票与专家评审：Arena.ai 去水份聊天人味 + Design Arena 视觉审美 + GDPval 44 职业真实交付',
+    '真人双盲投票与专家评审：Arena.ai 风格控制聊天人味 + Design Arena 视觉审美 + GDPval 44 职业真实交付',
     'Blind human preference & taste: Arena.ai style-controlled chat + Design Arena aesthetics + GDPval 44-job deliverables'
   );
   $('#tab-coding-agents').textContent = t('编程智能体', 'Coding Agents');
@@ -2753,8 +2762,8 @@ function syncStaticText() {
   );
   $('#tab-orgs').textContent = t('机构分榜', 'Org Ranks');
   $('#tab-orgs').title = t(
-    '6 家权威测评机构原始榜单原序对照（AA / LiveBench 2.0 / Arena.ai / Design Arena / GDPval），支持跨榜轨迹与单榜精析',
-    '6 un-blended official organization leaderboards side-by-side with cross-org rank trajectories and sub-metric inspection'
+    '并排比较综合智能、长程任务、真实会话、聊天、文档和网页等榜单',
+    'Compare intelligence, long-horizon work, live sessions, chat, document and web rankings'
   );
   $('#pickerBtnText').textContent = t('选型参考', 'Shortlist');
   $('#pickerBtn').title = t(
@@ -4107,17 +4116,14 @@ function syncSubControls() {
 function renderStatus() {
   const cfg = BENCHMARKS[activeKey];
   const mediaMeta = activeKey === 'media' ? mediaTrackMeta(state?.mediaTrack) : null;
-  const version = activeKey === 'models' || activeKey === 'frontier'
-    ? snapshot.modelIndexVersion
+  const version = activeKey === 'models' ? snapshot.modelIndexVersion
+    : activeKey === 'frontier' ? snapshot.frontierVersion
     : activeKey === 'coding-agents'
       ? snapshot.codingAgentIndexVersion
       : null;
   if (state?.mode === 'orgs') {
-    $('#chartTitle').textContent = t('各测评机构独立原榜对照', 'Independent Evaluation Organization Leaderboards');
-    $('#chartSubtitle').textContent = t(
-      '6 份权威榜单原序原分呈现 · 悬停或点击任意模型跨机构同步高亮排名',
-      '6 un-blended official org leaderboards · Hover or click any model to spotlight ranks across orgs'
-    );
+    $('#chartTitle').textContent = t(cfg.zhTitle, cfg.enTitle);
+    $('#chartSubtitle').textContent = t(cfg.zhSub, cfg.enSub);
     $('#count').textContent = t(`${orgBoards.length} 份独立机构原榜`, `${orgBoards.length} org boards`);
   } else if (mediaMeta) {
     $('#chartTitle').textContent = t(mediaMeta.zhTitle, mediaMeta.enTitle);
@@ -4154,13 +4160,16 @@ function renderStatus() {
       document.createTextNode(' · '),
       makeLink('Arena.ai (LMArena)', snapshot.lmArenaSourceUrl || 'https://arena.ai/leaderboard'),
       document.createTextNode(' · '),
-      makeLink('Design Arena', snapshot.designArenaSourceUrl || 'https://www.designarena.ai/leaderboard')
+      makeLink('Design Arena', snapshot.designArenaSourceUrl || 'https://intelligence.ai/leaderboard/website')
     );
+  } else if (['arenaAgent', 'arenaDoc'].includes(state.yLens)) {
+    sourceFrag.append(makeLink('Arena.ai', snapshot.orgLeaderboards?.[state.yLens]?.sourceUrl),
+      document.createTextNode(' + '), makeLink('Artificial Analysis', cfg.source));
   } else if (activeKey === 'human-arena') {
     sourceFrag.append(
       makeLink('Arena.ai (LMArena)', snapshot.lmArenaSourceUrl || 'https://arena.ai/leaderboard'),
       document.createTextNode(' + '),
-      makeLink('Design Arena', snapshot.designArenaSourceUrl || 'https://www.designarena.ai/leaderboard'),
+      makeLink('Design Arena', snapshot.designArenaSourceUrl || 'https://intelligence.ai/leaderboard/website'),
       document.createTextNode(' + '),
       makeLink('Artificial Analysis', 'https://artificialanalysis.ai/evaluations/gdpval-aa')
     );
@@ -4177,17 +4186,24 @@ function renderStatus() {
   }
   sourceFrag.append(document.createTextNode(t(` · 快照更新：${label}`, ` · Snapshot: ${label}`)));
   $('#status').replaceChildren(sourceFrag);
-  if (Date.now() - time.getTime() > 8 * 60 * 60 * 1000) {
-    $('#status').append(document.createTextNode(t(' · 快照较早', ' · Older snapshot')));
+  const cached = snapshot.sourceHealth?.cached || [];
+  if (cached.length) {
+    const warning = html('strong', t(' · 部分沿用上期数据', ' · Using some saved results'));
+    warning.title = cached.join(', ');
+    $('#status').append(warning);
+  }
+  if (state.mode === 'orgs' || activeKey === 'human-arena' || ['arenaAgent', 'arenaDoc'].includes(state.yLens)) {
+    $('#status').append(document.createTextNode(' · '),
+      makeLink(t('Arena 数据经整理', 'Arena data adapted'), 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset'),
+      document.createTextNode(' '), makeLink('CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'));
   }
   $('#status').title = t(
     '仅在源数据变化时更新快照时间；每 2 小时自动检查记录见 GitHub Actions。',
     'Snapshot timestamp updates only when upstream benchmark data changes.'
   );
-  $('#costNote').textContent = state?.mode === 'orgs'
-    ? t('各机构原榜严格保留官方原始排名与计分口径，绝不混算改序', 'Each org leaderboard preserves its exact official ranking & scoring methodology without blending')
-    : mediaMeta
-      ? t(mediaMeta.zhCostNote, mediaMeta.enCostNote)
+  $('#costNote').textContent = mediaMeta ? t(mediaMeta.zhCostNote, mediaMeta.enCostNote)
+    : (state.yLens === 'arenaAgent' || state.yLens === 'arenaDoc' || state.yLens === 'livebench')
+      ? t('成本与耗时来自 AA 综合任务，仅供跨榜参考', 'Cost and latency use AA tasks for cross-board reference.')
       : t(cfg.zhCostNote, cfg.enCostNote);
   $('#keyQuadrantWrap').title = t(
     '参考象限：成本不高于全榜中位数，且指数不低于全榜中位数。',
@@ -4476,8 +4492,8 @@ function renderTable(rows = filteredRows()) {
     if (activeKey === 'human-arena' && (row.arenaRaw?.designWebElo ?? 0) >= 1330 && (row.arenaRaw?.designWebBattles ?? 0) >= 500) {
       wrap.append(html('span', t('高审美', 'Aesthetic'), 'row-tag tag-new'));
     }
-    if (activeKey === 'human-arena' && (row.indexDelta ?? 0) >= 18) {
-      wrap.append(html('span', t(`体感↑+${Math.round(row.indexDelta)}`, `Vibe +${Math.round(row.indexDelta)}`), 'row-tag tag-top'));
+    if (activeKey === 'human-arena' && (row.rankDelta ?? 0) >= 3) {
+      wrap.append(html('span', t(`偏好↑${row.rankDelta}`, `Rank +${row.rankDelta}`), 'row-tag tag-top'));
     }
     if (row.isOpenWeights) {
       wrap.append(html('span', t('开源', 'Open'), 'row-tag tag-open'));
@@ -5481,21 +5497,18 @@ function renderRadarInfo() {
   } else if (activeKey === 'frontier') {
     const p1 = html('p');
     p1.append(
-      html('strong', t('为什么要单独设立「未饱和前沿极限」榜？', 'Why Strip Saturated Legacy Benchmarks? ')),
+      html('strong', t('高难任务分怎么计算？', 'How is the hard-task score calculated? ')),
       document.createTextNode(t(
-        '传统基准如 MMLU、GPQA Diamond（最高 96.3%）、AIME 2025（最高 99.0%）、TAU2（最高 99.1%）及 LiveCodeBench（最高 91.7%）对当前顶尖 AI 已严重“天花板饱和”，前十名差距甚至在噪声误差之内。本榜完全剔除 90%+ 饱和旧题集，仅聚合 6 项当前最高分仍仅在 30%–80% 之间、能大幅拉开真实差距的硬核测试。详见 ',
-        'Legacy suites like GPQA (96.3%), AIME 25 (99.0%), TAU2 (99.1%) and LiveCodeBench (91.7%) are ceiling-saturated across frontier models. This index strips saturated tests and aggregates 6 unsaturated suites where SOTA remains 30%–80% with wide spread. See '
+        '本站只比较六项都有实测的模型。文档交付、软件工程、科学研究、跨学科推理各占 25%，工程与科学的两项测试在领域内平分权重。名次升降使用同一批模型的 AA 综合分排名作为参照。原始测评方法见 ',
+        'The site requires six measured results. Documents, software, science and reasoning each contribute 25%. Two-test domains split their weights equally. Rank shifts compare the same cohort with the AA index. See '
       )),
       extLink('AA Intelligence v5 Methodology', 'https://artificialanalysis.ai/methodology/intelligence-benchmarking'),
       document.createTextNode('。')
     );
     const p2 = html('p');
     p2.append(
-      html('strong', t('未饱和六维与专项实验室口径：', 'Hard Suites & Specialist Labs: ')),
-      document.createTextNode(t(
-        'GDP-PDF 一次全过（复杂长篇文档与图表端到端零差错交付率，目前全球最高仅 ~32.8%）；FrontierCode 2.0（防污染多语言软件工程，尚无模型破 50%）；Terminal-Bench 4.0（真实容器系统工程）；CritPt Agentic Hard（长链路深度研究）；Automation Bench（多步业务流自动化）；HLE Diamond（人类终极考）。切换到「专项实验室」还可查看 Harvey 顶尖律所（最高仅 ~20.8%）、CritPt 闭卷物理、金融分析代理与临床专科医疗实测。',
-        'GDP-PDF All-Pass (zero-defect end-to-end document deliverables, SOTA ~32.8%); FrontierCode 2.0 (SOTA <50%); Terminal-Bench 4.0; CritPt Agentic Hard; Automation Bench; HLE Diamond. Switch to "Lab Suites" for Harvey BigLaw (~20.8% max), CritPt closed-book physics, Analyst Agent, and HealthBench Pro.'
-      ))
+      html('strong', t('计分项目', 'Included tests')),
+      document.createTextNode(' · ' + FRONTIER_SUITES.map(s => s.name + ' ' + s.weight * 100 + '%').join(' / '))
     );
     frag.append(p1, p2);
   } else if (activeKey === 'human-arena') {
@@ -5511,7 +5524,7 @@ function renderRadarInfo() {
         '（剥离长篇废话与排版偏见的纯盲测交流人味、文档写作及 Web 全栈体感）；(2) ',
         ' (blind human chat preference controlling for length/markdown verbosity, plus WebDev & Document arenas); (2) '
       )),
-      extLink('Design Arena', 'https://www.designarena.ai/leaderboard'),
+      extLink('Design Arena', 'https://intelligence.ai/leaderboard/website'),
       document.createTextNode(t(
         '（真人双盲投票评测整站网页审美、UI 组件质感、数据可视化、游戏交互与 SVG 造型）；(3) ',
         ' (blind human aesthetic battles across Websites, UI Components, DataViz, GameDev & SVG); and (3) '
@@ -5524,18 +5537,18 @@ function renderRadarInfo() {
     );
     const p2 = html('p');
     p2.append(
-      html('strong', t('四大独立支柱均衡配权 + 2026 真实中位标尺校准：', 'Balanced 4-Pillar Weighting & 2026 Median-Centered Calibration: ')),
+      html('strong', t('本站综合分', 'Site composite')),
       document.createTextNode(t(
-        '总分按 4 大独立信号均衡合成，防止单一众包平台占比过高导致“套话讨好型”模型虚高：① 视觉与创意审美（30%）：完整保留 Design Arena 全部 5 维（Website、UI、DataViz、GameDev、SVG，占 72%）+ AA-3D 与 Code2Video 空间动效（28%）；② 交流人味与自然度（25%）：Arena.ai 去水份聊天/文档（65%）+ PersonalityBench Anti-Slop 去 AI 套话分（35%）；③ 专家真实交付（25%）：GDPval + Briefcase 44 职业盲评；④ 前端交互实操（20%）：Arena.ai WebDev。各分池 Elo 均按 2026 全榜真实中位数对齐至 50 分锚点、顶尖旗舰落在 78–86 分，并对低样本场次施加温和贝叶斯收缩。',
-        'The headline index balances 4 independent pillars so no single crowd arena dominates: (1) Visual, Creative & Spatial (30%): all 5 Design Arena suites (Website, UI, DataViz, GameDev, SVG at 72%) + AA-3D & Code2Video (28%); (2) Chat Vibe & Naturalness (25%): Arena.ai style-controlled Chat/Doc (65%) + PersonalityBench Anti-Slop (35%); (3) Expert Deliverables (25%): GDPval + Briefcase; (4) Interactive WebDev (20%): Arena.ai WebDev. Every Elo pool is calibrated to its 2026 empirical median (~50) with SOTA around 78–86 and mild low-sample Bayes shrinkage.'
+        ' · 聊天 40%、网页开发 30%、设计 30%。各榜按完整榜单算百分位，样本较少或缺测时向 50 分收缩。文档、专家与写作风格分项单列。',
+        ' · Chat 40%, WebDev 30%, design 30%. Full-board percentiles shrink toward 50 for small or missing samples. Documents, expert ratings and writing style are separate.'
       ))
     );
     const p3 = html('p');
     p3.append(
-      html('strong', t('为什么众包网页盲测（Design Arena）有时与个人主观设计品味存在温差？', 'Why Can Crowd HTML Arenas Diverge from Editorial Taste? ')),
+      html('strong', t('如何解读偏好？', 'How should I read preferences? ')),
       document.createTextNode(t(
-        '在 15 秒众包双盲投票中，大众往往优先奖励「按钮交互全能点、信息密度高、不报错」的工业风 B 端卡片模板，而未必惩罚千篇一律的 AI 套路感；相比之下，44 职业人类专家深度审阅 Word/PPT/报告版式的 GDPval 与去长文水分的 Arena.ai (LMArena) 更能反映细腻审美与人味——您可随时用上方「纵轴切换」或「机构分榜」单独查看纯人味与各机构原榜。',
-        'In 15-second crowd HTML battles, voters heavily reward functional JS interactivity and dense SaaS dashboards even when typography feels generic. By contrast, expert-graded GDPval deliverables and style-controlled Arena.ai (LMArena) chat better capture editorial polish and natural tone — use the Y-axis lens selector or Org Ranks view to inspect each independently.'
+        '盲选反映参评人群对具体输出的偏好。样本量、任务类型与投票时间都会影响结果。请结合原榜的样本数、分数区间和自己的任务复核。',
+        'Blind choices depend on participants, tasks and timing. Check the sample sizes and intervals in each source board and try your own prompts.'
       ))
     );
     frag.append(p1, p2, p3);
@@ -5582,8 +5595,8 @@ function renderRadarInfo() {
     p2.append(
       html('strong', t('细分基准说明：', 'Sub-benchmarks: ')),
       document.createTextNode(t(
-        'FrontierCode 2.0 考察复杂多语言软件工程；SWE-Atlas 考察大型真实仓库多文件修复与架构理解；Terminal-Bench 4.0 考察 Linux 终端命令行编译与排障；成本分位数（P05–P95）与缓存命中率均取自同一批任务的真实 API 账单。',
-        'FrontierCode 2.0 tests multi-language SWE; SWE-Atlas tests multi-file repo engineering; Terminal-Bench 4.0 tests Linux CLI tasks; cost percentiles and cache hit rates reflect actual API billing telemetry.'
+        'FrontierCode 2.0 考察复杂多语言软件工程；SWE-Atlas 考察大型真实仓库多文件修复与架构理解；Terminal-Bench v4 考察 Linux 终端命令行编译与排障；成本分位数（P05–P95）与缓存命中率均取自同一批任务的真实 API 账单。',
+        'FrontierCode 2.0 tests multi-language SWE; SWE-Atlas tests multi-file repo engineering; Terminal-Bench v4 tests Linux CLI tasks; cost percentiles and cache hit rates reflect actual API billing telemetry.'
       ))
     );
     frag.append(p1, p2);
@@ -5604,8 +5617,8 @@ function renderRadarInfo() {
     p1.append(
       html('strong', t('数据来源与权威性：', 'Source & Reliability: ')),
       document.createTextNode(t(
-        '100% 同步自独立评测机构 Artificial Analysis（Intelligence Index v5.0），采用防数据污染私有集与统一 API 参数实测，横向可比性极高；但固定评测集不等同于特定中文业务或私有知识库（RAG）表现。详见 ',
-        '100% sourced from independent Artificial Analysis evaluations (Intelligence Index v5.0) under standardized API settings. Highly reliable for cross-model comparison, though distinct from RAG or custom enterprise prompts. See '
+        'AA 综合分取自统一测试环境下的官方评测。本站只把有可比正价格的条目画在成本图中。综合分不能代表某个特定工作流的成功率。详见 ',
+        'AA provides the overall score. The chart requires comparable positive prices. This score is not a success rate for a specific workflow. See '
       )),
       extLink('Intelligence Methodology', 'https://artificialanalysis.ai/methodology/intelligence-benchmarking'),
       document.createTextNode(' · '),
@@ -5831,7 +5844,7 @@ function renderCompare() {
   $('#radarModeLiveBench').hidden = !showLbRadarBtn;
   if (!showLbRadarBtn && state.radarMode === 'livebench') state.radarMode = 'bench';
   if (activeKey === 'frontier') {
-    $('#radarModeBench').textContent = t('未饱和六维', 'Hard 6D');
+    $('#radarModeBench').textContent = t('高难六项', 'Hard 6D');
     $('#radarModeDomain').textContent = t('专项实验室', 'Lab Suites');
   } else if (activeKey === 'human-arena') {
     $('#radarModeBench').textContent = t('体验六维', 'Human 6D');
@@ -5865,8 +5878,8 @@ function renderCompare() {
     if (state.radarMode === 'domain') {
       $('#radarHeading').textContent = t('前沿专项实验室（律所 / 闭卷物理 / 金融代理 / 专科医疗）', 'Specialist Frontier Labs (BigLaw / Physics / Analyst / Clinical)');
       axes = [
-        {key: 'critptClosed', zh: 'CritPt 闭卷物理', en: 'CritPt Physics', srcZh: 'CritPt 闭卷前沿物理研究题集（禁止工具纯推理，最高仅 ~35.7%）', srcEn: 'CritPt closed-book frontier physics research (~35.7% SOTA)', get: r => r.frontierScores?.critptClosed ?? null},
-        {key: 'harveyLaw', zh: 'Harvey 顶尖律所', en: 'Harvey BigLaw', srcZh: 'Harvey Law 真实顶尖商事律所复杂合同与尽调评测（最高仅 ~20.8%）', srcEn: 'Harvey BigLaw complex commercial legal workflows (~20.8% SOTA)', get: r => r.frontierScores?.harveyLaw ?? null},
+        {key: 'critptClosed', zh: 'CritPt 闭卷物理', en: 'CritPt Physics', srcZh: 'CritPt 闭卷前沿物理研究题集（禁止工具纯推理，最高仅 ~35.7%）', srcEn: 'CritPt closed-book frontier physics research', get: r => r.frontierScores?.critptClosed ?? null},
+        {key: 'harveyLaw', zh: 'Harvey 顶尖律所', en: 'Harvey BigLaw', srcZh: 'Harvey Law 真实顶尖商事律所复杂合同与尽调评测', srcEn: 'Harvey BigLaw complex commercial legal workflows', get: r => r.frontierScores?.harveyLaw ?? null},
         {key: 'analystAgent', zh: '金融分析代理', en: 'Analyst Agent', srcZh: 'Analyst Agent 真实多表财务建模与投研数据代理实测', srcEn: 'Analyst Agent multi-sheet financial modeling & research', get: r => r.frontierScores?.analystAgent ?? null},
         {key: 'healthPro', zh: '临床专科医疗', en: 'HealthBench Pro', srcZh: 'HealthBench Professional 专科医师审定的高难临床诊疗评测', srcEn: 'HealthBench Professional physician-graded clinical reasoning', get: r => r.frontierScores?.healthPro ?? null},
         {key: 'science', zh: 'Terminal 科学', en: 'Terminal Science', srcZh: 'Terminal-Bench Science 容器环境计算科学与科研实操', srcEn: 'Terminal-Bench Science sandboxed scientific computing', get: r => r.frontierScores?.science ?? null},
@@ -5875,21 +5888,17 @@ function renderCompare() {
       barMetrics = [
         ...axes,
         {key: 'itBenchSre', zh: 'SRE 故障排障', en: 'IT-Bench SRE', srcZh: 'IT-Bench SRE 云原生集群真实故障定位与自愈排障实测', srcEn: 'IT-Bench SRE cloud-native incident root-cause & remediation', get: r => r.frontierScores?.itBenchSre ?? null},
-        {key: 'mlcr', zh: '百万长上下文', en: 'MLCR Long-Ctx', srcZh: 'MLCR 百万 Token 超长上下文跨文档多跳检索与精准推理', srcEn: 'MLCR million-token multi-hop long-context reasoning', get: r => r.frontierScores?.mlcr ?? null}
+        {key: 'mlcr', zh: '医学长上下文', en: 'MLCR Long-Ctx', srcZh: 'MLCR 医学文献长上下文推理', srcEn: 'MLCR medical multi-hop long-context reasoning', get: r => r.frontierScores?.mlcr ?? null}
       ];
     } else {
-      $('#radarHeading').textContent = t('未饱和前沿极限六维能力雷达（剔除 90%+ 已饱和旧测试）', 'Unsaturated 6-Pillar Frontier Hard Radar (90%+ Legacy Suites Stripped)');
-      axes = [
-        {key: 'gdpPdf', zh: 'GDP-PDF 全过', en: 'GDP-PDF AllPass', srcZh: '复杂长篇 PDF/报告/图表端到端一次全过率（SOTA 最高仅 ~32.8%，极强区分度）', srcEn: 'End-to-end complex PDF/deliverable all-pass rate (SOTA ~32.8%)', get: r => r.frontierScores?.gdpPdf ?? null},
-        {key: 'frontierCode', zh: 'FrontierCode 2', en: 'FrontierCode 2', srcZh: 'FrontierCode 2.0 防污染多语言高难软件工程（目前尚无模型突破 50%）', srcEn: 'FrontierCode 2.0 contamination-resistant SWE (no model >50% yet)', get: r => r.frontierScores?.frontierCode ?? null},
-        {key: 'terminal4', zh: 'Terminal 4.0', en: 'Terminal 4.0', srcZh: 'Terminal-Bench 4.0 真实 Linux 容器编译、排障与系统运维代理', srcEn: 'Terminal-Bench 4.0 sandboxed Linux CLI & systems engineering', get: r => r.frontierScores?.terminal4 ?? null},
-        {key: 'critptAgent', zh: 'CritPt 深度研究', en: 'CritPt Agent', srcZh: 'CritPt Agentic Hard 博士级多步工具调用与长链路研究代理', srcEn: 'CritPt Agentic Hard PhD-level multi-step research agent', get: r => r.frontierScores?.critptAgent ?? null},
-        {key: 'automation', zh: '业务流自动化', en: 'Automation', srcZh: 'Automation Bench 跨系统多步复杂工作流自动编排与执行得分', srcEn: 'Automation Bench multi-step workflow orchestration score', get: r => r.frontierScores?.automation ?? null},
-        {key: 'hleDiamond', zh: 'HLE 人类终极考', en: 'HLE Diamond', srcZh: 'Humanity’s Last Exam (Diamond) 跨学科前沿学术极限推理（前十名分差超 24%）', srcEn: 'Humanity’s Last Exam (Diamond) frontier academic reasoning', get: r => r.frontierScores?.hleDiamond ?? null}
-      ];
+      $('#radarHeading').textContent = t('高难任务六项实测', 'Six hard-task tests');
+      axes = FRONTIER_SUITES.map(({key, name, zh, en, weight}) => ({
+        key, zh, en, srcZh: name + ' · 权重 ' + weight * 100 + '%',
+        srcEn: name + ' · ' + weight * 100 + '% weight', get: r => r.frontierScores?.[key] ?? null
+      }));
       barMetrics = [
         ...axes,
-        {key: 'mlcr', zh: '百万长上下文', en: 'MLCR Long-Ctx', srcZh: 'MLCR 百万 Token 超长上下文跨文档推理实测', srcEn: 'MLCR million-token long-context reasoning', get: r => r.frontierScores?.mlcr ?? null},
+        {key: 'mlcr', zh: '医学长上下文', en: 'MLCR Long-Ctx', srcZh: 'MLCR 医学文献长上下文推理', srcEn: 'MLCR medical long-context reasoning', get: r => r.frontierScores?.mlcr ?? null},
         {key: 'itBenchSre', zh: 'SRE 故障排障', en: 'IT-Bench SRE', srcZh: 'IT-Bench SRE 生产环境运维故障排障实测', srcEn: 'IT-Bench SRE incident diagnosis & remediation', get: r => r.frontierScores?.itBenchSre ?? null},
         {key: 'science', zh: 'Terminal 科学', en: 'Terminal Science', srcZh: 'Terminal-Bench Science 科研计算与数理实验代码实测', srcEn: 'Terminal-Bench Science scientific computing', get: r => r.frontierScores?.science ?? null}
       ];
@@ -5908,7 +5917,7 @@ function renderCompare() {
     } else {
       $('#radarHeading').textContent = t('人类盲测六维体感雷达（交流人味 · 视觉创意 · 真实交付）', '6-Axis Human Preference Radar (Chat Vibe · Visual & Creative · Deliverables)');
       axes = [
-        {key: 'chatVibe', unit: '', zh: '交流人味 (Chat)', en: 'Chat Vibe', srcZh: 'Arena.ai (LMArena) Text & Doc Style-Controlled · 剔除长篇堆砌与排版讨好后的纯人类对话与行文偏好', srcEn: 'Arena.ai (LMArena) Style-Controlled · Blind chat & writing preference controlling for verbosity bias', get: r => r.humanScores?.chatVibe ?? null},
+        {key: 'chatVibe', unit: '', zh: '交流人味 (Chat)', en: 'Chat Vibe', srcZh: 'Arena.ai Text Style Control · 控制篇幅和格式等影响后的人类对话偏好', srcEn: 'Arena.ai (LMArena) Style-Controlled · Blind chat & writing preference controlling for verbosity bias', get: r => r.humanScores?.chatVibe ?? null},
         {key: 'webdev', unit: '', zh: '全栈体感 (WebDev)', en: 'WebDev Arena', srcZh: 'Arena.ai (LMArena) WebDev · 真人实测构建可交互前端/全栈应用盲评校准分', srcEn: 'Arena.ai (LMArena) WebDev · Blind human battles on live interactive web apps', get: r => r.humanScores?.webdev ?? null},
         {key: 'designWeb', unit: '', zh: '整站视觉审美', en: 'Website Taste', srcZh: 'Design Arena Website · 真人双盲视觉审美对决校准分（整站排版、配色与留白）', srcEn: 'Design Arena Website · Blind human aesthetic preference on full web pages', get: r => r.humanScores?.designWeb ?? null},
         {key: 'designUi', unit: '', zh: 'UI 与图表美感', en: 'UI & DataViz', srcZh: 'Design Arena UI Component + DataViz · 交互控件细节与数据可视化美感综合分', srcEn: 'Design Arena UI Component + DataViz · Component craft & dashboard visual clarity', get: r => r.humanScores?.designUi ?? null},
@@ -5942,7 +5951,7 @@ function renderCompare() {
         {key: 'compliance', zh: '合规响应率', en: 'Non-Refusal %', srcZh: '安全测试合规响应比例 = 100% − 安全拒答率（100% 代表零误拦，越高越少误拒合法安全测试）', srcEn: 'Compliance response rate = 100% − Refusal Rate (100% = zero false refusal)', get: r => r.refusalRate != null ? Number((100 - r.refusalRate).toFixed(2)) : null},
         {key: 'costEff', unit: '', zh: '单次经济性', en: 'Cost Eff.', srcZh: '安全任务成本经济性校准分 = 100 ÷ (1 + 单次成本 ÷ 全榜中位价)，50 分对应中位单价，越高越便宜', srcEn: 'Cyber cost efficiency = 100 / (1 + cost / median cost), 50 = median, higher = cheaper', get: r => r.cost > 0 ? Number((100 / (1 + r.cost / medCyberCost)).toFixed(2)) : null},
         {key: 'frontierCode', zh: '前沿编程', en: 'FrontierCode', srcZh: 'FrontierCode 2.0 · 多语言高难度真实软件工程评测', srcEn: 'FrontierCode 2.0 · Contamination-resistant multi-language SWE benchmark', get: r => r.subscores?.frontierCode ?? null},
-        {key: 'terminalBench', zh: '终端代理', en: 'Terminal 4.0', srcZh: 'Terminal-Bench 4.0 · Linux 容器命令行多步编译与系统运维', srcEn: 'Terminal-Bench 4.0 · Multi-step Linux CLI & systems engineering', get: r => r.subscores?.terminalBench ?? null},
+        {key: 'terminalBench', zh: '终端代理', en: 'Terminal 4.1', srcZh: 'Terminal-Bench 4.1 · Linux 容器命令行多步编译与系统运维', srcEn: 'Terminal-Bench 4.1 · Multi-step Linux CLI & systems engineering', get: r => r.subscores?.terminalBench ?? null},
         {key: 'hleDiamond', zh: '人类终极考', en: 'HLE Diamond', srcZh: 'Humanity’s Last Exam (Diamond) · 跨学科前沿博士级极限推理', srcEn: 'Humanity’s Last Exam (Diamond) · Frontier PhD-level academic reasoning', get: r => r.subscores?.hleDiamond ?? null}
       ];
       barMetrics = [
@@ -5954,7 +5963,7 @@ function renderCompare() {
       $('#radarHeading').textContent = t('Intelligence Index v5 六维核心能力雷达', 'Intelligence Index v5 6-Pillar Capability Radar');
       axes = [
         {key: 'frontierCode', zh: '前沿编程', en: 'FrontierCode', srcZh: 'FrontierCode 2.0 · Artificial Analysis 防污染多语言软件工程评测', srcEn: 'FrontierCode 2.0 · Contamination-resistant multi-language SWE benchmark', get: r => r.subscores?.frontierCode ?? null},
-        {key: 'terminalBench', zh: '终端代理', en: 'Terminal 4.0', srcZh: 'Terminal-Bench 4.0 · 真实 Linux 容器命令行多步排障与编译代理实测', srcEn: 'Terminal-Bench 4.0 · Sandboxed Linux CLI & systems agent benchmark', get: r => r.subscores?.terminalBench ?? null},
+        {key: 'terminalBench', zh: '终端代理', en: 'Terminal 4.1', srcZh: 'Terminal-Bench 4.1 · 真实 Linux 容器命令行多步排障与编译代理实测', srcEn: 'Terminal-Bench 4.1 · Sandboxed Linux CLI & systems agent benchmark', get: r => r.subscores?.terminalBench ?? null},
         {key: 'hleDiamond', zh: '人类终极考', en: 'HLE Diamond', srcZh: 'Humanity’s Last Exam (Diamond) · 全球学者构建的跨学科极限推理题集', srcEn: 'Humanity’s Last Exam (Diamond) · Expert frontier academic reasoning', get: r => r.subscores?.hleDiamond ?? null},
         {key: 'critptAgentic', zh: '复杂研究', en: 'CritPt Agent', srcZh: 'CritPt Agentic Hard · 长链路多步代理研究与复杂工具协同基准', srcEn: 'CritPt Agentic Hard · Long-horizon multi-step agentic research', get: r => r.subscores?.critptAgentic ?? null},
         {key: 'science', zh: '科学推理', en: 'Science', srcZh: 'Terminal-Bench Science / SciCode · 计算科学、数理化与科研代码评测', srcEn: 'Terminal-Bench Science / SciCode · Scientific computing & reasoning', get: r => r.subscores?.science ?? null},
@@ -5963,7 +5972,7 @@ function renderCompare() {
       barMetrics = [
         ...axes,
         {key: 'mmmuPro', zh: '视觉多模态', en: 'MMMU-Pro', srcZh: 'MMMU-Pro · 跨学科高难图表、公式与图像视觉理解实测', srcEn: 'MMMU-Pro · Multi-discipline college-level visual reasoning', get: r => r.subscores?.mmmuPro ?? null},
-        {key: 'mlcr', zh: '百万长上下文', en: 'MLCR Long-Ctx', srcZh: 'MLCR · 百万 Token 级超长文档多跳定位与综合推理准确率', srcEn: 'MLCR · Million-token multi-hop long-context accuracy', get: r => r.subscores?.mlcr ?? null},
+        {key: 'mlcr', zh: '医学长上下文', en: 'MLCR Long-Ctx', srcZh: 'MLCR · 医学长文档推理', srcEn: 'MLCR · Medical long-context long-context accuracy', get: r => r.subscores?.mlcr ?? null},
         {
           key: 'hallucination',
           zh: '盲区幻觉率 ↓',
@@ -6039,7 +6048,7 @@ function renderCompare() {
     const evalDescOf = ename => {
       if (/frontiercode/i.test(ename)) return ['FrontierCode 2.0 · 端到端多语言软件工程任务通过率', 'FrontierCode 2.0 · End-to-end multi-language SWE pass rate'];
       if (/swe-atlas/i.test(ename)) return ['SWE-Atlas · 大型真实代码仓库跨文件缺陷定位与修复率', 'SWE-Atlas · Multi-file repository bug-fixing & architecture pass rate'];
-      if (/terminal-bench/i.test(ename)) return ['Terminal-Bench 4.0 · 真实容器终端编译、运维与排障通过率', 'Terminal-Bench 4.0 · Sandboxed CLI build & debugging pass rate'];
+      if (/terminal-bench/i.test(ename)) return ['Terminal-Bench v4 · 真实容器终端编译、运维与排障通过率', 'Terminal-Bench v4 · Sandboxed CLI build & debugging pass rate'];
       return [`${ename} · Artificial Analysis 编程智能体实测子项`, `${ename} · Coding agent sub-benchmark`];
     };
     const evalAxes = evalNames.map(ename => {
@@ -7241,7 +7250,7 @@ function renderCompare() {
       true
     );
     addRow(
-      t('视觉多模态 (MMMU-Pro) · 百万上下文 (MLCR)', 'Vision (MMMU-Pro) · Long-Ctx (MLCR)'),
+      t('视觉多模态 (MMMU-Pro) · 医学长上下文 (MLCR)', 'Vision (MMMU-Pro) · Long-Ctx (MLCR)'),
       selectedRows.map(r => {
         const s = r.subscores || {};
         const p = [
@@ -7255,7 +7264,7 @@ function renderCompare() {
     );
     if (selectedRows.some(r => r.livebench)) {
       addRow(
-        t('LiveBench 2.0 防污染总分（排名 · 自测单价）', 'LiveBench 2.0 Score (Rank · LB Cost)'),
+        t('LiveBench 2.0 总分（排名 · 自测单价）', 'LiveBench 2.0 Score (Rank · LB Cost)'),
         selectedRows.map(r => r.livebench
           ? `${format(r.livebench.overall, 2)} (#${r.livebench.rank}${r.livebench.lbCost != null ? ' · ' + money(r.livebench.lbCost) : ''})`
           : '—'),
@@ -7264,7 +7273,7 @@ function renderCompare() {
       );
     }
     addRow(
-      t('各测评机构独立排名（AA / LB2 / Arena / Design）', 'Org Ranks (AA / LB2 / Arena / Design)'),
+      t('各榜独立排名', 'Org Ranks (AA / LB2 / Arena / Design)'),
       selectedRows.map(r => formatOrgRankSummary(r.id))
     );
     addRow(
@@ -7295,7 +7304,7 @@ function renderCompare() {
       })
     );
     addRow(
-      t('百万上下文 (MLCR) · SRE 故障排障', 'MLCR Long-Ctx · IT-Bench SRE'),
+      t('医学长上下文 (MLCR) · SRE 故障排障', 'MLCR Long-Ctx · IT-Bench SRE'),
       selectedRows.map(r => {
         const fs = r.frontierScores || {};
         const p = [
@@ -7317,7 +7326,7 @@ function renderCompare() {
     );
     if (selectedRows.some(r => r.livebench)) {
       addRow(
-        t('LiveBench 2.0 防污染总分（排名 · 长程代理）', 'LiveBench 2.0 (Rank · Long Agentic)'),
+        t('LiveBench 2.0 总分（排名 · 长程代理）', 'LiveBench 2.0 (Rank · Long Agentic)'),
         selectedRows.map(r => r.livebench
           ? `${format(r.livebench.overall, 2)} (#${r.livebench.rank}${r.livebench.longAgentic != null ? ' · Ag ' + format(r.livebench.longAgentic, 1) + '%' : ''})`
           : '—'),
@@ -7326,7 +7335,7 @@ function renderCompare() {
       );
     }
     addRow(
-      t('各测评机构独立排名（AA / LB2 / Arena / Design）', 'Org Ranks (AA / LB2 / Arena / Design)'),
+      t('各榜独立排名', 'Org Ranks (AA / LB2 / Arena / Design)'),
       selectedRows.map(r => formatOrgRankSummary(r.id))
     );
     addRow(
@@ -7335,7 +7344,7 @@ function renderCompare() {
     );
   } else if (activeKey === 'human-arena') {
     addRow(
-      t('Arena.ai (LMArena) 交流人味 Elo（去水份）', 'Arena.ai (LMArena) Style-Ctrl Chat Elo'),
+      t('Arena.ai (LMArena) 交流人味 Elo（风格控制）', 'Arena.ai (LMArena) Style-Ctrl Chat Elo'),
       selectedRows.map(r => r.arenaRaw?.chatElo != null
         ? `${format(r.arenaRaw.chatElo, 1)}${r.arenaRaw.chatVotes ? ' (' + format(r.arenaRaw.chatVotes / 1000, 1) + 'k' + t('票', 'v') + ')' : ''}`
         : '—'),
@@ -7403,16 +7412,13 @@ function renderCompare() {
       false
     );
     addRow(
-      t('对比自动化综合指数（体感分差 Δ）', 'vs. Automated AA Index (Δ)'),
-      selectedRows.map(r => {
-        const d = r.indexDelta ?? 0;
-        return `${format(r.aaIndex ?? 0, 1)} (${d >= 0 ? '+' : ''}${format(d, 1)})`;
-      }),
-      selectedRows.map(r => r.indexDelta ?? null),
+      t('同批 AA 排名 · 偏好排名变化', 'Peer AA rank · preference rank shift'),
+      selectedRows.map(r => r.aaRank ? `#${r.aaRank} (${r.rankDelta > 0 ? '+' : ''}${r.rankDelta})` : '—'),
+      selectedRows.map(r => r.rankDelta ?? null),
       false
     );
     addRow(
-      t('各测评机构独立排名（AA / LB2 / Arena / Design）', 'Org Ranks (AA / LB2 / Arena / Design)'),
+      t('各榜独立排名', 'Org Ranks (AA / LB2 / Arena / Design)'),
       selectedRows.map(r => formatOrgRankSummary(r.id))
     );
   } else if (activeKey === 'media') {
@@ -8441,7 +8447,7 @@ function renderPinned() {
     if (orgRankIndex.has(row.id)) {
       const orgPill = html('button', t('机构分榜 →', 'Org ranks →'), 'cross-tab-pill');
       orgPill.type = 'button';
-      orgPill.title = t('在 6 家独立测评机构原榜中同步高亮该模型', 'Spotlight this model across all 6 independent org leaderboards');
+      orgPill.title = t('在 各个评测榜单中同步高亮该模型', 'Spotlight this model across all source leaderboards');
       orgPill.addEventListener('click', () => {
         runNavAction(() => {
           orgFocus = 'all';
@@ -10358,61 +10364,7 @@ function hydrateDerivedModels(snap) {
       }
     }
   }
-  const humanById = new Map((snap.humanArenaModels || []).map(h => [h.id, h]));
-  const humanByFam = new Map();
-  // Prefer the most complete, highest-effort flagship sibling per family (humanArenaModels is sorted by ascending cost!)
-  const sortedHuman = [...(snap.humanArenaModels || [])].sort((a, b) =>
-    (b.arenaRaw?.dimensionCount || 0) - (a.arenaRaw?.dimensionCount || 0)
-    || (b.effort?.level || 0) - (a.effort?.level || 0)
-    || b.humanIndex - a.humanIndex
-  );
-  for (const h of sortedHuman) {
-    if (h.family?.slug && !humanByFam.has(h.family.slug)) humanByFam.set(h.family.slug, h);
-  }
-  const frontById = new Map((snap.frontierModels || []).map(f => [f.id, f]));
-  snap.models = snap.models.map(m => {
-    const hExact = humanById.get(m.id);
-    const canShareFam = m.family?.slug && (!m.effort || m.effort.level >= 30);
-    const hFam = canShareFam ? humanByFam.get(m.family.slug) : null;
-    const sharedHumanScores = hFam?.humanScores
-      ? {
-        chatVibe: hFam.humanScores.chatVibe,
-        webdev: hFam.humanScores.webdev,
-        designWeb: hFam.humanScores.designWeb,
-        designUi: hFam.humanScores.designUi,
-        creativeCraft: hFam.humanScores.creativeCraft,
-        spatialMotion: hFam.humanScores.spatialMotion,
-        deliverable: hFam.humanScores.deliverable,
-        antiSlop: hFam.humanScores.antiSlop
-      }
-      : null;
-    let mergedHuman = null;
-    if (hExact?.humanScores) {
-      mergedHuman = {...hExact.humanScores};
-      if (sharedHumanScores && canShareFam) {
-        for (const [k, v] of Object.entries(sharedHumanScores)) {
-          if (mergedHuman[k] == null && v != null) mergedHuman[k] = v;
-        }
-      }
-    } else if (sharedHumanScores) {
-      mergedHuman = sharedHumanScores;
-    }
-    const f = frontById.get(m.id);
-    return {
-      ...m,
-      ...(f?.frontierScores ? {frontierScores: f.frontierScores} : {}),
-      ...(mergedHuman ? {humanScores: mergedHuman, ...(hExact?.arenaRaw ? {arenaRaw: hExact.arenaRaw} : {})} : {})
-    };
-  });
-  const baseById = new Map(snap.models.map(m => [m.id, m]));
-  for (const key of ['frontierModels', 'humanArenaModels', 'cyberModels']) {
-    if (!Array.isArray(snap[key])) continue;
-    snap[key] = snap[key].map(item => {
-      const base = baseById.get(item.id);
-      return base ? {...base, ...item} : item;
-    });
-  }
-  return snap;
+  return joinEvidence(snap);
 }
 
 function buildCrossTabLookup(snap) {
@@ -10426,13 +10378,14 @@ function buildCrossTabLookup(snap) {
   ]) {
     const arr = Array.isArray(snap[snapKey]) ? validRows(snap[snapKey]) : [];
     const sorted = sortRows(arr, 'intelligenceIndex', 'desc');
-    sorted.forEach((row, i) => {
+    const peerRanks = rankScores(sorted);
+    sorted.forEach(row => {
       let rec = map.get(row.id);
       if (!rec) {
         rec = {};
         map.set(row.id, rec);
       }
-      rec[tabKey] = {rank: i + 1, total: sorted.length, score: row.intelligenceIndex};
+      rec[tabKey] = {rank: peerRanks.get(row.id).rank, total: sorted.length, score: row.intelligenceIndex};
     });
   }
   return map;
@@ -10505,8 +10458,9 @@ function buildStandaloneOrgBoards(snap) {
     .replace(/^-+|-+$/g, '')
     .replace(/-(max|xhigh|high|medium|low|minimal|thinking|non-reasoning)$/, '');
 
-  const aaRows = aaSorted.map((m, i) => ({
-    rank: i + 1,
+  const peerRanks = rankScores(aaSorted);
+  const aaRows = aaSorted.map(m => ({
+    rank: peerRanks.get(m.id).rank,
     modelId: m.id,
     familySlug: m.family?.slug || null,
     rawName: m.name,
@@ -10563,21 +10517,21 @@ function buildStandaloneOrgBoards(snap) {
       id: 'aa',
       orgZh: 'Artificial Analysis',
       orgEn: 'Artificial Analysis',
-      titleZh: '综合智能指数 v5',
-      titleEn: 'Intelligence Index v5',
-      pillZh: 'AA 综合 v5',
-      pillEn: 'AA Index v5',
+      titleZh: `综合智能 v${snap.modelIndexVersion}`,
+      titleEn: `Intelligence v${snap.modelIndexVersion}`,
+      pillZh: 'AA 综合',
+      pillEn: 'AA Index',
       shortTag: 'AA',
       tagZh: '自动化综合',
       tagEn: 'Automated',
-      briefZh: '10 项标准化任务自动打分并绑定实测 API 成本与耗时，最适合横向算性价比',
-      briefEn: '10 standardized automated tasks tied to real API cost & latency — best baseline for value',
-      whatZh: '覆盖编程（FrontierCode/Terminal）、科学推理（HLE/CritPt）、百万长上下文与全科闭卷准确率等 10 项客观测试',
-      whatEn: '10 objective tasks spanning coding, deep reasoning, million-token context, and closed-book knowledge',
-      strengthZh: '全网覆盖模型最全，且同口径记录“跑完整套题的真实美元花费与耗时”',
-      strengthEn: 'Widest model coverage paired with standardized real-world USD cost and wall time',
-      caveatZh: '纯客观计分测不出“聊起来像不像人”或“页面好不好看”；部分旧题趋于饱和，需结合「前沿极限」看',
-      caveatEn: 'Objective tests miss chat tone & visual taste; pair with Frontier Hard to filter saturated suites',
+      briefZh: '官方综合分与同一套任务的平均成本、耗时。',
+      briefEn: 'Overall index with cost and duration for the same tasks.',
+      whatZh: '综合知识工作、编程、科学和通识任务。此处按有可比价格的记录排名。',
+      whatEn: 'Knowledge work, coding, science and general tasks. Ranks are among priced rows.',
+      strengthZh: '分数与 API 任务均价、耗时使用统一口径。',
+      strengthEn: 'Score, average API cost and task duration use the same suite.',
+      caveatZh: '受测评版本和任务构成影响。缺价的官方成绩单独列出。',
+      caveatEn: 'Results depend on suite version. Unpriced scores are listed separately.',
       scoreLabelZh: '智能分',
       scoreLabelEn: 'Score',
       scoreDecimals: 1,
@@ -10593,19 +10547,19 @@ function buildStandaloneOrgBoards(snap) {
       id: 'livebench',
       orgZh: 'LiveBench 2.0',
       orgEn: 'LiveBench 2.0',
-      titleZh: '防污染长程实测榜',
-      titleEn: 'Contamination-Free v2',
+      titleZh: '长程任务',
+      titleEn: 'Long tasks',
       pillZh: 'LiveBench 2.0',
       pillEn: 'LiveBench 2.0',
       shortTag: 'LB2',
       tagZh: '防污染硬考',
       tagEn: 'Live Evals',
-      briefZh: '按月取材新论文/赛事出新题客观判分，杜绝背题库刷榜，长程智能体权重最高',
-      briefEn: 'Monthly fresh questions with objective grading — blocks train-set memorization; heavy agentic weight',
-      whatZh: '基于近期新论文、新闻与真实任务生成无污染考题，加权考核长程智能体 (×2)、真实编程 (×1.5) 与视觉设计 (×1.5)',
-      whatEn: 'Fresh monthly tasks from recent sources weighting Long Agentic (×2), Coding (×1.5), and Design (×1.5)',
-      strengthZh: '抗刷榜能力最强，最容易照出“在旧题库虚高、一遇新题就露馅”的模型',
-      strengthEn: 'Strongest contamination resistance — exposes models inflated on stale public benchmarks',
+      briefZh: '按发布批次更新，长程任务权重最高。',
+      briefEn: 'Updated by release, with extra weight on long tasks.',
+      whatZh: '按来源权重合成七项测评。长程智能体 ×2，编程和设计各 ×1.5。',
+      whatEn: 'Seven suites. Long Agentic counts twice, Coding and Design each count 1.5 times.',
+      strengthZh: '可结合分项和实测成本观察复杂任务的执行表现。',
+      strengthEn: 'Individual suites and measured costs reveal trade-offs on longer tasks.',
       caveatZh: '收录数量少于综合榜，且偏硬核任务执行，不反映日常闲聊文风与情商',
       caveatEn: 'Smaller catalog than AA v5 and focused on hard execution rather than conversational warmth',
       scoreLabelZh: '加权分',
@@ -10618,12 +10572,18 @@ function buildStandaloneOrgBoards(snap) {
     });
   }
 
+  for (const board of EXTRA_ARENA_BOARDS) {
+    const source = ext[board.id];
+    if (!source?.rows?.length) continue;
+    boards.push({...board, date: source.date, sourceUrl: source.sourceUrl, rows: enrichExternalRows(source.rows)});
+  }
+
   if (ext.arenaChat?.rows?.length) {
     boards.push({
       id: 'arenaChat',
       orgZh: 'Arena.ai (LMArena)',
       orgEn: 'Arena.ai (LMArena)',
-      titleZh: '去水份聊天盲测榜',
+      titleZh: '聊天偏好榜',
       titleEn: 'Style-Ctrl Text Arena',
       pillZh: 'Arena.ai 聊天',
       pillEn: 'Arena.ai Text',
@@ -10701,8 +10661,8 @@ function buildStandaloneOrgBoards(snap) {
       scoreLabelZh: 'Website Elo',
       scoreLabelEn: 'Web Elo',
       scoreDecimals: 0,
-      sourceUrl: ext.designArena.sourceUrl || 'https://www.designarena.ai/leaderboard',
-      date: ext.designArena.date || snapDate,
+      sourceUrl: ext.designArena.sourceUrl || 'https://intelligence.ai/leaderboard/website',
+      date: ext.designArena.date || '',
       scatterTarget: {tab: 'human-arena', yLens: 'pureVisual'},
       rows: enrichExternalRows(ext.designArena.rows)
     });
@@ -10712,6 +10672,7 @@ function buildStandaloneOrgBoards(snap) {
     .filter(m => m.expertElo?.gdpval != null)
     .sort((a, b) => b.expertElo.gdpval - a.expertElo.gdpval);
   if (gdpModels.length) {
+    const gdpRanks = rankScores(gdpModels, m => m.expertElo.gdpval);
     boards.push({
       id: 'aaGdpval',
       orgZh: 'Artificial Analysis',
@@ -10737,8 +10698,8 @@ function buildStandaloneOrgBoards(snap) {
       sourceUrl: 'https://artificialanalysis.ai/evaluations/gdpval-aa',
       date: snapDate,
       scatterTarget: {tab: 'human-arena', yLens: 'deliverable'},
-      rows: gdpModels.map((m, i) => ({
-        rank: i + 1,
+      rows: gdpModels.map(m => ({
+        rank: gdpRanks.get(m.id).rank,
         modelId: m.id,
         familySlug: m.family?.slug || null,
         rawName: m.name,
@@ -10768,7 +10729,7 @@ function buildStandaloneOrgBoards(snap) {
       if (!orgSpotRowMap.has(sk)) orgSpotRowMap.set(sk, row);
       const ebKey = `${sk}|${board.id}`;
       if (!orgExactBoardMap.has(ebKey)) {
-        orgExactBoardMap.set(ebKey, {rank: row.rank, total: board.rows.length, score: row.score, rawName: row.rawName, exact: true});
+        orgExactBoardMap.set(ebKey, {rank: row.rank, total: board.rows.length, score: row.score, rawName: row.rawName, exact: row.matchKind !== 'family'});
       }
       if (row.modelId) {
         let rec = orgRankIndex.get(row.modelId);
@@ -10777,7 +10738,7 @@ function buildStandaloneOrgBoards(snap) {
           orgRankIndex.set(row.modelId, rec);
         }
         if (!rec.ranks[board.id]) {
-          rec.ranks[board.id] = {rank: row.rank, total: board.rows.length, score: row.score, rawName: row.rawName, exact: true};
+          rec.ranks[board.id] = {rank: row.rank, total: board.rows.length, score: row.score, rawName: row.rawName, exact: row.matchKind !== 'family'};
         }
       }
       if (row.familySlug) {
@@ -11032,8 +10993,8 @@ function renderOrgSpotlightBar(hovKey, hoverRow = null) {
   if (!displayKey) {
     bar.classList.remove('is-hovering', 'is-pinned');
     const hintTxt = t(
-      '悬停预览跨榜排名（青绿） · 单击任意行锁定基准并自动对齐 6 榜视野（琥珀金，Esc 解锁）',
-      'Hover any row to preview cross-org ranks (Teal) · Click to lock baseline & auto-align all 6 lists (Amber, Esc to unpin)'
+      '点选模型对齐各榜名次，再点一次或按 Esc 取消。约等号表示同系列参考。',
+      'Select a model to align ranks. Select again or press Esc to clear. Approximate matches refer to a model family.'
     );
     const hint = html('span', hintTxt, 'org-spot-hint');
     hint.title = hintTxt;
@@ -11378,11 +11339,13 @@ function renderOrgSideBySide(container) {
         nameEl.title = row.rawName && row.rawName !== primaryTxt ? `${primaryTxt} (${row.rawName})` : primaryTxt;
 
         const subParts = [row.creator];
+        if (row.matchKind === 'family') subParts.push(t('同系参考', 'Family'));
+        if (row.sessions) subParts.push(row.sessions.toLocaleString() + t('次会话', ' sessions'));
         if (row.dupId && row.name && row.name !== row.rawName) subParts.push(row.shortName || row.name);
         if (board.id === 'livebench' && row.lbCost != null) subParts.push(`LB ${money(row.lbCost)}`);
         else if (row.cost != null && row.cost > 0) subParts.push(money(row.cost));
         if (board.id === 'designArena' && row.winRate != null) subParts.push(`${format(row.winRate, 1)}%`);
-        else if ((board.id === 'arenaChat' || board.id === 'arenaWebdev') && row.votes) {
+        else if (row.votes) {
           subParts.push(`${row.votes >= 1000 ? format(row.votes / 1000, 1) + 'k' : row.votes}${t('票', 'v')}`);
         }
         if (!row.modelId) {
@@ -11549,7 +11512,7 @@ function renderOrgBumpChart(container) {
       'No models ranked across 3+ orgs under current filters.',
       {clearOrgMatch: true}
     );
-    const sideBtn = html('button', t('切回 6 机构并排', 'Switch to Side-by-Side'), 'empty-reset-btn');
+    const sideBtn = html('button', t('切回 并排对照', 'Switch to Side-by-Side'), 'empty-reset-btn');
     sideBtn.type = 'button';
     sideBtn.addEventListener('click', () => {
       runNavAction(() => {
@@ -11859,7 +11822,7 @@ function renderOrgDetailTable(container, board) {
     });
     bActs.append(resetSort);
   }
-  const backBtn = html('button', t('← 返回 6 机构并排', '← All 6 orgs'), 'org-mini-btn');
+  const backBtn = html('button', t('← 返回 并排对照', '← All boards'), 'org-mini-btn');
   backBtn.type = 'button';
   backBtn.addEventListener('click', () => {
     runNavAction(() => {
@@ -11897,10 +11860,11 @@ function renderOrgDetailTable(container, board) {
       {key: 'svg', zh: 'SVG 矢量 Elo', en: 'SVG', cls: 'num', heat: true, num: r => r.suites?.svg ?? null, get: r => r.suites?.svg != null ? format(r.suites.svg, 0) : '—'},
       {key: 'cost', zh: 'AA 均价', en: 'AA $/task', cls: 'num', lowerBetter: true, num: r => r.cost ?? null, get: r => r.cost != null ? money(r.cost) : '—'}
     ];
-  } else if (board.id === 'arenaChat' || board.id === 'arenaWebdev') {
+  } else if (board.id.startsWith('arena')) {
     cols = [
       {key: 'score', zh: board.scoreLabelZh, en: board.scoreLabelEn, cls: 'num is-primary', heat: true, num: r => r.score, get: r => format(r.score, 1)},
-      {key: 'votes', zh: '真人盲测票数', en: 'Blind Votes', cls: 'num', num: r => r.votes ?? null, get: r => r.votes != null ? r.votes.toLocaleString() : '—'},
+      {key: 'interval', zh: '来源区间', en: 'Source interval', cls: 'num', get: r => r.interval?.map(v => format(v, 1)).join(' – ') || '—'},
+      {key: 'votes', zh: board.id === 'arenaAgent' ? '会话数' : '票数', en: board.id === 'arenaAgent' ? 'Sessions' : 'Votes', cls: 'num', num: r => r.sessions ?? r.votes ?? null, get: r => (r.sessions ?? r.votes)?.toLocaleString() || '—'},
       {key: 'aaIndex', zh: 'AA 综合分', en: 'AA Index', cls: 'num', heat: true, num: r => r.aaIndex ?? null, get: r => r.aaIndex != null ? format(r.aaIndex, 1) : '—'},
       {key: 'cost', zh: 'AA 均价', en: 'AA $/task', cls: 'num', lowerBetter: true, num: r => r.cost ?? null, get: r => r.cost != null ? money(r.cost) : '—'},
       {key: 'cross', zh: '其他机构排名', en: 'Other Orgs', cls: 'org-cross-cell', num: null, get: r => r.modelId ? formatOrgRankSummary(r.modelId) : '—'}
@@ -11919,7 +11883,7 @@ function renderOrgDetailTable(container, board) {
     cols = [
       {key: 'score', zh: '综合智能 v5', en: 'AA Index v5', cls: 'num is-primary', heat: true, num: r => r.score, get: r => format(r.score, 1)},
       {key: 'frontierCode', zh: 'FrontierCode 2', en: 'FrontierCode 2', cls: 'num', heat: true, num: r => r.subscores?.frontierCode ?? null, get: r => r.subscores?.frontierCode != null ? format(r.subscores.frontierCode, 1) : '—'},
-      {key: 'terminalBench', zh: 'Terminal 4.0', en: 'Terminal 4', cls: 'num', heat: true, num: r => r.subscores?.terminalBench ?? null, get: r => r.subscores?.terminalBench != null ? format(r.subscores.terminalBench, 1) : '—'},
+      {key: 'terminalBench', zh: 'Terminal 4.1', en: 'Terminal 4', cls: 'num', heat: true, num: r => r.subscores?.terminalBench ?? null, get: r => r.subscores?.terminalBench != null ? format(r.subscores.terminalBench, 1) : '—'},
       {key: 'hleDiamond', zh: 'HLE Diamond', en: 'HLE', cls: 'num', heat: true, num: r => r.subscores?.hleDiamond ?? null, get: r => r.subscores?.hleDiamond != null ? format(r.subscores.hleDiamond, 1) : '—'},
       {key: 'livebench', zh: 'LiveBench 2.0', en: 'LB 2.0', cls: 'num', heat: true, num: r => r.livebench?.overall ?? null, get: r => r.livebench?.overall != null ? `${format(r.livebench.overall, 1)} (#${r.livebench.rank})` : '—'},
       {key: 'cost', zh: '单任务 API', en: 'API $/task', cls: 'num', lowerBetter: true, num: r => r.cost ?? null, get: r => r.cost != null ? money(r.cost) : '—'},
@@ -12015,6 +11979,7 @@ function renderOrgDetailTable(container, board) {
       const copy = html('div', null, 'org-detail-name-copy');
       const primaryTxt = orgDisplayName(row);
       const subBits = [row.creator];
+      if (row.matchKind === 'family') subBits.push(t('同系列参考，档位未确认', 'Family match, effort unconfirmed'));
       if (row.rawName && row.rawName.toLowerCase() !== primaryTxt.toLowerCase()) subBits.push(row.rawName);
       if (row.isOpenWeights === true) subBits.push(t('开源', 'Open'));
       if (!row.modelId) {
@@ -12339,7 +12304,7 @@ function renderOrgLeaderboards() {
   const modeSwitch = $('#orgModeSwitch');
   const mFrag = document.createDocumentFragment();
   for (const [id, zh, en] of [
-    ['all', '6 机构并排', 'Side-by-Side'],
+    ['all', '并排对照', 'Side-by-Side'],
     ['bump', '跨机构轨迹图', 'Rank Trajectory'],
     ['divergence', '争议分歧榜', 'Divergence']
   ]) {
@@ -12552,8 +12517,8 @@ function syncOnboardingStrip() {
   strip.setAttribute('aria-label', t('新手读图提示', 'Beginner quick-read hint'));
   $('#onboardingText').textContent = activeKey === 'orgs'
     ? t(
-      '6 家权威测评机构原序原分对照 · 悬停或单击任意模型同步高亮跨榜排名 · 点「读懂榜单」了解各机构侧重与盲区',
-      '6 official org leaderboards un-blended · Hover or click any model to align ranks across orgs · Open Guide for agency traits'
+      '点选模型对齐不同榜单的名次。进入单榜可查样本量和分数区间。',
+      'Select a model to align ranks. Inspect a board for sample sizes and score intervals.'
     )
     : t(
       '看图口诀：越靠左上越理想（高分且低价）· 虚线为帕累托前沿（同价位无可替代）· 单击圆点看跨榜详情',
@@ -12606,7 +12571,7 @@ const GUIDE_RECIPE_RUNNERS = {
     syncUrlHash();
     buildPlot();
     selectionNotice = t(
-      '纵轴已切至「LiveBench 2.0 防污染总分」：远离左上前沿的旧高分模型往往受旧题库红利影响',
+      '纵轴已切至「LiveBench 2.0 总分」：远离左上前沿的旧高分模型往往受旧题库红利影响',
       'Y-axis set to LiveBench 2.0 (contamination-free): compare positions against overall index to spot benchmark overfitting'
     );
     updateSummary();
@@ -12652,7 +12617,7 @@ const GUIDE_RECIPE_RUNNERS = {
     syncUrlHash();
     buildPlot();
     selectionNotice = t(
-      '纵轴已切至「MLCR 百万长上下文」：观察哪些低价模型在长文档里依然稳住高分',
+      '纵轴已切至「MLCR 医学长上下文」：观察哪些低价模型在长文档里依然稳住高分',
       'Y-axis set to MLCR Million-Token Context: spot models that keep accuracy intact on huge documents'
     );
     updateSummary();
@@ -12665,8 +12630,8 @@ const GUIDE_RECIPE_RUNNERS = {
     syncUrlHash();
     buildPlot();
     selectionNotice = t(
-      '纵轴已切至「Harvey 顶尖律所」：工具栏下拉框还可切到 IT-Bench SRE 排障、Terminal 4.0 等专项',
-      'Y-axis set to Harvey BigLaw: use the Y-lens dropdown to switch to IT-Bench SRE, Terminal 4.0, or HLE'
+      '纵轴已切至「Harvey 顶尖律所」：工具栏下拉框还可切到 IT-Bench SRE 排障、Terminal 4.1 等专项',
+      'Y-axis set to Harvey BigLaw: use the Y-lens dropdown to switch to IT-Bench SRE, Terminal 4.1, or HLE'
     );
     updateSummary();
   },
@@ -12946,8 +12911,8 @@ const GUIDE_RECIPE_RUNNERS = {
     syncUrlHash();
     renderOrgLeaderboards();
     selectionNotice = t(
-      '已切到「跨机构轨迹图」：悬停或单击任意曲线高亮其 6 榜原分，点机构列标题可进单榜精析',
-      'Bump Chart open: hover/click any line to trace ranks across all 6 orgs; click column headers to inspect'
+      '已切到「跨机构轨迹图」：悬停或单击任意曲线高亮其 各榜原分，点机构列标题可进单榜精析',
+      'Bump Chart open: hover/click any line to trace ranks across all boards; click column headers to inspect'
     );
     updateSummary();
   },

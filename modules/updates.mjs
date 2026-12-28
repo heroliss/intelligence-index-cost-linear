@@ -1,5 +1,5 @@
-import {paretoFrontier, breakEvenTasks} from '../chart-math.mjs?v=20261217-01';
-import {getRowCaveats} from './recommend.mjs?v=20261217-01';
+import {paretoFrontier, breakEvenTasks} from '../chart-math.mjs?v=20261228-01';
+import {getRowCaveats} from './recommend.mjs?v=20261228-01';
 
 export const UPDATE_FILTERS = Object.freeze([
   Object.freeze({id: 'all', zh: '全部动态', en: 'All Updates'}),
@@ -20,7 +20,7 @@ const SUITE_KEY_BY_TAB = Object.freeze({
 const TAB_LABELS = Object.freeze({
   models: {zh: '综合智能', en: 'Intelligence'},
   frontier: {zh: '前沿极限', en: 'Frontier Hard'},
-  'human-arena': {zh: '人类审美', en: 'Human Arena'},
+  'human-arena': {zh: '人类偏好', en: 'Human Arena'},
   'coding-agents': {zh: '编程智能体', en: 'Coding Agents'},
   cyber: {zh: '网络安全', en: 'Cyber'},
   media: {zh: '多模态生成', en: 'Multimodal'}

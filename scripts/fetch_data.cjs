@@ -4,11 +4,12 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const zlib = require('node:zlib');
 
+const { verifySnapshot } = require('./integrity.cjs');
 const { getBuffer } = require('./http.cjs');
 const { creator, numOrNull, pctOrNull, eloToWinPct, validateRows } = require('./normalize.cjs');
 const { canonArenaSlug, stripDateStamp, buildModelArenaIndex } = require('./identity.cjs');
 const { buildFrontierModels } = require('./frontier.cjs');
-const { parseSimpleCsv, parseLiveBenchData, fetchLiveBench } = require('./livebench.cjs');
+const { parseSimpleCsv, parseLiveBenchData, fetchLiveBench, bindLiveBench } = require('./livebench.cjs');
 const { buildHumanArenaModels, fetchHumanArenas, buildOrgArenaBoards } = require('./arenas.cjs');
 const { simplifyChangelog, buildSnapshotDiff } = require('./changes.cjs');
 
@@ -95,6 +96,7 @@ function decryptPayload(encrypted, keyHex) {
 }
 
 function simplifyModel(model, capMap = null, hostMap = null) {
+  if (!model || typeof model !== 'object') return null;
   const costObj = model.intelligenceIndexCostPerTask?.cost ?? model.intelligenceIndexCostPerTask;
   const cost = costObj?.total;
   const score = model.intelligenceIndex;
@@ -154,11 +156,12 @@ function simplifyModel(model, capMap = null, hostMap = null) {
     };
   }
   const subscores = {
-    frontierCode: pctOrNull(model.frontierCode20 ?? model.frontierCode),
-    terminalBench: pctOrNull(model.terminalBench40),
-    hleDiamond: pctOrNull(model.hleDiamond ?? model.hle),
+    frontierCode: pctOrNull(model.frontiercode20 ?? model.frontierCode20),
+    terminalBench: pctOrNull(model.terminalBench41),
+    hleDiamond: pctOrNull(model.hleDiamond),
     critptAgentic: pctOrNull(model.critptAgenticHard),
-    science: pctOrNull(model.terminalBenchScience ?? model.scicode),
+    science: pctOrNull(model.terminalBenchScience),
+    physics: pctOrNull(model.frontierphysics ?? model.frontierPhysics),
     omniscience: pctOrNull(model.omniscienceAccuracy),
     hallucination: pctOrNull(model.omniscienceHallucinationRate),
     mlcr: pctOrNull(model.mlcrOverall),
@@ -169,23 +172,24 @@ function simplifyModel(model, capMap = null, hostMap = null) {
 
   const frontierScores = {
     gdpPdf: pctOrNull(model.gdpPdfAllPass),
-    frontierCode: pctOrNull(model.frontierCode20 ?? model.frontierCode),
-    terminal4: pctOrNull(model.terminalBench40),
+    frontierCode: pctOrNull(model.frontiercode20 ?? model.frontierCode20),
+    terminal4: pctOrNull(model.terminalBench41),
     critptAgent: pctOrNull(model.critptAgenticHard),
-    automation: pctOrNull(model.automationBenchPartialScore),
-    hleDiamond: pctOrNull(model.hleDiamond ?? model.hle),
-    science: pctOrNull(model.terminalBenchScience ?? model.scicode),
+    automation: pctOrNull(model.automationbenchPartialScore ?? model.automationBenchPartialScore),
+    hleDiamond: pctOrNull(model.hleDiamond),
+    science: pctOrNull(model.terminalBenchScience),
+    physics: pctOrNull(model.frontierphysics ?? model.frontierPhysics),
     mlcr: pctOrNull(model.mlcrOverall),
     itBenchSre: pctOrNull(model.itBenchSre),
     critptClosed: pctOrNull(model.critpt),
     harveyLaw: pctOrNull(model.harveyLab),
     analystAgent: pctOrNull(model.analystAgent),
-    healthPro: pctOrNull(model.healthbenchProfessional ?? model.healthbench)
+    healthPro: pctOrNull(model.healthbenchProfessional)
   };
   if (Object.values(frontierScores).some(v => v !== null)) entry.frontierScores = frontierScores;
 
   const expertElo = {
-    gdpval: numOrNull(model.gdpval, 1),
+    gdpval: numOrNull(model.gdpval ?? model.gdpvalElo, 1),
     briefcase: typeof model.briefcaseElo === 'number' && Number.isFinite(model.briefcaseElo) && model.briefcaseElo > 0
       ? numOrNull(model.briefcaseElo, 1)
       : null,
@@ -198,7 +202,7 @@ function simplifyModel(model, capMap = null, hostMap = null) {
   };
   if (Object.values(expertElo).some(v => v !== null)) entry.expertElo = expertElo;
 
-  const pb = model.personalityBench?.indexScores;
+  const pb = (model.personalitybench ?? model.personalityBench)?.indexScores;
   if (pb && typeof pb === 'object') {
     const personality = {
       slop: numOrNull(pb.slop, 1),
@@ -288,6 +292,7 @@ function expectedCodingComponents(rows) {
 }
 
 function simplifyCodingAgent(row, requiredComponents = 3, openFamilyNames = null) {
+  if (!row) return null;
   const cost = row.mean?.costUsd;
   const score = row.indexScore;
   if (!row.id || typeof row.displayLabel !== 'string' || !Number.isFinite(cost) || cost <= 0 || !Number.isFinite(score) || score < 0 || score > 1 || row.indexComponentCount !== requiredComponents) return null;
@@ -461,6 +466,7 @@ function readTtsHostRows(pageHtml) {
 }
 
 async function fetchModels(page, sourceUrl, previous, get = getBuffer, { includeHosts = false, includeMedia = false } = {}) {
+  const restoredSources = [];
   const manifests = readManifests(page);
   // Reuse the previous model manifest as first choice, avoiding unrelated media downloads.
   manifests.sort((a, b) => Number(b.path === previous?.manifestPath) - Number(a.path === previous?.manifestPath));
@@ -540,6 +546,7 @@ async function fetchModels(page, sourceUrl, previous, get = getBuffer, { include
           for (let i = restored.length - 1; i >= 0; i--) {
             if (restored[i].mediaKind === kind) restored.splice(i, 1);
           }
+          restoredSources.push('media.' + kind);
           restored.push(...prevKindRows);
           didRestore = true;
         }
@@ -548,6 +555,7 @@ async function fetchModels(page, sourceUrl, previous, get = getBuffer, { include
         if (restored.length) validateRows(restored, 1, 'media-model');
         mediaModels = restored;
       } else if (mediaModels.length < 10) {
+        restoredSources.push('media');
         mediaModels = previous.mediaModels;
       }
     }
@@ -570,6 +578,7 @@ async function fetchModels(page, sourceUrl, previous, get = getBuffer, { include
         const prevProv = prevProvidersById.get(m.id);
         if (!m.providers && prevProv) m.providers = prevProv;
       }
+      restoredSources.push('providers');
       hostsManifestPath = previous?.hostsManifestPath || null;
     }
   }
@@ -600,12 +609,16 @@ async function fetchModels(page, sourceUrl, previous, get = getBuffer, { include
     if (cyberModels.length >= 3) validateRows(cyberModels, 3, 'cyber-model');
     else cyberModels = [];
   }
-  if (cyberModels.length < 3 && Array.isArray(previous?.cyberModels) && previous.cyberModels.length >= 3) {
+  if (cyberModels.length < Math.max(3, (previous?.cyberModels?.length || 0) * 0.6) && Array.isArray(previous?.cyberModels) && previous.cyberModels.length >= 3) {
+    restoredSources.push('cyber');
     cyberModels = previous.cyberModels;
   }
   const changelog = simplifyChangelog(modelPayload.changelog, modelPayload.models);
 
-  return { models, cyberModels, mediaModels, changelog, manifestPath: modelManifestPath, hostsManifestPath };
+  const unpricedModels = modelPayload.models.filter(m => m?.id && m.name && Number.isFinite(m.intelligenceIndex) && m.intelligenceIndex >= 0 && m.intelligenceIndex <= 100 && !models.some(x => x.id === m.id))
+    .map(m => ({ id: m.id, name: m.name, creator: creator(m.creator), intelligenceIndex: m.intelligenceIndex }))
+    .sort((a, b) => b.intelligenceIndex - a.intelligenceIndex || a.id.localeCompare(b.id));
+  return { models, cyberModels, mediaModels, changelog, manifestPath: modelManifestPath, hostsManifestPath, unpricedModels, restoredSources };
 }
 
 const VOLATILE_SNAPSHOT_KEYS = new Set([
@@ -613,6 +626,7 @@ const VOLATILE_SNAPSHOT_KEYS = new Set([
   'designUiBattles',
   'designAvgCostUsd',
   'battles',
+  'sessions',
   'chatVotes',
   'webdevVotes',
   'docVotes',
@@ -626,7 +640,14 @@ const VOLATILE_SNAPSHOT_KEYS = new Set([
 
 function comparable(snapshot) {
   const { updatedAt, diffEvents, ...data } = snapshot;
-  return JSON.stringify(data, (key, value) => (VOLATILE_SNAPSHOT_KEYS.has(key) ? undefined : value));
+  return JSON.stringify(data, (key, value) => {
+    if (VOLATILE_SNAPSHOT_KEYS.has(key)) return undefined;
+    // Facet tuples keep sample sizes for offline recalculation. New scores
+    // and changes in the derived indices are compared separately.
+    if (key === 'facets' && value) return Object.fromEntries(Object.entries(value)
+      .map(([cat, rows]) => [cat, rows.map(([id, score]) => [id, score])]));
+    return value;
+  });
 }
 
 function hasMaterialLatencyShift(previous, output) {
@@ -670,27 +691,23 @@ async function main() {
   const codingAgentSourceUrl = process.env.CODING_SOURCE_URL || CODING_SOURCE;
   const outPath = path.resolve(process.env.DATA_OUTPUT || path.join(root, 'data/current.json'));
   let previous;
-  try { previous = JSON.parse(await fs.readFile(outPath, 'utf8')); } catch { /* First run. */ }
+  try { previous = JSON.parse(await fs.readFile(outPath, 'utf8')); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
   const [modelPage, codingPageBuffer] = await Promise.all([getBuffer(sourceUrl), getBuffer(codingAgentSourceUrl)]);
   const codingPage = codingPageBuffer.toString('utf8');
   const rawCodingRows = readCodingRows(codingPage);
-  const { models, cyberModels, mediaModels, changelog, manifestPath, hostsManifestPath } = await fetchModels(modelPage.toString('utf8'), sourceUrl, previous, getBuffer, { includeHosts: true, includeMedia: true });
+  const { models, cyberModels, mediaModels, changelog, manifestPath, hostsManifestPath, unpricedModels, restoredSources } = await fetchModels(modelPage.toString('utf8'), sourceUrl, previous, getBuffer, { includeHosts: true, includeMedia: true });
   const frontierModels = buildFrontierModels(models);
-  if (frontierModels.length >= 30) validateRows(frontierModels, 30, 'frontier-model');
-  const { humanArenaModels, lmArenaPublishDate, arenaBoards } = process.env.DISABLE_EXTERNAL_ARENAS === '1'
-    ? {
-        humanArenaModels: previous?.humanArenaModels || [],
-        lmArenaPublishDate: previous?.lmArenaPublishDate || null,
-        arenaBoards: {
-          ...(previous?.orgLeaderboards?.arenaChat ? { arenaChat: previous.orgLeaderboards.arenaChat } : {}),
-          ...(previous?.orgLeaderboards?.arenaWebdev ? { arenaWebdev: previous.orgLeaderboards.arenaWebdev } : {}),
-          ...(previous?.orgLeaderboards?.designArena ? { designArena: previous.orgLeaderboards.designArena } : {})
-        }
-      }
-    : await fetchHumanArenas(models, previous, getBuffer);
-  const { board: livebenchBoard, byModelId: livebenchByModelId } = process.env.DISABLE_EXTERNAL_ARENAS === '1'
-    ? { board: previous?.orgLeaderboards?.livebench || null, byModelId: new Map() }
-    : await fetchLiveBench(models, previous, getBuffer);
+  const offline = process.env.DISABLE_EXTERNAL_ARENAS === '1';
+  const [arena, lb] = await Promise.all([
+    offline ? fetchHumanArenas(models, previous, async () => { throw new Error('disabled'); })
+      : fetchHumanArenas(models, previous),
+    offline ? { ...bindLiveBench(previous?.orgLeaderboards?.livebench, models), cached: ['livebench'] }
+      : fetchLiveBench(models, previous)
+  ]);
+  const { humanArenaModels, lmArenaPublishDate, arenaBoards } = arena;
+  const { board: livebenchBoard, byModelId: livebenchByModelId } = lb;
+  const cached = [...new Set([...restoredSources, ...arena.cached, ...lb.cached])].sort();
   if (livebenchByModelId.size) {
     for (const m of models) {
       const lb = livebenchByModelId.get(m.id);
@@ -714,12 +731,15 @@ async function main() {
   );
   validateRows(codingAgents, 5, 'coding-agent');
   const output = {
-    schemaVersion: 2, source: 'Artificial Analysis', sourceUrl, manifestPath,
+    schemaVersion: 3, source: 'Artificial Analysis', sourceUrl, manifestPath,
     ...(hostsManifestPath ? { hostsManifestPath } : {}),
     updatedAt: new Date().toISOString(), updateIntervalHours: 2,
+    sourceHealth: { cached },
     ...(changelog.length ? { changelog } : {}),
     modelIndexVersion: modelPage.toString('utf8').match(/Artificial Analysis Intelligence Index v([\d.]+)/)?.[1] || null,
-    modelCount: models.length, models,
+    modelCount: models.length, models, unpricedModels,
+    preferenceVersion: require('../modules/preferences.mjs').PREFERENCE_VERSION,
+    frontierVersion: require('../modules/benchmarks.mjs').FRONTIER_VERSION,
     ...(frontierModels.length ? {
       frontierMethodologyUrl: 'https://artificialanalysis.ai/methodology/intelligence-benchmarking',
       frontierModelCount: frontierModels.length,
@@ -727,7 +747,7 @@ async function main() {
     } : {}),
     ...(humanArenaModels.length ? {
       lmArenaSourceUrl: 'https://arena.ai/leaderboard',
-      designArenaSourceUrl: 'https://www.designarena.ai/leaderboard',
+      designArenaSourceUrl: 'https://intelligence.ai/leaderboard/website',
       ...(lmArenaPublishDate ? { lmArenaPublishDate } : {}),
       humanArenaCount: humanArenaModels.length,
       humanArenaModels
@@ -752,11 +772,14 @@ async function main() {
   };
   const diffEvents = buildSnapshotDiff(output, previous);
   if (diffEvents.length) output.diffEvents = diffEvents;
+  const coverage = verifySnapshot(output, previous);
+  console.log('Frontier coverage:', coverage);
+  if (cached.length) console.warn('::warning::Using cached tables: ' + cached.join(', '));
   const changed = await writeSnapshot(outPath, output, previous);
   console.log(`${changed ? 'Wrote' : 'Unchanged:'} ${models.length} models, ${frontierModels.length} frontier, ${humanArenaModels.length} human-arena, ${livebenchBoard?.rows?.length || 0} livebench, ${codingAgents.length} coding agents, ${cyberModels.length} cyber, ${mediaModels.length} media; checked ${new Date().toISOString()}`);
   if (process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT, `changed=${changed}\n`);
   if (process.env.GITHUB_STEP_SUMMARY) await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,
-    `### Multi-source benchmark data check\n- Checked: ${new Date().toISOString()}\n- Models: ${models.length}\n- Frontier hard-eval models: ${frontierModels.length}\n- Human & Aesthetic Arena models: ${humanArenaModels.length}\n- LiveBench 2.0 models: ${livebenchBoard?.rows?.length || 0} (matched ${livebenchBoard?.matchedCount || 0})\n- Coding-agent variants: ${codingAgents.length}\n- Cyber-index models: ${cyberModels.length}\n- Multimodal generation models (Image/Video/TTS): ${mediaModels.length}\n- Excluded coding-agent rows without comparable score/cost: ${output.codingAgentExcludedCount}\n- Snapshot changed: ${changed}\n`);
+    `### Multi-source benchmark data check\n- Checked: ${new Date().toISOString()}\n- Models: ${models.length}\n- Frontier hard-eval models: ${frontierModels.length}\n- Human & Aesthetic Arena models: ${humanArenaModels.length}\n- LiveBench 2.0 models: ${livebenchBoard?.rows?.length || 0} (matched ${livebenchBoard?.matchedCount || 0})\n- Coding-agent variants: ${codingAgents.length}\n- Cyber-index models: ${cyberModels.length}\n- Multimodal generation models (Image/Video/TTS): ${mediaModels.length}\n- Excluded coding-agent rows without comparable score/cost: ${output.codingAgentExcludedCount}\n- Cached sources: ${cached.join(', ') || 'none'}\n- Snapshot changed: ${changed}\n`);
 }
 
 module.exports = { getBuffer, readFlightRecords, readManifests, decryptPayload, simplifyModel, simplifyCyberModel, simplifyChangelog, buildFrontierModels, eloToWinPct, buildModelArenaIndex, buildHumanArenaModels, fetchHumanArenas, parseSimpleCsv, parseLiveBenchData, fetchLiveBench, buildOrgArenaBoards, readTtsHostRows, cleanMediaShortName, buildMediaModels, buildSnapshotDiff, resolveFlightReference, readCodingRows, expectedCodingComponents, simplifyCodingAgent, canonicalizeCodingAgents, validateRows, fetchModels, writeSnapshot };

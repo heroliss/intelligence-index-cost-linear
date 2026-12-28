@@ -9,7 +9,7 @@ function numOrNull(value, digits = 6) {
 }
 
 function pctOrNull(value) {
-  return typeof value === 'number' && Number.isFinite(value) ? Number((value * 100).toFixed(2)) : null;
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 1 ? Number((value * 100).toFixed(2)) : null;
 }
 
 function slimDerivedBase(m) {
@@ -42,6 +42,10 @@ function eloToWinPct(elo, baseline = 1380, scale = 400) {
 
 function validateRows(rows, minimum, name) {
   if (rows.length < minimum) throw new Error(`Unexpectedly low ${name} count: ${rows.length}`);
+  if (rows.some(row => !row || typeof row.id !== 'string' || !row.id.trim() || typeof row.name !== 'string' || !row.name.trim()
+    || !Number.isFinite(row.cost) || row.cost <= 0 || !Number.isFinite(row.intelligenceIndex) || row.intelligenceIndex < 0 || row.intelligenceIndex > 100)) {
+    throw new Error('Invalid ' + name + ' identity, cost or score');
+  }
   if (new Set(rows.map(row => row.id)).size !== rows.length) throw new Error(`Duplicate ${name} IDs`);
   rows.sort((a, b) => a.cost - b.cost || b.intelligenceIndex - a.intelligenceIndex || a.id.localeCompare(b.id));
 }

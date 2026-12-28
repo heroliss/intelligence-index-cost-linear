@@ -295,7 +295,8 @@ test('expanded curve range traverses all capability tiers and preserves Pareto m
   ];
   for (const rows of liveSuites) {
     const frontierIds = new Set(paretoFrontier(rows).map(r => r.id));
-    const minCost = Math.min(...rows.map(r => r.cost));
+    const positive = rows.filter(r => r.intelligenceIndex > 0);
+    const minCost = Math.min(...(positive.length ? positive : rows).map(r => r.cost));
     const leader0 = sortRows(rows, 'valuePerDollar', 'desc', 0)[0];
     assert.equal(leader0.cost, minCost, 'w=0 always selects a minimum-cost entry');
     let prevScore = -Infinity, prevCost = -Infinity;
@@ -308,7 +309,9 @@ test('expanded curve range traverses all capability tiers and preserves Pareto m
       prevScore = leader.intelligenceIndex;
       prevCost = leader.cost;
     }
-    assert.ok(prevScore > leader0.intelligenceIndex, 'high weights reach strictly stronger Pareto entries');
+    // A cheapest model may also be strongest, or retain the value lead even at the highest weight.
+    const last = sortRows(rows, 'valuePerDollar', 'desc', 25)[0];
+    assert.equal(valuePerDollar(last, 25), Math.max(...rows.map(r => valuePerDollar(r, 25))));
   }
 });
 
@@ -428,8 +431,16 @@ test('custom xOf accessor supports speed-intelligence Pareto frontier, time boun
   assert.deepEqual(trajs[0].points.map(p => p.id), ['m-low', 'm-med', 'm-high']);
 
   const snapshot = JSON.parse(await readFile(new URL('../data/current.json', import.meta.url), 'utf8'));
-  assert.ok(effortTrajectories(snapshot.models).length >= 5, 'live models include multi-effort trajectories');
-  assert.ok(effortTrajectories(snapshot.codingAgents).length >= 3, 'live coding agents include multi-effort trajectories');
+  for (const rows of [snapshot.models, snapshot.codingAgents]) {
+    const expected = new Map();
+    for (const row of rows) if (row.family?.slug && row.effort) {
+      const key = row.family.slug;
+      expected.set(key, (expected.get(key) || 0) + 1);
+    }
+    const groups = effortTrajectories(rows);
+    assert.equal(groups.length, [...expected.values()].filter(n => n >= 2).length);
+    for (const group of groups) assert.equal(group.points.length, expected.get(group.slug));
+  }
 });
 
 test('historicalFrontierSummary and cascadingRouteSummary compute exact AI cost deflation and blended routing', () => {

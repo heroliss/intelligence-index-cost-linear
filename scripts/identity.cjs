@@ -7,7 +7,7 @@ function canonArenaSlug(raw) {
     .trim()
     .replace(/\([^)]*\)/g, ' ')
     .replace(/\b202\d(\d{4})\b/g, '$1')
-    .replace(/\b(?:full|latest|chat)\b/g, ' ')
+    .replace(/\b(?:latest|chat)\b/g, ' ')
     .replace(/-1\.0\b/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
@@ -27,6 +27,8 @@ function parseExternalIdentity(rawName, knownFamilies) {
     if (hit) { effort = hit; break; }
   }
   let base = canonArenaSlug(rawName);
+  const checkpoint = rawName.match(/\((?:202\d)?(\d{4})\)/)?.[1];
+  if (checkpoint && !base.endsWith('-' + checkpoint)) base += '-' + checkpoint;
   if (!effort && !knownFamilies.has(base) && !knownFamilies.has(stripDateStamp(base))) {
     const parts = base.split('-');
     const tail = parts[parts.length - 1];
@@ -109,6 +111,11 @@ function buildModelArenaIndex(models) {
   }
 
   function resolve(rawName) {
+    if (typeof rawName !== 'string' || !rawName.trim()) return null;
+    if (/\b(?:non[- ]?reasoning|no[- ]?thinking)\b/i.test(rawName)) {
+      const base = canonArenaSlug(rawName).replace(/-(?:non-reasoning|no-thinking)$/, '');
+      return familyBuckets.get(aliasToFamily.get(base))?.find(m => /non-reasoning/i.test(m.slug || m.name)) || null;
+    }
     const { base, effort } = parseExternalIdentity(rawName, knownFamilies);
     if (!base) return null;
     const explicitDate = base.match(/-(\d{4})$/)?.[1] || null;
@@ -138,21 +145,33 @@ function buildModelArenaIndex(models) {
       break;
     }
     if (!famSlug) return null;
+    // Resolve aliases first, then check the selected record itself. The AA
+    // family slug can omit both Preview and the current MMDD checkpoint.
+    const list = familyBuckets.get(famSlug);
+    let model = primaryByFamily.get(famSlug);
     if (effort) {
-      const exact = byFamilyEffort.get(`${famSlug}::${effort}`);
-      if (exact) return exact;
-      const list = familyBuckets.get(famSlug) || [];
-      if (list.length === 1 && HIGH_EFFORTS.has(effort)) {
-        const only = list[0];
-        const onlyEff = only.effort?.slug || 'default';
-        if (HIGH_EFFORTS.has(onlyEff)) return only;
+      model = byFamilyEffort.get(famSlug + '::' + effort);
+      if (!model && list.length === 1 && HIGH_EFFORTS.has(effort) && !list[0].effort?.slug) {
+        model = list[0]; // flagged as a family-level estimate by match()
       }
-      return null;
     }
-    return primaryByFamily.get(famSlug) || null;
+    if (!model) return null;
+    const text = [model.name, model.family?.slug, model.slug].join(' ');
+    if (/\bpreview\b/i.test(rawName) !== /\bpreview\b/i.test(text)) return null;
+    const modelDate = text.match(/\b(?:202\d)?(\d{4})\b/)?.[1];
+    if (explicitDate && modelDate && explicitDate !== modelDate) return null;
+    return model;
   }
 
-  return { resolve, knownFamilies, primaryByFamily };
+  function match(rawName) {
+    const model = resolve(rawName);
+    if (!model) return null;
+    const { effort } = parseExternalIdentity(rawName, knownFamilies);
+    const ambiguous = (!effort && !!model.effort?.slug) || (effort && !model.effort?.slug)
+      || /(?:-preview|[- ](?:nvfp4|fp8|fp4|int4|int8|bf16|awq))\b/i.test(rawName);
+    return { model, kind: ambiguous ? 'family' : 'direct' };
+  }
+  return { resolve, match, knownFamilies, primaryByFamily };
 }
 
 module.exports = { canonArenaSlug, stripDateStamp, buildModelArenaIndex, HIGH_EFFORTS };

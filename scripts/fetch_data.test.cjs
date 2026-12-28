@@ -262,12 +262,12 @@ test('buildFrontierModels strips incomplete rows and computes unsaturated hard i
   const m1 = simplifyModel({
     id: 'm1', slug: 'legacy-inflated', name: 'Legacy Inflated', intelligenceIndex: 62,
     intelligenceIndexCostPerTask: { total: 5 },
-    gdpPdfAllPass: 0.2, frontierCode20: 0.35, terminalBench40: 0.5, critptAgenticHard: 0.55, automationBenchPartialScore: 0.6, hleDiamond: 0.5
+    gdpPdfAllPass: 0.2, frontierCode20: 0.35, terminalBench41: 0.5, frontierphysics: 0.25, terminalBenchScience: 0.6, hleDiamond: 0.5
   });
   const m2 = simplifyModel({
     id: 'm2', slug: 'frontier-specialist', name: 'Frontier Specialist', intelligenceIndex: 60,
     intelligenceIndexCostPerTask: { total: 3 },
-    gdpPdfAllPass: 0.32, frontierCode20: 0.48, terminalBench40: 0.65, critptAgenticHard: 0.74, automationBenchPartialScore: 0.76, hleDiamond: 0.77,
+    gdpPdfAllPass: 0.32, frontierCode20: 0.48, terminalBench41: 0.65, frontierphysics: 0.34, terminalBenchScience: 0.76, hleDiamond: 0.77,
     harveyLab: 0.185
   });
   const mIncomplete = simplifyModel({
@@ -279,7 +279,7 @@ test('buildFrontierModels strips incomplete rows and computes unsaturated hard i
   assert.equal(frontier.length, 2);
   const spec = frontier.find(r => r.id === 'm2');
   const leg = frontier.find(r => r.id === 'm1');
-  assert.equal(spec.frontierIndex, 62);
+  assert.equal(spec.frontierIndex, 55.13);
   assert.equal(spec.aaRank, 2);
   assert.equal(spec.frontierRank, 1);
   assert.equal(spec.rankDelta, 1);
@@ -332,21 +332,23 @@ test('buildHumanArenaModels matches effort-aware variants without cloning onto l
     }
   });
 
-  // museLow must NOT inherit un-suffixed muse-wonder-1.0 or (Max) ratings, and 1-slot museHigh consolidates onto museMax!
-  assert.deepEqual(arenaRows.map(r => r.id).sort(), ['mw-max', 'qw-max']);
+  // museLow must NOT inherit un-suffixed muse-wonder-1.0 or (Max) ratings, and High must retain its own evidence.
+  assert.deepEqual(arenaRows.map(r => r.id).sort(), ['mw-high', 'mw-max', 'qw-max']);
   const mw = arenaRows.find(r => r.id === 'mw-max');
   const qw = arenaRows.find(r => r.id === 'qw-max');
-  assert.equal(mw.arenaRaw.chatElo, 1510.9);
+  assert.equal(mw.arenaRaw.chatElo, null);
+  assert.equal(arenaRows.find(r => r.id === 'mw-high').arenaRaw.chatElo, 1510.9);
   assert.equal(mw.arenaRaw.designWebElo, 1375);
   assert.equal(mw.arenaRaw.designWebWinRate, 63.8);
   assert.equal(mw.arenaRaw.gdpvalElo, 1770.3);
-  assert.ok(mw.humanIndex > 70 && mw.humanIndex < 90);
+  assert.equal(mw.humanIndex, 50, 'a single-row source is neutral');
+  assert.equal(mw.arenaRaw.coverage, 0.6);
   // GameDev & SVG form the dedicated creativeCraft pillar (separate from designUi), with low-sample shrinkage!
   assert.equal(qw.humanScores.designUi, null);
-  assert.ok(qw.humanScores.creativeCraft > 50 && qw.humanScores.creativeCraft < 70, 'creativeCraft preserves gamedev/svg with low-sample shrinkage');
+  assert.equal(qw.humanScores.creativeCraft, 50, 'single entry receives midpoint percentile');
   assert.equal(qw.humanScores.creativeCraft, qw.designSub.gamedev);
 
-  // Balanced 4-pillar anti-slop & 3D/Motion weighting: heavy AI-slop crowd pleaser should rank below balanced low-slop flagship
+  // Independent style diagnostics cannot break a tie in human preferences.
   const slopPleaser = simplifyModel({
     id: 'slop-m', slug: 'slop-pleaser', name: 'Slop Pleaser (Max)', shortName: 'Slop Pleaser (max)',
     intelligenceIndex: 36.6, intelligenceIndexCostPerTask: { total: 2.3 },
@@ -377,7 +379,11 @@ test('buildHumanArenaModels matches effort-aware variants without cloning onto l
   });
   const spRes = balancedArena.find(x => x.id === 'slop-m');
   const bfRes = balancedArena.find(x => x.id === 'flag-m');
-  assert.ok(bfRes.humanIndex - spRes.humanIndex > 12, 'balanced low-slop flagship should lead heavy-slop crowd pleaser by >12 pts');
+  assert.ok(bfRes.humanScores.antiSlop > spRes.humanScores.antiSlop);
+  assert.equal(bfRes.humanScores.chatVibe, spRes.humanScores.chatVibe);
+  assert.equal(bfRes.humanScores.webdev, 97.62);
+  assert.equal(spRes.humanScores.webdev, 0.5);
+  assert.ok(Math.abs(bfRes.humanIndex - spRes.humanIndex) < 1, 'opposite WebDev and design results cancel independently of AA style');
 
   // Debiased pureVisual: fresh higher-Website-Elo release must not be inverted below an older lower-Website model inflated by GameDev/SVG & battle count
   const oldGameHeavy = simplifyModel({
@@ -414,13 +420,13 @@ test('buildHumanArenaModels matches effort-aware variants without cloning onto l
     humanArenaModels: arenaRows,
     lmArenaPublishDate: '2026-11-11',
     orgLeaderboards: {
-      arenaChat: { rows: [{ rank: 1, modelId: 'mw-max', score: 1510.9, cost: 6.95 }] },
-      arenaWebdev: { rows: [{ rank: 1, modelId: 'mw-max', score: 1723.9, cost: 6.95 }] },
-      designArena: { rows: [{ rank: 1, modelId: 'mw-max', score: 1375, cost: 6.95 }] }
+      arenaChat: { rows: [{ rank: 1, rawName: 'Muse Wonder (Max)', modelId: 'mw-max', score: 1510.9, votes: 3000, cost: 6.95 }] },
+      arenaWebdev: { rows: [{ rank: 1, rawName: 'Muse Wonder (Max)', modelId: 'mw-max', score: 1723.9, votes: 2064, cost: 6.95 }] },
+      designArena: { rows: [{ rank: 1, rawName: 'Muse Wonder (Max)', modelId: 'mw-max', score: 1375, cost: 6.95 }] }
     }
   };
   const degraded = await fetchHumanArenas([museMax], fallbackPrev, async () => { throw new Error('offline'); });
-  assert.equal(degraded.humanArenaModels.length, 2);
+  assert.deepEqual(degraded.humanArenaModels.map(r => r.id), ['mw-max'], 'drop entries missing from current AA');
   assert.equal(degraded.lmArenaPublishDate, '2026-11-11');
 
   // Partial outage guard: if HuggingFace LMArena 500s while Design Arena succeeds with >= 10 models,
@@ -440,10 +446,10 @@ test('buildHumanArenaModels matches effort-aware variants without cloning onto l
       }));
     }
   );
-  assert.equal(partialDegraded.humanArenaModels.length, 2, 'partial LMArena outage preserves previous humanArenaModels');
+  assert.equal(partialDegraded.humanArenaModels.length, 16, 'fresh Design Arena data survives a separate Arena outage');
   assert.equal(partialDegraded.arenaBoards.arenaChat?.rows?.length, 1, 'arenaChat leaderboard preserved on partial outage');
   assert.equal(partialDegraded.arenaBoards.arenaWebdev?.rows?.length, 1, 'arenaWebdev leaderboard preserved on partial outage');
-  const syncedMw = partialDegraded.humanArenaModels.find(r => r.id === 'mw-max');
+  const syncedMw = (await fetchHumanArenas([repricedMuse], fallbackPrev, async () => { throw new Error('offline'); })).humanArenaModels[0];
   assert.equal(syncedMw.cost, 3.5, 'fallback humanArenaModels syncs updated AA cost');
   assert.equal(syncedMw.aaIndex, 45.0, 'fallback humanArenaModels syncs updated AA intelligenceIndex');
   assert.equal(partialDegraded.arenaBoards.arenaChat.rows[0].cost, 3.5, 'fallback arenaChat board syncs updated AA cost');
@@ -655,7 +661,8 @@ test('buildModelArenaIndex, simplifyCyberModel, and cleanMediaShortName guard ag
   assert.equal(idx.resolve('DeepSeek-V4.1-Flash-20260910 (Max)'), null);
   assert.equal(idx.resolve('DeepSeek-V4.1-Flash (Max)')?.id, 'ds-1017');
   // Vendor-prefix stripping and quantization stripping before alias lookup
-  assert.equal(idx.resolve('Hy4 preview')?.id, 'hy4-id');
+  assert.equal(idx.resolve('Hy4')?.id, 'hy4-id');
+  assert.equal(idx.resolve('Hy4 preview'), null, 'a preview must not inherit the production price');
   assert.equal(idx.resolve('nemotron-super-vl-3.5-nvfp4')?.id, 'nem-vl');
 
   // Cyber model whose max-effort variant is absent from priced models inherits open-weights & parses effort

@@ -4,8 +4,8 @@ import {
   computeScenarioScore,
   simulateWorkloadCost,
   SCENARIO_PRESETS
-} from '../chart-math.mjs?v=20261217-01';
-import {computeOrgDivergence} from './divergence.mjs?v=20261217-01';
+} from '../chart-math.mjs?v=20261228-01';
+import {computeOrgDivergence} from './divergence.mjs?v=20261228-01';
 
 export const RECOMMEND_USE_CASES = [
   {
@@ -41,8 +41,8 @@ export const RECOMMEND_USE_CASES = [
     scenarioId: 'fullstack',
     unitZh: '任务',
     unitEn: 'task',
-    descZh: '适合自建工具链或直接调 API 写代码，按全栈工程配方加权 FrontierCode 2.0、Terminal 4.0 与 WebDev',
-    descEn: 'For custom API pipelines: weights FrontierCode 2.0, Terminal 4.0, and WebDev on raw models'
+    descZh: '适合自建工具链或直接调 API 写代码，按全栈工程配方加权 FrontierCode 2.0、Terminal 4.1 与 WebDev',
+    descEn: 'For custom API pipelines: weights FrontierCode 2.0, Terminal 4.1, and WebDev on raw models'
   },
   {
     id: 'writing',
@@ -439,7 +439,7 @@ function buildEvidenceLookup(snapshot, context = {}) {
       }
       if (isFrontier && proofs.length < 2) proofs.push({zh: '帕累托前沿', en: 'Pareto frontier'});
     } else {
-      if (chat && chat.rank <= 10) proofs.push({zh: `Arena 聊天 ${chat.exact ? '' : '~'}#${chat.rank}`, en: `Arena Chat ${chat.exact ? '' : '~'}#${chat.rank}`});
+      if (chat && chat.rank <= 20) proofs.push({zh: `Arena 聊天 ${chat.exact ? '' : '~'}#${chat.rank}`, en: `Arena Chat ${chat.exact ? '' : '~'}#${chat.rank}`});
       if (uc.id === 'research' && row.subscores?.hallucination != null && row.subscores.hallucination <= 20) {
         proofs.push({zh: `盲区幻觉仅 ${Math.round(row.subscores.hallucination)}%`, en: `Low hallucination ${Math.round(row.subscores.hallucination)}%`});
       } else if (uc.id === 'coding-api' && web && web <= 10) {
@@ -577,12 +577,12 @@ export function recommendModels(snapshot, {useCase = 'general', billing = null, 
     const sc = scoreForUseCase(r, uc);
     return typeof sc === 'number' && sc > canonicalScoreByBase.get(base);
   });
-  const candidateList = nonSupersededList.length ? nonSupersededList : (activeList.length ? activeList : licensedList);
+  const candidateList = nonSupersededList.length ? nonSupersededList : activeList;
 
   const pool = candidateList
     .map(r => {
       const score = scoreForUseCase(r, uc);
-      if (typeof score !== 'number' || !Number.isFinite(score) || !(r.cost > 0)) return null;
+      if (typeof score !== 'number' || !Number.isFinite(score) || !Number.isFinite(r.cost) || !(r.cost > 0) || score < 0 || score > 100) return null;
       return {...r, _pickScore: Number(score.toFixed(2))};
     })
     .filter(Boolean);
@@ -596,7 +596,7 @@ export function recommendModels(snapshot, {useCase = 'general', billing = null, 
   const projected = pool.map(r => ({...r, intelligenceIndex: r._pickScore}));
   const frontier = paretoFrontier(projected, r => r.cost);
   const frontierIds = new Set(frontier.map(r => r.id));
-  const sortedByScore = [...projected].sort((a, b) => b.intelligenceIndex - a.intelligenceIndex || a.cost - b.cost);
+  const sortedByScore = [...projected].sort((a, b) => b.intelligenceIndex - a.intelligenceIndex || a.cost - b.cost || a.id.localeCompare(b.id));
   const maxScore = sortedByScore[0].intelligenceIndex;
 
   const effectiveCost = row => {
@@ -734,8 +734,7 @@ export function recommendModels(snapshot, {useCase = 'general', billing = null, 
     // 1. Cross-Org Consensus / Verified Taste (requires genuine Arena.ai Chat blind votes + strong hard-eval standing!)
     const consensusCandidates = projected.filter(r => {
       const chat = evidence.getChatRank(r);
-      const hasChatProof = (chat && chat.rank <= 20 && (chat.exact || chat.direction === 'up' || chat.levelGap <= 10))
-        || (r.humanScores?.chatVibe >= 68);
+      const hasChatProof = chat && chat.rank <= 20 && (chat.exact || chat.direction === 'up' || chat.levelGap <= 10);
       if (!hasChatProof) return false;
       if (bill.id === 'sub' && r.cost > subFriendlyCap) return false;
       return r.intelligenceIndex >= maxScore * (bill.id === 'api-budget' ? 0.62 : 0.78);
@@ -828,16 +827,18 @@ export function recommendModels(snapshot, {useCase = 'general', billing = null, 
 
     // 2. Complementary Low-Hallucination Peer (for general/sub when Pick 1 carries >=45% blind-spot hallucination)
     //    or Pure API Cost-Efficiency Frontier Pick (preferring distinct creators, protecting ceiling for Slot 3!)
-    const reserveCeilingId = (sortedByScore[0] && slot1 && sortedByScore[0].id !== slot1.id && sortedByScore[0].cost > slot1.cost)
-      ? sortedByScore[0].id
-      : null;
+    // Reserve the entire highest-scoring available family. Reserving only
+    // the top row allowed a cheaper effort to consume its slot and evict it.
+    const ceiling = sortedByScore.find(r => isFresh(r, true));
+    const reservedFamily = distinctBaseModels >= 3 && ceiling ? baseModelKeyOf(ceiling) : null;
+    const outsideCeiling = r => reservedFamily == null || baseModelKeyOf(r) !== reservedFamily;
 
     let lowHallucPeer = null;
     if (uc.id === 'general' && bill.id === 'sub' && (slot1?.subscores?.hallucination ?? 0) >= 45) {
       const lhPool = projected
         .filter(r =>
           isFresh(r, true, {diffCreator: true})
-          && r.id !== reserveCeilingId
+          && outsideCeiling(r)
           && typeof r.subscores?.hallucination === 'number'
           && r.subscores.hallucination <= 25
           && r.cost <= subFriendlyCap
@@ -871,7 +872,7 @@ export function recommendModels(snapshot, {useCase = 'general', billing = null, 
         .filter(r =>
           isFresh(r, diffFam, {diffCreator, allowSameBaseModel})
           && r.intelligenceIndex >= minFloor
-          && (!skipCeiling || r.id !== reserveCeilingId)
+          && (!skipCeiling || outsideCeiling(r))
           && (!strictRigor || isLowHallucResearch(r))
           && (!nonDom || notDominatedBySlot1(r))
         )
@@ -886,6 +887,8 @@ export function recommendModels(snapshot, {useCase = 'general', billing = null, 
         || pickEffFrom(maxScore * 0.5, {diffCreator: true})
         || pickEffFrom(maxScore * 0.5)
         || pickEffFrom(0)
+        || pickEffFrom(effFloor, {nonDom: false})
+        || pickEffFrom(0, {nonDom: false})
         || pickEffFrom(0, {skipCeiling: false, nonDom: false})
         || pickEffFrom(0, {diffFam: false, skipCeiling: false, nonDom: false, allowSameBaseModel: true})
       );
@@ -920,7 +923,7 @@ export function recommendModels(snapshot, {useCase = 'general', billing = null, 
     // 3. Top Capability Ceiling Reference (transparently flags $26 API-only cost and stays honest when Slot 1 already tops the pool!)
     const topGlobal = sortedByScore[0];
     const slot3 = claim(topGlobal && isFresh(topGlobal, true) ? topGlobal : null)
-      || claim(sortedByScore.find(r => isFresh(r, true, {diffCreator: true})))
+      || claim(ceiling && isFresh(ceiling, true) ? ceiling : null)
       || claim(sortedByScore.find(r => isFresh(r, true)))
       || claim(sortedByScore.find(r => isFresh(r, false)))
       || claim(sortedByScore.find(r => isFresh(r, false, {allowSameBaseModel: true})));

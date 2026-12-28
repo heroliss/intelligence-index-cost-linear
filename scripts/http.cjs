@@ -11,7 +11,7 @@ async function getBuffer(url, { fetchImpl = fetch, sleep = ms => new Promise(res
       });
       if (!response.ok) {
         const error = new Error(`${response.status} ${response.statusText}: ${url}`);
-        error.retryable = response.status === 429 || response.status >= 500;
+        error.retryable = response.status === 408 || response.status === 429 || response.status >= 500;
         const retryAfter = response.headers.get('retry-after');
         if (retryAfter) {
           const seconds = Number(retryAfter);

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>智能水平与任务成本 · Intelligence vs. Cost</title>
-  <meta name="description" content="用线性美元与实测耗时坐标比较 Artificial Analysis 综合智能、LiveBench 2.0 防污染实测、Arena.ai (LMArena) 与 Design Arena 真人盲测审美、编程智能体、网络安全及多模态生成，支持 6 家测评机构独立原榜对照、自定义场景配方与 Ctrl+K 全局速查。">
+  <meta name="description" content="比较 AI 模型的能力、任务成本和耗时，核对 Artificial Analysis、LiveBench、Agent Arena、聊天与设计偏好、编程智能体和多模态生成实测，按预算缩小选择范围。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="智能水平与任务成本 · Intelligence vs. Cost">
   <meta property="og:description" content="多机构独立原榜对照与线性美元成本基准分析器：Artificial Analysis、LiveBench 2.0、Arena.ai (LMArena)、Design Arena、编程智能体、网络安全与多模态生成。">
@@ -30,8 +30,8 @@
     } catch {}
     document.documentElement.dataset.mobile = matchMedia('(max-width:760px), (max-height:500px)').matches ? 'true' : 'false';
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261217-01">
-  <script type="module" src="app.js?v=20261217-01"></script>
+  <link rel="stylesheet" href="styles.css?v=20261228-01">
+  <script type="module" src="app.js?v=20261228-01"></script>
 </head>
 <body>
 <main class="app">
@@ -52,7 +52,7 @@
     <nav class="tabs" role="tablist" aria-label="选择基准 / Choose benchmark">
       <button id="tab-models" type="button" role="tab" aria-selected="true" aria-controls="chart-panel" data-chart="models">综合智能</button>
       <button id="tab-frontier" type="button" role="tab" aria-selected="false" aria-controls="chart-panel" tabindex="-1" data-chart="frontier">前沿极限</button>
-      <button id="tab-human-arena" type="button" role="tab" aria-selected="false" aria-controls="chart-panel" tabindex="-1" data-chart="human-arena">人类与审美</button>
+      <button id="tab-human-arena" type="button" role="tab" aria-selected="false" aria-controls="chart-panel" tabindex="-1" data-chart="human-arena">人类偏好</button>
       <button id="tab-coding-agents" type="button" role="tab" aria-selected="false" aria-controls="chart-panel" tabindex="-1" data-chart="coding-agents">编程智能体</button>
       <button id="tab-cyber" type="button" role="tab" aria-selected="false" aria-controls="chart-panel" tabindex="-1" data-chart="cyber">网络安全</button>
       <button id="tab-media" type="button" role="tab" aria-selected="false" aria-controls="chart-panel" tabindex="-1" data-chart="media">多模态生成</button>
@@ -368,7 +368,7 @@
       </div>
     </div>
 
-    <div id="chart" class="chart" tabindex="0" aria-label="交互散点图：方向键平移，加减键缩放，Home 重置；也可切换到数据表查看" aria-describedby="interactionHelp" aria-busy="true">
+    <div id="chart" class="chart" role="group" tabindex="0" aria-label="交互散点图：方向键平移，加减键缩放，Home 重置；也可切换到数据表查看" aria-describedby="interactionHelp" aria-busy="true">
       <svg id="svg" role="group" aria-labelledby="chartTitle chartSubtitle"></svg>
       <button id="viewportHintBtn" type="button" class="viewport-hint-btn" hidden></button>
       <div id="loading" class="loading" role="status">正在加载基准快照…</div>
