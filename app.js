@@ -565,7 +565,17 @@ function hslToRgb([h, s, l]) {
   return [hue2rgb(p, q, h + 1 / 3), hue2rgb(p, q, h), hue2rgb(p, q, h - 1 / 3)].map(v => Math.round(v * 255));
 }
 
-// Bidirectional perceptual HSL contrast adjustment: guarantees >= 4.5:1 in both dark & light themes.
+// Resolve the actual theme tokens once. The workspace stylesheet can
+// override the base palette, including the shaded area behind plot labels.
+const plotBackgrounds = new Map();
+function plotColors(dark) {
+  if (!plotBackgrounds.has(dark)) {
+    const css = getComputedStyle(document.documentElement);
+    plotBackgrounds.set(dark, ['--chart','--quadrant','--surface'].map(name =>
+      hexToRgb(css.getPropertyValue(name).trim())));
+  }
+  return plotBackgrounds.get(dark);
+}
 function color(source) {
   const dark = document.documentElement.dataset.theme !== 'light';
   const raw = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(source || '') ? source.toLowerCase() : '#64748b';
@@ -580,15 +590,14 @@ function color(source) {
     return slate;
   }
 
-  const bgQuadrant = dark ? [17, 42, 40] : [234, 245, 240];
-  const bgCanvas = dark ? [13, 22, 38] : [255, 255, 255];
+  const adequate = candidate => plotColors(dark).every(bg=>contrastRatio(candidate,bg) >= 4.6);
   let best = rgb;
-  if (contrastRatio(rgb, bgQuadrant) < 4.55 || contrastRatio(rgb, bgCanvas) < 4.55) {
+  if (!adequate(rgb)) {
     for (let step = 1; step <= 100; step++) {
       const l = dark ? l0 + (0.93 - l0) * (step / 100) : l0 * (1 - 0.88 * (step / 100));
       const candidate = hslToRgb([h, dark ? Math.min(1, s * 1.04) : s, l]);
       best = candidate;
-      if (contrastRatio(candidate, bgQuadrant) >= 4.55 && contrastRatio(candidate, bgCanvas) >= 4.55) break;
+      if (adequate(candidate)) break;
     }
   }
   const adjusted = '#' + best.map(c => c.toString(16).padStart(2, '0')).join('');

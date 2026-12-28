@@ -107,6 +107,27 @@ async function checkView(p, name, {plot=false,compact=false}={}) {
     if (plot) {
       const get = selector => Array.from(document.querySelectorAll(selector)).filter(visible).map(node=>node.getBoundingClientRect());
       const labels = get('#svg .label-layer .label');
+      // axe cannot resolve all SVG backgrounds or closed-dialog references.
+      const rgb = value => (value.match(/[0-9.]+/g) || []).slice(0,3).map(Number);
+      const luma = value => rgb(value).reduce((sum,c,i)=>{
+        const v = c/255;
+        return sum + [.2126,.7152,.0722][i]*(v<=.04045 ? v/12.92 : ((v+.055)/1.055)**2.4);
+      },0);
+      const backgrounds = [getComputedStyle(document.querySelector('#svg .quadrant')).fill];
+      for (let n=document.querySelector('#svg');n;n=n.parentElement) {
+        const color = getComputedStyle(n).backgroundColor;
+        if (!color.endsWith(', 0)') && color!=='transparent') { backgrounds.push(color); break; }
+      }
+      const fills = new Set([...document.querySelectorAll('#svg .label-layer .label')].map(e=>getComputedStyle(e).fill));
+      for (const fill of fills) {
+        for (const bg of backgrounds) {
+          const a=luma(fill), b=luma(bg);
+          if ((Math.max(a,b)+.05)/(Math.min(a,b)+.05)<4.5) issues.push('contrast '+fill+' on '+bg);
+        }
+      }
+      for (const e of document.querySelectorAll('[aria-haspopup][aria-controls]')) {
+        if (!document.getElementById(e.getAttribute('aria-controls'))) issues.push('dialog target '+e.id);
+      }
       const dots = get('#svg .point');
       const collision = (a,b) => Math.min(a.right,b.right)-Math.max(a.left,b.left)>0.8 && Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>0.8;
       if (!dots.length) issues.push('no visible points');
