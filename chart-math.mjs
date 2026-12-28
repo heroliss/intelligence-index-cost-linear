@@ -18,7 +18,8 @@ export function paretoFrontier(rows, xOf = d => d.cost) {
   let best = -Infinity;
   return [...rows]
     .filter(row => Number.isFinite(xOf(row)) && xOf(row) >= 0 && Number.isFinite(row.intelligenceIndex))
-    .sort((a, b) => xOf(a) - xOf(b) || b.intelligenceIndex - a.intelligenceIndex || String(a.id).localeCompare(String(b.id)))
+    .sort((a, b) => xOf(a) - xOf(b) || b.intelligenceIndex - a.intelligenceIndex ||
+      (String(a.id) < String(b.id) ? -1 : String(a.id) > String(b.id) ? 1 : 0))
     .filter(row => {
       if (row.intelligenceIndex <= best) return false;
       best = row.intelligenceIndex;

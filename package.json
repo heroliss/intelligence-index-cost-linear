@@ -7,7 +7,7 @@
   },
   "scripts": {
     "build": "node scripts/stage-site.cjs",
-    "refresh": "node scripts/fetch_data.cjs",
+    "refresh": "node scripts/fetch_data.cjs && node scripts/record-history.cjs",
     "test": "node --test scripts/*.test.*",
     "test:browser": "node scripts/browser-qa.cjs",
     "check": "npm run lint && npm test && npm run build && npm run test:browser -- --root=_site",

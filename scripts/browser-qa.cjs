@@ -691,6 +691,10 @@ async function examples() {
         if (settings.cost) assert.equal(await p.inputValue('#costProfileSelect'),settings.cost,id);
         if (settings.metric) assert.equal(await p.getAttribute('#xMetricTime','aria-pressed'),'true',id);
         if (settings.history) assert.ok(await p.isVisible('#historySettings'), id);
+        if (settings.view === 'trend') {
+          await visible(p,'#trendGraph');
+          assert.equal(await p.inputValue('#trendAmount'),String(settings.query[settings.query.question]),id);
+        }
         if (settings.view === 'compare') assert.ok(await p.locator('#compareChips > *').count() >= 2,id);
         if (!settings.view) assert.ok(await p.locator('#svg .point:visible').count() > 0, id + ' has no points');
         assert.ok(!/NaN|undefined|Infinity/.test(await p.innerText('body')),id + ' invalid values');
@@ -894,6 +898,225 @@ async function recovery() {
   await p.context().close();
 }
 
+async function optionChecks() {
+  const p=await profile({width:1366,height:768});
+  await exercise('score-first pricing, combined limits, history link and Back restore',async()=>{
+    await load(p,'#models&lang=zh');
+    const data=await sourceData(p);
+    const rows=data.models.filter(available);
+    await click(p,'#budgetGoal [data-goal=target]');
+    await visible(p,'#budgetChoices button.lowest');
+    const floor=Number(await p.inputValue('#budgetScore'));
+    await p.fill('#budgetScore','999');
+    await p.locator('#budgetScore').press('Tab');
+    await visible(p,'#budgetValidation');
+    assert.equal(await p.inputValue('#budgetScore'),String(floor));
+    const expected=rows.filter(r=>r.intelligenceIndex>=floor).sort((a,b)=>a.cost-b.cost || b.intelligenceIndex-a.intelligenceIndex)[0];
+    assert.equal(await p.getAttribute('#budgetChoices button.lowest','data-select'),expected.id);
+    assert.ok(p.url().includes('goal=target'));
+    assert.ok(await p.isVisible('#budgetHistory'));
+    await click(p,'#budgetHistory');
+    await visible(p,'#trendGraph');
+    assert.equal(await p.inputValue('#trendAmount'),String(floor));
+    assert.equal(await p.innerText('#trendCost'),money(expected.cost));
+    await p.goBack();
+    await visible(p,'#budgetChoices button.lowest');
+    assert.equal(await p.inputValue('#budgetScore'),String(floor));
+    await click(p,'#budgetGoal [data-goal=budget]');
+    await visible(p,'#budgetLimit');
+    await p.fill('#budgetAmount','-2');
+    await p.locator('#budgetAmount').press('Tab');
+    await visible(p,'#budgetValidation');
+    assert.equal(await p.inputValue('#budgetAmount'),'');
+    await p.fill('#budgetAmount','0.000001');
+    await p.locator('#budgetAmount').press('Enter');
+    await visible(p,'#budgetChoices button.min');
+    assert.equal(await p.getAttribute('#budgetChoices button.min','data-select'),expected.id);
+    await click(p,'#budgetGoal [data-goal=target]');
+    await visible(p,'#budgetScore');
+    await click(p,'#budgetLimit');
+    await visible(p,'#budgetChoices button.lowest');
+    assert.ok(!p.url().includes('maxc='));
+    assert.equal(await p.locator('#svg .pick-layer circle').count(),2);
+    await checkView(p,'score-first',{plot:true});
+  });
+  await p.context().close();
+  if (smoke) return;
+  for (const [width,height] of [[320,640],[844,390],[1440,900]]) {
+    await exercise('pinned alternatives, exact compare and card bounds '+width,async()=>{
+      const page=await profile({width,height,touch:width<900});
+      try {
+        const source=await sourceData(page);
+        const {cheaperPeer}=require('../modules/alternatives.mjs');
+        const baseRow=source.models.filter(available).sort((a,b)=>b.cost-a.cost)
+          .find(row=>cheaperPeer(source.models,row,{loss:5}));
+        if (!baseRow) return;
+        const expected=cheaperPeer(source.models,baseRow,{loss:5});
+        await load(page,'#models&pin='+encodeURIComponent(baseRow.id)+'&lang=en');
+        await visible(page,'#pinnedCard');
+        await click(page,'#pinSwapBtn');
+        await click(page,'#swapLoss button[data-loss="5"]');
+        await visible(page,'#swapCompare');
+        assert.ok((await page.innerText('#swapResult')).includes(expected.row.shortName||expected.row.name));
+        const visibleCard=await page.evaluate(()=>{
+          const card=document.querySelector('#pinnedCard'), plot=document.querySelector('#chart');
+          const a=card.getBoundingClientRect(), b=plot.getBoundingClientRect();
+          const actions=document.querySelector('#swapCompare').getBoundingClientRect();
+          return a.left>=b.left && a.right<=b.right && a.top>=b.top && a.bottom<=b.bottom &&
+            card.scrollWidth<=card.clientWidth+1 && actions.bottom<=a.bottom+1 && actions.top>=a.top;
+        });
+        assert.ok(visibleCard,'pin or compare action clipped');
+        await capture(page,'pinned-swap-'+width);
+        await click(page,'#swapCompare');
+        await visible(page,'#comparePanel');
+        const ids=new URLSearchParams(page.url().split('&').slice(1).join('&')).get('cmp');
+        assert.equal(ids,[baseRow.id,expected.row.id].join(','));
+        await page.goBack();
+        await visible(page,'#pinnedCard');
+        assert.ok(decodeURIComponent(page.url()).includes('pin='+baseRow.id));
+      } finally {await page.context().close();}
+    });
+  }
+}
+
+async function historyChecks() {
+  const p = await profile();
+  await exercise('lazy history, price queries, selected dates, CSV and navigation restoration',async()=>{
+    const requests=[];
+    p.on('request',req=>{if(req.url().includes('/data/history.json'))requests.push(req.url());});
+    await load(p,'#models&lang=zh&maxc=2.17&min=20');
+    assert.equal(requests.length,0);
+    await click(p,'#trendView');
+    await visible(p,'#trendGraph');
+    await checkView(p,'history-desktop');
+    assert.equal(requests.length,1);
+    await click(p,'#trendPanel [data-amount="2"]');
+    const snapshot=await sourceData(p);
+    const candidates=snapshot.models.filter(r=>available(r) && r.cost<=2);
+    if (candidates.length) {
+      const win=candidates.sort((a,b)=>b.intelligenceIndex-a.intelligenceIndex || a.cost-b.cost)[0];
+      assert.equal(await p.innerText('#trendScore'),win.intelligenceIndex.toFixed(2));
+      assert.equal(await p.innerText('#trendCost'),money(win.cost));
+      assert.equal(await p.innerText('#trendRank'),'#'+(snapshot.models.filter(r=>available(r)&&r.intelligenceIndex>win.intelligenceIndex).length+1));
+    }
+    const days=await p.locator('#trendPanel tbody tr').count();
+    assert.ok(days>=2 && days<=30);
+    await p.locator('#trendGraph').focus();
+    await p.keyboard.press('ArrowLeft');
+    const day=await p.innerText('#trendDay');
+    assert.ok(p.url().includes('day='+day));
+    await click(p,'#trendPanel [data-question="target"]');
+    await click(p,'#trendPanel [data-amount="50"]');
+    assert.equal(await p.innerText('#trendDay'),day);
+    assert.ok(p.url().includes('target=50') && !p.url().includes('maxc=') && !p.url().includes('&min='));
+    const csv=await checkDownload(p,'#trendExport','csv');
+    assert.ok(csv.includes('USDperTask') && csv.includes('target,50,,cost'));
+    await click(p,'#chartView');
+    await visible(p,'#budgetAmount');
+    assert.equal(await p.inputValue('#budgetAmount'),'2.17');
+    assert.equal(await p.inputValue('#minScore'),'20');
+    await p.goBack();
+    await visible(p,'#trendGraph');
+    assert.equal(await p.innerText('#trendDay'),day);
+    assert.equal(await p.inputValue('#trendAmount'),'50');
+    await click(p,'#trendLatest');
+    if (await p.isVisible('#trendTrack')) await click(p,'#trendTrack');
+    else await click(p,'#trendPanel [data-question="model"]');
+    await click(p,'#trendPanel [data-metric="rank"]');
+    assert.ok(p.url().includes('follow=')&&p.url().includes('metric=rank'));
+    const activeId=new URLSearchParams(p.url().split('&').slice(1).join('&')).get('follow');
+    await click(p,'#trendLocate');
+    await visible(p,'#pinnedCard');
+    assert.ok(decodeURIComponent(p.url()).includes('pin='+activeId));
+    await click(p,'#pinTrendBtn');
+    await visible(p,'#trendGraph');
+    assert.equal(await p.inputValue('#trendModel'),activeId);
+    assert.equal(requests.length,1);
+    await click(p,'#tab-frontier');
+    await visible(p,'#chart .point');
+    assert.ok(await p.isHidden('#trendView') && await p.isHidden('#trendPanel'));
+  });
+  await p.context().close();
+  const phone=await profile({width:390,height:844,touch:true,theme:'dark'});
+  await exercise('mobile history link, changes of benchmark, translation and missing scores',async()=>{
+    await phone.goto(base+'#models&view=trend&question=target&target=47&days=all&lang=en');
+    await visible(phone,'#trendGraph');
+    await checkView(phone,'history-touch',{compact:true});
+    assert.equal(await phone.inputValue('#trendAmount'),'47');
+    await click(phone,'#langToggle');
+    await visible(phone,'#trendGraph');
+    assert.equal(await phone.innerText('#trendPanel [data-question="target"]'),'达标最低价');
+    await click(phone,'#tab-coding-agents');
+    await visible(phone,'#trendGraph');
+    await phone.fill('#trendAmount','1000001');
+    await visible(phone,'#trendNotice');
+    assert.equal(await phone.getAttribute('#trendAmount','aria-invalid'),'true');
+    await phone.fill('#trendAmount','0.000001');
+    await visible(phone,'#trendNoData');
+    assert.equal(await phone.innerText('#trendScore'),'—');
+    await click(phone,'#tab-decisions');
+    await visible(phone,'#trendGraph');
+    assert.ok((await phone.innerText('#trendBounds label')).includes('千次'));
+    await checkView(phone,'history-decisions-touch',{compact:true});
+    await click(phone,'#trendPanel [data-question="model"]');
+    await click(phone,'#trendPanel [data-metric="cost"]');
+    assert.ok(await phone.locator('#trendPanel').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+  });
+  await phone.context().close();
+  if (origin || smoke) return;
+  const broken=await profile({width:320,height:670,locale:'en-US',touch:true});
+  await exercise('history survives damaged archive, retry and switching views while loading',async()=>{
+    let n=0;
+    await broken.route('**/data/history.json',async route=>{
+      if (++n===1) await route.fulfill({status:200,json:{frames:[],samples:[],schema:999}});
+      else await route.continue();
+    });
+    await broken.goto(base+'#models&lang=en&view=trend&budget=2');
+    await visible(broken,'#trendRetry');
+    assert.equal(await broken.locator('#trendPanel tbody tr').count(),1);
+    await click(broken,'#trendRetry');
+    await visible(broken,'#trendGraph');
+    assert.ok(await broken.isHidden('#trendRetry'));
+    assert.ok(await broken.locator('#trendPanel tbody tr').count()>1);
+    await checkView(broken,'history-narrow',{compact:true});
+    assert.ok(await broken.locator('#trendPanel').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+    await click(broken,'#trendPanel [data-range="0"]');
+    const dates=await broken.locator('#trendPanel tbody button').evaluateAll(buttons=>buttons.map(b=>b.getAttribute('aria-label').slice(-10)));
+    if (dates.length>7) {
+      const older=dates.at(-1);
+      await broken.goto(base+'#models&lang=en&view=trend&budget=2&day='+older+'&days=7');
+      await visible(broken,'#trendNotice');
+      assert.equal(await broken.innerText('#trendDay'),older);
+      assert.ok(broken.url().includes('days=all'));
+      await click(broken,'#trendLatest');
+      await click(broken,'#trendPanel [data-question=model]');
+      const retired=broken.locator('#trendModel optgroup[label="Archived"] option').first();
+      if (await retired.count()) {
+        const id=await retired.getAttribute('value');
+        await broken.selectOption('#trendModel',id);
+        await click(broken,'#trendLastMatch');
+        assert.notEqual(await broken.innerText('#trendCost'),'—');
+        assert.ok(await broken.isHidden('#trendLocate'));
+      }
+    }
+    await broken.unroute('**/data/history.json');
+    let release;
+    const delay=new Promise(resolve=>{release=resolve;});
+    await broken.route('**/data/history.json',async route=>{await delay;await route.continue();});
+    await broken.reload({waitUntil:'domcontentloaded'});
+    try {
+      await visible(broken,'#trendPanel');
+      await click(broken,'#chartView');
+    } finally {release();}
+    await visible(broken,'#svg .point');
+    await click(broken,'#tab-decisions');
+    await click(broken,'#trendView');
+    await visible(broken,'#trendGraph');
+    assert.ok((await broken.innerText('#trendBounds label')).includes('1k'));
+  });
+  await broken.context().close();
+}
+
 async function run() {
   if (out) await mkdir(out,{recursive:true});
   base = origin || await serve();
@@ -907,6 +1130,8 @@ async function run() {
     await shortlist();
     await screens();
   }
+  if (!suite || suite === 'history') await historyChecks();
+  if (!suite || suite === 'selection') await optionChecks();
   if (!origin && !smoke && (!suite || suite === 'recovery' || suite === 'core')) await recovery();
   if (!smoke && (!suite || suite === 'edgeCases')) await edgeCases();
   if (!smoke && (!suite || suite === 'touch')) await touchFlow();

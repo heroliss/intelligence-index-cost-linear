@@ -8,7 +8,16 @@ export const available = row => !row.deprecated && !row.isUnavailable;
 
 // A frontier contains one lowest-cost representative of each useful step.
 // In a tie prefer a stable ID, never the order a source happened to return.
-export function costSteps(rows, {cap = 0, floor = 0} = {}) {
+export function floorPresets(rows, maxFloor) {
+  const high = Math.max(0,...rows.filter(available).map(r=>Math.floor(r.intelligenceIndex)));
+  const max = Math.min(high,maxFloor);
+  if (!max) return [];
+  const step = max >= 30 ? 5 : max >= 15 ? 2 : 1;
+  const end = Math.floor(max/step)*step;
+  return Array.from({length:5}, (_,i)=>end-step*(4-i)).filter(v=>v>0);
+}
+
+export function costSteps(rows, {cap = 0, floor = 0, priceFirst = false} = {}) {
   if (!validCap(cap) || !Number.isFinite(floor)) throw new RangeError('Invalid budget or score limit');
   const pool = rows.filter(row => available(row) && Number.isFinite(row.cost) && row.cost > 0
     && Number.isFinite(row.intelligenceIndex) && row.intelligenceIndex >= floor);
@@ -19,6 +28,19 @@ export function costSteps(rows, {cap = 0, floor = 0} = {}) {
   const best = affordable.at(-1);
   const wrap = row => row ? {row, rank: ranks.get(row.id).rank} : null;
   if (!best) return {count: pool.length, within: 0, minimum: wrap(steps[0]), choices: []};
+  if (priceFirst) {
+    const primary=affordable[0];
+    const choices=[{...wrap(primary),role:'lowest'}];
+    // The first strictly stronger frontier step is the cheapest upgrade.
+    // It can exceed the cap and is explicitly marked as such.
+    const next=steps[1];
+    if (next) choices.push({...wrap(next),role:cap && next.cost>cap?'next':'upgrade'});
+    if (best!==next && best!==primary) choices.push({...wrap(best),role:cap?'best':'top'});
+    return {
+      count:pool.length, within:cap?pool.filter(row=>row.cost<=cap).length:pool.length,
+      minimum:wrap(steps[0]),top:wrap(top),choices
+    };
+  }
   // With no budget, show the cheapest option within five points of the top.
   // With a limit, lead with the best affordable score. Always show actual
   // differences in cost and score, including a possible OVER-budget upgrade.

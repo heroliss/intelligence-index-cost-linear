@@ -664,3 +664,139 @@
 .pick-family[hidden] { display: none; }
 .pick-family input { width: 16px; height: 16px; margin: 0; accent-color: var(--action); }
 @media (pointer: coarse) { .pick-family { min-height: 38px; } }
+
+/* All price and score choices share the same two constraints. */
+#budgetGoal { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: var(--surface); border-radius: 8px; padding: 3px; margin-bottom: 9px; }
+#budgetGoal button { border-color: transparent; background: transparent; min-height: 30px; font-size: 13px; color: var(--muted); }
+#budgetGoal button[aria-pressed=true] { color: var(--accent-strong); font-weight: 600; background: var(--chart); border-color: var(--border); box-shadow: 0 1px 3px var(--shadow); }
+#budgetGoal button:hover:not([aria-pressed=true]) { color: var(--ink); background: var(--hover); }
+#budgetValidation { font-size: 12px; line-height: 1.45; color: var(--amber); margin: 0 0 8px; }
+#budgetScore { appearance: textfield; width: 100%; text-align: right; border: none; color: var(--ink); outline: none; font-weight: 600; padding: 0; min-width: 0; background: transparent; }
+#budgetScore::-webkit-inner-spin-button, #budgetScore::-webkit-outer-spin-button { appearance: none; }
+#budgetScore::placeholder { color: var(--muted); font-size: 12px; font-weight: 400; }
+#budgetLimit { font-size: 12px; min-height: 29px; border-radius: 14px; margin: -2px 0 9px; color: var(--accent-strong); border-color: var(--quadrant-edge); background: var(--quadrant); }
+#budgetLimit:hover { border-color: var(--accent); }
+#budgetLimit:focus-visible { outline-offset: 0; }
+#budgetHistory { display: flex; width: 100%; border: none; background: none; color: var(--accent-strong); margin-top: 3px; font-size: 12px; }
+#budgetHistory::after { content: '→'; font-size: 15px; }
+#budgetHistory:hover { background: var(--surface); }
+#budgetBody .budget-entry:first-child { background: #07594e; border-color: #07594e; color: #fff; padding: 12px; gap: 5px; border-radius: 10px; }
+#budgetBody .budget-entry:first-child .budget-meta { color: #c9fff0; }
+#budgetBody .budget-entry:first-child .budget-meta > span:first-child { font-weight: 600; }
+#budgetBody .budget-entry:first-child .budget-values b { color: #fff; }
+#budgetBody .budget-entry:first-child :is(.budget-points, .budget-diff) { color: #c4ede4; }
+#budgetBody .budget-entry:first-child:hover { background: #046659; }
+#budgetBody .budget-entry:first-child .budget-rank { border-radius: 4px; background: #ffffff15; padding: 2px 6px; }
+#budgetBody .budget-entry:first-child .budget-name { font-size: 15px; }
+#budgetBody .budget-entry:not(:first-child) { gap: 3px; padding: 10px 11px; }
+#budgetBody .budget-entry:not(:first-child) .budget-values { font-size: 16px; }
+#budgetBody .budget-meta { font-weight: 500; }
+#budgetBody .budget-rank { font-size: 11px; }
+#budgetBody #budgetNote { margin-top: 5px; }
+.pick-swatch { width: 11px; height: 11px; display: inline-block; border-radius: 50%; border: 2px solid var(--accent); }
+:root[data-theme=dark] #budgetBody .budget-entry:first-child { background: #10483f; border-color: #237565; }
+:root[data-theme=dark] #budgetBody .budget-entry:first-child:hover { background: #165c50; border-color: var(--accent); }
+@media (min-width:1001px) and (max-height:845px) {
+  #budgetBody .budget-entry:first-child { padding: 9px 10px; gap: 3px; }
+  #budgetBody .budget-entry:not(:first-child) { padding-block: 7px; gap: 1px; }
+  #budgetGoal { margin-bottom: 7px; }
+  #budgetGoal button { min-height: 27px; padding-block: 3px; }
+  .budget-input { margin-bottom: 7px; }
+}
+@media (max-width:1000px), (max-height:570px) {
+  #budgetScore { font-size: 16px; }
+  #budgetGoal button { min-height: 35px; }
+  .budget-panel:not(.is-open) #budgetToggle { background: var(--quadrant); padding-inline: 10px; border-radius: 7px; }
+  .budget-panel:not(.is-open) #budgetToggle:hover { background: var(--active-bg); }
+  .budget-panel:not(.is-open) { border-top: 0; margin-top: 3px; }
+  #budgetBrief { font-weight: 500; }
+}
+@media (max-width: 760px), (max-height: 500px) {
+  .workspace-bar #viewSwitch button { padding-inline: 4px; }
+}
+@media (max-width: 378px) {
+  .workspace-bar #viewSwitch button { padding-inline: 2px; font-size: 11.5px; }
+}
+
+#budgetActions {
+  display: flex; flex: none; align-items: stretch; gap: 7px;
+  background: var(--chart); padding: 8px 2px 2px; border-top: 1px solid var(--border);
+}
+#budgetActions:has(> button[hidden] + button[hidden]) { display: none; }
+#budgetActions :is(#budgetCompare,#budgetHistory) {
+  flex: 1; width: auto; min-width: 0; margin: 0; padding: 5px 8px;
+  border: 1px solid var(--border-strong); background: var(--chart); color: var(--accent-strong);
+  font-size: 12.5px; font-weight: 600; min-height: 35px;
+}
+#budgetActions :is(#budgetCompare,#budgetHistory):hover { border-color: var(--accent); background: var(--active-bg); }
+#budgetActions #budgetCompare { color: var(--on-accent); background: var(--action); border-color: transparent; }
+#budgetActions #budgetCompare:hover { filter: brightness(1.1); }
+#budgetBody { display: flex; flex-direction: column; overflow: hidden; padding: 0 2px 4px 0; }
+#budgetContent {
+  min-height: 0; overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain;
+  padding: 3px 4px 9px; scroll-padding: 5px 0;
+}
+#budgetContent button:focus-visible { outline-offset: -2px; }
+@media (min-width:1001px) and (min-height:571px) and (max-height:825px) {
+  #budgetContent { display:grid; grid-template-columns: 1.5fr 1fr; align-content:start; column-gap:8px; }
+  #budgetContent :is(#budgetPresets,#budgetLimit,#budgetChoices,#budgetNote,#budgetValidation) { grid-column: 1/-1; }
+  #budgetContent .budget-input { margin-top:0; }
+  #budgetContent .budget-input label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  #budgetGoal button { min-width: 0; font-size:12px; padding-inline:0; }
+  #budgetContent .budget-field { min-width: 0; width:100%; }
+  #budgetGoal { grid-template-columns: 1fr 1.1fr; }
+  #budgetBody .budget-entry:not(:first-child) { display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:6px; padding:7px 6px; }
+  #budgetBody .budget-entry:not(:first-child) .budget-meta { grid-column:1/-1; }
+  #budgetBody .budget-entry:not(:first-child) .budget-values { display:contents; }
+  #budgetBody .budget-entry:not(:first-child) .budget-values b { grid-column:2; grid-row:2; align-self:center; font-size:14px; color:var(--ink); }
+  #budgetBody .budget-entry:not(:first-child) .budget-values b:first-child { grid-row:3; font-size:12px; color:var(--accent-strong); text-align:right; }
+  #budgetBody .budget-entry:not(:first-child) .budget-points { display:none; }
+  #budgetBody .budget-entry:not(:first-child) .budget-name { font-size:13px; grid-column:1; }
+  #budgetBody .budget-entry:not(:first-child) .budget-diff { font-size:11px; grid-column:1; }
+}
+@media (min-width:1001px) and (min-height:571px) and (max-height:955px) {
+  #budgetBody #budgetNote { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+}
+@media (min-width:1001px) and (min-height:571px) and (max-height:750px) {
+  #budgetBody .budget-entry:first-child { padding-block:7px; gap:2px; }
+  #budgetBody .budget-entry:not(:first-child) { padding-block:5px; }
+}
+#pinnedCard {
+  max-height: calc(100% - 12px); display: flex; flex-direction: column; padding: 11px;
+  box-shadow: 0 6px 24px var(--shadow); overflow: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; touch-action: pan-y;
+}
+#pinnedCard > strong, #pinnedCard .pin-heading { flex-shrink: 0; }
+#pinnedCard > strong { margin: 9px 0 5px; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+#pinnedCard .pin-badge { display: none; }
+#pinnedCard .pin-actions { width: 100%; gap: 4px; }
+#pinnedCard .pin-actions button { min-height: 30px; padding-inline: 6px; font-size: 12px; }
+#pinnedCard .pin-actions #unpin { min-width: 30px; margin-left: auto; font-size: 18px; line-height: 1; background: transparent; }
+#pinnedCard .pin-actions #pinCollapseBtn { margin-left: auto; }
+#pinnedDetails { min-height: 0; overflow-y: auto; overflow-wrap: anywhere; padding-right: 2px; scrollbar-width: thin; touch-action: pan-y; overscroll-behavior: contain; }
+#pinnedDetails button:focus-visible { outline-offset: -2px; }
+#pinTools { display: flex; gap: 6px; margin-top: 9px; }
+#pinTools:not(:has(> button:not([hidden]))) { display:none; }
+#pinTools button { flex: 1; color: var(--accent-strong); min-height: 32px; margin-top: 0; }
+#pinSwap { padding: 9px 0 0; }
+#swapLoss { display: flex; gap: 4px; }
+#swapLoss button { flex: 1; padding: 4px 3px; font-size: 11.5px; min-height: 30px; }
+#swapResult { margin: 8px 0; padding: 10px; border-radius: 6px; color: var(--ink); background: var(--quadrant); font-size: 12px; line-height: 1.55; }
+#swapResult b { display: block; font-size: 13px; color: var(--accent-strong); font-weight: 600; }
+#swapCompare { width: 100%; background: var(--action); color: var(--on-accent); font-weight: 600; }
+@media (max-width:760px), (max-height:500px) {
+  #pinnedCard { padding: 8px 9px; }
+  #pinnedCard .pin-actions button { min-height: 32px; font-size: 11px; padding-inline: 5px; }
+  #pinnedCard .pin-actions { gap: 3px; }
+  #pinnedCard #pinTools button { min-height: 34px; }
+}
+@media (max-width:350px) {
+  #pinnedCard .pin-actions button { padding-inline: 3px; }
+  #pinnedCard .pin-actions #unpin { min-width: 27px; }
+}
+@media (max-height:440px) {
+  #pinnedCard .pin-heading { position: sticky; top: 0; background: var(--surface-elevated); z-index: 1; }
+  #pinnedCard #pinnedDetails { flex-shrink: 0; overflow: visible; }
+  #budgetActions { padding-block: 4px 1px; }
+  #budgetActions :is(#budgetCompare,#budgetHistory) { min-height: 32px; }
+}

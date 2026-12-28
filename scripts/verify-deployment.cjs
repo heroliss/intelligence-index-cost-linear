@@ -6,7 +6,7 @@ const {resolve} = require('node:path');
 const {setTimeout: wait} = require('node:timers/promises');
 const DEFAULT_SITE = 'https://heroliss.github.io/intelligence-index-cost-linear/';
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
-const REQUIRED = ['index.html','app.js','styles.css','modules/workspace.css','data/current.json'];
+const REQUIRED = ['index.html','app.js','styles.css','modules/workspace.css','modules/trend-view.mjs','modules/trends.css','data/current.json','data/history.json'];
 
 async function audit(site, expected, {request = fetch, full = false, markerOnly = false} = {}) {
   if (!/^[a-f0-9]{64}$/.test(expected)) throw new Error('Missing expected publication digest');

@@ -11,7 +11,8 @@ export const GUIDE_TAB_META = {
     '按发布日期回看时，所有点仍用本期价格和评分。切换到其他机构的成绩时，默认横轴仍是 AA 任务均价。',
     'Release cohorts share the current snapshot. External scores are paired with the AA benchmark price by default.',[
       item('models-effort',{effort:true,full:true},'比较推理档位','Compare reasoning effort','连起同一系列的不同档位，查看多花的费用换来多少分。','Connect variants of one family to see the cost of a score gain.'),
-      item('models-history',{history:true},'按发布日期回看','Explore releases','拖动时间轴，比较当时已发布的配置与全部有日期的配置。','Compare models released by a cutoff with all dated models.'),
+      item('models-trend',{view:'trend',query:{question:'budget',budget:2}},'2 美元预算的历史最高分','Track a $2 budget','查看当时两美元能买到的最高分，按日期核对原始快照。','Check the best score available within $2 using each day’s actual prices.'),
+      item('models-history',{history:true},'按发布日期筛选','Explore releases','拖动时间轴筛选已发布的配置。这些点使用本期价格与成绩。','Filter by release date while keeping current prices and scores.'),
       item('models-livebench',{lens:'livebench'},'用 LiveBench 交叉核对','Cross-check with LiveBench','只看能关联到综合榜价格的记录。来源详情可查看原榜及收录范围。','See price-matched records. Source boards preserve unmatched records too.'),
       item('models-fullstack',{scenario:'fullstack',cost:'chat'},'估算开发问答','Model a coding question','偏重代码与终端能力，按 1,000 输入和 500 输出 Token 计算。','Emphasize code and CLI tasks with 1,000 input and 500 output tokens.'),
       item('models-agent',{lens:'arenaAgent'},'比较真实会话','Compare user sessions','看 Agent Arena 的整榜百分位，留意会话样本与分数区间。','Compare Agent Arena percentiles and inspect session counts and intervals.')
@@ -39,6 +40,7 @@ export const GUIDE_TAB_META = {
     'The AA Coding Agent Index measures a specific combination of a model, harness and effort level.',
     '实测均价、P50 和 P95 均针对整组任务。表中会保留已不可用的历史配置，但预算和推荐会跳过它们。',
     'Mean, P50 and P95 prices cover the entire benchmark. Unavailable entries remain visible but are excluded from picks.',[
+      item('coding-trend',{view:'trend',query:{question:'target',target:50}},'达到 50 分要花多少','Track the cost of 50 points','逐日比较达到 50 分的最低实测单次均价。','Track the lowest mean cost per task for at least 50 points.'),
       item('coding-tail',{cost:'p95'},'以 P95 成本筛选','Use P95 cost','用实测第 95 百分位代替均价，观察高开销任务。','Inspect the measured 95th percentile for expensive tasks.'),
       item('coding-sub',{view:'sub',router:true},'模拟两种配置的月费','Estimate a monthly split','设置分配比例，比较两种配置的预估合计费用。','Split volume between two variants and compare monthly spend.'),
       item('coding-time',{metric:'time'},'按耗时比较','Compare wall time','横轴改为每任务实际平均分钟数。','Switch the horizontal axis to mean minutes per task.')
@@ -48,6 +50,7 @@ export const GUIDE_TAB_META = {
     'The Decision Index covers documents, work, tool use, knowledge, reasoning and consistency. Each task carries its own score, price and time.',
     '费用按一千次判断显示，耗时按单次显示。月用量填 60 代表六万次判断。',
     'Prices are per 1,000 decisions and time per decision. A monthly volume of 60 represents 60,000 decisions.',[
+      item('decision-trend',{view:'trend',query:{question:'budget',budget:0.1}},'回看每千次成本','Review cost per 1k','查看每千次 0.10 美元以内的最高决策分。','Check top scores within $0.10 per 1,000 decisions.'),
       item('decision-doc',{lens:'paperclip'},'文档抽取与判定','Document decisions','用 AA-Paperclip 比较文档任务。','Isolate AA-Paperclip results for document work.'),
       item('decision-call',{lens:'tools',metric:'time'},'工具调用延迟','Tool-use latency','比较 When2Call 的单次耗时（秒）与得分。','Compare seconds per decision on When2Call.'),
       item('decision-compare',{view:'compare'},'对照六项成绩','Compare all six tasks','并排核对决策成绩和一致性。','Check the six component scores side by side.')
@@ -108,6 +111,9 @@ export const GUIDE_GLOSSARY = [
   term('中位参考区','Median region','浅色区域表示相对当前样本，分数高于中位数、费用或耗时低于中位数。','The shaded region combines above-median scores with below-median price or time for the selected pool.'),
   term('分数、百分位和并列','Scores, percentiles and ties','原分、正确率与百分位含义不同。并列名次按 1、1、3 处理。百分位用并列名次的中点，不能当作正确率。','Raw scores, accuracy and percentiles use different scales. Site ranks use 1, 1, 3. Percentiles use the mean position of ties.'),
   term('预算建议','Budget picks','未设预算时，在距最高分 5 分内选最低价。设定上限后优先预算内最高分，同分选低价。超出上限的进阶项会另作标记。','Without a cap, choose the cheapest within five points of the leader. With a cap, maximize score then minimize cost. An upgrade may exceed the cap and is labeled.'),
+  term('按分数选型','Score floor','在选型助手切换到按分数，填写最低分数。达标项先比价格，同价选得分更高的。可同时设置预算上限。','Set a score floor in the shortlist. Find the lowest price at or above the floor, breaking cost ties by score. The budget cap still applies.'),
+  term('找更省的','Cheaper options','锁定一个点，点选「找更省的」。选择不降分或允许最多低 2 分、5 分。只从当前条件内找更便宜的配置。','Pin a point to see cheaper options at no score loss or with up to two or five points of loss. Limits and current filters still apply.'),
+  term('历史回看','History','按 UTC 日历查看站点快照。只用各期有价且可用的原始配置。换版与缺测时断线，涨跌只在同一连续区间计算。单个配置按来源 ID 追踪。','Review UTC snapshots for active, priced configurations. Each version or missing day breaks the series. Changes use contiguous observations. Single-model tracking follows the source ID.'),
   term('性价比权重 α','Value weight α','α = 0 只比价格，α = 1 为分数除以成本。默认 α = 3，分数从 50 到 55 时，可接受的成本乘以 1.1³。','At 0 only price matters. At 1 use score per dollar. At the default 3, going from 50 to 55 points justifies 1.1³ times the price.'),
   term('月费测算','Monthly estimates','预计费用 = 每单位费用 × 用量。月费只用作参照，不推断订阅能否使用某模型、配额或超过配额后的价格。分流按指定比例估算。','Multiply unit price by volume. The fee is a reference. Access, quotas and overages depend on your plan. Split costs follow the mix you set.'),
   term('推理档位和估价','Reasoning effort and pricing','同一模型的不同思考档位可能使用不同数量的计费 Token。输入和输出单价按百万 Token 标示，输出量需含计费推理部分。','Effort can change billable token counts. Rates are per million input and output tokens. Include billed reasoning tokens in your estimate.')

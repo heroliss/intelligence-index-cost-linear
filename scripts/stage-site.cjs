@@ -7,7 +7,7 @@ const {resolve, join, dirname, posix} = require('node:path');
 const ROOT = resolve(__dirname, '..');
 const textAssets = ['index.html','app.js','styles.css','chart-math.mjs',
   ...readdirSync(join(ROOT,'modules')).filter(f=>/\.(?:mjs|css)$/.test(f)).sort().map(f=>'modules/'+f)];
-const copies = ['favicon.svg','manifest.webmanifest','.nojekyll','data/current.json',
+const copies = ['favicon.svg','manifest.webmanifest','.nojekyll','data/current.json','data/history.json',
   ...readdirSync(join(ROOT,'assets/fonts')).filter(f=>/\.(?:woff2?|txt|md)$|^LICENSE/i.test(f)).sort().map(f=>'assets/fonts/'+f)];
 
 function buildAssets(read = file => readFileSync(join(ROOT, file),'utf8')) {

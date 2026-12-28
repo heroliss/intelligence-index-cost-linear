@@ -10,6 +10,8 @@ import {mediaTasks, defaultTask, projectMedia} from './modules/media.mjs?v=20261
 import {getSnapshot} from './modules/snapshot.mjs?v=20261228-02';
 import {renderSources, snapshotAging} from './modules/source-panel.mjs?v=20261228-02';
 import {placeLabels} from './modules/label-layout.mjs?v=20261228-02';
+import {hasTimeline, readTrendParams, writeTrendParams} from './modules/timeline.mjs?v=20261228-02';
+import {createSwap} from './modules/alternatives.mjs?v=20261228-02';
 import {createBudgetPanel} from './modules/budget-panel.mjs?v=20261228-02';
 import {rankValue, validCap, available, comparisonPool, defaultCompareIds, frontierCompareIds} from './modules/decision.mjs?v=20261228-02';
 import {FRONTIER_SUITES, rankScores} from './modules/benchmarks.mjs?v=20261228-02';
@@ -757,7 +759,7 @@ function reprojectRows(target) {
       if (typeof val !== 'number' || !Number.isFinite(val) || val < 0) return null;
       const simCost = simulateWorkloadCost(r, profileId, target.tokens);
       if (!Number.isFinite(simCost) || simCost <= 0) return null;
-      return {...r, intelligenceIndex: Number(val.toFixed(4)), cost: simCost,
+      return {...r, intelligenceIndex: val, cost: simCost,
         axisEvidence: axisEvidence(r, lens.id, target.benchKey, useScenario ? target.scenarioWeights : null)};
     })
     .filter(Boolean);
@@ -821,6 +823,8 @@ function setMediaTrack(nextTrack, {reRender = true, updateUrl = true} = {}) {
   state.selected = null;
   state.radarPinnedId = null;
   state.maxCost = 0;
+  state.minScore = 0;
+  state.priceFirst = false;
   reprojectRows(state);
   state.historyIndex = Math.max(0, state.releaseDates.length - 1);
   syncMediaTrackDerived(state);
@@ -895,6 +899,7 @@ function makeState(key, routeParams = null) {
     subLine: false,
     ...DEFAULT_SETTINGS[key],
     mode: key === 'orgs' ? 'orgs' : 'chart',
+    trend: hasTimeline(key) ? readTrendParams(key, routeParams ?? undefined) : null,
     compareVis: 'radar',
     radarScale: 'zoom',
     stripScale: 'zoom',
@@ -911,6 +916,7 @@ function makeState(key, routeParams = null) {
     valueWeight: VALUE_WEIGHT.default,
     minScore: MIN_SCORE.default,
     maxCost: 0,
+    priceFirst: false,
     monthlyTasks: defaultTasks,
     subFee: MONTHLY_USAGE.defaultFee,
     routerOpen: false,
@@ -963,6 +969,9 @@ function applyRouteParams(target, params) {
     orgDivFilter = 'all';
     orgMatchedOnly = false;
     orgBumpLimit = 12;
+  } else if (view === 'trend' && target.trend) {
+    target.mode = 'trend';
+    return;
   } else if (['chart', 'table', 'curve', 'sub', 'compare'].includes(view)) {
     target.mode = view;
   } else {
@@ -1057,6 +1066,7 @@ function applyRouteParams(target, params) {
   if (params.has('min') && Number.isFinite(min) && min >= MIN_SCORE.min && min <= target.maxFloor) {
     target.minScore = Math.round(min);
   }
+  target.priceFirst = params.get('goal') === 'target';
   const maxc = Number(params.get('maxc'));
   if (params.has('maxc') && validCap(maxc) && maxc >= 0.000001) {
     target.maxCost = maxc;
@@ -1118,6 +1128,10 @@ function buildUrlHash({includeLang = false} = {}) {
   if (includeLang || /[?&]lang=(en|zh)(?:&|$)/.test(location.hash)) params.set('lang', lang);
   if (activeKey === 'media' && state.mediaTrack && state.mediaTrack !== 'image') params.set('track', state.mediaTrack);
   if (activeKey !== 'orgs' && state.mode !== 'chart') params.set('view', state.mode);
+  if (state.mode === 'trend') {
+    writeTrendParams(params, state.trend);
+    return '#' + activeKey + '&' + params;
+  }
   if (state.scenarioId && state.scenarioId !== 'default') {
     if (state.scenarioId === 'custom' && state.scenarioWeights) {
       params.set('sw', SCENARIO_PILLARS.map(p => state.scenarioWeights[p.key] ?? 0).join(','));
@@ -1177,6 +1191,7 @@ function buildUrlHash({includeLang = false} = {}) {
   if (state.valueWeight !== VALUE_WEIGHT.default) params.set('w', state.valueWeight.toFixed(1));
   if (state.minScore > 0) params.set('min', String(state.minScore));
   if (state.maxCost > 0) params.set('maxc', String(state.maxCost));
+  if (state.priceFirst) params.set('goal','target');
   if (state.subFee !== MONTHLY_USAGE.defaultFee) params.set('fee', String(state.subFee));
   if (state.monthlyTasks !== state.defaultTasks) params.set('tasks', String(state.monthlyTasks));
   if (state.company) params.set('focus', state.company);
@@ -1216,11 +1231,19 @@ function syncUrlHash({includeLang = false} = {}) {
   }
 }
 
+// Keep the numerical settings and comparison choices that a drill-down can
+// reset. Capture primitive values so subsequent edits cannot mutate Back.
+const NAV_SETTINGS = ['priceFirst','valueWeight','minScore','maxCost','monthlyTasks','subFee','subSortKey','subSortDirection',
+  'routerFastId','routerStrongId','routerShare','compareVis','radarScale','stripScale','deltaBase',
+  'radarMode','radarPinnedId','curveProbe','curveRealRange','curveLogY'];
+
 function captureNavSnapshot() {
   if (!state) return null;
   return {
     key: activeKey,
     mode: state.mode,
+    trend: state.trend ? {...state.trend} : null,
+    settings: Object.fromEntries(NAV_SETTINGS.map(key => [key, state[key]])),
     mediaTrack: activeKey === 'media' ? (state.mediaTrack || 'image') : null,
     xMetric: state.xMetric || 'cost',
     yLens: state.yLens || '',
@@ -1258,6 +1281,12 @@ function navSignature(snap) {
   return JSON.stringify([
     snap.key,
     snap.mode,
+    snap.mode === 'trend' ? snap.trend : null,
+    snap.settings,
+    snap.search,
+    snap.sortKey,
+    snap.sortDirection,
+    snap.historyIndex,
     snap.mediaTrack,
     snap.xMetric,
     snap.yLens,
@@ -1314,6 +1343,7 @@ function navSnapshotLabel(snap) {
     if (m) parts.push(t(m.zhBtn, m.enBtn));
   }
   const viewNames = {
+    trend: ['历史回看','History'],
     table: ['数据表', 'Table'],
     curve: ['权重曲线', 'Curve'],
     sub: ['月费测算', 'Monthly costs'],
@@ -1415,6 +1445,8 @@ function restoreNavSnapshot(snap, direction = 'back') {
     state.mediaTrack = snap.mediaTrack;
     state.defaultTasks = mediaTrackMeta(snap.mediaTrack).defaultTasks || MONTHLY_USAGE.defaultModelTasks;
   }
+  Object.assign(state,snap.settings);
+  if (state.trend && snap.trend) state.trend = {...snap.trend};
   state.yLens = snap.yLens || '';
   state.scenarioId = snap.scenarioId || 'default';
   state.scenarioWeights = snap.scenarioWeights ? {...snap.scenarioWeights} : null;
@@ -2728,6 +2760,10 @@ function tierBreakevenText(cost, row = null) {
   return parts.length ? `${t('等价用量', 'Break-even')} · ${parts.join(' · ')}` : '';
 }
 
+function spokenName(visible, full) {
+  return full.toLowerCase().includes(visible.toLowerCase()) ? full : visible + ' · ' + full;
+}
+
 function syncNavText() {
   const compact = mobileLayout.matches;
   const tabs = {
@@ -2743,13 +2779,14 @@ function syncNavText() {
   for (const [key, [zh, en, shortZh, shortEn]] of Object.entries(tabs)) {
     const button = $('#tab-' + key);
     button.textContent = compact ? t(shortZh, shortEn) : t(zh, en);
-    button.setAttribute('aria-label', t(zh, en));
+    button.setAttribute('aria-label', spokenName(button.textContent,t(zh, en)));
   }
   $('#pickerBtnText').textContent = compact ? t('选型', 'Picks') : t('选型参考', 'Shortlist');
-  $('#pickerBtn').setAttribute('aria-label',t('选型参考','Build a shortlist'));
+  $('#pickerBtn').setAttribute('aria-label',spokenName($('#pickerBtnText').textContent,t('选型参考','Build a shortlist')));
   const views = {
     scatterView: ['散点图','Scatter','散点','Plot'],
     tableView: ['数据表','Table','表格','Table'],
+    trendView: ['历史回看','History','历史','Past'],
     curveView: ['权重曲线','Curve','曲线','Curve'],
     subView: ['月费测算','Monthly costs','月费','Costs'],
     compareView: ['模型对比','Compare','对比','Compare']
@@ -2757,7 +2794,10 @@ function syncNavText() {
   for (const [key, [zh, en, shortZh, shortEn]] of Object.entries(views)) {
     const span = document.querySelector('#viewSwitch [data-i18n="' + key + '"]');
     span.textContent = compact ? t(shortZh, shortEn) : t(zh, en);
-    span.parentElement.setAttribute('aria-label', t(zh, en));
+    span.parentElement.setAttribute('aria-label', spokenName(span.textContent,t(zh, en)));
+    const shortcut=1+['scatterView','tableView','curveView','subView','compareView','trendView'].indexOf(key);
+    span.parentElement.setAttribute('aria-keyshortcuts',String(shortcut));
+    span.parentElement.title=t(zh,en)+' · '+shortcut;
   }
 }
 
@@ -2832,7 +2872,7 @@ function syncStaticText() {
     close.title = t('关闭（Esc）','Close (Esc)');
   }
   $('#langToggle').textContent = lang === 'en' ? '中文' : 'EN';
-  $('#langToggle').setAttribute('aria-label', lang === 'en' ? '切换为中文界面' : 'Switch interface to English');
+  $('#langToggle').setAttribute('aria-label', lang === 'en' ? '中文 · 切换界面语言' : 'EN · Switch to English');
 
   syncNavText();
   $('#orgSelectGroup').setAttribute('aria-label', t('选择测评机构原榜', 'Choose evaluation organization leaderboard'));
@@ -2919,9 +2959,9 @@ function syncStaticText() {
     document.createTextNode(t('键盘：', 'Keys: ')),
     html('kbd', 'Ctrl+K'),
     document.createTextNode(t(' 速查 · ', ' jump · ')),
-    html('kbd', '1–5'),
+    html('kbd', '1–6'),
     document.createTextNode(t(' 切视图 · ', ' views · ')),
-    html('kbd', 'Alt+1–7'),
+    html('kbd', 'Alt+1–8'),
     document.createTextNode(t(' 切榜单 · ', ' tabs · ')),
     html('kbd', '/'),
     document.createTextNode(t(' 搜索 · ', ' search · ')),
@@ -2958,7 +2998,8 @@ function syncStaticText() {
   $('#pinGoCompareBtn').textContent = t('查看对比 →', 'Compare →');
   $('#pinCollapseBtn').textContent = pinCollapsed ? t('展开', 'Expand') : t('收起', 'Compact');
   $('#pinCollapseBtn').setAttribute('aria-expanded', String(!pinCollapsed));
-  $('#unpin').textContent = t('取消 · Esc', 'Esc ×');
+  $('#unpin').textContent = '×';
+  $('#unpin').title = t('取消锁定 (Esc)','Unpin (Esc)');
   $('#unpin').setAttribute('aria-label', t('取消锁定 (Esc)', 'Unpin (Esc)'));
   $('#pinScoreLabel').textContent = t('指数', 'Index');
   $('#pinCostLabel').textContent = t('单次成本', 'Cost / task');
@@ -3054,6 +3095,7 @@ function syncStaticText() {
   $('#lassoCancelBtn')?.setAttribute('aria-label', t('取消框选', 'Cancel box selection'));
   $('#compareChips')?.setAttribute('aria-label', t('已选对比条目', 'Selected models for comparison'));
   $('#comparePickerList')?.setAttribute('aria-label', t('可选对比条目', 'Available models to compare'));
+  $('.matrix-scroll').setAttribute('aria-label', t('模型对比表，方向键滚动','Comparison table. Use arrow keys to scroll.'));
   $('#radarSvg')?.setAttribute('aria-label', t('多模型细分能力雷达图', 'Multi-model capability radar chart'));
   $('#cmdList')?.setAttribute('aria-label', t('速查匹配结果', 'Quick search matches'));
   $('#guideTabs')?.setAttribute('aria-label', t('导览分区', 'Guide sections'));
@@ -3188,7 +3230,8 @@ function chooseChart(key, {changeHash = true, routeParams = null} = {}) {
     if (key === 'orgs') {
       state.mode = 'orgs';
     } else if (!routeParams) {
-      state.mode = (previousMode && previousMode !== 'orgs') ? previousMode : lastArenaMode;
+      const carry = (previousMode && previousMode !== 'orgs') ? previousMode : lastArenaMode;
+      state.mode = carry === 'trend' && !state.trend ? 'chart' : carry;
     }
     $('#loading').hidden = true;
     host.setAttribute('aria-busy', 'false');
@@ -3283,11 +3326,12 @@ function renderLegend() {
     const button = html('button');
     button.type = 'button';
     button.setAttribute('aria-pressed', String(creator.name === state.company));
-    button.setAttribute('aria-label', t(`聚焦 ${creator.name}（${creator.count} 项）`, `Focus ${creator.name} (${creator.count})`));
+    button.title = t(`聚焦 ${creator.name}（${creator.count} 项）`, `Focus ${creator.name} (${creator.count})`);
+    button.setAttribute('aria-description',t('聚焦此厂商','Focus this creator'));
     const dot = html('i');
     dot.style.setProperty('--color', color(creator.color));
     dot.setAttribute('aria-hidden', 'true');
-    button.append(dot, document.createTextNode(creator.name), html('span', creator.count, 'legend-count'));
+    button.append(dot, document.createTextNode(creator.name+' '), html('span', creator.count, 'legend-count'));
     button.addEventListener('click', () => {
       state.company = state.company === creator.name ? null : creator.name;
       state.selected = null;
@@ -3824,7 +3868,7 @@ function syncControls({keepScenarioInputs = false} = {}) {
   syncHistoryControls();
 
   const isOrgs = activeKey === 'orgs' || state.mode === 'orgs';
-  const hideFilterChrome = state.mode === 'curve' || state.mode === 'compare';
+  const hideFilterChrome = ['curve','compare','trend'].includes(state.mode);
   if (isOrgs) {
     $('#yLensWrap').hidden = true;
     $('#scenarioWrap').hidden = true;
@@ -3835,6 +3879,9 @@ function syncControls({keepScenarioInputs = false} = {}) {
   $('#frontier').hidden = isOrgs;
   syncViewToolsControls();
   $('#viewSwitch').hidden = isOrgs;
+  $('#trendView').hidden = !state.trend;
+  $('#trendPanel').hidden = state.mode !== 'trend';
+  void syncTrendView();
   $('#orgModeSwitch').hidden = !isOrgs;
   for (const button of document.querySelectorAll('[data-view]')) {
     button.setAttribute('aria-pressed', String(button.dataset.view === state.mode));
@@ -3846,7 +3893,7 @@ function syncControls({keepScenarioInputs = false} = {}) {
   host.hidden = state.mode !== 'chart';
   $('#plotWorkspace').hidden = host.hidden;
   $('#curvePanel').hidden = state.mode !== 'curve';
-  $('#valueSettings').hidden = !(state.mode === 'table' || state.mode === 'curve' || (state.mode === 'chart' && (state.isoCurve || state.minScore > 0) && !isTimeAxis));
+  $('#valueSettings').hidden = !(state.mode === 'table' || state.mode === 'curve' || (state.mode === 'chart' && (state.isoCurve || (state.minScore > 0 && !state.priceFirst)) && !isTimeAxis));
   $('#subSettings').hidden = !(state.mode === 'sub' || (state.mode === 'chart' && state.subLine && !isTimeAxis));
   syncMediaTrackBar();
   const hasTrackTime = state.rows.some(r => xValOf(r, 'time') !== null);
@@ -3860,6 +3907,8 @@ function syncControls({keepScenarioInputs = false} = {}) {
   $('#toolbar').hidden = hideFilterChrome;
   $('#readingKey').hidden = state.mode !== 'chart';
   $('#keyFrontierWrap').hidden = false;
+  $('#keyBudget').textContent = t('首选','Top pick');
+  $('#keyBudgetWrap').title = t('当前选型助手首选，按所选分数和费用条件计算','Primary pick for the current filters, prices and scores');
   $('#keyQuadrantWrap').hidden = false;
   requestAnimationFrame(syncLegendNav);
 
@@ -3873,7 +3922,7 @@ function syncControls({keepScenarioInputs = false} = {}) {
 
   const hasScenario = !!(state.scenarioId && state.scenarioId !== 'default');
   const hasCostProf = !!(state.costProfile && state.costProfile !== 'benchmark');
-  const hasFocus = !!(state.historyMode || state.company || state.license !== 'all' || hasCustomLens() || hasScenario || hasCostProf || state.extraFilter || state.search || state.starredOnly || state.frontierOnly || state.minScore > 0 || state.maxCost > 0);
+  const hasFocus = !!(state.historyMode || state.company || state.license !== 'all' || hasCustomLens() || hasScenario || hasCostProf || state.extraFilter || state.search || state.starredOnly || state.frontierOnly || state.minScore > 0 || state.maxCost > 0 || state.priceFirst);
   $('#clearFilters').hidden = !hasFocus;
   $('#clearFilters').style.visibility = '';
   $('#clearFilters').disabled = !hasFocus;
@@ -3885,13 +3934,14 @@ function hasCustomLens() {
 }
 
 function syncPanelControls() {
-  const emptyDesktopPanel = !mobileLayout.matches && !!state && (state.mode === 'curve' || state.mode === 'compare');
+  const standalone = ['curve','compare','trend'].includes(state?.mode);
+  const emptyDesktopPanel = !mobileLayout.matches && standalone;
   document.documentElement.dataset.mobile = String(mobileLayout.matches);
   document.documentElement.dataset.viewMode = state?.mode || 'chart';
   document.documentElement.dataset.panelCollapsed = String(!controlsOpen || emptyDesktopPanel);
   $('#controlsToggle').hidden = emptyDesktopPanel;
   $('#controlPanel').hidden = !controlsOpen || emptyDesktopPanel;
-  const activeFilters = state && state.mode !== 'curve' && state.mode !== 'compare'
+  const activeFilters = state && !standalone
     ? Number(!!state.company) + Number(state.license !== 'all') + Number(hasCustomLens()) + Number(!!(state.scenarioId && state.scenarioId !== 'default')) + Number(!!(state.costProfile && state.costProfile !== 'benchmark')) + Number(!!state.extraFilter) + Number(!!state.search) + Number(!!state.starredOnly) + Number(state.frontierOnly) + Number(state.minScore > 0) + Number(state.maxCost > 0)
     : 0;
   $('#controlsToggle').setAttribute('aria-expanded', String(controlsOpen));
@@ -3899,7 +3949,7 @@ function syncPanelControls() {
     ? t('收起筛选', 'Hide filters')
     : t(`筛选${activeFilters ? ' · ' + activeFilters : ''}`, `Controls${activeFilters ? ' · ' + activeFilters : ''}`);
   if (mobileLayout.matches) {
-    $('#controlsToggle').textContent = controlsOpen ? t('收起', 'Hide') : t('筛选', 'Filter') + (activeFilters ? ' ' + activeFilters : '');
+    $('#controlsToggle').textContent = controlsOpen ? t('收起', 'Hide') : standalone ? t('更多','More') : t('筛选', 'Filter') + (activeFilters ? ' ' + activeFilters : '');
   }
   $('#valueMore').setAttribute('aria-expanded', String(valueDetailsOpen));
   $('#valueMore').textContent = valueDetailsOpen ? t('收起说明', 'Hide formula') : t('公式与说明', 'Formula');
@@ -4263,6 +4313,8 @@ function renderStatus() {
       document.createTextNode(' · '),
       makeLink('Design Arena', snapshot.designArenaSourceUrl || 'https://intelligence.ai/leaderboard/code/website')
     );
+  } else if (state.mode === 'trend') {
+    sourceFrag.append(makeLink('Artificial Analysis', cfg.source));
   } else if (isReferenceLens(state.yLens)) {
     const label = state.yLens === 'aaGdpval' ? 'GDPval-AA' : state.yLens === 'designArena' ? 'Design Arena' : 'Arena.ai';
     sourceFrag.append(makeLink(label, state.yLens === 'aaGdpval' ? 'https://artificialanalysis.ai/evaluations/gdpval-aa' : snapshot.orgLeaderboards?.[state.yLens]?.sourceUrl),
@@ -4287,7 +4339,9 @@ function renderStatus() {
   } else {
     sourceFrag.append(makeLink('Artificial Analysis', cfg.source));
   }
-  sourceFrag.append(document.createTextNode(t(` · 快照更新：${label}`, ` · Snapshot: ${label}`)));
+  sourceFrag.append(document.createTextNode(state.mode==='trend'
+    ? t(' · 最新快照（本地时间） '+label,' · Latest snapshot (local) '+label)
+    : t(` · 快照更新：${label}`, ` · Snapshot: ${label}`)));
   $('#status').replaceChildren(sourceFrag);
   if (offlineSnapshot) $('#status').append(html('strong', t(' · 本机快照', ' · Saved copy')));
   const cached = snapshot.sourceHealth?.cached || [];
@@ -4296,7 +4350,7 @@ function renderStatus() {
     warning.title = cached.join(', ');
     $('#status').append(warning);
   }
-  if (state.mode === 'orgs' || activeKey === 'human-arena' || state.yLens?.startsWith('arena')) {
+  if (state.mode !== 'trend' && (state.mode === 'orgs' || activeKey === 'human-arena' || state.yLens?.startsWith('arena'))) {
     $('#status').append(document.createTextNode(' · '),
       makeLink(t('Arena 数据经整理', 'Arena data adapted'), 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset'),
       document.createTextNode(' '), makeLink('CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'));
@@ -4306,7 +4360,9 @@ function renderStatus() {
     'Snapshot timestamp updates only when upstream benchmark data changes.'
   );
   const percentile = activeAgentPercentile();
-  $('#costNote').textContent = percentile
+  $('#costNote').textContent = state.mode === 'trend'
+    ? t('UTC 日快照 · 采用当期基准均价','UTC snapshots · original benchmark costs')
+    : percentile
     ? t('实测单任务 ' + percentile + ' 费用，约 ' + percentile.slice(1) + '% 的任务处于该价位或以下',
       'Measured ' + percentile + ' cost per task. About ' + percentile.slice(1) + '% of tasks cost this much or less.')
     : state.costProfile !== 'benchmark' && supportsScenarios(activeKey)
@@ -4405,6 +4461,7 @@ function buildPlot() {
   const emphasis = node('g', {class: 'emphasis-layer', 'clip-path': 'url(#emphasis-clip)', 'aria-hidden': 'true', 'pointer-events': 'none'});
   emphasis.append(
     node('g', {class: 'active-effort-layer'}),
+    node('g', {class: 'pick-layer'}),
     node('g', {class: 'glow-layer'}),
     node('g', {class: 'company-layer'}),
     node('g', {class: 'active-layer'}),
@@ -7524,23 +7581,35 @@ function setAttrs(element, attrs) {
   for (const [key, value] of Object.entries(attrs)) element.setAttribute(key, String(value));
 }
 
-const budgetPanel = createBudgetPanel($('#budgetPanel'), {
-  onCap: value => runNavAction(() => setMaxCost(value)),
-  onSelect: id => {
-    const row = state?.rows.find(r => r.id === id);
-    if (row) runNavAction(() => locateRowInChart(row));
-  },
-  onCompare: ids => runNavAction(() => {
+function compareOptions(ids) {
+  runNavAction(() => {
     if (ids.length < 2) return;
     state.compareIds = ids;
     if (!['coding-agents', 'decisions', 'media'].includes(activeKey)) lastModelCompareIds = [...ids];
     showView('compare');
-  })
+  });
+}
+
+const budgetPanel = createBudgetPanel($('#budgetPanel'), {
+  onCap: value => runNavAction(() => setMaxCost(value)),
+  onFloor: value => runNavAction(() => setMinScore(value)),
+  onGoal: (priceFirst,floor) => runNavAction(() => {
+    state.priceFirst = priceFirst;
+    setMinScore(floor);
+  }),
+  onHistory: openHistory,
+  onFocus: scheduleDraw,
+  onSelect: id => {
+    const row = state?.rows.find(r => r.id === id);
+    if (row) runNavAction(() => locateRowInChart(row));
+  },
+  onCompare: compareOptions
 });
 
 function renderBudget() {
   const root = $('#budgetPanel');
   root.hidden = !state || state.mode !== 'chart' || (canHistoryMode() && state.historyMode);
+  $('#keyBudgetWrap').hidden = true;
   if (root.hidden) return;
   const media = activeKey === 'media' ? state.mediaTrack : '';
   const presets = activeKey === 'decisions' ? [0.05, 0.1, 0.2, 0.5, 0]
@@ -7554,8 +7623,11 @@ function renderBudget() {
   budgetPanel.render({
     rows: filteredRows(), cap: state.maxCost, floor: state.minScore, language: lang,
     key: [activeKey, state.yLens, state.costProfile, state.scenarioId, media, snapshot.updatedAt, JSON.stringify(state.tokens), JSON.stringify(state.scenarioWeights)].join(':'),
-    presets, unit
+    presets, unit, priceGoal:state.priceFirst, maxFloor:state.maxFloor,
+    timeline:!!state.trend && state.costProfile==='benchmark' && !state.yLens &&
+      state.scenarioId==='default' && !snapshot.sourceHealth?.cached?.includes(BENCHMARKS[activeKey].key)
   });
+  $('#keyBudgetWrap').hidden = !budgetPanel.primary();
 }
 
 function draw() {
@@ -7975,6 +8047,10 @@ function drawActive(champion, {skipPinned = false} = {}) {
   companies.replaceChildren();
   glows.replaceChildren();
   activeEffortLayer?.replaceChildren();
+  const pickLayer=svg.querySelector('.pick-layer');
+  pickLayer?.replaceChildren();
+  const preview=budgetPanel.highlight();
+  const pick=$('#budgetPanel').hidden ? null : preview || budgetPanel.primary();
 
   for (const item of nodes) {
     const selected = item.row.id === state.selected, active = selected || item === hovered;
@@ -7996,6 +8072,12 @@ function drawActive(champion, {skipPinned = false} = {}) {
     item.label.style.opacity = emphasized ? '0' : muted ? '0.52' : '1';
     item.line.style.opacity = emphasized ? '0' : muted ? '0.18' : '0.6';
     if (focused && !active && inView(item.row)) companies.append(emphasisCopy(item, 5, 'company'));
+    if (item.row.id===pick && !futureOut && !active && inView(item.row) && (!state.selected || preview)) {
+      const cx=xCoord(item.row),cy=y(item.row.intelligenceIndex);
+      const r=preview?10:8;
+      pickLayer?.append(node('circle',{cx,cy,r,fill:'none',stroke:'var(--chart)','stroke-width':4}),
+        node('circle',{cx,cy,r,fill:'none',stroke:'var(--accent)','stroke-width':preview?3:1.8}));
+    }
     if (!futureOut && isStarred(item.row) && inView(item.row)) {
       layer.append(node('circle', {
         class: 'star-ring',
@@ -8106,16 +8188,22 @@ function referenceDetails(row) {
   return parts.join(' · ');
 }
 
+const swap = createSwap({root:$('#pinnedCard'), onCompare:compareOptions, onResize:renderPinned});
+
 function renderPinned() {
   const row = state?.rows.find(r => r.id === state.selected), card = $('#pinnedCard');
   card.hidden = !row || state.mode !== 'chart';
-  if (!row) return;
+  if (!row) { swap.reset(); return; }
 
   const {idSet: frontierIds} = activeFrontierSet();
   const {rankMap, qualifiedCount} = computeRankings();
   const rankInfo = rankMap.get(row.id);
 
   $('#pinnedName').textContent = row.name;
+  $('#pinTrendBtn').hidden = !state.trend;
+  $('#pinTrendBtn').textContent = t('历史走势 →','History →');
+  $('#pinTrendBtn').title = t('查看综合分与基准均价历史','Track original scores and benchmark prices');
+  swap.render(row,filteredRows().filter(r=>!isFutureHidden(r)),lang,{cap:state.maxCost,floor:state.minScore});
   const metaParts = [row.creator?.name || 'Other'];
   if (row.axisEvidence) metaParts.push(referenceDetails(row));
   if (row.weightSource === 'model-release') metaParts.push(t('权重信息取自底模系列','Weights based on model release'));
@@ -8294,9 +8382,8 @@ function renderPinned() {
     card.style.right = '12px';
     card.style.top = 'auto';
     card.style.bottom = Math.max(10, host.clientHeight - frame.bottom + 8) + 'px';
-    card.style.width = '';
-    const cardW = frame.width >= 440 ? Math.min(336, Math.round(frame.width * 0.45)) : Math.min(326, host.clientWidth - 16);
-    if (frame.width >= 440) card.style.width = `${cardW}px`;
+    const cardW = Math.min(host.clientWidth-20,frame.width>=600?358:326);
+    card.style.width = `${cardW}px`;
     const cardH = card.offsetHeight || (pinCollapsed ? 62 : 210);
     const hintVisible = !$('#viewportHintBtn')?.hidden;
     const topRightOffset = hintVisible ? 52 : 10;
@@ -8346,6 +8433,9 @@ function renderPinned() {
       card.style.top = `${frame.top + (hintVisible ? 46 : 8)}px`;
       card.style.bottom = 'auto';
     }
+    const room=Math.max(6,host.clientHeight-cardH-6);
+    if (card.style.top!=='auto') card.style.top=Math.min(room,parseFloat(card.style.top))+'px';
+    else card.style.bottom=Math.min(room,parseFloat(card.style.bottom))+'px';
   }
 }
 
@@ -8548,6 +8638,13 @@ $('#pinGoCompareBtn').addEventListener('click', () => {
 });
 
 function updateSummary() {
+  if (state.mode === 'trend') {
+    $('#viewStatus').textContent = t('综合原分与基准均价 · 换版与缺测处断线','Original scores and mean costs · Gaps at missing days or new versions');
+    $('#viewStatus').title = $('#viewStatus').textContent;
+    $('#selection').textContent = '';
+    $('#loading').hidden = true;
+    return;
+  }
   const rows = filteredRows();
   const shown = frame && state.mode === 'chart' ? rows.filter(inView).length : rows.length;
   const v = state.view;
@@ -9166,6 +9263,7 @@ function resetActiveFilters({clearOrgMatch = false, refresh = true} = {}) {
   state.selected = null;
   state.historyMode = false;
   state.xMetric = 'cost';
+  state.priceFirst = false;
   if (clearOrgMatch) orgMatchedOnly = false;
   if (!refresh && activeKey !== 'orgs') return;
   applyYLens(state, '');
@@ -9224,12 +9322,67 @@ $('#resetSettings').addEventListener('click', () => {
   scheduleDraw();
 });
 
+let trendView, trendGeneration = 0;
+async function syncTrendView() {
+  const root = $('#trendPanel');
+  const epoch = ++trendGeneration;
+  if (root.hidden) {
+    trendView?.close();
+    return;
+  }
+  try {
+    if (!trendView) {
+      root.textContent = t('正在载入历史回看…','Loading history…');
+      const {createTrendView} = await import('./modules/trend-view.mjs?v=20261228-02');
+      if (epoch !== trendGeneration) return;
+      trendView = createTrendView({
+        root,
+        onChange: query => {
+          if (state?.mode !== 'trend') return;
+          state.trend = query;
+          syncUrlHash();
+        },
+        onLocate: id => runNavAction(() => {
+          if (!state?.baseRows.some(r=>r.id===id)) return;
+          resetActiveFilters({refresh:false});
+          reprojectRows(state);
+          const row = state.rows.find(r=>r.id===id);
+          if (!row) return;
+          pinCollapsed = false;
+          renderLegend();
+          locateRowInChart(row);
+        })
+      });
+    }
+    await trendView.render({key:activeKey, data:snapshot, saved:offlineSnapshot, query:state.trend, lang});
+  } catch {
+    if (epoch !== trendGeneration) return;
+    trendView?.close();
+    const retry = html('button',t('重新载入页面','Reload page'));
+    retry.type='button';
+    retry.onclick=()=>location.reload();
+    root.replaceChildren(html('p',t('历史页面暂时不可用，其他视图仍可查看。','History is unavailable. Other views are still usable.')),retry);
+  }
+}
+
+function openHistory(query) {
+  if (!state?.trend) return;
+  runNavAction(() => {
+    state.trend = {...state.trend, ...query, day:''};
+    showView('trend');
+  });
+}
+$('#pinTrendBtn').addEventListener('click', () => {
+  if (state?.selected) openHistory({question:'model', id:state.selected, metric:'score'});
+});
+
 function showView(mode) {
   if (mode === 'orgs') {
     chooseChart('orgs');
     return;
   }
-  if (!state || !['chart', 'table', 'curve', 'sub', 'compare'].includes(mode)) return;
+  if (!state || !['chart', 'table', 'curve', 'sub', 'compare', 'trend'].includes(mode)) return;
+  if (mode === 'trend' && !state.trend) return;
   if (activeKey === 'orgs') {
     chooseChart('models', {changeHash: false});
     if (!state) return;
@@ -9237,7 +9390,7 @@ function showView(mode) {
   stopHistoryPlay();
   if (comparePickerOpen && mode !== 'compare') setComparePickerOpen(false);
   if (viewToolsOpen) setViewToolsOpen(false);
-  if (scenarioOpen && (mode === 'curve' || mode === 'compare')) setScenarioOpen(false);
+  if (scenarioOpen && ['curve','compare','trend'].includes(mode)) setScenarioOpen(false);
   endPointerInteractions();
   clearLasso();
   clearHover();
@@ -9324,6 +9477,7 @@ function resetValuePreferences() {
   state.valueWeight = VALUE_WEIGHT.default;
   state.minScore = MIN_SCORE.default;
   state.maxCost = 0;
+  state.priceFirst = false;
   syncControls();
   scheduleValueRefresh();
 }
@@ -9414,7 +9568,7 @@ for (const button of document.querySelectorAll('.sort-button')) {
 
 // Pointer-anchored wheel zoom (X default, Shift -> Y, Ctrl/Meta -> XY)
 host.addEventListener('wheel', event => {
-  if (!state || !frame) return;
+  if (!state || !frame || event.target.closest('.pinned-card, .lasso-menu, .loading')) return;
   event.preventDefault();
   const rect = host.getBoundingClientRect();
   const rx = (event.clientX - rect.left - frame.left) / frame.width;
@@ -9846,7 +10000,7 @@ function renderCmdList() {
     });
     const cmpBtn = html('button', t('+对比', '+Cmp'));
     cmpBtn.type = 'button';
-    cmpBtn.setAttribute('aria-label',t('对比 ','Compare ') + row.name);
+    cmpBtn.setAttribute('aria-label',spokenName(cmpBtn.textContent,t('对比 ','Compare ') + row.name));
     for (const button of [main,starBtn,cmpBtn]) button.tabIndex = idx === cmdIndex ? 0 : -1;
     cmpBtn.addEventListener('click', e => {
       e.stopPropagation();
@@ -10030,7 +10184,7 @@ document.addEventListener('keydown', event => {
     navForward();
     return;
   }
-  if (!typing && event.altKey && !event.ctrlKey && !event.metaKey && ['1', '2', '3', '4', '5', '6', '7'].includes(event.key)) {
+  if (!typing && event.altKey && !event.ctrlKey && !event.metaKey && ['1', '2', '3', '4', '5', '6', '7', '8'].includes(event.key)) {
     const visibleTabs = [...document.querySelectorAll('.tabs [role=tab]')].filter(el => !el.hidden);
     const targetTab = visibleTabs[Number(event.key) - 1];
     if (targetTab && targetTab.dataset.chart !== activeKey) {
@@ -10053,8 +10207,8 @@ document.addEventListener('keydown', event => {
       }
       return;
     }
-    if (state && activeKey !== 'orgs' && ['1', '2', '3', '4', '5'].includes(event.key)) {
-      const modes = ['chart', 'table', 'curve', 'sub', 'compare'];
+    if (state && activeKey !== 'orgs' && ['1', '2', '3', '4', '5', '6'].includes(event.key)) {
+      const modes = ['chart', 'table', 'curve', 'sub', 'compare', state.trend && 'trend'];
       const targetMode = modes[Number(event.key) - 1];
       if (targetMode && state.mode !== targetMode) {
         event.preventDefault();
@@ -10069,7 +10223,9 @@ document.addEventListener('keydown', event => {
     }
     if (event.key === '/' && state && state.mode !== 'curve') {
       event.preventDefault();
-      if (state.mode === 'compare') {
+      if (state.mode === 'trend') {
+        trendView?.focus();
+      } else if (state.mode === 'compare') {
         setComparePickerOpen(true);
       } else {
         if (!controlsOpen) setControlsOpen(true);
@@ -10425,6 +10581,12 @@ function toggleOrgCompare(row, board, openCompare = false) {
   lastModelCompareIds = [...targetState.compareIds];
   if (targetTab === activeKey) syncUrlHash();
   renderOrgLeaderboards();
+}
+
+function labelCompareAction(button, isSelected, name) {
+  const action=isSelected ? t('从对比中移除 ','Remove from comparison · ') : t('加入对比 ','Add to comparison · ');
+  button.setAttribute('aria-label',button.textContent+' · '+action+name);
+  button.setAttribute('aria-pressed',String(isSelected));
 }
 
 function isInCompareForOrgBoard(modelId, board) {
@@ -10901,7 +11063,7 @@ function renderOrgSideBySide(container) {
           const loc = html('button', t('定位', 'Pin'), 'org-micro-btn');
           loc.type = 'button';
           loc.title = t('在散点图中定位该模型', 'Locate in scatter chart');
-          loc.setAttribute('aria-label', t(`在散点图中定位 ${primaryTxt}`, `Locate ${primaryTxt} in scatter chart`));
+          loc.setAttribute('aria-label', t(`在散点图中定位 ${primaryTxt}`, `Pin ${primaryTxt} in scatter chart`));
           loc.addEventListener('click', e => {
             e.stopPropagation();
             locateOrgModel(row, board);
@@ -10910,7 +11072,7 @@ function renderOrgSideBySide(container) {
           const cmp = html('button', inCmp ? t('已选', 'In') : t('+对比', '+Cmp'), `org-micro-btn${inCmp ? ' is-in' : ''}`);
           cmp.type = 'button';
           cmp.title = inCmp ? t('已在对比组中（点击移除）', 'In comparison (click to remove)') : t('加入对比组', 'Add to comparison');
-          cmp.setAttribute('aria-label', inCmp ? t(`从对比组移除 ${primaryTxt}`, `Remove ${primaryTxt} from comparison`) : t(`将 ${primaryTxt} 加入模型对比`, `Add ${primaryTxt} to comparison`));
+          labelCompareAction(cmp,inCmp,primaryTxt);
           cmp.addEventListener('click', e => {
             e.stopPropagation();
             toggleOrgCompare(row, board, false);
@@ -10923,7 +11085,7 @@ function renderOrgSideBySide(container) {
             `该推理档位未单独收录，点击定位同系列 ${row.siblingName || row.cyberName}`,
             `Locate sibling variant ${row.siblingName || row.cyberName} in scatter chart`
           );
-          loc.setAttribute('aria-label', t(`定位同系列 ${row.siblingName || row.cyberName}`, `Locate sibling ${row.siblingName || row.cyberName}`));
+          loc.setAttribute('aria-label', t(`~定位同系列 ${row.siblingName || row.cyberName}`, `~Pin sibling ${row.siblingName || row.cyberName}`));
           loc.addEventListener('click', e => {
             e.stopPropagation();
             locateOrgModel(row, board);
@@ -11557,6 +11719,7 @@ function renderOrgDetailTable(container, board) {
         const inCmp = isInCompareForOrgBoard(row.modelId, board);
         const cmp = html('button', inCmp ? t('已对比 ✓', 'In ✓') : t('+ 对比', '+ Cmp'), `org-micro-btn${inCmp ? ' is-in' : ''}`);
         cmp.type = 'button';
+        labelCompareAction(cmp,inCmp,row.rawName || row.name || row.modelId);
         cmp.addEventListener('click', e => {
           e.stopPropagation();
           toggleOrgCompare(row, board, false);
@@ -11825,7 +11988,7 @@ function renderOrgDivergence(container) {
       const inCmp = isInCompareForOrgBoard(r.modelId, orgBoards[0]);
       const cmp = html('button', inCmp ? t('已选', 'In') : t('+对比', '+Cmp'), `org-micro-btn${inCmp ? ' is-in' : ''}`);
       cmp.type = 'button';
-      cmp.setAttribute('aria-label', inCmp ? t(`从对比移除 ${r.shortName}`, `Remove ${r.shortName}`) : t(`将 ${r.shortName} 加入模型对比`, `Add ${r.shortName} to compare`));
+      labelCompareAction(cmp,inCmp,r.shortName);
       cmp.addEventListener('click', e => {
         e.stopPropagation();
         toggleOrgCompare({modelId: r.modelId}, orgBoards[0], false);
@@ -11877,8 +12040,9 @@ function renderOrgLeaderboards() {
     }
     const short = {all: t('并排','Boards'), bump: t('轨迹','Paths'), divergence: t('分歧','Gaps')};
     b.dataset.orgMode = id;
-    b.setAttribute('aria-label', t(zh, en));
-    b.append(ic, html('span', mobileLayout.matches ? short[id] : t(zh, en)));
+    const label=mobileLayout.matches ? short[id] : t(zh, en);
+    b.setAttribute('aria-label',spokenName(label,t(zh, en)));
+    b.append(ic, html('span', label));
     b.addEventListener('click', () => {
       if (orgFocus === id) return;
       runNavAction(() => {
@@ -12097,6 +12261,7 @@ function runGuideExample(profileKey, recipe) {
       const idx = state.releaseDates.findIndex(d => d >= shiftMonthsIso(state.releaseDates.at(-1), -6));
       state.historyIndex = idx < 1 || idx >= state.releaseDates.length - 1 ? Math.floor(state.releaseDates.length * 0.45) : idx;
     }
+    if (example.view === 'trend' && state.trend) state.trend = {...readTrendParams(activeKey),...example.query};
     if (example.view === 'compare') state.compareIds = defaultCompareIds(state.rows.filter(available));
     renderLegend();
     showView(example.view || 'chart');

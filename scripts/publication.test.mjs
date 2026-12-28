@@ -22,7 +22,7 @@ test('Pages verifier distinguishes missing, stale, corrupt, unreachable and full
     const missing = await audit(site,digest,{request:()=>new Response(body,{status}),markerOnly:true});
     assert.equal(missing.current,false);
   }
-  for (const key of ['app.js','data/current.json','index.html','modules/boards.mjs']) {
+  for (const key of ['app.js','data/current.json','data/history.json','modules/trend-view.mjs','index.html','modules/boards.mjs']) {
     const wrong = await audit(site,digest,{full:true,request:url=>url.pathname.endsWith('/'+key)
       ? new Response('stale') : local(url)});
     assert.ok(!wrong.current && wrong.reason.includes(key));
@@ -45,9 +45,9 @@ test('Pages verifier distinguishes missing, stale, corrupt, unreachable and full
 test('staged tests, the revision check and upload precede the data commit, live verification follows deployment',()=>{
   const workflow = readFileSync(new URL('../.github/workflows/update-and-deploy.yml',import.meta.url),'utf8');
   const stages = [
-    'node scripts/fetch_data.cjs','node --test','node scripts/stage-site.cjs',
+    'node scripts/fetch_data.cjs','node scripts/record-history.cjs','node --test','node scripts/stage-site.cjs',
     'node scripts/verify-deployment.cjs --check-latest','node scripts/browser-qa.cjs --smoke --root=_site',
-    'git rev-parse FETCH_HEAD','actions/upload-pages-artifact','git push origin HEAD:main',
+    'git rev-parse FETCH_HEAD','actions/upload-pages-artifact','git add data/current.json data/history.json','git push origin HEAD:main',
     'actions/deploy-pages','EXPECTED_PUBLICATION:','run: node scripts/verify-deployment.cjs'
   ];
   let offset = 0;

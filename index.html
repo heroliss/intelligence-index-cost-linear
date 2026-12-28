@@ -31,6 +31,7 @@
   </script>
   <link rel="stylesheet" href="styles.css?v=20261228-02">
   <link rel="stylesheet" href="modules/workspace.css?v=20261228-02">
+  <link rel="stylesheet" href="modules/trends.css?v=20261228-02">
   <script type="module">
     import('./app.js?v=20261228-02').catch(error => {
       console.error('Application startup failed', error);
@@ -128,6 +129,10 @@
         <button id="tableToggle" type="button" data-view="table" aria-pressed="false" aria-controls="dataTable">
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 6.2h12M6.5 6.2v7.3" stroke="currentColor" stroke-width="1.3"/></svg>
           <span data-i18n="tableView">数据表</span>
+        </button>
+        <button id="trendView" type="button" data-view="trend" aria-pressed="false" aria-controls="trendPanel" hidden>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M2 2v12h12M4 10l3-4 3 2.5L14 3"/></svg>
+          <span data-i18n="trendView">历史回看</span>
         </button>
         <button id="curveView" type="button" data-view="curve" aria-pressed="false" aria-controls="curvePanel">
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 13C6.5 12.6 9.8 9.8 13.5 2.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M2.5 13L13.5 3" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2 2" opacity="0.65"/></svg>
@@ -289,6 +294,7 @@
         </div>
         <div id="readingKey" class="reading-key">
           <span class="linear-key" id="keyLinear">线性美元横轴</span>
+          <span id="keyBudgetWrap" hidden><i class="pick-swatch" aria-hidden="true"></i><span id="keyBudget">首选</span></span>
           <span id="keyQuadrantWrap"><i class="swatch" aria-hidden="true"></i><span id="keyQuadrant">优于中位参考区</span></span>
           <span id="keyFrontierWrap"><i class="line-swatch" aria-hidden="true"></i><span id="keyFrontier">帕累托前沿</span></span>
           <span id="keyIsoWrap" hidden><i class="iso-swatch" aria-hidden="true"></i><span id="keyIso">最优等性价比切线</span></span>
@@ -386,6 +392,7 @@
       </div>
     </div>
 
+    <section id="trendPanel" aria-label="历史回看" hidden></section>
     <div id="plotWorkspace" class="plot-workspace">
     <div id="chart" class="chart" role="group" tabindex="0" aria-label="交互散点图：方向键平移，加减键缩放，Home 重置；也可切换到数据表查看" aria-describedby="interactionHelp" aria-busy="true">
       <svg id="svg" role="group" aria-labelledby="chartTitle chartSubtitle"></svg>
@@ -417,6 +424,15 @@
             <div><span id="pinTimeLabel">平均耗时</span><b id="pinnedTime"></b></div>
             <div><span id="pinValueLabel">性价比</span><b id="pinnedValue"></b></div>
           </div>
+          <div id="pinTools">
+            <button type="button" id="pinSwapBtn" aria-expanded="false" aria-controls="pinSwap" hidden>查找替代</button>
+            <button type="button" id="pinTrendBtn" hidden>历史走势 →</button>
+          </div>
+          <div id="pinSwap" hidden>
+            <div id="swapLoss" role="group"></div>
+            <div id="swapResult" aria-live="polite"></div>
+            <button type="button" id="swapCompare" hidden>对比这两项 →</button>
+          </div>
           <p id="pinnedSubNote" class="pin-sub-note"></p>
           <div id="pinnedCaveats" class="picker-signals pin-caveats" hidden></div>
           <div id="pinnedCrossTabs" class="pin-cross-tabs" hidden></div>
@@ -434,14 +450,29 @@
           <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
         </button>
         <div id="budgetBody">
-          <div class="budget-input">
-            <label id="budgetLabel" for="budgetAmount">单次预算上限</label>
-            <span class="budget-field">$<input id="budgetAmount" type="number" inputmode="decimal" step="any" min="0" max="1000000" autocomplete="off"></span>
+          <div id="budgetContent">
+            <div id="budgetGoal" role="group" aria-label="选型目标" aria-describedby="budgetNote">
+              <button type="button" data-goal="budget" aria-pressed="true">预算内最高分</button>
+              <button type="button" data-goal="target" aria-pressed="false">达标最低价</button>
+            </div>
+            <div class="budget-input" id="budgetCostInput">
+              <label id="budgetLabel" for="budgetAmount">单次预算上限</label>
+              <span class="budget-field">$<input id="budgetAmount" type="number" inputmode="decimal" step="any" min="0" max="1000000" autocomplete="off"></span>
+            </div>
+            <div class="budget-input" id="budgetScoreInput" hidden>
+              <label id="budgetScoreLabel" for="budgetScore">最低分数</label>
+              <span class="budget-field"><input id="budgetScore" type="number" inputmode="numeric" step="1" min="0" max="95" autocomplete="off"></span>
+            </div>
+            <p id="budgetValidation" role="status" hidden></p>
+            <div id="budgetPresets" role="group"></div>
+            <button type="button" id="budgetLimit" hidden></button>
+            <div id="budgetChoices" aria-live="polite" aria-atomic="true"></div>
+            <p id="budgetNote"></p>
           </div>
-          <div id="budgetPresets" role="group"></div>
-          <div id="budgetChoices" aria-live="polite" aria-atomic="true"></div>
-          <button id="budgetCompare" type="button" hidden></button>
-          <p id="budgetNote"></p>
+          <div id="budgetActions">
+            <button id="budgetCompare" type="button" hidden></button>
+            <button id="budgetHistory" type="button" hidden></button>
+          </div>
         </div>
       </aside>
     </div>
@@ -593,7 +624,7 @@
           </section>
           <section class="compare-section compare-full" aria-labelledby="matrixHeading">
             <h3 id="matrixHeading">核心指标并排对决表</h3>
-            <div class="matrix-scroll"><table id="compareMatrix" class="compare-matrix"></table></div>
+            <div class="matrix-scroll" tabindex="0" role="region" aria-label="模型对比表"><table id="compareMatrix" class="compare-matrix"></table></div>
           </section>
         </div>
       </div>
