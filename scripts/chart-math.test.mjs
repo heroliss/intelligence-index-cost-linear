@@ -586,6 +586,20 @@ test('GitHub Pages deploy workflow stages modules/ directory and gates commits b
   assert.ok(fetchIdx < verifyIdx && verifyIdx < commitIdx, 'post-fetch verification must run after fetch_data.cjs and before git commit');
 });
 
+test('initial viewport adapts to expensive and slow releases while ignoring a single outlier', () => {
+  const rows = [100,101,110,1e4].map((cost,i)=>({...row('r'+i,cost,60+i),seconds:i+1}));
+  const view = focusedBounds(rows,dataBounds(rows),4.5);
+  assert.ok(view.width > 110 && view.width < 120);
+  const time = r => r.seconds;
+  const timeBounds = dataBounds(rows,time);
+  const slow = focusedBounds(rows,timeBounds,.1,time);
+  assert.ok(slow.width > 3 && slow.width < 4);
+  assert.equal(focusedBounds(rows,timeBounds,3.8,time).width,3.8);
+  assert.equal(focusedBounds(rows,timeBounds,NaN,time).width,timeBounds.width);
+  const one = rows.slice(0,1);
+  assert.ok(focusedBounds(one,dataBounds(one),1).width >= 100);
+});
+
 test('focused y range retains every score and the full bounds', () => {
   const bounds = {x: 0, y: 0, width: 10, height: 90};
   const rows = values => values.map(intelligenceIndex => ({intelligenceIndex}));

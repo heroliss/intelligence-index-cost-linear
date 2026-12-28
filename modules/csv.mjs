@@ -1,3 +1,4 @@
+import {agentCosts} from './coding-index.mjs?v=20261228-02';
 import {breakEvenTasks, subscriptionVerdict, valuePerDollar} from '../chart-math.mjs?v=20261228-02';
 import {DECISION_COMPONENTS} from './decision-index.mjs?v=20261228-02';
 import {FRONTIER_SUITES, rankScores} from './benchmarks.mjs?v=20261228-02';
@@ -39,11 +40,14 @@ function evidence(key, row) {
         AA_GDPvalElo:a.gdpvalElo, AntiSlop_100MinusPercentile:row.humanScores?.antiSlop, AA3D_Elo:a.aa3dElo, Code2Video_Elo:a.code2videoElo
       };
     }
-    case 'coding-agents':
+    case 'coding-agents': {
+      const c = agentCosts(row);
       return {
-        AgentHarness:row.agentName, BaseModel:row.modelName, CostP50_USD:row.costPercentiles?.p50,
-        CostP75_USD:row.costPercentiles?.p75, CostP95_USD:row.costPercentiles?.p95, CacheHit_Pct:row.agentStats?.cacheHitRate
+        AgentHarness:row.agentName, BaseModel:row.modelName, BenchmarkMeanCostUSD:c.mean,
+        CostP05_USD:c.p05, CostP25_USD:c.p25, CostP50_USD:c.p50, CostP75_USD:c.p75, CostP95_USD:c.p95,
+        CacheHit_Pct:row.agentStats?.cacheHitRate
       };
+    }
     case 'decisions':
       return {
         DecisionTask:row.decisionTask || 'overall', Provider:row.provider, Brier_Overall:row.brier,

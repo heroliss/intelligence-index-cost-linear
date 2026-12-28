@@ -61,13 +61,18 @@ export function dataBounds(rows, xOf = d => d.cost) {
 
 // Give high, tightly grouped results space without cutting off a single score.
 // Full zero-based bounds remain available through Fit all and shared views.
-export function focusedBounds(rows, bounds, width = bounds.width) {
+export function focusedBounds(rows, bounds, width = bounds.width, xOf = row => row.cost) {
+  // Prices, latencies and the cohort can change between releases. Treat the
+  // preset as a starting point, never as a cutoff that hides most or all rows.
+  const xs = rows.map(xOf).filter(v => Number.isFinite(v) && v >= 0).sort((a,b)=>a-b);
+  const target = xs[Math.ceil(xs.length * .75) - 1] ?? 0;
+  const span = Number.isFinite(width) && width > 0 ? Math.max(width,target * 1.04) : bounds.width;
   const min = Math.min(...rows.map(row => row.intelligenceIndex));
   const top = bounds.y + bounds.height;
   const floor = Math.floor((min - 4) / 5) * 5;
   const y = rows.length >= 3 && min > 32 && floor > top * 0.32
     ? Math.max(bounds.y, Math.min(floor, top - 20)) : bounds.y;
-  return {...bounds, y, height: top - y, width:Math.min(bounds.width, width)};
+  return {...bounds, y, height: top - y, width:Math.min(bounds.width, span)};
 }
 
 export function effortTrajectories(rows, xOf = d => d.cost) {

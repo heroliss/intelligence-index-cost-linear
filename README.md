@@ -14,7 +14,7 @@
 | 能力、用户偏好和实际执行是否一致 | 在[机构分榜](https://heroliss.github.io/intelligence-index-cost-linear/#orgs)检查原分、样本数和档位。打开[分歧视图](https://heroliss.github.io/intelligence-index-cost-linear/#orgs&org=divergence)比较共同参评的系列。 |
 | 图片编辑和生成谁更好 | 在[图像编辑](https://heroliss.github.io/intelligence-index-cost-linear/#media&track=image&ylens=imgEdit)单独比较编辑质量和编辑价。每个媒体任务独立排名。 |
 
-「选型参考」有 17 种用途。「如何读榜」提供可直接应用的示例。按 `Ctrl+K` 搜索，`?` 打开指南。图上的点支持方向键移动和回车锁定。横轴保持线性，视野提示说明被裁掉的范围并可恢复全图。手机可展开底部预算栏。分享链接保存当前图表参数，打开时使用当时可用的最新快照。需要复现某次结论时，请同时保留带时间戳的 CSV 或对应提交里的 JSON。
+「选型参考」有 17 种用途。「如何读榜」提供可直接应用的示例。按 `Ctrl+K` 搜索，`?` 打开指南。图上的点支持方向键移动和回车锁定。横轴保持线性。默认视野随当期价格或耗时扩大，至少覆盖未筛选样本的四分之三。视野提示说明被裁掉的范围并可恢复全图。手机可展开底部预算栏。分享链接保存当前图表参数，打开时使用当时可用的最新快照。需要复现某次结论时，请同时保留带时间戳的 CSV 或对应提交里的 JSON。
 
 ## 读懂数据
 
@@ -25,7 +25,7 @@
 | 综合智能 | [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/methodology/intelligence-benchmarking) 官方总分，子项可独立查看。保留缺价清单。 | AA 基准平均美元成本和平均耗时 |
 | 前沿能力 | 本站选择文档、软件工程、终端、物理、科学计算和跨学科推理六项。各分项有不同的分数分布。 | 关联同配置的 AA 任务均价 |
 | 人类偏好 | 站内合成聊天、网页开发与视觉设计偏好。单看 Elo 时限于对应榜单。 | AA 任务均价，标注系列匹配 |
-| 编程智能体 | [AA Coding Agent Index](https://artificialanalysis.ai/methodology/coding-agents-benchmarking) 按工具、底模和推理档位区分。v2.1 对 FrontierCode-AA 2.0、Terminal-Bench 4.1 与 SWE-Atlas-QnA 等权。 | 整套任务的均价或实测 P50、P75、P95 |
+| 编程智能体 | [AA Coding Agent Index](https://artificialanalysis.ai/methodology/coding-agents-benchmarking) 按工具、底模和推理档位区分。v2.1 对 FrontierCode-AA 2.0、Terminal-Bench 4.1 与 SWE-Atlas-QnA 等权。 | 整套任务的均价或实测单任务 P50、P75、P95 |
 | 决策任务 | [AA Decision Index](https://artificialanalysis.ai/methodology/decision-index) v2.1 由五项决策与信心校准评测和一项改写一致性评测组成。切换任务时同步更换分数、成本和时间。 | 每千次决策的美元成本，单次平均秒数 |
 | 网络安全 | [AA Cyber Index](https://artificialanalysis.ai/cyber) 的公开成绩。拒答率独立展示，不从中推断安全性。 | 原评测的任务成本 |
 | 多模态生成 | [图像](https://artificialanalysis.ai/methodology/image)、[视频](https://artificialanalysis.ai/methodology/video)、[语音](https://artificialanalysis.ai/methodology/text-to-speech) 按六项独立任务的 Elo 百分位比较。 | 每张图、每 5 秒视频或每千字符。语音生成耗时为中位数，首包延迟另列。 |
@@ -43,11 +43,12 @@
 1. **区分样本**。同一底模的推理档位、版本或智能体工具不同，分别记录。同名无法确认档位时标为系列参考，未知价格留空。关联外部评分的选型默认仅用同档匹配，可手动包含系列参考。跨榜图中的 AA 价格不代表一次外部评测的真实开销。
 2. **分数并列**。本站名次按 `1, 1, 3` 处理。若某组并列的首末名次为 `a`、`b`，参评数为 `N`，百分位为 `100 × (N − (a+b)/2) / (N−1)`。单个样本取 50。外部百分位以各自完整原榜为分母，部分官方分榜只保留可配价样本时另作标注。搜索、缩放不会改写外部百分位。
 3. **前沿能力**。本站将 GDP.pdf 1.1 和 HLE-Diamond 各计 25%，FrontierCode-AA 2.0、Terminal-Bench 4.1、FrontierPhysics、Terminal-Bench-Science 各计 12.5%。任一必需项缺测即退出该榜。相对 AA 的名次变化使用同一批记录。编程 API 场景将代码与终端各计一半，资料分析按文档 40%、HLE 30%、科学计算 30%。
-4. **人类偏好**。原榜百分位 `p` 按样本量 `n` 调整为 `50 + (p−50) × n/(n+100)`。聊天 40%、网页开发 30%、视觉设计 30%，缺少的大类按中性值 50 计，至少有一个大类实测才入榜。设计分项权重按网站、组件、图表、游戏、SVG 排列为 50%、20%、10%、10%、10%，在已测项内归一化。100 为本站选择的小样本调整参数。区间直接取来源，分差很小时应核对覆盖范围和原始区间。
+4. **人类偏好**。原榜百分位 `p` 按样本量 `n` 调整为 `50 + (p−50) × n/(n+100)`。聊天 40%、网页开发 30%、视觉设计 30%，缺少的大类按中性值 50 计，至少有一个大类实测才入榜。设计分项权重按网站、组件、图表、游戏、SVG 排列为 50%、20%、10%、10%、10%，在已测项内归一化。100 为本站选择的小样本调整参数。「图层与视图」可按原始百分位达到 90 筛选。聊天与网站设计取各自原榜，GDPval-AA 取本站有价格的样本。区间直接取来源，分差很小时应核对覆盖范围和原始区间。
 5. **同批比较**。分歧视图每个系列保留一个最可比档位，每对自动测评与偏好榜至少有 5 个同档重合系列才单独计算两边百分位。对可比的配对取均值，偏好减自动测评得到分差。绝对值达到 8 个百分点会单列。这个阈值用于阅读，不是显著性检验。
 6. **预算与性价比**。先排除已退役、不可用和不符合限制的记录。预算栏无上限时选择距最高分 5 分内的最低价，有上限时选择预算内最高分，超预算升级项单独标明。选型工具提供 0、5、10 分的容许差距，在预算内保留最高分配置，并尽量给出其他系列中更便宜的方案。只选成本与得分的帕累托前沿。可调性价比为 `50 × (得分 / 50)^α ÷ 美元成本`，α 为 0 只按价格，1 为分数除以成本，默认 3。权重表达个人取舍。
 7. **工作负载**。自选场景先将硬任务分别换算成有价样本百分位，再同偏好调整分按权重组合。缺少所需指标的模型不参加该场景。Token 价格只按[模型 ID](https://artificialanalysis.ai/leaderboards/models)精确关联。美元估价为 `(输入量 × 输入单价 + 计费输出量 × 输出单价) / 1,000,000`，超过已知上下文上限时排除。计费输出包含推理 Token。缓存折扣、动态阶梯、税费和订阅权益需另行核实。
-8. **查看演进**。选择日期只显示当日已发布且目前可用、有发布日期的配置，使用当前快照的分数和价格。它无法复原当天的历史报价或已下架模型。动态面板保留最近的代表性变化，同一模型、任务和版本比较，历史记录值与当前详情分开展示。
+8. **按分位数测算**。编程智能体模式下，P95 指约 95% 的实测任务开销不高于这个金额。在月费页选择 P95 会按每次都花费该单价乘以用量。整月账单的分位数需要另行计算。对比图中的菱形与 CSV 的 `BenchmarkMeanCostUSD` 始终保留实测均价，缺失区间不作零值补全。
+9. **查看演进**。选择日期只显示当日已发布且目前可用、有发布日期的配置，使用当前快照的分数和价格。它无法复原当天的历史报价或已下架模型。动态面板保留最近的代表性变化，同一模型、任务和版本比较，历史记录值与当前详情分开展示。
 
 完整的计算规则分别在 [benchmarks.mjs](modules/benchmarks.mjs)、[preferences.mjs](modules/preferences.mjs)、[divergence.mjs](modules/divergence.mjs)、[decision.mjs](modules/decision.mjs)、[recommend.mjs](modules/recommend.mjs) 和 [workload.mjs](modules/workload.mjs)。权重和差距阈值属于本站设计。使用具体模型前请核对服务是否仍可用及其许可证。
 

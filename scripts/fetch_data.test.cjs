@@ -40,6 +40,13 @@ test('coding score is converted from a fraction once; absent telemetry is not ze
   assert.equal(simplifyCodingAgent({ ...agent, indexComponentCount: 2 }), null);
 });
 
+test('individual observed agent quantiles survive missing values and tiny US dollar prices', () => {
+  const data = costUsd => simplifyCodingAgent({...agent, percentiles:{costUsd}}).costPercentiles;
+  assert.deepEqual(data({p05:0, p25:null, p50:1e-7,p75:0.321}),{p05:null,p25:null,p50:1e-7,p75:.321,p95:null});
+  assert.deepEqual(data({p95:52}),{p05:null,p25:null,p50:null,p75:null,p95:52});
+  assert.equal(data({p95:null,p05:0}),undefined);
+});
+
 test('enriched model and coding-agent telemetry preserves open weights, subscores, cost breakdown, and percentiles', () => {
   const capMap = new Map([['model-1', { financeAndAccounting: 54.321, legal: 48.9 }]]);
   const hostMap = new Map([['example-model', [

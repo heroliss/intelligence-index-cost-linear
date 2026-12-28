@@ -1,4 +1,4 @@
-const {validateCodingScores} = require('../modules/coding-index.mjs');
+const {COST_QUANTILES, validateCodingScores} = require('../modules/coding-index.mjs');
 const {attachTokenRates, fetchDecisions, TOKEN_PRICE_URL, DECISION_INDEX_URL} = require('./aa-leaderboards.cjs');
 const { buildMediaModels, cleanMediaShortName, mediaDetails, degradedTasks } = require('./media.cjs');
 const fs = require('node:fs/promises');
@@ -393,14 +393,13 @@ function simplifyCodingAgent(row, requiredComponents = 3, openFamilyNames = null
     };
   }
   const pct = row.percentiles?.costUsd;
-  if (pct && Number.isFinite(pct.p50) && Number.isFinite(pct.p95)) {
-    entry.costPercentiles = {
-      p05: numOrNull(pct.p05, 4),
-      p25: numOrNull(pct.p25, 4),
-      p50: numOrNull(pct.p50, 4),
-      p75: numOrNull(pct.p75, 4),
-      p95: numOrNull(pct.p95, 4)
-    };
+  if (pct && COST_QUANTILES.some(key => Number.isFinite(pct[key]) && pct[key] > 0)) {
+    // Report only observed, positive quantiles. Preserve tiny prices that
+    // would otherwise be rounded to zero by the normal four-place format.
+    entry.costPercentiles = Object.fromEntries(COST_QUANTILES.map(key => {
+      const v = pct[key];
+      return [key, Number.isFinite(v) && v > 0 ? v < .001 ? v : numOrNull(v, 4) : null];
+    }));
   }
   if (Array.isArray(row.evals) && row.evals.length) {
     const evalScores = row.evals

@@ -50,8 +50,6 @@ export function validateSnapshot(data) {
       require(row.releaseDate == null || validRelease(row.releaseDate), key + ' release');
       if (key === 'codingAgents') {
         require(row.codingAgentIndex === row.intelligenceIndex, 'coding index');
-        const costs = ['p05','p25','p50','p75','p95'].map(k=>row.costPercentiles?.[k]).filter(v => v != null);
-        require(costs.every((v, i) => positive(v) && (!i || v >= costs[i - 1])), 'coding cost distribution');
       }
       if (key === 'models') {
         require(!withoutPrice.has(row.id), 'duplicate priced model');

@@ -6,6 +6,8 @@ const {readFile, mkdir, writeFile} = require('node:fs/promises');
 const {existsSync} = require('node:fs');
 const {join, extname, resolve, sep} = require('node:path');
 const assert = require('node:assert/strict');
+const {money} = require('../modules/format.mjs');
+const {available} = require('../modules/decision.mjs');
 
 const option = name => process.argv.find(p => p.startsWith('--' + name + '='))?.split('=').slice(1).join('=');
 const root = resolve(__dirname, '..', option('root') || '.');
@@ -20,7 +22,15 @@ const browserPath = [process.env.BROWSER_PATH,
 const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript',
   '.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.webmanifest':'application/manifest+json','.woff2':'font/woff2'};
 const issues = [], results = [];
-let server, browser, base;
+let server, browser, base, baseline;
+async function sourceData(p) {
+  if (!baseline) {
+    const response = await p.request.get(new URL('data/current.json',base).href);
+    assert.ok(response.ok(), 'source snapshot HTTP ' + response.status());
+    baseline = await response.json();
+  }
+  return baseline;
+}
 async function serve() {
   server = createServer(async (req, res) => {
     try {
@@ -183,11 +193,14 @@ async function navigation(p) {
       await checkView(p,key,{plot:true});
     }
     const select = p.locator('#yLensSelect');
+    const source = await sourceData(p);
     for (const name of ['arenaAgent','arenaDoc','livebench','']) {
       await select.selectOption(name);
       await settle(p);
-      assert.ok(await p.locator('#svg .point').count() >= 1, name);
-      await checkView(p,'lens-' + (name || 'base'),{plot:true});
+      const expected = name ? source.orgLeaderboards[name].matchedCount : source.models.length;
+      assert.equal(await p.locator('#svg .point').count(),expected,name);
+      if (!expected) await visible(p, '#loading .empty-reset-btn');
+      await checkView(p,'lens-' + (name || 'base'),{plot:expected>0});
     }
   });
   await exercise('source boards and independent detail tables', async () => {
@@ -273,16 +286,31 @@ async function shortlist() {
     assert.equal(await p.inputValue('#yLensSelect'), 'vidEdit');
     await click(p,'#pickerBtn');
     assert.equal(await p.inputValue('#pickTask'), 'vidEdit');
+    const source = await sourceData(p);
     await p.fill('#pickCap','0.000001');
-    await visible(p,'.pick-empty');
-    assert.equal(await p.locator('.picker-card').count(),0);
+    if (source.mediaModels.some(r=>available(r) && r.mediaCosts?.vidEdit <= .000001 && r.mediaCosts.vidEdit > 0)) {
+      await visible(p,'.picker-card');
+    } else {
+      await visible(p,'.pick-empty');
+      assert.equal(await p.locator('.picker-card').count(),0);
+    }
     await p.selectOption('#pickTask','image');
     assert.equal(await p.inputValue('#pickCap'), '');
     await p.selectOption('#pickTask','general');
-    await p.fill('#pickCap','1.35');
+    // A fixed price must not become a release gate when benchmark costs shift.
+    const rows = source.models.filter(available).sort((a,b)=>a.cost-b.cost);
+    const cap = Math.min(1e6, Math.max(1e-6,Math.ceil(rows[Math.floor(rows.length/3)].cost*1e6)/1e6));
+    await p.fill('#pickCap',String(cap));
     await capture(p,'shortlist-cap');
-    const amounts = await p.locator('.picker-metrics div:last-child b').allTextContents();
-    assert.ok(amounts.length && amounts.every(x=>Number(x.slice(1))<=1.35));
+    const offers = await p.locator('.picker-card').evaluateAll(cards=>cards.map(card=>({
+      id:card.dataset.model, price:card.querySelector('.picker-metrics div:last-child b').textContent
+    })));
+    assert.equal(offers.length>0, rows[0].cost <= cap);
+    for (const offer of offers) {
+      const chosen = rows.find(r=>r.id===offer.id);
+      assert.ok(chosen && chosen.cost <= cap);
+      assert.equal(offer.price,money(chosen.cost));
+    }
     await p.fill('#pickCap','');
     const all = await p.locator('#pickTask option').evaluateAll(list => list.map(x=>x.value));
     assert.ok(all.length >= 16);
@@ -347,7 +375,7 @@ async function edgeCases() {
   const p = await profile();
   await exercise('all source projections keep their original cohort, match type and price through CSV',async () => {
     await load(p,'?reference#models&lang=en');
-    const source = await (await p.request.get(new URL('data/current.json',base).href)).json();
+    const source = await sourceData(p);
     for (const key of ['arenaAgent','arenaDoc','arenaWebdev','arenaChat','designArena','aaGdpval','livebench']) {
       await p.selectOption('#yLensSelect',key);
       await safeScreen(p);
@@ -416,6 +444,69 @@ async function edgeCases() {
     await click(p,'#compareFrontierBtn');
     assert.equal(await p.locator('#compareChips > *').count(),1);
   });
+  await exercise('preference filters use each board percentile before selecting priced models',async()=>{
+    await load(p,'?evidence#human-arena&lang=en');
+    const d = await sourceData(p);
+    const cohort = new Set(d.humanArenaModels.map(r=>r.id));
+    const gdp = d.models.filter(r=>Number.isFinite(r.expertElo?.gdpval))
+      .map(r=>({score:r.expertElo.gdpval,modelId:r.id}));
+    await click(p,'#viewToolsBtn');
+    for (const [filter,rows] of [
+      ['vibe:top',d.orgLeaderboards.arenaChat.rows],['design:top',d.orgLeaderboards.designArena.rows],['deliv:top',gdp]
+    ]) {
+      await p.selectOption('#extraFilter',filter);
+      await safeScreen(p);
+      const expected = rows.filter(r=>{
+        if (!cohort.has(r.modelId) || rows.length < 2) return false;
+        const above = rows.filter(o=>o.score>r.score).length;
+        const tied = rows.filter(o=>o.score===r.score).length;
+        return Number((100 - 100*(above+(tied-1)/2)/(rows.length-1)).toFixed(2)) >= 90;
+      }).map(r=>r.modelId).sort();
+      const actual = await p.locator('#svg .point').evaluateAll(list=>list.map(e=>e.dataset.id).sort());
+      assert.deepEqual(actual,expected,filter);
+    }
+    await p.keyboard.press('Escape');
+  });
+  await exercise('agent percentile selection never replaces the measured mean',async()=>{
+    await load(p,'?quantiles#coding-agents&lang=en');
+    const source = await sourceData(p);
+    const byId = new Map(source.codingAgents.map(r=>[r.id,r]));
+    for (const field of ['p50','p75','p95']) {
+      await click(p,'#viewToolsBtn');
+      await p.selectOption('#costProfileSelect',field);
+      await p.keyboard.press('Escape');
+      await safeScreen(p);
+      const label = field.toUpperCase();
+      assert.ok((await p.textContent('#costNote')).includes(label));
+      const eligible = source.codingAgents.filter(r=>r.costPercentiles?.[field]>0);
+      assert.equal(parseInt(await p.textContent('#count')),eligible.length);
+      if (!eligible.length) continue;
+      await click(p,'#tableToggle');
+      const exported = await values(p);
+      assert.equal(exported.length,eligible.length);
+      for (const r of exported) {
+        const raw = byId.get(r.ModelID);
+        assert.equal(Number(r.BenchmarkMeanCostUSD),raw.cost);
+        assert.equal(Number(r.CostPerUnitUSD),raw.costPercentiles[field]);
+        assert.equal(r.CostProfile,field);
+        assert.equal(r.CostPerUnitUSD,r['Cost'+label+'_USD']);
+      }
+      await click(p,'#compareView');
+      await safeScreen(p);
+      const labels = await p.locator('#anatomyBody .whisker-svg g title').allTextContents();
+      assert.ok(labels.length);
+      for (const text of labels) {
+        const raw = eligible.find(r=>text.startsWith(r.name + ' · Mean '));
+        assert.ok(raw && text.includes(' · Mean '+money(raw.cost)+' · '),text);
+        assert.ok(text.includes(label+' '+money(raw.costPercentiles[field])),text);
+      }
+      assert.ok((await p.innerText('#compareMatrix')).includes(label+' cost per task'));
+      if(field==='p95') await capture(p,'agent-p95');
+      await click(p,'#subView');
+      assert.ok((await p.innerText('#subDisclaimer')).includes(label));
+      await click(p,'#chartView');
+    }
+  });
   await exercise('six decision tasks share matching score, price and single-decision seconds',async () => {
     await load(p,'?decisions#decisions&lang=en');
     const choices = await p.locator('#yLensSelect option').evaluateAll(list=>list.map(o=>o.value));
@@ -465,6 +556,8 @@ async function edgeCases() {
     await p.keyboard.press('Escape');
     await safeScreen(p);
     await p.waitForURL(/tin=1&.*tout=0/);
+    assert.match(await p.textContent('#costNote'),/Token/);
+    assert.equal(parseInt(await p.textContent('#count')), await p.locator('#svg .point').count());
     await p.reload();
     await visible(p,'#chart[aria-busy=false] circle.point');
     await click(p,'#tableToggle');
@@ -483,6 +576,11 @@ async function edgeCases() {
     await sliders.first().press('End');
     await p.waitForURL(/sw=5/);
     assert.equal(await sliders.first().inputValue(),'5');
+    assert.ok(await sliders.first().evaluate(e=>e===document.activeElement),'scenario slider lost focus');
+    await sliders.first().press('ArrowLeft');
+    assert.equal(await sliders.first().inputValue(),'4');
+    await settle(p);
+    assert.equal(parseInt(await p.textContent('#count')),await p.locator('#svg .point').count());
     await safeScreen(p);
     await p.keyboard.press('Escape');
     await click(p,'#clearFilters');
@@ -629,7 +727,8 @@ async function touchFlow() {
       await p.selectOption('#pickTask','general');
       await visible(p,'.picker-card');
       await p.fill('#pickCap','0.000001');
-      await visible(p,'.pick-empty');
+      const source = await sourceData(p);
+      await visible(p,source.models.some(r=>available(r) && r.cost <= 1e-6) ? '.picker-card' : '.pick-empty');
       await p.fill('#pickCap','');
       await visible(p,'.picker-card');
       await settle(p);
@@ -712,6 +811,45 @@ async function recovery() {
       assert.equal(await q.getAttribute('#chart','data-chart'),'decisions');
       assert.equal(await q.inputValue('#yLensSelect'),'');
     } finally { await q.context().close(); }
+  });
+  await exercise('expensive future prices, missing percentile ranges and a board without price matches',async()=>{
+    const q = await profile({locale:'en-US'});
+    try {
+      const data = structuredClone(await sourceData(q));
+      for (const list of [data.models,data.frontierModels,data.humanArenaModels]) {
+        for (const r of list) { r.cost += 100; delete r.costBreakdown; }
+      }
+      for (const [key,b] of Object.entries(data.orgLeaderboards)) {
+        for (const r of b.rows) {
+          if (key === 'arenaDoc') {
+            delete r.modelId; delete r.cost; delete r.matchKind;
+          } else if (r.modelId) r.cost += 100;
+        }
+      }
+      data.orgLeaderboards.arenaDoc.matchedCount = 0;
+      for (const r of data.codingAgents) r.costPercentiles = {p50:r.cost/2, p95:r.cost*3};
+      await q.route(pattern,route=>route.fulfill({json:data}));
+      await q.goto(base+'?nojoin#models&lang=en&ylens=arenaDoc');
+      await visible(q,'#loading .empty-reset-btn');
+      assert.equal(await q.inputValue('#yLensSelect'),'arenaDoc');
+      assert.equal(await q.locator('#svg .point').count(),0);
+      await click(q,'#loading .empty-reset-btn');
+      await visible(q,'#svg .point');
+      await click(q,'#budgetPresets [data-cap="1"]');
+      await visible(q,'.budget-empty');
+      assert.equal(await q.locator('#budgetChoices .budget-entry.min').count(),1);
+      assert.equal(await q.locator('#budgetChoices .budget-entry.best').count(),0);
+      await click(q,'#tab-orgs');
+      await click(q,'#orgSelectGroup [data-board="arenaDoc"]');
+      await visible(q,'.org-detail-table tbody tr');
+      assert.ok(await q.isDisabled('#orgJumpScatterBtn'));
+      await click(q,'#tab-coding-agents');
+      await click(q,'#compareView');
+      await visible(q,'#anatomyBody .whisker-svg g polygon');
+      assert.equal(await q.locator('#anatomyBody .whisker-svg g rect').count(),0);
+      assert.equal(await q.locator('#anatomyBody .whisker-svg g line').count(),await q.locator('#anatomyBody .whisker-svg g polygon').count());
+      await capture(q,'incomplete-ranges');
+    } finally {await q.context().close();}
   });
   await exercise('cold failure, retry, corrupt response and saved copy',async () => {
     await p.route(pattern, route => route.fulfill({status:503,body:'offline'}));

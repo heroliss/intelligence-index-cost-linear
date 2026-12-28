@@ -1,3 +1,4 @@
+import {renderAgentCosts} from './modules/cost-distribution.mjs?v=20261228-02';
 import {indexBoards, orgRowSpotKey} from './modules/boards.mjs?v=20261228-02';
 import {starKeyOf, migrateStars} from './modules/favorites.mjs?v=20261228-02';
 import {chartCsv, escapeCsv} from './modules/csv.mjs?v=20261228-02';
@@ -384,7 +385,10 @@ const Y_LENSES = {
 function lensesFor(target = state, key = activeKey) {
   const list = key === 'media' ? MEDIA_Y_LENSES[target?.mediaTrack || 'image'] || MEDIA_Y_LENSES.image : Y_LENSES[key] || Y_LENSES.models;
   if (!target?.baseRows?.length) return list;
-  return list.filter(lens => !lens.id || target.baseRows.some(row =>
+  // Keep a known external lens addressable even if this release shares no
+  // priced IDs with it. Falling back to the AA total would change its meaning.
+  return list.filter(lens => !lens.id || (key === 'models' && (isReferenceLens(lens.id) || lens.id === 'livebench'))
+    || target.baseRows.some(row =>
     (key !== 'media' || row.mediaKind === target.mediaTrack) && Number.isFinite(lens.get(row))));
 
 }
@@ -714,7 +718,7 @@ function syncTargetBoundsAndViews(target) {
   const defCostSpan = profileId !== 'benchmark' ? costBounds.width
     : target.benchKey === 'media' ? mediaDefaultSpan(target) : cfg.defaultX || costBounds.width;
   const defaultCostView = focusedBounds(boundSource, costBounds, defCostSpan);
-  const defaultTimeView = focusedBounds(timeRows, timeBounds, cfg.defaultTimeMin || timeBounds.width);
+  const defaultTimeView = focusedBounds(timeRows, timeBounds, cfg.defaultTimeMin || timeBounds.width, r=>xValOf(r,'time'));
   target.boundsByMetric = {cost: costBounds, time: timeBounds};
   target.defaultViews = {cost: defaultCostView, time: defaultTimeView};
   target.views = {cost: {...defaultCostView}, time: {...defaultTimeView}};
@@ -1304,7 +1308,7 @@ function navSnapshotLabel(snap) {
     table: ['数据表', 'Table'],
     curve: ['权重曲线', 'Curve'],
     sub: ['月费测算', 'Monthly costs'],
-    compare: ['剖析对比', 'Compare']
+    compare: ['模型对比', 'Compare']
   };
   if (snap.mode && viewNames[snap.mode]) {
     parts.push(t(viewNames[snap.mode][0], viewNames[snap.mode][1]));
@@ -1502,11 +1506,11 @@ function licenseFilteredRows(rows = state.rows) {
     } else if (state.extraFilter === 'src:both') {
       out = out.filter(row => row.arenaRaw?.sources?.includes('lmarena') && row.arenaRaw?.sources?.includes('design-arena'));
     } else if (state.extraFilter === 'vibe:top') {
-      out = out.filter(row => (row.arenaRaw?.chatElo ?? 0) >= 1470);
+      out = out.filter(row => (row.arenaChat?.percentile ?? 0) >= 90);
     } else if (state.extraFilter === 'design:top') {
-      out = out.filter(row => (row.arenaRaw?.designWebElo ?? 0) >= 1300);
+      out = out.filter(row => (row.designArena?.percentile ?? 0) >= 90);
     } else if (state.extraFilter === 'deliv:top') {
-      out = out.filter(row => (row.arenaRaw?.gdpvalElo ?? 0) >= 1700);
+      out = out.filter(row => (row.aaGdpval?.percentile ?? 0) >= 90);
     } else if (state.extraFilter === 'refusal:zero') {
       out = out.filter(row => row.refusalRate === 0);
     } else if (state.extraFilter === 'refusal:guarded') {
@@ -1744,7 +1748,7 @@ function compareModelsFromUpdates(rows, targetTab = 'models', mediaKind = null, 
     renderStatus();
     showView('compare');
     selectionNotice = noticeText || t(
-      `已载入 ${ids.length} 款动态关联模型进入剖析对比（点左上 ‹ 返回可退回）`,
+      `已载入 ${ids.length} 款动态关联模型进入模型对比（点左上 ‹ 返回可退回）`,
       `Loaded ${ids.length} models from Updates into Compare view`
     );
     updateSummary();
@@ -2376,7 +2380,7 @@ function renderUpdatesDetail(detail, visibleItems) {
     const inCmp = sameTabContext && state.compareIds.includes(row.id);
     const cmpBtn = html('button', sameTabContext
       ? (inCmp ? t('已加入对比 ✓', 'In Compare ✓') : t('+ 加入对比', '+ Compare'))
-      : t('剖析对比 →', 'Compare →'), 'upd-btn-secondary');
+      : t('模型对比 →', 'Compare →'), 'upd-btn-secondary');
     cmpBtn.type = 'button';
     if (sameTabContext) cmpBtn.setAttribute('aria-pressed', String(inCmp));
     cmpBtn.addEventListener('click', () => {
@@ -2406,7 +2410,7 @@ function renderUpdatesDetail(detail, visibleItems) {
         matchedModels.map(m => m.row),
         articleStats?.tab || 'models',
         matchedModels[0]?.mediaKind,
-        t(`已载入公告关联的 ${cmpCount} 款模型进入剖析对比`, `Loaded ${cmpCount} models from official announcement into Compare view`)
+        t(`已载入公告关联的 ${cmpCount} 款模型进入模型对比`, `Loaded ${cmpCount} models from official announcement into Compare view`)
       );
     });
     actions.append(cmpAllBtn);
@@ -2804,7 +2808,7 @@ function syncStaticText() {
   $('#cmdPaletteBtn').setAttribute('aria-label', t('打开全局模型速查面板 (Ctrl+K)', 'Open global model search palette (Ctrl+K)'));
   $('#cmdInput').placeholder = t('输入模型、厂商或生成引擎名速查全站排名…', 'Search any model, creator, or media generator across all tabs…');
   $('#cmdFoot').replaceChildren(
-    html('span', t('↑↓ 选择 · Enter 跳转定位 · Shift+Enter 加入剖析对比 · ★ 收藏关注', '↑↓ Navigate · Enter locate · Shift+Enter compare · ★ Star'))
+    html('span', t('↑↓ 选择 · Enter 跳转定位 · Shift+Enter 加入模型对比 · ★ 收藏关注', '↑↓ Navigate · Enter locate · Shift+Enter compare · ★ Star'))
   );
   $('#updateText').textContent = t('动态', 'Updates');
   syncUpdateBadgeTooltip();
@@ -2942,7 +2946,7 @@ function syncStaticText() {
   $('#resetValueInline').textContent = t('重置参数', 'Reset');
 
   $('#pinnedBadge').textContent = t('已锁定节点', 'Pinned');
-  $('#pinGoCompareBtn').textContent = t('去剖析 →', 'Analyze →');
+  $('#pinGoCompareBtn').textContent = t('查看对比 →', 'Compare →');
   $('#pinCollapseBtn').textContent = pinCollapsed ? t('展开', 'Expand') : t('收起', 'Compact');
   $('#pinCollapseBtn').setAttribute('aria-expanded', String(!pinCollapsed));
   $('#unpin').textContent = t('取消 · Esc', 'Esc ×');
@@ -2980,10 +2984,6 @@ function syncStaticText() {
   $('#routerStrongLabel').textContent = t('疑难旗舰', 'Flagship');
   $('#routerShareLabel').textContent = t('主力分流', 'Fast %');
   $('#resetSubInline').textContent = t('重置测算', 'Reset');
-  $('#subDisclaimer').textContent = t(
-    '按单价 × 用量估算，±5% 以内记为接近。月费仅作参照，套餐可用模型、配额和额外费用请以服务商说明为准。',
-    'Estimate = unit price × volume. Within 5% counts as close. Check plan access, quotas and extra charges with the provider.'
-  );
   $('#subTableCaption').textContent = t('按量费用与参考月费对比', 'Usage charges versus a reference monthly fee');
   $('#subThName').textContent = t('名称', 'Name');
   $('#subThIndex').textContent = t('指数 (0–100)', 'Index (0–100)');
@@ -3017,7 +3017,7 @@ function syncStaticText() {
   $('#visDeltaBtn').textContent = t('胜负分差 Δ', 'Delta Δ');
   $('#radarScaleSwitch').setAttribute('aria-label', t('雷达图量程缩放', 'Radar scale mode'));
   $('#scaleZoomBtn').textContent = t('局部放大', 'Zoomed');
-  $('#scaleZoomBtn').title = t('自动剥离圆心低分空白死区，放大前沿模型微弱差距', 'Trim dead center range to amplify frontier model differences');
+  $('#scaleZoomBtn').title = t('从接近最低分处开始，便于看清差距', 'Start near the lowest score to see small differences');
   $('#scaleAxisBtn').textContent = t('分轴极值', 'Per-Axis');
   $('#scaleAxisBtn').title = t('每个维度按已选模型各自最低/最高分独立归一化，解决跨测试分数段悬殊问题', 'Normalize each spoke independently to its [min, max] spread');
   $('#scaleFullBtn').textContent = t('0–100', '0–100');
@@ -3029,7 +3029,7 @@ function syncStaticText() {
   $('#radarInfoBtn').textContent = radarInfoOpen ? t('收起口径', 'Hide sources') : t('指标口径', 'Sources');
   $('#radarHeading').textContent = t('细分基准能力雷达与分项对比', 'Sub-benchmark Capability Radar & Breakdown');
   $('#anatomyHeading').textContent = t('单任务成本结构拆解与耗时剖析', 'Per-Task Cost Anatomy & Latency Profile');
-  $('#matrixHeading').textContent = t('核心指标并排对决表', 'Head-to-Head Metrics Matrix');
+  $('#matrixHeading').textContent = t('核心指标对比', 'Key metrics');
 
   document.querySelector('.tabs')?.setAttribute('aria-label', t('选择基准', 'Choose benchmark'));
   $('#navHistory')?.setAttribute('aria-label', t('站内历史导航', 'In-app navigation history'));
@@ -3397,10 +3397,7 @@ function syncScenarioControls() {
       state.scenarioWeights = p.weights ? {...p.weights} : null;
       if (p.weights) state.yLens = '';
       state.selected = null;
-      reprojectRows(state);
-      syncControls();
-      syncUrlHash();
-      buildPlot();
+      applyProjection();
     });
     pFrag.append(b);
   }
@@ -3429,13 +3426,7 @@ function syncScenarioControls() {
       state.scenarioWeights = nextW;
       state.yLens = '';
       state.selected = null;
-      reprojectRows(state);
-      syncYLensOptions();
-      renderLegend();
-      syncDynamicTableHeaders();
-      syncScenarioNote();
-      scheduleUrlSync();
-      buildPlot();
+      applyProjection({sliding:true});
       btn.classList.add('is-active');
       btn.textContent = t('自定义配方 ✓', 'Custom ✓');
       $('#scenarioResetBtn').disabled = false;
@@ -3566,11 +3557,11 @@ function syncExtraFilterOptions() {
     }
   } else if (activeKey === 'frontier') {
     const opts = [
-      ['', t('全部前沿极限模型', 'All frontier models')],
-      ['delta:up', t('抗刷榜硬核跃升 (排名↑)', 'Hard-eval rank risers (↑)')],
-      ['track:law', t('含 Harvey 律所实测', 'With Harvey BigLaw eval')],
-      ['track:analyst', t('含金融分析代理实测', 'With Analyst Agent eval')],
-      ['track:health', t('含临床专科医疗实测', 'With HealthBench Pro eval')],
+      ['', t('全部前沿能力配置', 'All frontier models')],
+      ['delta:up', t('比综合榜上升至少 2 名', 'Up 2+ places vs. AA')],
+      ['track:law', t('有 Harvey 法律评测成绩', 'With Harvey BigLaw eval')],
+      ['track:analyst', t('有金融分析智能体成绩', 'With Analyst Agent eval')],
+      ['track:health', t('有 HealthBench Pro 成绩', 'With HealthBench Pro eval')],
       ['lic:permissive', t('标注宽松许可', 'Permissive open')]
     ];
     for (const [val, label] of opts) {
@@ -3581,10 +3572,10 @@ function syncExtraFilterOptions() {
   } else if (activeKey === 'human-arena') {
     const opts = [
       ['', t('全部真人盲测模型', 'All blind-tested models')],
-      ['src:both', t('双竞技场全覆盖 (Arena.ai + Design)', 'Both Arena.ai & Design Arena')],
-      ['vibe:top', t('对话偏好 (Chat Elo ≥ 1470)', 'Top Chat preference (Elo ≥ 1470)')],
-      ['design:top', t('高视觉审美 (Website Elo ≥ 1300)', 'Top Aesthetic (Web Elo ≥ 1300)')],
-      ['deliv:top', t('办公交付 (GDPval ≥ 1700)', 'Top Deliverable (GDPval ≥ 1700)')],
+      ['src:both', t('Arena.ai 和 Design Arena 均有成绩', 'Both Arena.ai & Design Arena')],
+      ['vibe:top', t('聊天原榜百分位 ≥ 90', 'Chat percentile ≥ 90')],
+      ['design:top', t('网站设计原榜百分位 ≥ 90', 'Website design percentile ≥ 90')],
+      ['deliv:top', t('GDPval-AA 有价样本百分位 ≥ 90', 'GDPval-AA priced percentile ≥ 90')],
       ['lic:permissive', t('标注宽松许可', 'Permissive open')]
     ];
     for (const [val, label] of opts) {
@@ -3595,7 +3586,7 @@ function syncExtraFilterOptions() {
   } else if (activeKey === 'cyber') {
     const opts = [
       ['', t('全部安全模型', 'All cyber models')],
-      ['refusal:zero', t('零安全拒答 (0%)', 'Zero refusal (0%)')],
+      ['refusal:zero', t('实测拒答率 0%', 'Zero refusal (0%)')],
       ['refusal:guarded', t('有拒答记录 (>0%)', 'Reported refusals (>0%)')],
       ['mod:image', t('支持图像输入', 'Image input')],
       ['lic:permissive', t('标注宽松许可', 'Permissive open')]
@@ -3739,7 +3730,7 @@ function syncHistoryControls() {
   );
 }
 
-function syncControls() {
+function syncControls({keepScenarioInputs = false} = {}) {
   $('#pinTimeLabel').textContent = $('#thTime').textContent = timingLabel();
   syncExtraFilterOptions();
   const hasAnyTime = licenseFilteredRows(state.rows).some(r => xValOf(r, 'time') !== null);
@@ -3759,7 +3750,8 @@ function syncControls() {
     btn.setAttribute('aria-pressed', String(btn.dataset.license === state.license));
   }
   syncYLensOptions();
-  syncScenarioControls();
+  if (keepScenarioInputs) syncScenarioNote();
+  else syncScenarioControls();
   syncCostProfileOptions();
   syncDynamicTableHeaders();
 
@@ -4116,14 +4108,26 @@ function syncRouterControls() {
     const feeGap = res.monthlyBlendedBill - state.subFee;
     const costGap = res.monthlyBlendedBill - res.monthlyStrongBill;
     const gap = value => (value < 0 ? '−' : value > 0 ? '+' : '') + compactMoney(Math.abs(value));
-    $('#routerReadout').textContent = t(
+    $('#routerReadout').textContent = (activeAgentPercentile() ? activeAgentPercentile() + ' · ' : '') + t(
       `混合均价 ${money(res.blendedCost)}/${perUnit} · 预计每月 ${compactMoney(res.monthlyBlendedBill)} · 相对全用第二款 ${gap(costGap)} · 相对月费 ${gap(feeGap)}`,
       `Mix ${money(res.blendedCost)}/${perUnit} · ${compactMoney(res.monthlyBlendedBill)}/mo · vs model 2 ${gap(costGap)} · vs fee ${gap(feeGap)}`
     );
   }
 }
 
+function activeAgentPercentile() {
+  return activeKey === 'coding-agents' && state.costProfile !== 'benchmark' ? state.costProfile.toUpperCase() : '';
+}
+
 function syncSubControls() {
+  const percentile = activeAgentPercentile();
+  $('#subDisclaimer').textContent = percentile ? t(
+    '假设每次都按 ' + percentile + ' 计费。整月账单的分位数需另算。与参考月费相差 5% 以内记为接近。',
+    'Each task is priced at ' + percentile + '. Monthly bill percentiles require a workload distribution. Within 5% of the fee counts as close.'
+  ) : t(
+    '按单价 × 用量估算，±5% 以内记为接近。月费仅作参照，套餐可用模型、配额和额外费用请以服务商说明为准。',
+    'Estimate = unit price × volume. Within 5% counts as close. Check plan access, quotas and extra charges with the provider.'
+  );
   const fee = state.subFee, tasks = state.monthlyTasks;
   const restored = fee === MONTHLY_USAGE.defaultFee && tasks === state.defaultTasks;
   const mediaMeta = activeKey === 'media' ? mediaTrackMeta(state.mediaTrack) : null;
@@ -4292,7 +4296,11 @@ function renderStatus() {
     '仅在源数据变化时更新快照时间；每 2 小时自动检查记录见 GitHub Actions。',
     'Snapshot timestamp updates only when upstream benchmark data changes.'
   );
-  $('#costNote').textContent = state.costProfile !== 'benchmark' && supportsScenarios(activeKey)
+  const percentile = activeAgentPercentile();
+  $('#costNote').textContent = percentile
+    ? t('实测单任务 ' + percentile + ' 费用，约 ' + percentile.slice(1) + '% 的任务处于该价位或以下',
+      'Measured ' + percentile + ' cost per task. About ' + percentile.slice(1) + '% of tasks cost this much or less.')
+    : state.costProfile !== 'benchmark' && supportsScenarios(activeKey)
     ? t('按公开 Token 单价估算，不含缓存与阶梯计费', 'Estimated token fees without caching or tier adjustments.')
     : mediaMeta ? t(mediaMeta.zhCostNote, mediaMeta.enCostNote)
     : (isReferenceLens(state.yLens) || state.yLens === 'livebench')
@@ -4604,7 +4612,7 @@ function renderTable(rows = filteredRows()) {
       wrap.append(html('span', t('前沿', 'Frontier'), 'row-tag'));
     }
     if (activeKey === 'frontier' && (row.rankDelta ?? 0) >= 3) {
-      wrap.append(html('span', t(`硬核↑${row.rankDelta}`, `↑${row.rankDelta}`), 'row-tag tag-new'));
+      wrap.append(html('span', t(`排名↑${row.rankDelta}`, `↑${row.rankDelta}`), 'row-tag tag-new'));
     }
     if (activeKey === 'human-arena' && (row.arenaRaw?.designWebElo ?? 0) >= 1330 && (row.arenaRaw?.designWebBattles ?? 0) >= 500) {
       wrap.append(html('span', t('高审美', 'Aesthetic'), 'row-tag tag-new'));
@@ -5392,8 +5400,8 @@ function syncRadarSpotlight(hoverSeriesIdx = null, hoverAxisKey = null) {
       );
     } else if (visMode === 'strip') {
       hintEl.textContent = t(
-        '每条水平跑道独立聚焦模型分差区间，将细微差距放大数倍 · 悬浮或单击圆点查看排名与单项差距',
-        'Each horizontal track zooms into the active score range to magnify subtle frontier gaps · Click any dot to lock'
+        '每一行显示一项成绩。将指针移到圆点上查看排名，点击可锁定。',
+        'Each row compares one metric. Hover to see ranks or click a dot to pin it.'
       );
     } else if (visMode === 'delta') {
       hintEl.textContent = t(
@@ -5402,19 +5410,19 @@ function syncRadarSpotlight(hoverSeriesIdx = null, hoverAxisKey = null) {
       );
     } else if (state.radarScale === 'axis') {
       hintEl.textContent = t(
-        '分轴极值归一化：每根辐条按各自最低–最高分独立拉伸（轴名下方标注真实区间），彻底消除跨测试分数段压缩',
-        'Per-axis normalized: each spoke stretches its own [min–max%] spread (shown under spoke labels)'
+        '每条轴按自己的最低分和最高分缩放，实际范围标在轴名下方。',
+        'Each axis uses its own score range, shown below the label.'
       );
     } else if (scaleMin > 0) {
       const floorUnit = axes.every(a => (a?.unit !== undefined ? a.unit : '%') === '%') ? '%' : '';
       hintEl.textContent = t(
-        `局部放大雷达（内圈虚线 = ${scaleMin}${floorUnit} 起点）：剥离圆心空白死区放大前沿差距 · 也可切换上方「点列图」或「胜负分差 Δ」`,
-        `Zoomed radar (dashed inner ring = ${scaleMin}${floorUnit} floor) · Switch to "Dot Strip" or "Delta Δ" above for horizontal precision`
+        `内圈虚线从 ${scaleMin}${floorUnit} 起算。切换到点列图或分差图可以比较细微差距。`,
+        `The dashed ring starts at ${scaleMin}${floorUnit}. Use Dot Strip or Delta to compare small gaps.`
       );
     } else {
       hintEl.textContent = t(
-        '线条与顶点支持穿透拾取 · 单击锁定置顶 · 细微差距建议点击上方「点列图」或「胜负分差 Δ」',
-        'Piercing hit-test · Click line or chip to lock · Try "Dot Strip" or "Delta Δ" above to inspect close gaps'
+        '点击折线或顶点锁定模型。切换到点列图或分差图可以比较细微差距。',
+        'Click a line or point to pin a model. Use Dot Strip or Delta to compare small gaps.'
       );
     }
   }
@@ -6918,58 +6926,7 @@ function renderCompare() {
     anatomyFrag.append(eloGroup);
   } else {
     $('#anatomyHeading').textContent = t('单任务成本分位箱线图（尾部风险）与执行耗时', 'Task Cost Distribution (P05–P50–P95 Tail Risk) & Wall Time');
-    const maxDollar = Math.max(1, ...selectedRows.map(r => Math.max(r.costPercentiles?.p95 || 0, r.cost))) * 1.06;
-    const rowStep = selectedRows.length > 5 ? 32 : 38;
-    const svgH = 30 + selectedRows.length * rowStep;
-    const x0 = 166, x1 = 448;
-    const mapX = v => x0 + (Math.max(0, v) / maxDollar) * (x1 - x0);
-    const wSvg = node('svg', {class: 'whisker-svg', viewBox: `0 0 460 ${svgH}`, role: 'img', 'aria-label': t('单任务成本分位数箱线图', 'Cost percentiles box-and-whisker chart')});
-
-    for (const tk of ticks(0, maxDollar, 5)) {
-      const tx = mapX(tk);
-      wSvg.append(
-        node('line', {x1: tx, x2: tx, y1: 6, y2: svgH - 20, stroke: 'var(--grid)', 'stroke-width': 1}),
-        node('text', {x: tx, y: svgH - 5, 'text-anchor': 'middle', fill: 'var(--muted)', 'font-size': '11'}, compactMoney(tk))
-      );
-    }
-
-    selectedRows.forEach((row, idx) => {
-      const sc = compareColor(idx);
-      const cy = 20 + idx * rowStep;
-      const rawName = (row.shortName || row.name)
-        .replace(/^Antigravity CLI\s*-\s*/i, 'Antigravity · ')
-        .replace(/^Kimi Code CLI\s*-\s*/i, 'Kimi CLI · ')
-        .replace(/^Devin Fusion CLI\s*-\s*/i, 'Devin CLI · ')
-        .replace(/^DeepSeek Harness\s*-\s*/i, 'DS Harness · ')
-        .replace(/\s*-\s*/, ' · ');
-      const short = rawName.length > 24 ? `${rawName.slice(0, 23).trimEnd()}…` : rawName;
-      const g = node('g');
-      g.append(node('text', {x: x0 - 8, y: cy + 4, 'text-anchor': 'end', fill: 'var(--ink)', 'font-size': '11'}, short));
-      const pct = row.costPercentiles;
-      if (pct) {
-        const xp05 = mapX(pct.p05 ?? 0), xp25 = mapX(pct.p25 ?? 0), xp50 = mapX(pct.p50 ?? 0), xp75 = mapX(pct.p75 ?? 0), xp95 = mapX(pct.p95 ?? 0);
-        g.append(
-          node('line', {x1: xp05, x2: xp95, y1: cy, y2: cy, stroke: sc, 'stroke-width': 1.5}),
-          node('line', {x1: xp05, x2: xp05, y1: cy - 5, y2: cy + 5, stroke: sc, 'stroke-width': 1.5}),
-          node('line', {x1: xp95, x2: xp95, y1: cy - 5, y2: cy + 5, stroke: sc, 'stroke-width': 1.5}),
-          node('rect', {x: xp25, y: cy - 8, width: Math.max(2, xp75 - xp25), height: 16, rx: 3, fill: sc, 'fill-opacity': 0.24, stroke: sc, 'stroke-width': 1.5}),
-          node('line', {x1: xp50, x2: xp50, y1: cy - 8, y2: cy + 8, stroke: sc, 'stroke-width': 2.5})
-        );
-        g.append(node('title', {}, `${row.name}\nP05: ${money(pct.p05 || 0)} · P25: ${money(pct.p25 || 0)} · P50: ${money(pct.p50 || 0)}\nMean: ${money(row.cost)} · P75: ${money(pct.p75 || 0)} · P95: ${money(pct.p95 || 0)}`));
-      }
-      const xm = mapX(row.cost);
-      g.append(node('polygon', {
-        points: `${xm},${cy - 5} ${xm + 5},${cy} ${xm},${cy + 5} ${xm - 5},${cy}`,
-        fill: 'var(--ink)',
-        stroke: sc,
-        'stroke-width': 1.4
-      }));
-      wSvg.append(g);
-    });
-    anatomyFrag.append(
-      wSvg,
-      html('p', t('竖线 = P50 中位成本 · 方框 = P25–P75 · 菱形 ◆ = 平均成本 · 须线 = P05–P95 长尾分布', 'Line = P50 median · Box = P25–P75 · ◆ = Mean cost · Whiskers = P05–P95 tail range'), 'anatomy-note')
-    );
+    renderAgentCosts(anatomyFrag, selectedRows, {node, html, t, compareColor, compactMoney});
 
     const maxTime = Math.max(1, ...selectedRows.map(r => r.timeSec || 0));
     const timeBlock = html('div', null, 'metric-block');
@@ -6982,7 +6939,7 @@ function renderCompare() {
       fill.style.width = row.timeSec ? `${Math.max(2, (row.timeSec / maxTime) * 100)}%` : '0%';
       fill.style.background = compareColor(idx);
       track.append(fill);
-      const stepNote = row.agentStats?.steps ? ` · ${format(row.agentStats.steps, 0)}${t('步', 'st')}` : '';
+      const stepNote = row.agentStats?.steps ? ` · ${format(row.agentStats.steps, 0)}${t(' 步', ' steps')}` : '';
       mini.append(html('span', row.shortName || row.name, 'mini-bar-name'), track, html('span', `${formatTime(row.timeSec)}${stepNote}`, 'mini-bar-val'));
       timeBlock.append(mini);
     });
@@ -7032,7 +6989,8 @@ function renderCompare() {
   );
   addRow(
     activeKey === 'decisions' ? t('每千次成本', 'Cost per 1k tasks') :
-    state.costProfile !== 'benchmark' ? t('当前口径成本', 'Selected cost') : activeKey === 'media'
+    activeAgentPercentile() ? activeAgentPercentile() + t(' 单任务费用', ' cost per task')
+    : state.costProfile !== 'benchmark' ? t('当前口径成本', 'Selected cost') : activeKey === 'media'
       ? t(mediaTrackMeta(state.mediaTrack).zhMatrixCost, mediaTrackMeta(state.mediaTrack).enMatrixCost)
       : t('单任务平均 API 成本', 'Mean Cost / Task'),
     selectedRows.map(r => money(r.cost)),
@@ -7153,7 +7111,7 @@ function renderCompare() {
     );
   } else if (activeKey === 'frontier') {
     addRow(
-      t('综合智能总分 · 硬核排名变化', 'Overall AA Index · Hard Rank Δ'),
+      t('综合智能总分 · 前沿榜名次变化', 'Overall AA Index · Hard Rank Δ'),
       selectedRows.map(r => {
         const d = r.rankDelta ?? 0;
         const deltaTxt = d > 0 ? `↑+${d}` : d < 0 ? `↓${d}` : '—';
@@ -7332,9 +7290,13 @@ function renderCompare() {
       selectedRows.map(r => r.releaseDate || '—')
     );
   } else {
+    if (activeAgentPercentile()) {
+      const means = selectedRows.map(r => r._baseCost ?? r.cost);
+      addRow(t('实测单任务均价', 'Measured mean per task'), means.map(v => money(v)), means, true);
+    }
     addRow(
       t('成本中位数 P50 / 尾部 P95', 'Median P50 / P95 Tail Cost'),
-      selectedRows.map(r => r.costPercentiles ? `${money(r.costPercentiles.p50 || 0)} / ${money(r.costPercentiles.p95 || 0)}` : '—'),
+      selectedRows.map(r => r.costPercentiles ? `${money(r.costPercentiles.p50)} / ${money(r.costPercentiles.p95)}` : '—'),
       selectedRows.map(r => r.costPercentiles?.p95 ?? null),
       true
     );
@@ -7576,7 +7538,8 @@ function renderBudget() {
     : (state.costProfile !== 'benchmark' && supportsScenarios(activeKey))
       ? [0.001, 0.01, 0.1, 0.5, 0] : media === 'tts' || media === 'image' ? [0.01, 0.05, 0.1, 0.25, 0]
     : media === 'video' ? [0.1, 0.5, 1, 2, 0] : activeKey === 'coding-agents' ? [1, 5, 10, 20, 0] : [0.5, 1, 2, 5, 0];
-  const unit = activeKey === 'decisions' ? t('每千次预算', 'Per 1k tasks')
+  const unit = activeAgentPercentile() ? activeAgentPercentile() + t(' 单次预算上限',' per-task limit')
+    : activeKey === 'decisions' ? t('每千次预算', 'Per 1k tasks')
     : media === 'tts' ? t('每千字符上限', 'Per 1k characters') : media === 'image' ? t('每张预算', 'Per image')
     : media === 'video' ? t('每 5 秒预算', 'Per 5 seconds') : t('单次预算上限', 'Per-task limit');
   budgetPanel.render({
@@ -8152,7 +8115,7 @@ function renderPinned() {
   if (row.modalities?.length) metaParts.push(modalitySummary(row));
   if (row.refusalRate != null) metaParts.push(t(`拒答 ${format(row.refusalRate, 1)}%`, `Refusal ${format(row.refusalRate, 1)}%`));
   if (activeKey === 'frontier' && row.rankDelta != null && row.rankDelta !== 0) {
-    metaParts.push(row.rankDelta > 0 ? t(`硬核排名 ↑+${row.rankDelta}`, `Hard rank ↑+${row.rankDelta}`) : t(`硬核排名 ↓${row.rankDelta}`, `Hard rank ↓${row.rankDelta}`));
+    metaParts.push(row.rankDelta > 0 ? t(`前沿榜排名 ↑+${row.rankDelta}`, `Hard rank ↑+${row.rankDelta}`) : t(`前沿榜排名 ↓${row.rankDelta}`, `Hard rank ↓${row.rankDelta}`));
   }
   if (activeKey === 'human-arena' && row.arenaRaw) {
     if (row.arenaRaw.chatElo != null) metaParts.push(`Chat Elo ${format(row.arenaRaw.chatElo, 0)}`);
@@ -8477,7 +8440,7 @@ function showHover(item, event) {
   }
   if (row.refusalRate != null) kvRows.push([t('安全拒答率', 'Safety refusal'), `${format(row.refusalRate, 1)}%`]);
   if (row.costPercentiles) {
-    kvRows.push([t('成本 P50 / P95', 'Cost P50 / P95'), `${money(row.costPercentiles.p50 || 0)} / ${money(row.costPercentiles.p95 || 0)}`]);
+    kvRows.push([t('成本 P50 / P95', 'Cost P50 / P95'), `${money(row.costPercentiles.p50)} / ${money(row.costPercentiles.p95)}`]);
   }
   kvRows.push([t(`性价比 (α=${state.valueWeight.toFixed(1)})`, `Value (α=${state.valueWeight.toFixed(1)})`), valText]);
 
@@ -8490,7 +8453,7 @@ function showHover(item, event) {
   if (beSummary) tip.append(html('span', beSummary, 'tip-foot'));
   const inCmp = state.compareIds.includes(row.id);
   tip.append(html('span', inCmp
-    ? t('单击锁定卡片 · 已在剖析对比组 ✓', 'Click to pin · In comparison ✓')
+    ? t('单击锁定卡片 · 已在对比组 ✓', 'Click to pin · In comparison ✓')
     : t('单击锁定卡片 · Shift+单击加入对比', 'Click to pin · Shift+click to compare'), 'tip-foot'));
   tip.hidden = state.selected === row.id;
   const box = item.p.getBoundingClientRect();
@@ -8591,8 +8554,8 @@ function updateSummary() {
     const rowIdSet = new Set(state.rows.map(r => r.id));
     const shownCmp = state.compareIds.filter(id => rowIdSet.has(id)).length;
     $('#viewStatus').textContent = t(
-      `已选 ${shownCmp}/${MAX_COMPARE} 项深度剖析 · 含大尺寸雷达、成本结构与并排对决表`,
-      `Comparing ${shownCmp}/${MAX_COMPARE} entries · Hero radar, cost anatomy & matrix`
+      `已选 ${shownCmp}/${MAX_COMPARE} 项 · 分项成绩、成本与核心指标`,
+      `Comparing ${shownCmp}/${MAX_COMPARE} entries · Scores, costs and key metrics`
     );
   } else if (state.mode === 'orgs') {
     const activeOrg = orgBoards.find(b => b.id === orgFocus);
@@ -8668,7 +8631,12 @@ function updateSummary() {
   if (!rows.length) {
     $('#loading').hidden = state.mode !== 'chart';
     const noTokens = !state.rows.length && state.costProfile === 'custom';
-    $('#loading').replaceChildren(noTokens
+    const reference = !state.rows.length && activeKey === 'models'
+      && (isReferenceLens(state.yLens) || state.yLens === 'livebench') ? currentLensObj() : null;
+    const uncovered = reference && !state.baseRows.some(r => Number.isFinite(reference.get(r)));
+    $('#loading').replaceChildren(uncovered
+      ? makeEmptyResetNotice('本期没有与该榜匹配的报价。仍可在机构分榜查看原始成绩。', 'No price matches this board in the current release. Original scores are available in Source boards.')
+      : noTokens
       ? makeEmptyResetNotice('此用量超出已知上下文或缺少匹配报价，请减少 Token 用量。', 'No matching rates or context window. Reduce token volume.')
       : makeEmptyResetNotice('没有匹配结果，请调整条件或恢复全部。', 'No matching results. Adjust or clear filters.'));
   } else {
@@ -8814,16 +8782,26 @@ $('#scenarioBtn').addEventListener('click', () => {
   setScenarioOpen(!scenarioOpen);
 });
 
+// A changed workload or scoring recipe can change the eligible rows as
+// well as the prices. Update the counts, legend, budget and monthly summary
+// together. Keep the live range node while the user drags or uses arrow keys.
+function applyProjection({sliding = false} = {}) {
+  reprojectRows(state);
+  renderStatus();
+  renderLegend();
+  syncControls({keepScenarioInputs: sliding});
+  if (sliding) scheduleUrlSync();
+  else syncUrlHash();
+  buildPlot();
+}
+
 $('#scenarioResetBtn').addEventListener('click', () => {
   if (!state) return;
   stopHistoryPlay();
   state.scenarioId = 'default';
   state.scenarioWeights = null;
   state.selected = null;
-  reprojectRows(state);
-  syncControls();
-  syncUrlHash();
-  buildPlot();
+  applyProjection();
 });
 
 $('#costProfileSelect').addEventListener('change', () => {
@@ -8831,10 +8809,7 @@ $('#costProfileSelect').addEventListener('change', () => {
   stopHistoryPlay();
   state.costProfile = $('#costProfileSelect').value || 'benchmark';
   state.selected = null;
-  reprojectRows(state);
-  syncControls();
-  syncUrlHash();
-  buildPlot();
+  applyProjection();
 });
 
 function changeTokens() {
@@ -8848,11 +8823,7 @@ function changeTokens() {
   }
   state.tokens = tokens;
   state.selected = null;
-  reprojectRows(state);
-  syncControls();
-  syncUrlHash();
-  renderLegend();
-  buildPlot();
+  applyProjection();
 }
 for (const selector of ['#tokenIn','#tokenOut']) {
   $(selector).addEventListener('change', changeTokens);
@@ -9463,7 +9434,7 @@ host.addEventListener('click', event => {
       toggleCompareId(item.row.id);
       const inCmp = state.compareIds.includes(item.row.id);
       $('#selection').textContent = inCmp
-        ? t(`已加入剖析对比 (${state.compareIds.length}/${MAX_COMPARE})：${item.row.name}`, `Added to compare (${state.compareIds.length}/${MAX_COMPARE}): ${item.row.name}`)
+        ? t(`已加入模型对比 (${state.compareIds.length}/${MAX_COMPARE})：${item.row.name}`, `Added to compare (${state.compareIds.length}/${MAX_COMPARE}): ${item.row.name}`)
         : t(`已从对比移除：${item.row.name}`, `Removed from compare: ${item.row.name}`);
       if (hovered === item) showHover(item, event);
     } else {
@@ -10345,8 +10316,19 @@ function filterOrgRows(rows) {
   });
 }
 
+function hasScatterPrices(board) {
+  return !!board?.scatterTarget && board.rows.some(row => row.modelId && row.cost > 0);
+}
+
+function syncScatterAvailability(button, board) {
+  button.disabled = !hasScatterPrices(board);
+  button.title = button.disabled
+    ? t('本期还没有关联价格', 'No price matches in this release')
+    : t('以该机构成绩作为纵轴打开成本散点图', 'Open the cost chart with this board on the Y-axis');
+}
+
 function jumpToOrgScatter(board) {
-  if (!board?.scatterTarget) return;
+  if (!hasScatterPrices(board)) return;
   runNavAction(() => {
     const {tab, yLens} = board.scatterTarget;
     chooseChart(tab, {changeHash: false});
@@ -10847,7 +10829,7 @@ function renderOrgSideBySide(container) {
     });
     const scatterBtn = html('button', t('散点 ↗', 'Scatter ↗'), 'org-mini-btn');
     scatterBtn.type = 'button';
-    scatterBtn.title = t('以该机构成绩作为纵轴打开成本散点图', 'Open cost scatter chart with this org on the Y-axis');
+    syncScatterAvailability(scatterBtn, board);
     scatterBtn.addEventListener('click', () => jumpToOrgScatter(board));
     headBtns.append(expandBtn, scatterBtn);
     head.append(titleWrap, headBtns);
@@ -10918,8 +10900,8 @@ function renderOrgSideBySide(container) {
           const inCmp = isInCompareForOrgBoard(row.modelId, board);
           const cmp = html('button', inCmp ? t('已选', 'In') : t('+对比', '+Cmp'), `org-micro-btn${inCmp ? ' is-in' : ''}`);
           cmp.type = 'button';
-          cmp.title = inCmp ? t('已在剖析对比组中（点击移除）', 'In comparison (click to remove)') : t('加入剖析对比组', 'Add to comparison');
-          cmp.setAttribute('aria-label', inCmp ? t(`从对比组移除 ${primaryTxt}`, `Remove ${primaryTxt} from comparison`) : t(`将 ${primaryTxt} 加入剖析对比`, `Add ${primaryTxt} to comparison`));
+          cmp.title = inCmp ? t('已在对比组中（点击移除）', 'In comparison (click to remove)') : t('加入对比组', 'Add to comparison');
+          cmp.setAttribute('aria-label', inCmp ? t(`从对比组移除 ${primaryTxt}`, `Remove ${primaryTxt} from comparison`) : t(`将 ${primaryTxt} 加入模型对比`, `Add ${primaryTxt} to comparison`));
           cmp.addEventListener('click', e => {
             e.stopPropagation();
             toggleOrgCompare(row, board, false);
@@ -11834,7 +11816,7 @@ function renderOrgDivergence(container) {
       const inCmp = isInCompareForOrgBoard(r.modelId, orgBoards[0]);
       const cmp = html('button', inCmp ? t('已选', 'In') : t('+对比', '+Cmp'), `org-micro-btn${inCmp ? ' is-in' : ''}`);
       cmp.type = 'button';
-      cmp.setAttribute('aria-label', inCmp ? t(`从对比移除 ${r.shortName}`, `Remove ${r.shortName}`) : t(`将 ${r.shortName} 加入剖析对比`, `Add ${r.shortName} to compare`));
+      cmp.setAttribute('aria-label', inCmp ? t(`从对比移除 ${r.shortName}`, `Remove ${r.shortName}`) : t(`将 ${r.shortName} 加入模型对比`, `Add ${r.shortName} to compare`));
       cmp.addEventListener('click', e => {
         e.stopPropagation();
         toggleOrgCompare({modelId: r.modelId}, orgBoards[0], false);
@@ -11949,6 +11931,7 @@ function renderOrgLeaderboards() {
   const jumpBtn = $('#orgJumpScatterBtn');
   if (activeBoard) {
     jumpBtn.hidden = false;
+    syncScatterAvailability(jumpBtn, activeBoard);
     jumpBtn.textContent = mobileLayout.matches ? t('散点图 ↗', 'Plot ↗') : t(`在散点图看 ${activeBoard.pillZh} →`, `Scatter: ${activeBoard.pillEn} →`);
   } else {
     jumpBtn.hidden = true;
@@ -12431,6 +12414,7 @@ function renderGuideDialog() {
         });
         const scatterBtn = html('button', t('看成本散点 ↗', 'Scatter ↗'), 'org-mini-btn');
         scatterBtn.type = 'button';
+        syncScatterAvailability(scatterBtn, ag.board);
         scatterBtn.addEventListener('click', () => {
           setGuideOpen(false, null, {restoreFocus: false});
           runNavAction(() => {

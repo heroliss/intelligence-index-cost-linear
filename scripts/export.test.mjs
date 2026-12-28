@@ -37,6 +37,24 @@ test('CSV retains workload, ranks within the visible pool, and does not round aw
   assert.notEqual(axisPrice(2e-8,1e-7),axisPrice(3e-8,1e-7));
 });
 
+test('P95 ranking and monthly scenarios preserve the measured mean and missing percentiles', () => {
+  const row = {id:'cli', name:'CLI', intelligenceIndex:48, _baseCost:1.35, cost:6.2,
+    costPercentiles:{p05:.03, p50:.33, p95:6.2}};
+  const args = {key:'coding-agents',snapshot:{},rows:[row],pool:[row],isStarred:()=>false,
+    state:{costProfile:'p95',valueWeight:1,minScore:0,maxCost:0,subFee:20,monthlyTasks:10},...rankValue([row],1,0,0)};
+  const [header,line] = chartCsv(args).map(r=>r.split(','));
+  const values = Object.fromEntries(header.map((key,i)=>[key,line[i]]));
+  assert.equal(values.BenchmarkMeanCostUSD,'1.35');
+  assert.equal(values.CostProfile,'p95');
+  assert.equal(values.CostPerUnitUSD,'6.2');
+  assert.equal(values.CostP05_USD,'0.03');
+  assert.equal(values.CostP25_USD,'');
+  assert.equal(values.CostP50_USD,'0.33');
+  assert.equal(values.CostP75_USD,'');
+  assert.equal(values.CostP95_USD,values.CostPerUnitUSD);
+  assert.equal(Number(values.EstMonthlyApiUSD),62);
+});
+
 test('Pages bundle includes local resources and versions every dependency with the same revision', t => {
   const out = mkdtempSync(join(tmpdir(),'ai-chart-stage-'));
   t.after(()=>rmSync(out,{recursive:true,force:true}));
