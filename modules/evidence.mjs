@@ -1,4 +1,5 @@
-import {rankScores} from './benchmarks.mjs?v=20261228-01';
+import {scenarioMetrics} from './workload.mjs?v=20261228-02';
+import {rankScores} from './benchmarks.mjs?v=20261228-02';
 
 export function arenaPercentiles(board) {
   const rows = board?.rows || [];
@@ -9,8 +10,8 @@ export function arenaPercentiles(board) {
     if (!r.modelId || !stats.has(index)) return;
     byId.set(r.modelId, {
       percentile: Number(stats.get(index).percentile.toFixed(2)),
-      rank: r.rank, count: rows.length, score: r.score, interval: r.interval,
-      sessions: r.sessions, votes: r.votes, matchKind: r.matchKind
+      rank: r.rank, count: rows.length, rawName: r.rawName, score: r.score, interval: r.interval,
+      sessions: r.sessions, votes: r.votes ?? r.battles, matchKind: r.matchKind
     });
   });
   return byId;
@@ -20,19 +21,21 @@ export function arenaPercentiles(board) {
 // particular, do not fill untested lower efforts with a higher effort's results.
 export function joinEvidence(snap) {
   const human = new Map((snap.humanArenaModels || []).map(r => [r.id, r]));
-  const agent = arenaPercentiles(snap.orgLeaderboards?.arenaAgent);
-  const documents = arenaPercentiles(snap.orgLeaderboards?.arenaDoc);
+  const external = REFERENCE_BOARDS.filter(b=>b.id!=='aaGdpval').map(({id})=>[id,arenaPercentiles(snap.orgLeaderboards?.[id])]);
+  const gdp = rankScores(snap.models, row=>row.expertElo?.gdpval);
   snap.models = snap.models.map(m => {
     const record = human.get(m.id);
     return {
       ...m,
-      ...(agent.has(m.id) ? {arenaAgent: agent.get(m.id)} : {}),
-      ...(documents.has(m.id) ? {arenaDoc: documents.get(m.id)} : {}),
+      ...Object.fromEntries(external.filter(([,board])=>board.has(m.id)).map(([id,board])=>[id,board.get(m.id)])),
+      ...(gdp.has(m.id) ? {aaGdpval:{...gdp.get(m.id),count:gdp.size,rawName:m.name,score:m.expertElo.gdpval,matchKind:'direct'}} : {}),
       ...(record ? {humanScores: record.humanScores, arenaRaw: record.arenaRaw} : {})
     };
   });
+  const metrics = scenarioMetrics(snap.models);
+  for (const m of snap.models) m.scenarioMetrics = metrics.get(m.id);
   const base = new Map(snap.models.map(m => [m.id, m]));
-  for (const key of ['frontierModels', 'humanArenaModels', 'cyberModels']) {
+  for (const key of ['frontierModels', 'humanArenaModels']) {
     if (!Array.isArray(snap[key])) continue;
     snap[key] = snap[key].map(r => ({...base.get(r.id), ...r}));
   }
@@ -74,9 +77,44 @@ export const EXTRA_ARENA_BOARDS = [
   }
 ];
 
-export const EVIDENCE_LENSES = EXTRA_ARENA_BOARDS.map(board => ({
+const REFERENCE_BOARDS = [
+  ...EXTRA_ARENA_BOARDS,
+  ...[['arenaChat','Arena 聊天','Arena Chat'],['arenaWebdev','Arena 网页','Arena WebDev'],
+    ['designArena','Design 网站','Design Website'],['aaGdpval','GDPval-AA','GDPval-AA']]
+    .map(([id,pillZh,pillEn])=>({id,pillZh,pillEn}))
+];
+
+export const isReferenceLens = key => REFERENCE_BOARDS.some(board=>board.id===key);
+export const EVIDENCE_LENSES = REFERENCE_BOARDS.map(board => ({
   id: board.id,
   zh: '纵轴：' + board.pillZh + ' 百分位', en: 'Y: ' + board.pillEn + ' percentile',
-  axisZh: board.pillZh + ' · 全榜百分位', axisEn: board.pillEn + ' · percentile',
+  axisZh: board.pillZh + (board.id==='aaGdpval' ? ' · 有价样本百分位' : ' · 全榜百分位'),
+  axisEn: board.pillEn + (board.id==='aaGdpval' ? ' · priced percentile' : ' · percentile'),
   get: row => row[board.id]?.percentile ?? null
 }));
+
+const visual = key => !['webdev','chat','doc'].includes(key);
+export function preferenceMatch(row, lens = '', scenario = null) {
+  const familyKeys = row.arenaRaw?.familyMatches;
+  if (!Array.isArray(familyKeys)) return null;
+  let relevant;
+  if (scenario) {
+    if (!(scenario.vibe || scenario.visual)) return null;
+    relevant = key => (scenario.vibe && key === 'chat') || (scenario.visual && visual(key));
+  } else if (lens === 'chatVibe') relevant = key => key === 'chat';
+  else if (lens === 'webdev') relevant = key => key === 'webdev';
+  else if (lens === 'pureVisual') relevant = visual;
+  else if (lens === 'creativeCraft') relevant = key => key === 'gamedev' || key === 'svg';
+  else if (!lens) relevant = key => key !== 'doc';
+  else return null;
+  return familyKeys.some(relevant) ? 'family' : 'direct';
+}
+
+export function axisEvidence(row, key, tab = 'models', scenario = null) {
+  if (scenario || tab === 'human-arena') {
+    const matchKind = preferenceMatch(row, key, scenario);
+    return matchKind ? {matchKind, composite:true} : null;
+  }
+  if (key === 'livebench' || key === 'lbLongAgentic') return row.livebench;
+  return isReferenceLens(key) ? row[key] : null;
+}

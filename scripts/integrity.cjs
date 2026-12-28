@@ -9,15 +9,15 @@ function check(ok, context) {
 // Check the input coverage before joining. A change of AA release may shrink
 // the intersection with third parties even when every source is complete.
 function verifySnapshot(snapshot, previous) {
-  const d = snapshot;
-  check(d?.schemaVersion === 3 && Number.isFinite(Date.parse(d.updatedAt)), 'version or timestamp');
+  const d = require('../modules/snapshot.mjs').validateSnapshot(snapshot);
+  check(d?.schemaVersion === 4 && Number.isFinite(Date.parse(d.updatedAt)), 'version or timestamp');
   check(d.modelIndexVersion && d.codingAgentIndexVersion, 'missing benchmark version');
   check(d.frontierVersion === FRONTIER_VERSION, 'unexpected hard-suite definition');
   check(d.preferenceVersion === PREFERENCE_VERSION, 'unexpected preference definition');
   for (const [key, count, minimum] of [
     ['models', 'modelCount', 50], ['codingAgents', 'codingAgentCount', 5],
     ['frontierModels', 'frontierModelCount', 1], ['humanArenaModels', 'humanArenaCount', 1],
-    ['mediaModels', 'mediaModelCount', 10], ['cyberModels', 'cyberModelCount', 3]
+    ['decisionModels', 'decisionCount', 10], ['mediaModels', 'mediaModelCount', 10], ['cyberModels', 'cyberModelCount', 3]
   ]) {
     check(Array.isArray(d[key]) && d[key].length === d[count], key + ' count mismatch');
     validateRows(d[key].slice(), minimum, key);

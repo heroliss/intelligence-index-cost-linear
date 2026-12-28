@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {
   dataBounds,
   effortTrajectories,
-  historicalFrontierSummary,
+  releaseCohortSummary, shiftMonthsIso, focusedBounds,
   cascadingRouteSummary,
   clampView,
   pointerZoomView,
@@ -221,12 +221,12 @@ test('weight 0 ranks purely by lowest per-task cost for positive-score entries',
   const rows = [row('expensive-smart', 5, 64), row('cheap-modest', 0.05, 12), row('mid', 0.5, 45)];
   assert.equal(capabilityUtility(12, 0), 50);
   assert.equal(capabilityUtility(64, 0), 50);
-  assert.equal(capabilityUtility(0, 0), 0);
+  assert.equal(capabilityUtility(0, 0), 50);
   assert.deepEqual(sortRows(rows, 'valuePerDollar', 'desc', 0).map(d => d.id), ['cheap-modest', 'mid', 'expensive-smart']);
 });
 
 test('weight configuration and presets are frozen and cover [0, 25] with anchor 50', () => {
-  assert.deepEqual(VALUE_WEIGHT, {min: 0, max: 25, step: 0.1, default: 3, anchor: 50, ceiling: 105});
+  assert.deepEqual(VALUE_WEIGHT, {min: 0, max: 25, step: 0.1, default: 3, anchor: 50});
   assert.deepEqual(MIN_SCORE, {min: 0, max: 95, step: 1, default: 0});
   assert.ok(Object.isFrozen(VALUE_WEIGHT));
   assert.ok(Object.isFrozen(MIN_SCORE));
@@ -235,7 +235,7 @@ test('weight configuration and presets are frozen and cover [0, 25] with anchor 
   assert.equal(valuePerDollar(row('anchor', 2, 50), 3), 25);
 });
 
-test('IRT pass-odds hybrid curve is C1-smooth across weight = 1 and anchored at 50', () => {
+test('constant elasticity curve is C1-smooth across weight = 1 and anchored at 50', () => {
   for (const score of [15, 30, 45, 50, 62, 80]) {
     assert.equal(capabilityUtility(50, 0.5), 50);
     assert.equal(capabilityUtility(50, 3), 50);
@@ -250,7 +250,9 @@ test('relative preference for higher scores increases strictly across all 251 we
   const weights = Array.from({length: 251}, (_, i) => Number((i * 0.1).toFixed(1)));
   let prevRatio = 0;
   for (const weight of weights) {
-    assert.equal(capabilityUtility(0, weight), 0);
+    assert.equal(capabilityUtility(0, weight), weight === 0 ? 50 : 0);
+    assert.equal(valuePerDollar(row('zero',0.5,0),weight), weight === 0 ? 100 : 0);
+    assert.ok(Math.abs(capabilityUtility(55,weight) / capabilityUtility(50,weight) - 1.1 ** weight) < 1e-11);
     assert.equal(Object.is(capabilityUtility(-0, weight), -0), false);
     assert.equal(capabilityUtility(50, weight), 50);
     if (weight > 0) {
@@ -273,8 +275,8 @@ test('expanded curve range traverses all capability tiers and preserves Pareto m
   const tiers = [
     row('budget', 0.005, 10),
     row('mainstream', 0.4, 52),
-    row('flagship', 2.5, 61.5),
-    row('sota', 26.5, 64.5)
+    row('flagship', 1.8, 61.5),
+    row('sota', 5, 65)
   ];
   assert.equal(sortRows(tiers, 'valuePerDollar', 'desc', 0)[0].id, 'budget');
   assert.equal(sortRows(tiers, 'valuePerDollar', 'desc', 3)[0].id, 'mainstream');
@@ -361,17 +363,17 @@ test('subscription break-even and monthly API bill calculations remain exact and
   assert.throws(() => monthlyApiBill(1, -5), RangeError);
 
   const apiWins = subscriptionVerdict(0.1, 60, 20);
-  assert.equal(apiWins.status, 'api-cheaper');
+  assert.equal(apiWins.status, 'below-fee');
   assert.equal(apiWins.apiBill, 6);
   assert.equal(apiWins.delta, -14);
 
   const subWins = subscriptionVerdict(2.5, 60, 100);
-  assert.equal(subWins.status, 'sub-cheaper');
+  assert.equal(subWins.status, 'above-fee');
   assert.equal(subWins.apiBill, 150);
   assert.equal(subWins.breakeven, 40);
 
   const even = subscriptionVerdict(1, 20, 20);
-  assert.equal(even.status, 'near-breakeven');
+  assert.equal(even.status, 'near-fee');
 });
 
 test('invalid weights or minScores throw RangeError across math helpers', () => {
@@ -443,22 +445,21 @@ test('custom xOf accessor supports speed-intelligence Pareto frontier, time boun
   }
 });
 
-test('historicalFrontierSummary and cascadingRouteSummary compute exact AI cost deflation and blended routing', () => {
+test('releaseCohortSummary and cascadingRouteSummary compare releases at current prices and blended routing', () => {
   const historyRows = [
     {id: 'old-mid', name: 'Old Mid', cost: 2.0, intelligenceIndex: 51, releaseDate: '2025-10-01'},
     {id: 'old-budget', name: 'Old Budget', cost: 0.4, intelligenceIndex: 38, releaseDate: '2025-11-01'},
     {id: 'new-fast', name: 'New Fast', cost: 0.2, intelligenceIndex: 53, releaseDate: '2026-08-01'},
     {id: 'new-sota', name: 'New SOTA', cost: 10.0, intelligenceIndex: 63, releaseDate: '2026-10-01'}
   ];
-  const hist = historicalFrontierSummary(historyRows, '2025-12-31');
+  const hist = releaseCohortSummary(historyRows, '2025-12-31');
   assert.equal(hist.pastCount, 2);
   assert.equal(hist.totalCount, 4);
   assert.equal(hist.milestone, 50);
   assert.equal(hist.pastMinCost, 2.0);
   assert.equal(hist.currentMinCost, 0.2);
-  assert.equal(hist.deflationFactor, 10);
   assert.deepEqual(hist.pastFrontier.map(r => r.id), ['old-budget', 'old-mid']);
-  assert.equal(historicalFrontierSummary(historyRows, '2024-01-01').pastCount, 0);
+  assert.equal(releaseCohortSummary(historyRows, '2024-01-01').pastCount, 0);
 
   const route = cascadingRouteSummary(historyRows[2], historyRows[3], 0.8, 100);
   assert.ok(Math.abs(route.blendedCost - 2.16) < 1e-12);
@@ -497,66 +498,37 @@ test('zoomedAxisScale, zoomedRadarBounds, and radarRadiusRatio magnify subtle fr
   assert.ok(zoomedDiff > fullSpanDiff * 2.2, 'zoomed radar expands radial separation >2.2x');
 });
 
-test('computeScenarioScore and simulateWorkloadCost re-rank models by custom workflow weights and cost profiles', () => {
+test('scenario lenses use actual measures and exclude models without required evidence', () => {
   assert.equal(SCENARIO_PILLARS.length, 5);
-  assert.ok(SCENARIO_PRESETS.length >= 6 && COST_PROFILES.length >= 4);
-
-  const coder = {
-    id: 'coder', _baseIndex: 56, intelligenceIndex: 56, _baseCost: 5, cost: 5,
-    subscores: {frontierCode: 62, terminalBench: 70, mmmuPro: 65, omniscience: 60, hallucination: 45},
-    humanScores: {designWeb: 58, chatVibe: 62},
-    costBreakdown: {input: 0.4, reasoning: 4.1, answer: 0.5}
-  };
-  const designer = {
-    id: 'designer', _baseIndex: 54, intelligenceIndex: 54, _baseCost: 5, cost: 5,
-    subscores: {frontierCode: 38, terminalBench: 42, mmmuPro: 89, omniscience: 64, hallucination: 30},
-    humanScores: {designWeb: 84, designUi: 82, creativeCraft: 80, chatVibe: 83, antiSlop: 82},
-    costBreakdown: {input: 3.6, reasoning: 0.5, answer: 0.9}
-  };
-
+  assert.ok(SCENARIO_PRESETS.length >= 6);
+  const coder = {_baseIndex:56, scenarioMetrics: {coding:85, reasoning:60, visual:30, vibe:50, rigor:70}};
+  const designer = {scenarioMetrics: {coding:45, reasoning:60, visual:90, vibe:80, rigor:70}};
   const fullstackW = SCENARIO_PRESETS.find(p => p.id === 'fullstack').weights;
   const aestheticW = SCENARIO_PRESETS.find(p => p.id === 'aesthetic').weights;
-  assert.ok(computeScenarioScore(coder, fullstackW) > computeScenarioScore(designer, fullstackW), 'fullstack preset favors coding specialist');
-  assert.ok(computeScenarioScore(designer, aestheticW) > computeScenarioScore(coder, aestheticW), 'aesthetic preset favors design/vibe specialist');
-  const mmmuOnlySibling = {
-    id: 'mmmu-only', _baseIndex: 54, intelligenceIndex: 54, _baseCost: 3, cost: 3,
-    subscores: {frontierCode: 38, terminalBench: 42, mmmuPro: 90, omniscience: 64, hallucination: 30}
-  };
-  assert.ok(computeScenarioScore(designer, aestheticW) > computeScenarioScore(mmmuOnlySibling, aestheticW), 'missing Design Arena does not let MMMU-Pro alone beat tested aesthetic leaders');
+  assert.ok(computeScenarioScore(coder, fullstackW) > computeScenarioScore(designer, fullstackW));
+  assert.ok(computeScenarioScore(designer, aestheticW) > computeScenarioScore(coder, aestheticW));
+  assert.equal(computeScenarioScore(coder, fullstackW), 76.88);
+  assert.equal(computeScenarioScore({_baseIndex:95, subscores:{mmmuPro:100}}, aestheticW), null);
   assert.equal(computeScenarioScore(coder, null), 56);
+  assert.equal(computeScenarioScore(coder, {coding:0, reasoning:1}), 60);
+  assert.equal(computeScenarioScore(coder, {coding:-1}), null);
+});
 
-  assert.equal(simulateWorkloadCost(coder, 'benchmark'), 5);
-  assert.ok(simulateWorkloadCost(coder, 'chat') < simulateWorkloadCost(coder, 'benchmark'), 'light Q&A reduces heavy reasoning cost');
-  assert.ok(simulateWorkloadCost(designer, 'longdoc') > simulateWorkloadCost(coder, 'longdoc'), 'longdoc profile penalizes expensive input-heavy breakdown');
-  assert.ok(simulateWorkloadCost(coder, 'reasoning') > simulateWorkloadCost(designer, 'reasoning'), 'heavy reasoning profile penalizes high thinking-token burn');
-
-  const agenticCacheHeavy = {
-    id: 'cache-heavy', _baseCost: 26.5, cost: 26.5,
-    costBreakdown: {input: 15.6, nonCacheInput: 0.07, cacheRead: 8.5, cacheWrite: 7.03, reasoning: 7.7, answer: 3.2}
-  };
-  assert.ok(simulateWorkloadCost(agenticCacheHeavy, 'chat') < 3.5, 'single-turn chat uses nonCacheInput instead of multi-turn cacheWrite churn');
-  assert.ok(simulateWorkloadCost(agenticCacheHeavy, 'longdoc') > 20, 'longdoc reflects multi-turn cacheRead + cacheWrite cost');
-
-  // Models lacking granular costBreakdown & percentiles (e.g. Cyber-only flagships) still scale proportionally across profiles
-  const cyberOnlyModel = {id: 'cyber-sota', _baseCost: 4.0, cost: 4.0, isReasoning: true};
-  assert.ok(simulateWorkloadCost(cyberOnlyModel, 'chat') < 0.6, 'fallback chat profile scales down non-breakdown models consistently');
-  assert.ok(simulateWorkloadCost(cyberOnlyModel, 'longdoc') > 5.0, 'fallback longdoc profile scales up non-breakdown models consistently');
-  assert.ok(simulateWorkloadCost(cyberOnlyModel, 'reasoning') > 4.5, 'fallback reasoning profile scales up non-breakdown models consistently');
-
-  // Epistemic competence gate prevents tiny abstaining models (e.g. 6.6% accuracy, 8% conditional hallucination)
-  // from gaming Rigor above knowledgeable, calibrated models
-  const researchW = SCENARIO_PRESETS.find(p => p.id === 'research').weights;
-  const tinyAbstainer = {
-    id: 'tiny-abstain', _baseIndex: 6, intelligenceIndex: 6,
-    subscores: {omniscience: 6.6, hallucination: 8.4}
-  };
-  const honestScholar = {
-    id: 'honest-scholar', _baseIndex: 58, intelligenceIndex: 58,
-    subscores: {omniscience: 58.3, hallucination: 11.4},
-    domainScores: {finance: 56, legal: 54, healthcare: 55, strategy: 58}
-  };
-  assert.ok(computeScenarioScore(honestScholar, researchW) - computeScenarioScore(tinyAbstainer, researchW) > 40,
-    'knowledge-gated epistemic rigor blocks low-accuracy abstention gaming');
+test('token profiles use per-million rates and never fabricate a price from benchmark costs', () => {
+  assert.ok(COST_PROFILES.length >= 4);
+  const priced = {_baseCost:5, tokenRates:{input:2, output:10, context:40000}};
+  assert.equal(simulateWorkloadCost(priced), 5);
+  assert.equal(simulateWorkloadCost(priced, 'chat'), .007);
+  assert.equal(simulateWorkloadCost(priced, 'longdoc'), .084);
+  assert.equal(simulateWorkloadCost(priced, 'reasoning'), .088);
+  assert.equal(simulateWorkloadCost(priced, 'custom', {input:10000, output:2000}), .04);
+  for (const input of [0, -1, NaN, 40001, .5]) {
+    assert.equal(simulateWorkloadCost(priced, 'custom', {input, output: 0}), null);
+  }
+  assert.equal(simulateWorkloadCost({cost:4.2,isReasoning:true}, 'chat'), null);
+  assert.equal(simulateWorkloadCost({cost:5, costPercentiles:{p50:2.7}}, 'p50'), 2.7);
+  assert.equal(simulateWorkloadCost({cost:5, costPercentiles:{p50:2.7}}, 'p95'), null);
+  assert.equal(simulateWorkloadCost(priced,'not-supported'),null);
 });
 
 test('paretoFrontiersByGroup computes independent Pareto frontiers per billing modality without cross-unit domination', () => {
@@ -604,10 +576,47 @@ test('multimodal media tab enforces strictly isolated tracks without a cross-mod
 test('GitHub Pages deploy workflow stages modules/ directory and gates commits behind post-fetch tests', async () => {
   const yml = await readFile(new URL('../.github/workflows/update-and-deploy.yml', import.meta.url), 'utf8');
   assert.match(yml, /'modules\/\*\*'/);
-  assert.match(yml, /cp modules\/\*\.mjs _site\/modules\//);
+  assert.ok(yml.includes("node scripts/stage-site.cjs"));
+  assert.ok(yml.includes("node scripts/browser-qa.cjs --smoke --root=_site"));
+  assert.doesNotMatch(yml, /git rebase|git push --force/);
   const fetchIdx = yml.indexOf('node scripts/fetch_data.cjs');
   const verifyIdx = yml.indexOf('node --test scripts/*.test.*');
   const commitIdx = yml.indexOf('git commit -m');
   assert.ok(fetchIdx !== -1 && verifyIdx !== -1 && commitIdx !== -1, 'workflow contains fetch, verify, and commit steps');
   assert.ok(fetchIdx < verifyIdx && verifyIdx < commitIdx, 'post-fetch verification must run after fetch_data.cjs and before git commit');
+});
+
+test('focused y range retains every score and the full bounds', () => {
+  const bounds = {x: 0, y: 0, width: 10, height: 90};
+  const rows = values => values.map(intelligenceIndex => ({intelligenceIndex}));
+  assert.deepEqual(focusedBounds(rows([62, 67, 81]), bounds, 2), {x: 0, y: 55, width: 2, height: 35});
+  for (const values of [[], [65], [57, 33], [25, 48, 62], [0, 81, 85]]) {
+    assert.deepEqual(focusedBounds(rows(values), bounds), bounds);
+  }
+  for (let min = 0; min <= 90; min++) {
+    const {y, height} = focusedBounds(rows([min, min, 90]), bounds);
+    assert.ok(y >= 0 && y <= min && y + height === 90 && height >= 20);
+  }
+});
+
+test('release timeline excludes undated, malformed and unavailable entries and clamps leap months', () => {
+  const rows = [
+    {id:'a', cost:2, intelligenceIndex:87, releaseDate:'2024-03-01'},
+    {id:'b', cost:0.2, intelligenceIndex:85, releaseDate:'2025-09-15'},
+    {id:'c', cost:0.01, intelligenceIndex:99, releaseDate:'2024-02-31'},
+    {id:'d', cost:0.02, intelligenceIndex:98, releaseDate:'2024-02-05', deprecated:true},
+    {id:'e', cost:0.03, intelligenceIndex:95}
+  ];
+  const s = releaseCohortSummary(rows, '2024-03-01');
+  assert.equal(s.totalCount, 2);
+  assert.equal(s.pastCount, 1);
+  assert.equal(s.milestone, 85);
+  assert.equal(s.currentMinCost, 0.2);
+  assert.equal(s.pastMinCost, 2);
+  assert.equal(s.currentMaxScore, 87);
+  assert.equal(releaseCohortSummary(rows, '2024-04-31'), null);
+  assert.equal(shiftMonthsIso('2024-08-31', -6), '2024-02-29');
+  assert.equal(shiftMonthsIso('2025-03-30', -1), '2025-02-28');
+  assert.equal(shiftMonthsIso('2024-12-31', 1), '2025-01-31');
+  assert.equal(shiftMonthsIso('invalid', 1), null);
 });

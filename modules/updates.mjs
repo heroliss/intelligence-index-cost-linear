@@ -1,5 +1,7 @@
-import {paretoFrontier, breakEvenTasks} from '../chart-math.mjs?v=20261228-01';
-import {getRowCaveats} from './recommend.mjs?v=20261228-01';
+import {DECISION_COMPONENTS} from './decision-index.mjs?v=20261228-02';
+import {MEDIA_TASKS, projectMedia} from './media.mjs?v=20261228-02';
+import {paretoFrontier, breakEvenTasks} from '../chart-math.mjs?v=20261228-02';
+import {getRowCaveats} from './recommend.mjs?v=20261228-02';
 
 export const UPDATE_FILTERS = Object.freeze([
   Object.freeze({id: 'all', zh: '全部动态', en: 'All Updates'}),
@@ -10,6 +12,7 @@ export const UPDATE_FILTERS = Object.freeze([
 
 const SUITE_KEY_BY_TAB = Object.freeze({
   models: 'models',
+  decisions: 'decisionModels',
   frontier: 'frontierModels',
   'human-arena': 'humanArenaModels',
   'coding-agents': 'codingAgents',
@@ -18,6 +21,7 @@ const SUITE_KEY_BY_TAB = Object.freeze({
 });
 
 const TAB_LABELS = Object.freeze({
+  decisions: {zh: '决策指数', en: 'Decision Index'},
   models: {zh: '综合智能', en: 'Intelligence'},
   frontier: {zh: '前沿极限', en: 'Frontier Hard'},
   'human-arena': {zh: '人类偏好', en: 'Human Arena'},
@@ -60,8 +64,10 @@ export function normalizeChangelogType(raw) {
   return {kind: 'update', zh: '官方动态', en: 'Update'};
 }
 
-export function tabTagFor(tab, mediaKind = null) {
+export function tabTagFor(tab, mediaKind = null, taskId = null) {
   if (tab === 'media') {
+    const task = MEDIA_TASKS.find(t => t.id === taskId);
+    if (task) return {zh:task.zh, en:task.en};
     const mk = MEDIA_KIND_LABELS[mediaKind];
     if (mk) return mk;
   }
@@ -109,9 +115,10 @@ function getSuiteRows(snapshot, tab) {
 }
 
 function peerPoolFor(snapshot, tab, row) {
-  const rows = getSuiteRows(snapshot, tab);
+  const rows = getSuiteRows(snapshot, tab).filter(r=>!r.isUnavailable);
   if (tab === 'media' && row?.mediaKind) {
-    return rows.filter(r => r.mediaKind === row.mediaKind);
+    const matches = rows.filter(r => r.mediaKind === row.mediaKind);
+    return row.mediaTask ? matches.map(r => projectMedia(r, row.mediaTask)).filter(Boolean) : matches;
   }
   return rows;
 }
@@ -120,7 +127,7 @@ function computeModelContext(row, tab, snapshot, {crossTabIndex, orgRankIndex} =
   const pool = peerPoolFor(snapshot, tab, row);
   const byScore = [...pool].sort((a, b) => b.intelligenceIndex - a.intelligenceIndex || a.cost - b.cost);
   const rankIdx = byScore.findIndex(r => r.id === row.id);
-  const scoreRank = rankIdx >= 0 ? rankIdx + 1 : null;
+  const scoreRank = rankIdx >= 0 ? 1 + pool.filter(r => r.intelligenceIndex > row.intelligenceIndex).length : null;
   const suiteTotal = byScore.length;
 
   const frontier = paretoFrontier(pool, r => r.cost);
@@ -142,7 +149,7 @@ function computeModelContext(row, tab, snapshot, {crossTabIndex, orgRankIndex} =
     }
   }
 
-  const isLlmTab = !['coding-agents', 'media'].includes(tab);
+  const isLlmTab = ['models', 'frontier', 'human-arena'].includes(tab);
   const crossInfo = isLlmTab ? (crossTabIndex?.get(row.id) || null) : null;
   const hasOrgRanks = isLlmTab && Boolean(orgRankIndex?.has(row.id) || row.livebench);
   const caveats = getRowCaveats(snapshot, row, tab, {orgRankIndex});
@@ -174,11 +181,19 @@ function computeModelContext(row, tab, snapshot, {crossTabIndex, orgRankIndex} =
 
 function buildSubscoreHighlights(row, tab) {
   const out = [];
+  if (tab === 'decisions') {
+    for (const {id, zh, en} of DECISION_COMPONENTS) {
+      const value = row.decisions?.[id]?.score;
+      if (Number.isFinite(value)) out.push({key:id, zh, en, value, max:100, unit:''});
+    }
+    return out;
+  }
   if (tab === 'coding-agents') {
     if (Array.isArray(row.evalScores)) {
       for (const ev of row.evalScores) {
         if (ev?.name && Number.isFinite(ev.score)) {
-          out.push({key: ev.name, zh: ev.name, en: ev.name, value: ev.score, max: 100, unit: '%'});
+          const label = /terminal-bench/i.test(ev.name) ? 'Terminal-Bench 4.1' : ev.name;
+          out.push({key: ev.name, zh: label, en: label, value: ev.score, max: 100, unit: '%'});
         }
       }
     }
@@ -204,17 +219,17 @@ function buildSubscoreHighlights(row, tab) {
   const hs = row.humanScores || {};
   const defs = [
     ['frontierCode', 'FrontierCode 2.0', 'FrontierCode 2.0', s.frontierCode, 100, false],
-    ['terminalBench', 'Terminal 4.0', 'Terminal 4.0', s.terminalBench, 100, false],
-    ['hleDiamond', 'HLE 极难科学', 'HLE Hard Science', s.hleDiamond, 100, false],
+    ['terminalBench', 'Terminal 4.1', 'Terminal 4.1', s.terminalBench, 100, false],
+    ['hleDiamond', 'HLE Diamond', 'HLE Diamond', s.hleDiamond, 100, false],
     ['critptAgentic', 'CritPt 推理', 'CritPt Agentic', s.critptAgentic, 100, false],
     ['omniscience', '全科闭卷知识', 'Omniscience', s.omniscience, 100, false],
-    ['hallucination', '盲区幻觉率 (越低越好)', 'Hallucination Rate (lower=better)', s.hallucination, 100, true],
-    ['mlcr', 'MLCR 百万长文', 'MLCR Long-Context', s.mlcr, 100, false],
+    ['hallucination', '条件幻觉率 (越低越好)', 'Hallucination Rate (lower=better)', s.hallucination, 100, true],
+    ['mlcr', 'MLCR 医学长文', 'MLCR Medical Context', s.mlcr, 100, false],
     ['mmmuPro', 'MMMU-Pro 视觉', 'MMMU-Pro Vision', s.mmmuPro, 100, false],
     ['chatVibe', 'Arena 盲测聊天', 'Arena Blind Chat', hs.chatVibe, 100, false],
     ['webdev', 'WebDev 交互前端', 'WebDev Frontend', hs.webdev, 100, false],
     ['designWeb', 'Design 视觉审美', 'Design Aesthetics', hs.designWeb, 100, false],
-    ['antiSlop', '去 AI 套话自然度', 'Anti-Slop Naturalness', hs.antiSlop, 100, false]
+    ['antiSlop', '写作风格', 'Anti-Slop', hs.antiSlop, 100, false]
   ];
   for (const [key, zh, en, val, max, lowerIsBetter] of defs) {
     if (typeof val === 'number' && Number.isFinite(val)) {
@@ -308,23 +323,14 @@ function buildAgentMetrics(row) {
 }
 
 function findRowForDiff(ev, snapshot) {
-  const preferredTab = SUITE_KEY_BY_TAB[ev.tab] ? ev.tab : 'models';
-  const tabsToSearch = [preferredTab, 'models', 'coding-agents', 'media', 'cyber'];
-  const seenTabs = new Set();
-  for (const tab of tabsToSearch) {
-    if (seenTabs.has(tab)) continue;
-    seenTabs.add(tab);
-    const rows = getSuiteRows(snapshot, tab);
-    const byId = rows.find(r => r.id === ev.id);
-    if (byId) return {row: byId, tab};
-  }
-  const targetName = normalizeName(ev.name);
-  if (targetName) {
-    const rows = getSuiteRows(snapshot, preferredTab);
-    const byName = rows.find(r => normalizeName(r.name) === targetName || normalizeName(r.shortName) === targetName);
-    if (byName) return {row: byName, tab: preferredTab};
-  }
-  return null;
+  // An event belongs to exactly one model configuration and price unit.
+  // Old events remain readable when that combination leaves the leaderboard.
+  const tab = ev.tab || 'models';
+  if (!Object.hasOwn(SUITE_KEY_BY_TAB, tab)) return null;
+  let row = getSuiteRows(snapshot, tab).find(r => r.id === ev.id);
+  if (!row) return null;
+  if (tab === 'media' && ev.mediaTask) row = projectMedia(row, ev.mediaTask);
+  return row ? {row, tab} : null;
 }
 
 function findRowForOfficialModel(entry, snapshot) {
@@ -466,13 +472,13 @@ export function buildUpdateFeed(snapshot) {
       const tab = SUITE_KEY_BY_TAB[ev.tab] ? ev.tab : 'models';
       const date = String(ev.date || '');
       return {
-        key: `diff:${date}:${tab}:${ev.id}:${ev.kind}`,
+        key: `diff:${date}:${tab}:${ev.id}:${ev.kind}` + (ev.mediaTask ? ':' + ev.mediaTask : ''),
         source: 'diff',
         kind: ev.kind,
         date,
         tab,
         mediaKind: ev.mediaKind || null,
-        tabTag: tabTagFor(tab, ev.mediaKind),
+        tabTag: tabTagFor(tab, ev.mediaKind, ev.mediaTask),
         title: String(ev.name),
         creator: ev.creator || null,
         event: ev
@@ -567,15 +573,16 @@ export function resolveUpdateDetail(entry, snapshot, {crossTabIndex = null, orgR
     let diffSummary = null;
     if (ev.kind === 'price-drop' || ev.kind === 'price-up') {
       const oldCost = Number(ev.oldCost);
-      const newCost = primaryModel ? primaryModel.row.cost : Number(ev.cost);
+      const newCost = Number(ev.cost ?? primaryModel?.row.cost);
       const costDelta = Number.isFinite(oldCost) && Number.isFinite(newCost) ? newCost - oldCost : null;
       const pct = Number.isFinite(ev.pct)
         ? ev.pct
         : (oldCost > 0 && Number.isFinite(newCost) ? Math.round(((newCost - oldCost) / oldCost) * 100) : null);
-      const oldBe = oldCost > 0 ? breakEvenTasks(oldCost, 20) : null;
-      const newBe = newCost > 0 ? breakEvenTasks(newCost, 20) : null;
+      const units = ev.tab === 'decisions' ? 1000 : 1;
+      const oldBe = oldCost > 0 ? breakEvenTasks(oldCost / units, 20) : null;
+      const newBe = newCost > 0 ? breakEvenTasks(newCost / units, 20) : null;
       const providers = primaryModel?.row?.providers;
-      const cheaperHost = Array.isArray(providers) && providers.length >= 2 && providers[0].cost < newCost * 0.98
+      const cheaperHost = Array.isArray(providers) && providers.length >= 2 && providers[0].cost < primaryModel.row.cost * 0.98
         ? providers[0]
         : null;
       diffSummary = {
@@ -590,7 +597,7 @@ export function resolveUpdateDetail(entry, snapshot, {crossTabIndex = null, orgR
       };
     } else if (ev.kind === 'score') {
       const oldScore = Number(ev.oldScore);
-      const newScore = primaryModel ? primaryModel.row.intelligenceIndex : Number(ev.score);
+      const newScore = Number(ev.score ?? primaryModel?.row.intelligenceIndex);
       const delta = Number.isFinite(ev.delta)
         ? ev.delta
         : (Number.isFinite(oldScore) && Number.isFinite(newScore) ? Number((newScore - oldScore).toFixed(1)) : null);
@@ -603,8 +610,8 @@ export function resolveUpdateDetail(entry, snapshot, {crossTabIndex = null, orgR
     } else {
       diffSummary = {
         kind: 'new',
-        score: primaryModel ? primaryModel.row.intelligenceIndex : Number(ev.score),
-        cost: primaryModel ? primaryModel.row.cost : Number(ev.cost)
+        score: Number(ev.score ?? primaryModel?.row.intelligenceIndex),
+        cost: Number(ev.cost ?? primaryModel?.row.cost)
       };
     }
 

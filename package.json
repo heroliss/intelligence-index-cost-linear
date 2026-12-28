@@ -1,0 +1,21 @@
+{
+  "name": "intelligence-index-cost-linear",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/stage-site.cjs",
+    "refresh": "node scripts/fetch_data.cjs",
+    "test": "node --test scripts/*.test.*",
+    "test:browser": "node scripts/browser-qa.cjs",
+    "check": "npm run lint && npm test && npm run build && npm run test:browser -- --root=_site",
+    "verify:live": "node scripts/verify-deployment.cjs --full",
+    "lint": "oxlint --deny-warnings app.js chart-math.mjs modules scripts"
+  },
+  "devDependencies": {
+    "oxlint": "1.99.0",
+    "playwright-core": "1.63.0"
+  }
+}

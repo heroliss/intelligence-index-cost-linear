@@ -1,3 +1,4 @@
+const { validRelease } = require('../chart-math.mjs');
 const { getBuffer } = require('./http.cjs');
 const { rebindBoard } = require('./arena-sources.cjs');
 
@@ -12,7 +13,7 @@ const LIVEBENCH_SUITE_KEYS = {
   Research: 'research',
   Design: 'design'
 };
-function parseSimpleCsv(text) {
+function parseSimpleCsv(text, {strict = false} = {}) {
   if (typeof text !== 'string' || !text.trim()) return [];
   const rows = [];
   let row = [], cell = '', inQuotes = false;
@@ -42,15 +43,19 @@ function parseSimpleCsv(text) {
       cell += ch;
     }
   }
+  if (inQuotes) throw Error('Unclosed CSV field');
   if (cell.length || row.length) {
     row.push(cell);
     if (row.some(v => v.trim() !== '')) rows.push(row);
   }
   if (rows.length < 2) return [];
   const headers = rows[0].map(h => h.trim());
+  if (new Set(headers).size !== headers.length) throw Error('Duplicate CSV header');
   return rows.slice(1).map(cols => {
+    if (strict && cols.length !== headers.length) throw Error('Uneven CSV row width');
     const obj = {};
     headers.forEach((h, idx) => {
+      if (h === '__proto__' || h === 'constructor' || h === 'prototype') throw Error('Unsupported CSV header');
       obj[h] = (cols[idx] ?? '').trim();
     });
     return obj;
@@ -74,7 +79,7 @@ function bindLiveBench(board, models) {
   const byModelId = new Map();
   for (const r of linked?.rows || []) {
     if (r.modelId) byModelId.set(r.modelId, {
-      overall: r.score, rank: r.rank, matchKind: r.matchKind,
+      overall: r.score, rank: r.rank, count:linked.rows.length, rawName:r.rawName, matchKind: r.matchKind,
       ...(r.lbCost != null ? { lbCost: r.lbCost } : {}), ...r.suites
     });
   }
@@ -139,14 +144,19 @@ function parseLiveBenchData({ tableCsv, categoriesJson, costCsv, releaseId, mode
   }, models);
 }
 
-async function discoverRelease(get) {
+async function discoverRelease(get, today = new Date().toISOString().slice(0,10)) {
   const html = (await get(LIVEBENCH_SITE_URL)).toString('utf8');
-  const path = html.match(/src=["'](\.?\/static\/js\/main\.[a-zA-Z0-9_-]+\.js)["']/)?.[1];
+  const path = html.match(/src=["'](\.?\/static\/js\/main\.[a-zA-Z0-9_-]+\.js(?:\?[^"']*)?)["']/)?.[1];
   if (!path) throw new Error('Release script not found');
   const js = (await get(new URL(path, LIVEBENCH_SITE_URL).href)).toString('utf8');
-  const lists = [...js.matchAll(/\[((?:"202\d{5}",?)+)\]/g)];
-  const ids = lists.flatMap(m => [...m[1].matchAll(/"(202\d{5})"/g)].map(x => x[1]))
-    .filter(id => id >= LIVEBENCH_FALLBACK_RELEASE && Number.isFinite(Date.parse(formatLiveBenchDate(id))));
+  // Read release lists only. A timestamp elsewhere in the bundle or a future
+  // release must not displace an available dataset.
+  const lists = [...js.matchAll(/\[\s*((?:["']20\d{6}["']\s*,?\s*)+)\]/g)];
+  const ids = lists.flatMap(m => [...m[1].matchAll(/["'](20\d{6})["']/g)].map(x => x[1]))
+    .filter(id => {
+      const day = formatLiveBenchDate(id);
+      return id >= LIVEBENCH_FALLBACK_RELEASE && validRelease(day) && day <= today;
+    });
   if (!ids.length) throw new Error('No published LiveBench release found');
   return ids.sort().at(-1);
 }
@@ -156,7 +166,7 @@ async function fetchLiveBench(models, previous, get = getBuffer) {
   const cached = [];
   try {
     let releaseId = prior?.releaseId || LIVEBENCH_FALLBACK_RELEASE;
-    if (!/^\d{8}$/.test(releaseId)) throw new Error('Invalid previous release');
+    if (!/^\d{8}$/.test(releaseId) || !validRelease(formatLiveBenchDate(releaseId))) throw new Error('Invalid previous release');
     try {
       const latest = await discoverRelease(get);
       if (latest < releaseId) throw new Error('Older release ignored');

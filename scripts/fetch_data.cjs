@@ -1,4 +1,6 @@
-const { buildMediaModels, cleanMediaShortName } = require('./media.cjs');
+const {validateCodingScores} = require('../modules/coding-index.mjs');
+const {attachTokenRates, fetchDecisions, TOKEN_PRICE_URL, DECISION_INDEX_URL} = require('./aa-leaderboards.cjs');
+const { buildMediaModels, cleanMediaShortName, mediaDetails, degradedTasks } = require('./media.cjs');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const crypto = require('node:crypto');
@@ -58,7 +60,7 @@ function readFlightRecords(pageHtml) {
   }
   const records = new Map();
   for (const line of chunks.join('').split('\n')) {
-    const match = line.match(/^([0-9a-f]+):([\[{].*)$/);
+    const match = line.match(/^([0-9a-f]+):([[{].*)$/);
     if (!match) continue;
     try { records.set(match[1], JSON.parse(match[2])); } catch { /* Non-JSON Flight records are not data. */ }
   }
@@ -95,18 +97,11 @@ function decryptPayload(encrypted, keyHex) {
   return zlib.gunzipSync(Buffer.concat([decipher.update(encrypted.subarray(0, -16)), decipher.final()]), { maxOutputLength: 64 * 1024 * 1024 });
 }
 
-function simplifyModel(model, capMap = null, hostMap = null) {
-  if (!model || typeof model !== 'object') return null;
-  const costObj = model.intelligenceIndexCostPerTask?.cost ?? model.intelligenceIndexCostPerTask;
-  const cost = costObj?.total;
-  const score = model.intelligenceIndex;
-  // Preserve the original positive-cost admission rule: zeroed source totals
-  // are not sufficient evidence that a hosted model is free to run.
-  if (!model.id || typeof model.name !== 'string' || !Number.isFinite(cost) || cost <= 0 || !Number.isFinite(score) || score < 0 || score > 100) return null;
-
+function modelMetadata(model) {
+  if (!model?.id || typeof model.name !== "string") return null;
   const entry = {
     id: model.id, slug: model.slug, name: model.name, shortName: model.shortName || model.name,
-    intelligenceIndex: score, cost, creator: creator(model.creator),
+    creator: creator(model.creator),
     isReasoning: !!model.isReasoning, isOpenWeights: !!model.isOpenWeights,
     deprecated: !!model.deprecated
   };
@@ -134,6 +129,19 @@ function simplifyModel(model, capMap = null, hostMap = null) {
       level: Number.isFinite(model.effort.level) ? model.effort.level : 0
     };
   }
+  return entry;
+}
+
+function simplifyModel(model, capMap = null, hostMap = null) {
+  if (!model || typeof model !== 'object') return null;
+  const costObj = model.intelligenceIndexCostPerTask?.cost ?? model.intelligenceIndexCostPerTask;
+  const cost = costObj?.total;
+  const score = model.intelligenceIndex;
+  // Preserve the original positive-cost admission rule: zeroed source totals
+  // are not sufficient evidence that a hosted model is free to run.
+  if (!model.id || typeof model.name !== 'string' || !Number.isFinite(cost) || cost <= 0 || !Number.isFinite(score) || score < 0 || score > 100) return null;
+
+  const entry = {...modelMetadata(model), intelligenceIndex: score, cost};
   if (Number.isFinite(model.intelligenceIndexTimePerTask) && model.intelligenceIndexTimePerTask > 0) {
     entry.timeSec = Number(model.intelligenceIndexTimePerTask.toFixed(2));
   }
@@ -291,6 +299,54 @@ function expectedCodingComponents(rows) {
   return maxCount;
 }
 
+const weightKey = (name, creator) => JSON.stringify([name?.trim().toLowerCase(),creator?.trim().toLowerCase()]);
+
+// A tool can run many underlying models. Only link a known release when
+// its creator matches and every record for that release is marked open.
+function openBaseWeights(models) {
+  const verified = new Map();
+  for (const m of models) {
+    if (!m.creator?.name || !m.family?.name) continue;
+    const key = weightKey(m.family.name,m.creator.name);
+    const old = verified.get(key);
+    verified.set(key, (old === undefined || old) && m.isOpenWeights === true);
+  }
+  return verified;
+}
+
+function codingVersion(page) {
+  return page.match(/Coding Agent Index v(\d+(?:\.\d+)+)/)?.[1] || null;
+}
+
+async function fetchCodingAgents(models, previous, getPage) {
+  try {
+    const page = (await getPage()).toString('utf8');
+    const raw = readCodingRows(page);
+    const version = codingVersion(page);
+    const requiredComponents = expectedCodingComponents(raw);
+    const openFamilyNames = openBaseWeights(models);
+    const rows = canonicalizeCodingAgents(
+      raw.map(row => simplifyCodingAgent(row, requiredComponents, openFamilyNames)).filter(Boolean)
+    );
+    validateRows(rows, 5, 'coding-agent');
+    validateCodingScores(rows, version);
+    if (previous?.codingAgentIndexVersion === version && rows.length < previous.codingAgents.length * 0.7) {
+      throw new Error('Coding-agent coverage fell below 70% on the same release');
+    }
+    return {version, rows, excluded:raw.length - rows.length};
+  } catch (error) {
+    // This leaderboard is published independently. A source outage or schema
+    // migration must not freeze healthy tables, or mix two index versions.
+    if (!Array.isArray(previous?.codingAgents) || !Number.isInteger(previous.codingAgentExcludedCount)) throw error;
+    const rows = previous.codingAgents.slice();
+    const version = previous.codingAgentIndexVersion;
+    validateRows(rows, 5, 'retained coding-agent');
+    validateCodingScores(rows, version);
+    console.warn('Retaining previous coding-agent index:', error.message);
+    return {version, rows, excluded: previous.codingAgentExcludedCount, cached:true};
+  }
+}
+
 function simplifyCodingAgent(row, requiredComponents = 3, openFamilyNames = null) {
   if (!row) return null;
   const cost = row.mean?.costUsd;
@@ -303,7 +359,7 @@ function simplifyCodingAgent(row, requiredComponents = 3, openFamilyNames = null
   const releaseShort = row.model?.release?.shortName || '';
   const isOpen = typeof row.model?.isOpenWeights === 'boolean'
     ? row.model.isOpenWeights
-    : !!(openFamilyNames && releaseShort && openFamilyNames.has(releaseShort.toLowerCase()));
+    : !!(openFamilyNames && releaseShort && creators.length === 1 && !row.isRouter && openFamilyNames.get(weightKey(releaseShort, creators[0].name)));
 
   const entry = {
     id: row.id, slug: row.agentSlug, name: row.displayLabel, shortName: row.shortLabel || row.displayLabel,
@@ -311,6 +367,7 @@ function simplifyCodingAgent(row, requiredComponents = 3, openFamilyNames = null
     creator: creator(modelCreator), agentCreator: creator(row.agentCreator),
     agentName: row.agentName, agentSlug: row.agentSlug, modelName: row.display?.model || row.model?.name,
     isReasoning: !!row.model?.isReasoning, isOpenWeights: isOpen,
+    ...(isOpen && !row.model?.isOpenWeights ? {weightSource:'model-release'} : {}),
     isDefault: !!row.isDefault, isRouter: !!row.isRouter, isUnavailable: !!row.isUnavailable,
     benchmarkCount: row.indexComponentCount
   };
@@ -407,13 +464,7 @@ function simplifyCyberModel(item, byId = null, bySlug = null, byFamily = null) {
   const inferredEff = base?.effort || (item.effort?.slug
     ? { slug: item.effort.slug, label: item.effort.label || item.effort.slug, level: Number.isFinite(item.effort.level) ? item.effort.level : (CYBER_EFFORT_LEVELS[item.effort.slug] || 0) }
     : inferEffortFromName(item.name, item.slug));
-  const isOpen = typeof item.isOpenWeights === 'boolean'
-    ? item.isOpenWeights
-    : base
-      ? !!base.isOpenWeights
-      : famBase
-        ? !!famBase.isOpenWeights
-        : /\b(?:deepseek|kimi|glm-|minimax|nemotron|gpt-oss|llama|gemma|mimo)\b|\b\d+(?:\.\d+)?[tb]\s+a\d+b\b/i.test(item.name);
+  const isOpen = typeof item.isOpenWeights === "boolean" ? item.isOpenWeights : (base?.isOpenWeights ?? famBase?.isOpenWeights) === true;
   const isReasoning = typeof item.isReasoning === 'boolean'
     ? item.isReasoning
     : base
@@ -436,19 +487,15 @@ function simplifyCyberModel(item, byId = null, bySlug = null, byFamily = null) {
     mitigationStatus: typeof item.mitigationStatus === 'string' ? item.mitigationStatus : null
   };
   if (base?.releaseDate) entry.releaseDate = base.releaseDate;
-  if (base?.openLicense || (isOpen && famBase?.openLicense)) entry.openLicense = base?.openLicense || famBase?.openLicense;
+  if (isOpen && base?.openLicense) entry.openLicense = base.openLicense;
+  if (isOpen && !base && !item.isOpenWeights) entry.weightSource = 'model-release';
   if (base?.parametersB) entry.parametersB = base.parametersB;
   if (base?.modalities) entry.modalities = base.modalities;
   if (item.release?.slug || base?.family || famBase?.family) {
     entry.family = base?.family || famBase?.family || { slug: item.release.slug, name: item.shortName || item.name };
   }
   if (inferredEff) entry.effort = inferredEff;
-  if (base?.timeSec) entry.timeSec = base.timeSec;
-  if (base?.subscores) entry.subscores = base.subscores;
-  if (base?.frontierScores) entry.frontierScores = base.frontierScores;
-  if (base?.domainScores) entry.domainScores = base.domainScores;
-  if (base?.expertElo) entry.expertElo = base.expertElo;
-  if (base?.providers) entry.providers = base.providers;
+  // A Cyber Index task does not have Intelligence Index timing or token billing.
   return entry;
 }
 
@@ -523,42 +570,33 @@ async function fetchModels(page, sourceUrl, previous, get = getBuffer, { include
 
   let mediaModels = [];
   if (includeMedia) {
-    let ttsRows = [];
-    try {
-      const ttsUrl = new URL('/text-to-speech', sourceUrl).href;
-      const ttsHtml = (await get(ttsUrl)).toString('utf8');
-      ttsRows = readTtsHostRows(ttsHtml);
-    } catch { /* Optional TTS page; degrade gracefully. */ }
-    try {
-      mediaModels = buildMediaModels({ imagePayload, videoPayload, ttsRows });
-    } catch { mediaModels = []; }
-    if (Array.isArray(previous?.mediaModels) && previous.mediaModels.length) {
-      const restored = [...mediaModels];
-      let didRestore = false;
-      for (const kind of ['image', 'video', 'tts']) {
-        const curKindCount = restored.filter(m => m.mediaKind === kind).length;
-        const prevKindRows = previous.mediaModels.filter(m => m.mediaKind === kind);
-        const minKindRows = prevKindRows.length >= 10
-          ? Math.max(10, Math.floor(prevKindRows.length * 0.5))
-          : Math.max(3, Math.floor(prevKindRows.length * 0.5));
-        if (prevKindRows.length >= 5 && curKindCount < minKindRows) {
-          console.warn(`Media modality "${kind}" degraded (${curKindCount} vs previous ${prevKindRows.length}); preserving previous ${kind} rows.`);
-          for (let i = restored.length - 1; i >= 0; i--) {
-            if (restored[i].mediaKind === kind) restored.splice(i, 1);
-          }
-          restoredSources.push('media.' + kind);
-          restored.push(...prevKindRows);
-          didRestore = true;
-        }
+    const [ttsRows, details] = await Promise.all([
+      get(new URL('/text-to-speech', sourceUrl).href)
+        .then(buffer => readTtsHostRows(buffer.toString('utf8')))
+        .catch(error => { console.warn('TTS source: ' + error.message); return []; }),
+      mediaDetails({sourceUrl, get, readFlightRecords, imagePayload, videoPayload})
+    ]);
+    restoredSources.push(...details.degraded);
+    const previousRows = Array.isArray(previous?.mediaModels) ? previous.mediaModels : [];
+    for (const kind of ['image', 'video', 'tts']) {
+      const prev = previousRows.filter(m => m.mediaKind === kind);
+      let rows = [];
+      try {
+        rows = buildMediaModels({
+          imagePayload: kind === 'image' ? imagePayload : null,
+          videoPayload: kind === 'video' ? videoPayload : null,
+          ttsRows: kind === 'tts' ? ttsRows : [], details: details.results, previous: prev
+        });
+      } catch (error) { console.warn('Media ' + kind + ': ' + error.message); }
+      const missing = degradedTasks(rows, prev, kind);
+      if (missing.length) {
+        console.warn('Media ' + kind + ' incomplete (' + missing.join(', ') + '), retaining the last complete track.');
+        restoredSources.push('media.' + kind);
+        rows = prev;
       }
-      if (didRestore) {
-        if (restored.length) validateRows(restored, 1, 'media-model');
-        mediaModels = restored;
-      } else if (mediaModels.length < 10) {
-        restoredSources.push('media');
-        mediaModels = previous.mediaModels;
-      }
+      mediaModels.push(...rows);
     }
+    if (mediaModels.length) validateRows(mediaModels, 1, 'media-model');
   }
 
   const capMap = new Map();
@@ -596,12 +634,10 @@ async function fetchModels(page, sourceUrl, previous, get = getBuffer, { include
   // Enrich byId/bySlug from raw upstream models that lacked positive general-index pricing
   for (const rawM of modelPayload.models) {
     if (!rawM?.id || byId.has(rawM.id)) continue;
-    const synth = simplifyModel({ ...rawM, intelligenceIndex: Number.isFinite(rawM.intelligenceIndex) ? rawM.intelligenceIndex : 50, intelligenceIndexCostPerTask: { total: 1 } }, capMap, hostMap);
-    if (synth) {
-      delete synth.timeSec;
-      byId.set(rawM.id, synth);
-      if (synth.slug && !bySlug.has(synth.slug)) bySlug.set(synth.slug, synth);
-    }
+    const meta = modelMetadata(rawM);
+    if (!meta) continue;
+    byId.set(rawM.id, meta);
+    if (meta.slug && !bySlug.has(meta.slug)) bySlug.set(meta.slug, meta);
   }
   let cyberModels = [];
   if (Array.isArray(modelPayload.cyberIndexModels)) {
@@ -611,7 +647,11 @@ async function fetchModels(page, sourceUrl, previous, get = getBuffer, { include
   }
   if (cyberModels.length < Math.max(3, (previous?.cyberModels?.length || 0) * 0.6) && Array.isArray(previous?.cyberModels) && previous.cyberModels.length >= 3) {
     restoredSources.push('cyber');
-    cyberModels = previous.cyberModels;
+    cyberModels = previous.cyberModels.map(row => {
+      const clean = {...row};
+      for (const key of ['timeSec','subscores','domainScores','frontierScores','expertElo','providers','costBreakdown','outTokens']) delete clean[key];
+      return clean;
+    });
   }
   const changelog = simplifyChangelog(modelPayload.changelog, modelPayload.models);
 
@@ -638,8 +678,15 @@ const VOLATILE_SNAPSHOT_KEYS = new Set([
   'timeSec'
 ]);
 
+function sourceHealth(cached, previous) {
+  const health = {cached};
+  if (cached.length) health.retainedAt = Object.fromEntries(cached.map(key=>[key,
+    previous?.sourceHealth?.retainedAt?.[key] ?? previous?.updatedAt ?? null]));
+  return health;
+}
+
 function comparable(snapshot) {
-  const { updatedAt, diffEvents, ...data } = snapshot;
+  const { updatedAt: _updated, diffEvents: _events, ...data } = snapshot;
   return JSON.stringify(data, (key, value) => {
     if (VOLATILE_SNAPSHOT_KEYS.has(key)) return undefined;
     // Facet tuples keep sample sizes for offline recalculation. New scores
@@ -650,21 +697,30 @@ function comparable(snapshot) {
   });
 }
 
+// Ignore routine jitter. Compare against the last published snapshot so
+// gradual drift eventually crosses the threshold. Times are in seconds,
+// except for TTS time-to-first-audio, which is in milliseconds.
 function hasMaterialLatencyShift(previous, output) {
-  for (const suite of ['models', 'codingAgents', 'mediaModels']) {
-    const prevRows = Array.isArray(previous?.[suite]) ? previous[suite] : [];
-    const nextRows = Array.isArray(output?.[suite]) ? output[suite] : [];
-    if (!prevRows.length || !nextRows.length) continue;
-    const prevById = new Map(prevRows.filter(r => r?.id).map(r => [r.id, r]));
-    for (const cur of nextRows) {
-      const old = cur?.id ? prevById.get(cur.id) : null;
+  function shifted(a, b, minimum) {
+    if (!Number.isFinite(a) || !Number.isFinite(b)) return Number.isFinite(a) !== Number.isFinite(b);
+    return Math.abs(b - a) >= Math.max(minimum, a * 0.2);
+  }
+  for (const [suite, noiseFloor] of [['models', 15], ['codingAgents', 15], ['decisionModels', 0.005], ['mediaModels', 0.1]]) {
+    const prevById = new Map((previous?.[suite] || []).map(r => [r.id, r]));
+    for (const cur of output?.[suite] || []) {
+      const old = prevById.get(cur.id);
       if (!old) continue;
-      const a = typeof old.timeSec === 'number' && Number.isFinite(old.timeSec) ? old.timeSec : null;
-      const b = typeof cur.timeSec === 'number' && Number.isFinite(cur.timeSec) ? cur.timeSec : null;
-      if ((a === null) !== (b === null)) return true;
-      if (a !== null && b !== null) {
-        const diff = Math.abs(b - a);
-        if (diff >= 15 && diff / Math.max(a, 1e-6) >= 0.2) return true;
+      if (shifted(old.timeSec, cur.timeSec, noiseFloor)) return true;
+      if (suite === 'decisionModels') {
+        for (const [key, value] of Object.entries(cur.decisions || {})) {
+          if (shifted(old.decisions?.[key]?.timeSec, value.timeSec, noiseFloor)) return true;
+        }
+      }
+      if (cur.mediaKind === 'tts' && (shifted(old.mediaRaw?.ttfaMs, cur.mediaRaw?.ttfaMs, 30)
+          || shifted(old.mediaRaw?.cps, cur.mediaRaw?.cps, 5))) return true;
+      if (cur.providers?.length) {
+        const oldHosts = new Map((old.providers || []).map(p => [p.host, p.timeSec]));
+        if (cur.providers.some(p => shifted(oldHosts.get(p.host), p.timeSec, noiseFloor))) return true;
       }
     }
   }
@@ -693,20 +749,24 @@ async function main() {
   let previous;
   try { previous = JSON.parse(await fs.readFile(outPath, 'utf8')); }
   catch (error) { if (error.code !== 'ENOENT') throw error; }
-  const [modelPage, codingPageBuffer] = await Promise.all([getBuffer(sourceUrl), getBuffer(codingAgentSourceUrl)]);
-  const codingPage = codingPageBuffer.toString('utf8');
-  const rawCodingRows = readCodingRows(codingPage);
+  const modelPage = await getBuffer(sourceUrl);
   const { models, cyberModels, mediaModels, changelog, manifestPath, hostsManifestPath, unpricedModels, restoredSources } = await fetchModels(modelPage.toString('utf8'), sourceUrl, previous, getBuffer, { includeHosts: true, includeMedia: true });
   const frontierModels = buildFrontierModels(models);
   const offline = process.env.DISABLE_EXTERNAL_ARENAS === '1';
-  const [arena, lb] = await Promise.all([
+  const [arena, lb, tokenPrices, decisions, coding] = await Promise.all([
     offline ? fetchHumanArenas(models, previous, async () => { throw new Error('disabled'); })
       : fetchHumanArenas(models, previous),
     offline ? { ...bindLiveBench(previous?.orgLeaderboards?.livebench, models), cached: ['livebench'] }
-      : fetchLiveBench(models, previous)
+      : fetchLiveBench(models, previous),
+    attachTokenRates(models, previous, async url => readFlightRecords((await getBuffer(url)).toString('utf8'))),
+    fetchDecisions(previous, getBuffer, readFlightRecords),
+    fetchCodingAgents(models, previous, () => getBuffer(codingAgentSourceUrl))
   ]);
   const { humanArenaModels, lmArenaPublishDate, arenaBoards } = arena;
   const { board: livebenchBoard, byModelId: livebenchByModelId } = lb;
+  if (tokenPrices.cached) restoredSources.push('tokenRates');
+  if (coding.cached) restoredSources.push('codingAgents');
+  if (decisions.cached) restoredSources.push('decisions');
   const cached = [...new Set([...restoredSources, ...arena.cached, ...lb.cached])].sort();
   if (livebenchByModelId.size) {
     for (const m of models) {
@@ -720,24 +780,20 @@ async function main() {
   }
   const orgLeaderboards = {
     ...(livebenchBoard ? { livebench: livebenchBoard } : {}),
-    ...(arenaBoards || {})
+    ...arenaBoards
   };
-  const openFamilyNames = new Set(
-    models.filter(m => m.isOpenWeights && m.family?.name).map(m => m.family.name.toLowerCase())
-  );
-  const requiredComponents = expectedCodingComponents(rawCodingRows);
-  const codingAgents = canonicalizeCodingAgents(
-    rawCodingRows.map(row => simplifyCodingAgent(row, requiredComponents, openFamilyNames)).filter(Boolean)
-  );
-  validateRows(codingAgents, 5, 'coding-agent');
+  const {version: codingAgentIndexVersion, rows: codingAgents, excluded: codingAgentExcludedCount} = coding;
   const output = {
-    schemaVersion: 3, source: 'Artificial Analysis', sourceUrl, manifestPath,
+    schemaVersion: 4, source: 'Artificial Analysis', sourceUrl, manifestPath,
     ...(hostsManifestPath ? { hostsManifestPath } : {}),
     updatedAt: new Date().toISOString(), updateIntervalHours: 2,
-    sourceHealth: { cached },
+    sourceHealth: sourceHealth(cached, previous),
     ...(changelog.length ? { changelog } : {}),
     modelIndexVersion: modelPage.toString('utf8').match(/Artificial Analysis Intelligence Index v([\d.]+)/)?.[1] || null,
     modelCount: models.length, models, unpricedModels,
+    tokenPriceSource: TOKEN_PRICE_URL, tokenPriceCount: tokenPrices.count,
+    decisionSource: DECISION_INDEX_URL, decisionVersion: decisions.version,
+    decisionCount: decisions.rows.length, decisionUnpriced: decisions.excluded, decisionModels: decisions.rows,
     preferenceVersion: require('../modules/preferences.mjs').PREFERENCE_VERSION,
     frontierVersion: require('../modules/benchmarks.mjs').FRONTIER_VERSION,
     ...(frontierModels.length ? {
@@ -747,7 +803,7 @@ async function main() {
     } : {}),
     ...(humanArenaModels.length ? {
       lmArenaSourceUrl: 'https://arena.ai/leaderboard',
-      designArenaSourceUrl: 'https://intelligence.ai/leaderboard/website',
+      designArenaSourceUrl: 'https://intelligence.ai/leaderboard/code/website',
       ...(lmArenaPublishDate ? { lmArenaPublishDate } : {}),
       humanArenaCount: humanArenaModels.length,
       humanArenaModels
@@ -755,9 +811,9 @@ async function main() {
     ...(Object.keys(orgLeaderboards).length ? { orgLeaderboards } : {}),
     codingAgentSourceUrl,
     codingAgentMethodologyUrl: 'https://artificialanalysis.ai/methodology/coding-agents-benchmarking',
-    codingAgentIndexVersion: codingPage.match(/Coding Agent Index v([\d.]+)/)?.[1] || null,
+    codingAgentIndexVersion,
     codingAgentCount: codingAgents.length,
-    codingAgentExcludedCount: rawCodingRows.length - codingAgents.length,
+    codingAgentExcludedCount,
     codingAgents,
     ...(cyberModels.length ? {
       cyberSourceUrl: 'https://artificialanalysis.ai/cyber',
@@ -765,7 +821,8 @@ async function main() {
       cyberModels
     } : {}),
     ...(mediaModels.length ? {
-      mediaSourceUrl: 'https://artificialanalysis.ai/image',
+      mediaVersion: require('../modules/media.mjs').MEDIA_VERSION,
+      mediaSourceUrl: 'https://artificialanalysis.ai/image/leaderboard/text-to-image',
       mediaModelCount: mediaModels.length,
       mediaModels
     } : {})
@@ -776,11 +833,11 @@ async function main() {
   console.log('Frontier coverage:', coverage);
   if (cached.length) console.warn('::warning::Using cached tables: ' + cached.join(', '));
   const changed = await writeSnapshot(outPath, output, previous);
-  console.log(`${changed ? 'Wrote' : 'Unchanged:'} ${models.length} models, ${frontierModels.length} frontier, ${humanArenaModels.length} human-arena, ${livebenchBoard?.rows?.length || 0} livebench, ${codingAgents.length} coding agents, ${cyberModels.length} cyber, ${mediaModels.length} media; checked ${new Date().toISOString()}`);
+  console.log(`${changed ? 'Wrote' : 'Unchanged:'} ${models.length} models (${tokenPrices.count} token prices), ${decisions.rows.length} decision, ${frontierModels.length} frontier, ${humanArenaModels.length} human-arena, ${livebenchBoard?.rows?.length || 0} livebench, ${codingAgents.length} coding agents, ${cyberModels.length} cyber, ${mediaModels.length} media; checked ${new Date().toISOString()}`);
   if (process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT, `changed=${changed}\n`);
   if (process.env.GITHUB_STEP_SUMMARY) await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,
-    `### Multi-source benchmark data check\n- Checked: ${new Date().toISOString()}\n- Models: ${models.length}\n- Frontier hard-eval models: ${frontierModels.length}\n- Human & Aesthetic Arena models: ${humanArenaModels.length}\n- LiveBench 2.0 models: ${livebenchBoard?.rows?.length || 0} (matched ${livebenchBoard?.matchedCount || 0})\n- Coding-agent variants: ${codingAgents.length}\n- Cyber-index models: ${cyberModels.length}\n- Multimodal generation models (Image/Video/TTS): ${mediaModels.length}\n- Excluded coding-agent rows without comparable score/cost: ${output.codingAgentExcludedCount}\n- Cached sources: ${cached.join(', ') || 'none'}\n- Snapshot changed: ${changed}\n`);
+    `### Multi-source benchmark data check\n- Checked: ${new Date().toISOString()}\n- Models: ${models.length}\n- Token prices by exact ID: ${tokenPrices.count}\n- Decision Index v${decisions.version}: ${decisions.rows.length} priced, ${decisions.excluded.length} without price\n- Frontier hard-eval models: ${frontierModels.length}\n- Human & Aesthetic Arena models: ${humanArenaModels.length}\n- LiveBench 2.0 models: ${livebenchBoard?.rows?.length || 0} (matched ${livebenchBoard?.matchedCount || 0})\n- Coding-agent variants: ${codingAgents.length}\n- Cyber-index models: ${cyberModels.length}\n- Multimodal generation models (Image/Video/TTS): ${mediaModels.length}\n- Excluded coding-agent rows without comparable score/cost: ${output.codingAgentExcludedCount}\n- Cached sources: ${cached.join(', ') || 'none'}\n- Snapshot changed: ${changed}\n`);
 }
 
-module.exports = { getBuffer, readFlightRecords, readManifests, decryptPayload, simplifyModel, simplifyCyberModel, simplifyChangelog, buildFrontierModels, eloToWinPct, buildModelArenaIndex, buildHumanArenaModels, fetchHumanArenas, parseSimpleCsv, parseLiveBenchData, fetchLiveBench, buildOrgArenaBoards, readTtsHostRows, cleanMediaShortName, buildMediaModels, buildSnapshotDiff, resolveFlightReference, readCodingRows, expectedCodingComponents, simplifyCodingAgent, canonicalizeCodingAgents, validateRows, fetchModels, writeSnapshot };
+module.exports = { hasMaterialLatencyShift, fetchCodingAgents, sourceHealth, modelMetadata, validateCodingScores, openBaseWeights, getBuffer, readFlightRecords, readManifests, decryptPayload, simplifyModel, simplifyCyberModel, simplifyChangelog, buildFrontierModels, eloToWinPct, buildModelArenaIndex, buildHumanArenaModels, fetchHumanArenas, parseSimpleCsv, parseLiveBenchData, fetchLiveBench, buildOrgArenaBoards, readTtsHostRows, cleanMediaShortName, buildMediaModels, buildSnapshotDiff, resolveFlightReference, readCodingRows, expectedCodingComponents, simplifyCodingAgent, canonicalizeCodingAgents, validateRows, fetchModels, writeSnapshot };
 if (require.main === module) main().catch(error => { console.error(error.stack || error); process.exitCode = 1; });

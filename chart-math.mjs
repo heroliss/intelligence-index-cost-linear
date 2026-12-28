@@ -17,8 +17,8 @@ export function ticks(min, max, count = 8) {
 export function paretoFrontier(rows, xOf = d => d.cost) {
   let best = -Infinity;
   return [...rows]
-    .filter(row => Number.isFinite(xOf(row)) && xOf(row) >= 0)
-    .sort((a, b) => xOf(a) - xOf(b) || b.intelligenceIndex - a.intelligenceIndex)
+    .filter(row => Number.isFinite(xOf(row)) && xOf(row) >= 0 && Number.isFinite(row.intelligenceIndex))
+    .sort((a, b) => xOf(a) - xOf(b) || b.intelligenceIndex - a.intelligenceIndex || String(a.id).localeCompare(String(b.id)))
     .filter(row => {
       if (row.intelligenceIndex <= best) return false;
       best = row.intelligenceIndex;
@@ -57,6 +57,17 @@ export function dataBounds(rows, xOf = d => d.cost) {
   const minY = Math.min(0, ...rows.map(d => d.intelligenceIndex));
   const y = minY < 0 ? Math.floor(minY / 5) * 5 - 2 : 0;
   return {x: 0, y, width: maxX * 1.08, height: Math.ceil(maxY / 5) * 5 - y};
+}
+
+// Give high, tightly grouped results space without cutting off a single score.
+// Full zero-based bounds remain available through Fit all and shared views.
+export function focusedBounds(rows, bounds, width = bounds.width) {
+  const min = Math.min(...rows.map(row => row.intelligenceIndex));
+  const top = bounds.y + bounds.height;
+  const floor = Math.floor((min - 4) / 5) * 5;
+  const y = rows.length >= 3 && min > 32 && floor > top * 0.32
+    ? Math.max(bounds.y, Math.min(floor, top - 20)) : bounds.y;
+  return {...bounds, y, height: top - y, width:Math.min(bounds.width, width)};
 }
 
 export function effortTrajectories(rows, xOf = d => d.cost) {
@@ -125,19 +136,14 @@ export function validRows(rows) {
 
 const tableCollator = new Intl.Collator('zh-CN', {numeric: true, sensitivity: 'base'});
 
-// Smooth C1 IRT pass-odds hybrid curve:
-// - anchor = 50: natural 50% pass-rate balance point where utility equals 50 for all weights.
-// - ceiling = 105: regularized benchmark asymptote (~5% irreducible item noise), keeping s=100 finite.
-// - weight = 0: pure cost-efficiency (constant utility = 50 for positive scores).
-// - weight = 1: exact linear utility = score (Index / Cost).
-// - weight > 1: compounds pass rate (s/50)^w with error-headroom compression ((105-50)/(105-s))^((w-1)^2/w).
+// Constant elasticity preference. A relative gain g justifies (1+g)^α times
+// the price. This is a user setting, independent of success probabilities.
 export const VALUE_WEIGHT = Object.freeze({
   min: 0,
   max: 25,
   step: 0.1,
   default: 3,
-  anchor: 50,
-  ceiling: 105
+  anchor: 50
 });
 
 export const MIN_SCORE = Object.freeze({
@@ -152,16 +158,16 @@ export const MAX_COST_PRESETS = Object.freeze([0, 0.02, 0.05, 0.1, 0.25, 0.5, 1,
 export const VALUE_PRESETS = Object.freeze([
   Object.freeze({value: 0, id: 'cost', zh: '纯成本', en: 'Cost only'}),
   Object.freeze({value: 1, id: 'linear', zh: '线性', en: 'Linear'}),
-  Object.freeze({value: 3, id: 'balanced', zh: '均衡', en: 'Balanced'}),
-  Object.freeze({value: 6, id: 'mainstream', zh: '主力', en: 'Mainstream'}),
-  Object.freeze({value: 10, id: 'flagship', zh: '旗舰', en: 'Flagship'}),
-  Object.freeze({value: 22, id: 'sota', zh: '极限', en: 'SOTA'})
+  Object.freeze({value: 3, id: 'balanced', zh: '常用', en: 'Default'}),
+  Object.freeze({value: 6, id: 'mainstream', zh: '重分数', en: 'Quality'}),
+  Object.freeze({value: 10, id: 'flagship', zh: '高权重', en: 'High'}),
+  Object.freeze({value: 22, id: 'sota', zh: '极高', en: 'Very high'})
 ]);
 
 export const SUBSCRIPTION_TIERS = Object.freeze([
-  Object.freeze({price: 20, id: 'pro', zh: 'Pro $20', en: 'Pro $20'}),
-  Object.freeze({price: 100, id: 'max', zh: 'Max $100', en: 'Max $100'}),
-  Object.freeze({price: 200, id: 'ultra', zh: 'Ultra $200', en: 'Ultra $200'})
+  Object.freeze({price: 20, id: 'pro', zh: '$20', en: '$20'}),
+  Object.freeze({price: 100, id: 'max', zh: '$100', en: '$100'}),
+  Object.freeze({price: 200, id: 'ultra', zh: '$200', en: '$200'})
 ]);
 
 export const MONTHLY_USAGE = Object.freeze({
@@ -169,7 +175,7 @@ export const MONTHLY_USAGE = Object.freeze({
   maxTasks: 1000,
   defaultModelTasks: 60,
   defaultAgentTasks: 30,
-  minFee: 5,
+  minFee: 0.01,
   maxFee: 1000,
   defaultFee: 20
 });
@@ -202,31 +208,23 @@ function validateMaxCost(maxCost) {
 export function capabilityUtility(score, weight = VALUE_WEIGHT.default) {
   validateValueWeight(weight);
   if (typeof score !== 'number' || !Number.isFinite(score) || score < 0) return null;
-  if (score === 0) return 0;
   if (weight === 0) return VALUE_WEIGHT.anchor;
-  if (weight === 1) return score === 0 ? 0 : score;
-  const {anchor, ceiling} = VALUE_WEIGHT;
-  const passGain = (score / anchor) ** weight;
-  if (weight < 1) {
-    const utility = anchor * passGain;
-    return Number.isFinite(utility) ? (utility === 0 ? 0 : utility) : null;
-  }
-  const clamped = Math.min(score, ceiling - 0.5);
-  const beta = (weight - 1) ** 2 / weight;
-  const headroomGain = ((ceiling - anchor) / (ceiling - clamped)) ** beta;
-  const utility = anchor * passGain * headroomGain;
-  return Number.isFinite(utility) ? (utility === 0 ? 0 : utility) : null;
+  if (weight === 1) return score || 0;
+  if (score === 0) return 0;
+  const utility = VALUE_WEIGHT.anchor * (score / VALUE_WEIGHT.anchor) ** weight;
+  return Number.isFinite(utility) ? utility : null;
 }
 
 export function valuePerDollar(row, weight = VALUE_WEIGHT.default, minScore = MIN_SCORE.default, maxCost = 0) {
   validateValueWeight(weight);
   validateMinScore(minScore);
   validateMaxCost(maxCost);
+  if (row?.isUnavailable || row?.deprecated) return null;
   const score = row?.intelligenceIndex, cost = row?.cost;
   if (typeof score !== 'number' || !Number.isFinite(score) || score < 0 || typeof cost !== 'number' || !Number.isFinite(cost) || cost <= 0) return null;
   if (minScore > 0 && score < minScore) return null;
   if (maxCost > 0 && cost > maxCost) return null;
-  if (score === 0) return 0;
+  if (score === 0 && weight !== 0) return 0;
   // Preserve the original ratio bit-for-bit at weight 1.
   if (weight === 1) {
     const linear = score / cost;
@@ -271,53 +269,41 @@ export function subscriptionVerdict(costPerTask, monthlyTasks, monthlyFee = MONT
   if (apiBill === null || breakeven === null) return null;
   const delta = apiBill - monthlyFee;
   const ratio = apiBill / monthlyFee;
-  const status = ratio < 0.95 ? 'api-cheaper' : ratio > 1.05 ? 'sub-cheaper' : 'near-breakeven';
+  const status = ratio < 0.95 ? 'below-fee' : ratio > 1.05 ? 'above-fee' : 'near-fee';
   return {apiBill, monthlyFee, breakeven, delta, ratio, status};
 }
 
-export function historicalFrontierSummary(rows, cutoffDate, xOf = d => d.cost) {
-  if (typeof cutoffDate !== 'string' || !cutoffDate) return null;
-  const datedRows = rows.filter(r => typeof r?.releaseDate === 'string' && r.releaseDate);
-  const pastRows = datedRows.filter(r => r.releaseDate <= cutoffDate);
-  const pastFrontier = paretoFrontier(pastRows, xOf);
-  const currentFrontier = paretoFrontier(rows, xOf);
-  const currentMaxScore = rows.length ? Math.max(...rows.map(r => r.intelligenceIndex)) : null;
-  if (!pastRows.length) {
-    return {
-      cutoffDate,
-      pastCount: 0,
-      totalCount: rows.length,
-      pastFrontier: [],
-      currentFrontier,
-      pastMaxScore: null,
-      currentMaxScore,
-      milestone: null,
-      pastMinCost: null,
-      currentMinCost: null,
-      deflationFactor: null
-    };
-  }
-  const pastMaxScore = Math.max(...pastRows.map(r => r.intelligenceIndex));
-  const thresholds = [55, 50, 45, 40, 35, 30, 20];
-  const milestone = thresholds.find(t => pastRows.some(r => r.intelligenceIndex >= t && r.cost > 0))
-    ?? Math.max(1, Math.floor(pastMaxScore));
-  const pastQualified = pastRows.filter(r => r.intelligenceIndex >= milestone && r.cost > 0);
-  const curQualified = rows.filter(r => r.intelligenceIndex >= milestone && r.cost > 0);
-  const pastMinCost = pastQualified.length ? Math.min(...pastQualified.map(r => r.cost)) : null;
-  const currentMinCost = curQualified.length ? Math.min(...curQualified.map(r => r.cost)) : null;
-  const deflationFactor = pastMinCost && currentMinCost ? pastMinCost / currentMinCost : null;
+export function validRelease(date) {
+  if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+  const ms = Date.parse(date + 'T00:00:00Z');
+  return Number.isFinite(ms) && new Date(ms).toISOString().slice(0, 10) === date;
+}
+
+export function shiftMonthsIso(date, months) {
+  if (!validRelease(date) || !Number.isSafeInteger(months)) return null;
+  const [year, month, day] = date.split('-').map(Number);
+  const lastDay = new Date(Date.UTC(year, month + months, 0)).getUTCDate();
+  const shifted = new Date(Date.UTC(year, month + months - 1, Math.min(day, lastDay)));
+  return Number.isFinite(shifted.getTime()) ? shifted.toISOString().slice(0, 10) : null;
+}
+
+// Both cohorts use today's snapshot. Missing release dates cannot be assigned to either cohort.
+export function releaseCohortSummary(rows, cutoffDate) {
+  if (!validRelease(cutoffDate)) return null;
+  const dated = rows.filter(row => validRelease(row.releaseDate) && Number.isFinite(row.intelligenceIndex)
+    && Number.isFinite(row.cost) && row.cost > 0 && !row.deprecated && !row.isUnavailable);
+  const past = dated.filter(row => row.releaseDate <= cutoffDate);
+  const pastFrontier = paretoFrontier(past);
+  const currentFrontier = paretoFrontier(dated);
+  const pastMaxScore = pastFrontier.at(-1)?.intelligenceIndex ?? null;
+  const milestone = pastMaxScore == null ? null : Math.floor(pastMaxScore / 5) * 5;
+  const minimum = frontier => milestone == null ? null
+    : frontier.find(row => row.intelligenceIndex >= milestone)?.cost ?? null;
   return {
-    cutoffDate,
-    pastCount: pastRows.length,
-    totalCount: rows.length,
-    pastFrontier,
-    currentFrontier,
-    pastMaxScore,
-    currentMaxScore,
-    milestone,
-    pastMinCost,
-    currentMinCost,
-    deflationFactor
+    cutoffDate, pastCount: past.length, totalCount: dated.length,
+    pastFrontier, currentFrontier, pastMaxScore, milestone,
+    currentMaxScore: currentFrontier.at(-1)?.intelligenceIndex ?? null,
+    pastMinCost: minimum(pastFrontier), currentMinCost: minimum(currentFrontier)
   };
 }
 
@@ -395,202 +381,9 @@ export function radarRadiusRatio(val, scaleMin = 0, scaleMax = 100, innerRatio =
   return 0.04 + (innerRatio - 0.04) * Math.max(0, val / scaleMin);
 }
 
-export const SCENARIO_PILLARS = Object.freeze([
-  Object.freeze({key: 'coding', zh: '工程编程与终端', en: 'Coding & CLI'}),
-  Object.freeze({key: 'reasoning', zh: '复杂推理与超长文', en: 'Reasoning & Long-Doc'}),
-  Object.freeze({key: 'visual', zh: '视觉审美与多模态', en: 'Visual & Multimodal'}),
-  Object.freeze({key: 'vibe', zh: '交流人味与去套话', en: 'Chat Vibe & Anti-Slop'}),
-  Object.freeze({key: 'rigor', zh: '专业交付与低幻觉', en: 'Deliverables & Rigor'})
-]);
-
-export const SCENARIO_PRESETS = Object.freeze([
-  Object.freeze({id: 'default', zh: '官方默认基准', en: 'Official Default', weights: null}),
-  Object.freeze({id: 'fullstack', zh: '全栈研发与终端', en: 'Full-Stack & CLI', weights: Object.freeze({coding: 5, reasoning: 3, visual: 2, vibe: 1, rigor: 2})}),
-  Object.freeze({id: 'aesthetic', zh: '审美设计与前端', en: 'Design & UI Craft', weights: Object.freeze({coding: 2, reasoning: 1, visual: 5, vibe: 3, rigor: 1})}),
-  Object.freeze({id: 'research', zh: '严肃投研与办公', en: 'Research & Docs', weights: Object.freeze({coding: 1, reasoning: 4, visual: 1, vibe: 1, rigor: 5})}),
-  Object.freeze({id: 'assistant', zh: '高人味去套话助理', en: 'Natural Chat', weights: Object.freeze({coding: 1, reasoning: 2, visual: 2, vibe: 5, rigor: 2})}),
-  Object.freeze({id: 'longvision', zh: '长文档与图文全能', en: 'Long-Doc & Vision', weights: Object.freeze({coding: 1, reasoning: 5, visual: 4, vibe: 1, rigor: 3})})
-]);
-
-export const COST_PROFILES = Object.freeze([
-  Object.freeze({id: 'benchmark', zh: '成本：基准实测均价', en: 'Cost: Benchmark Avg'}),
-  Object.freeze({id: 'chat', zh: '成本：日常轻量问答', en: 'Cost: Light Q&A'}),
-  Object.freeze({id: 'longdoc', zh: '成本：长文档重输入', en: 'Cost: Long-Context Input'}),
-  Object.freeze({id: 'reasoning', zh: '成本：重度推理攻坚', en: 'Cost: Heavy Reasoning'})
-]);
-
-function eloPct(elo, center, scale) {
-  return typeof elo === 'number' && Number.isFinite(elo)
-    ? 100 / (1 + Math.pow(10, (center - elo) / scale))
-    : null;
-}
-
-function meanFinite(arr) {
-  const valid = arr.filter(v => typeof v === 'number' && Number.isFinite(v));
-  return valid.length ? valid.reduce((a, b) => a + b, 0) / valid.length : null;
-}
-
-export function computeScenarioScore(row, weights) {
-  const baseScore = row?._baseIndex ?? row?.intelligenceIndex ?? 0;
-  if (!row || !weights || typeof weights !== 'object') return baseScore;
-  const wEntries = SCENARIO_PILLARS.map(p => [p.key, Number(weights[p.key]) || 0]).filter(([, w]) => w > 0);
-  if (!wEntries.length) return baseScore;
-
-  const sub = row.subscores || {};
-  const fr = row.frontierScores || {};
-  const hs = row.humanScores || {};
-  const dm = row.domainScores || {};
-  const exp = row.expertElo || {};
-  const pb = row.personality || {};
-  const lb = row.livebench || {};
-  const fallback = 0.65 * baseScore + 0.35 * 45;
-
-  // 1. Visual & Multimodal: anchor on blind Design Arena 5D, supported by WebDev interactive craft,
-  //    3D/Motion & LiveBench Design; models missing all 5 Design Arena suites blend WebDev with fallback.
-  const daUnified = meanFinite([hs.designWeb, hs.designUi, hs.creativeCraft]);
-  const webCraft = typeof hs.webdev === 'number' && Number.isFinite(hs.webdev) ? hs.webdev : null;
-  const uiTasteCore = daUnified !== null
-    ? (webCraft !== null ? 0.72 * daUnified + 0.28 * webCraft : daUnified)
-    : (webCraft !== null ? 0.56 * webCraft + 0.44 * fallback : null);
-  const spatialVal = hs.spatialMotion ?? meanFinite([eloPct(exp.aa3d, 1030, 380), eloPct(exp.code2video, 1050, 580)]);
-  const lbDesignCal = lb.design != null ? Math.max(0, Math.min(100, (lb.design - 38) * 1.48)) : null;
-  const visualAux = meanFinite([spatialVal, lbDesignCal]);
-  const aestheticCore = uiTasteCore !== null
-    ? (visualAux !== null ? 0.76 * uiTasteCore + 0.24 * visualAux : uiTasteCore)
-    : (visualAux !== null ? 0.62 * visualAux + 0.38 * fallback : null);
-  // Prevent models missing all aesthetic arenas from winning visual scenarios on MMMU-Pro alone
-  const mmmuScaled = sub.mmmuPro != null ? Math.max(0, Math.min(100, (sub.mmmuPro - 30) * 1.15)) : null;
-  const visualVal = aestheticCore !== null && mmmuScaled !== null
-    ? 0.76 * aestheticCore + 0.24 * mmmuScaled
-    : aestheticCore !== null
-      ? aestheticCore
-      : mmmuScaled !== null
-        ? 0.58 * mmmuScaled + 0.42 * fallback
-        : null;
-
-  // 2. Chat Vibe & Anti-Slop: penalize high-slop sycophancy without punishing clean flagships,
-  //    and blend with fallback when blind human chat votes are absent.
-  const antiSlopRaw = hs.antiSlop ?? (pb.slop != null ? Math.max(0, 100 - pb.slop) : null);
-  const antiSlopCal = antiSlopRaw !== null ? 14 + 0.72 * antiSlopRaw : null;
-  const vibeCore = hs.chatVibe != null && antiSlopCal !== null
-    ? 0.68 * hs.chatVibe + 0.32 * antiSlopCal
-    : hs.chatVibe != null
-      ? hs.chatVibe
-      : antiSlopCal !== null
-        ? 0.58 * antiSlopCal + 0.42 * fallback
-        : null;
-  const personalityTone = meanFinite([pb.warmth, pb.expressiveness]);
-  const vibeVal = vibeCore !== null && personalityTone !== null
-    ? 0.82 * vibeCore + 0.18 * personalityTone
-    : vibeCore ?? (personalityTone !== null ? 0.55 * personalityTone + 0.45 * fallback : null);
-
-  // 3. Coding & CLI: align core SWE/Terminal ceilings (~49% / ~67%) with optional WebDev/LiveBench/SRE scales
-  //    so missing an optional external table neither penalizes nor inflates a model by +12 pts.
-  const fcRaw = sub.frontierCode ?? fr.frontierCode;
-  const tbRaw = sub.terminalBench ?? fr.terminal4;
-  const codingCore = meanFinite([
-    fcRaw != null ? Math.min(100, fcRaw * 1.38) : null,
-    tbRaw != null ? Math.min(100, tbRaw * 1.12) : null
-  ]);
-  const codingExt = meanFinite([
-    fr.itBenchSre != null ? Math.min(100, fr.itBenchSre * 1.28) : null,
-    webCraft,
-    lb.coding != null ? Math.max(0, Math.min(100, (lb.coding - 32) * 1.15)) : null,
-    lb.longAgentic != null ? Math.min(100, lb.longAgentic * 0.88) : null
-  ]);
-  const codingVal = codingCore !== null && codingExt !== null
-    ? 0.62 * codingCore + 0.38 * codingExt
-    : (codingCore ?? codingExt);
-
-  // 4. Complex Reasoning & Long-Context: align LiveBench Reasoning (74-95% raw) to AA hard reasoning distribution.
-  const mlcrRaw = sub.mlcr ?? fr.mlcr;
-  const reasoningCore = meanFinite([
-    sub.hleDiamond ?? fr.hleDiamond,
-    sub.critptAgentic ?? fr.critptAgent,
-    sub.science ?? fr.science,
-    mlcrRaw != null ? Math.min(100, mlcrRaw * 1.75) : null,
-    fr.automation
-  ]);
-  const lbRsnCal = lb.reasoning != null ? Math.max(0, Math.min(100, (lb.reasoning - 52) * 1.6)) : null;
-  const reasoningVal = reasoningCore !== null && lbRsnCal !== null
-    ? 0.78 * reasoningCore + 0.22 * lbRsnCal
-    : (reasoningCore ?? lbRsnCal);
-
-  // 5. Deliverables & Rigor: gate conditional non-hallucination (100 - H) by factual competence
-  //    so tiny models that abstain on 93% of questions cannot score 90+ on professional rigor.
-  const omniAcc = sub.omniscience ?? null;
-  const rawAntiHalluc = sub.hallucination != null ? Math.max(0, 100 - sub.hallucination) : null;
-  const competenceGate = omniAcc !== null ? Math.min(1, omniAcc / 42) : Math.min(1, baseScore / 42);
-  const epistemicRigor = rawAntiHalluc !== null
-    ? (omniAcc !== null ? 0.45 * omniAcc + 0.55 * rawAntiHalluc * competenceGate : rawAntiHalluc * competenceGate)
-    : omniAcc;
-  const rigorCore = meanFinite([
-    fr.gdpPdf != null ? Math.min(100, fr.gdpPdf * 2.15) : null,
-    hs.deliverable ?? meanFinite([eloPct(exp.gdpval, 1580, 390), eloPct(exp.briefcase, 1500, 420)]),
-    omniAcc,
-    epistemicRigor,
-    meanFinite([dm.finance, dm.legal, dm.healthcare, dm.strategy])
-  ]);
-  const lbResCal = lb.research != null ? Math.max(0, Math.min(100, (lb.research - 35) * 1.18)) : null;
-  const rigorVal = rigorCore !== null && lbResCal !== null
-    ? 0.80 * rigorCore + 0.20 * lbResCal
-    : (rigorCore ?? lbResCal);
-
-  const pillarVals = {
-    coding: codingVal,
-    reasoning: reasoningVal,
-    visual: visualVal,
-    vibe: vibeVal,
-    rigor: rigorVal
-  };
-
-  let weightedSum = 0, totalW = 0;
-  for (const [k, w] of wEntries) {
-    const val = pillarVals[k] ?? fallback;
-    weightedSum += w * val;
-    totalW += w;
-  }
-  return Number(Math.max(0, Math.min(100, weightedSum / totalW)).toFixed(4));
-}
-
-export function simulateWorkloadCost(row, profileId = 'benchmark') {
-  const baseCost = row?._baseCost ?? row?.cost ?? 0;
-  if (!row || !profileId || profileId === 'benchmark') return baseCost;
-  const cb = row.costBreakdown;
-  if (cb && Number.isFinite(cb.input)) {
-    const inp = Math.max(0, cb.input || 0);
-    const rsn = Math.max(0, cb.reasoning || 0);
-    const ans = Math.max(0, cb.answer || 0);
-    const hasGranularCache = Number.isFinite(cb.nonCacheInput) && (cb.cacheRead != null || cb.cacheWrite != null);
-    if (profileId === 'chat') {
-      const freshIn = hasGranularCache ? Math.max(0, cb.nonCacheInput) * 1.2 : inp * 0.15;
-      return Number(Math.max(0.0001, freshIn + rsn * 0.12 + ans * 0.45).toFixed(6));
-    }
-    if (profileId === 'longdoc') {
-      const docIn = hasGranularCache
-        ? Math.max(0, cb.nonCacheInput) * 8.5 + Math.max(0, cb.cacheRead || 0) * 1.65 + Math.max(0, cb.cacheWrite || 0) * 1.45
-        : inp * 2.50;
-      return Number(Math.max(0.0001, docIn + rsn * 0.55 + ans * 0.65).toFixed(6));
-    }
-    if (profileId === 'reasoning') {
-      return Number(Math.max(0.0001, inp * 1.15 + rsn * 1.75 + ans * 1.05).toFixed(6));
-    }
-  }
-  const pct = row.costPercentiles;
-  if (pct && Number.isFinite(pct.p50) && pct.p50 > 0) {
-    if (profileId === 'chat') return Number(Math.max(0.0001, pct.p25 || pct.p50 * 0.6).toFixed(6));
-    if (profileId === 'longdoc') return Number(Math.max(0.0001, pct.p75 ? (pct.p50 + pct.p75) / 2 : pct.p50 * 1.15).toFixed(6));
-    if (profileId === 'reasoning') return Number(Math.max(0.0001, pct.p75 || pct.p95 || baseCost * 1.35).toFixed(6));
-  }
-  // Empirical median scaling fallback when granular token breakdown & percentiles are absent (e.g. Cyber-only models)
-  if (baseCost > 0) {
-    const isRsn = row.isReasoning !== false;
-    if (profileId === 'chat') return Number(Math.max(0.0001, baseCost * (isRsn ? 0.082 : 0.086)).toFixed(6));
-    if (profileId === 'longdoc') return Number(Math.max(0.0001, baseCost * (isRsn ? 1.39 : 1.52)).toFixed(6));
-    if (profileId === 'reasoning') return Number(Math.max(0.0001, baseCost * (isRsn ? 1.23 : 1.13)).toFixed(6));
-  }
-  return baseCost;
-}
+export {
+  SCENARIO_PILLARS, SCENARIO_PRESETS, COST_PROFILES, computeScenarioScore, simulateWorkloadCost
+} from './modules/workload.mjs?v=20261228-02';
 
 export function sortRows(rows, key, direction = 'asc', weight = VALUE_WEIGHT.default, minScore = MIN_SCORE.default, maxCost = 0) {
   validateValueWeight(weight);

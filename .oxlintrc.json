@@ -1,0 +1,10 @@
+{
+  "env": { "browser": true, "es2024": true },
+  "rules": { "no-undef": "error", "no-dupe-keys": "error", "no-unreachable": "error" },
+  "overrides": [
+    {
+      "files": ["scripts/*.cjs", "scripts/*.mjs"],
+      "env": { "node": true, "es2024": true }
+    }
+  ]
+}

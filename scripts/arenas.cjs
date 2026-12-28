@@ -105,7 +105,7 @@ function fallbackHumanArenas(models, previous, cached = []) {
   for (const h of previous?.humanArenaModels || []) {
     const current = byId.get(h.id);
     if (!current || !Number.isFinite(h.humanIndex)) continue;
-    const { timeSec, indexDelta, ...old } = h;
+    const { timeSec: _time, indexDelta: _delta, ...old } = h;
     retained.push({ ...old, ...slimDerivedBase(current), aaIndex: numOrNull(current.intelligenceIndex, 2) });
   }
   if (retained.length) validateRows(retained, 1, 'human-arena-model');

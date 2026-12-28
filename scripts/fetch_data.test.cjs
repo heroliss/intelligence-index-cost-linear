@@ -7,7 +7,7 @@ const crypto = require('node:crypto');
 const zlib = require('node:zlib');
 const http = require('node:http');
 const { spawn } = require('node:child_process');
-const { getBuffer, readCodingRows, readManifests, simplifyModel, simplifyCyberModel, simplifyChangelog, buildFrontierModels, eloToWinPct, buildModelArenaIndex, buildHumanArenaModels, fetchHumanArenas, parseSimpleCsv, parseLiveBenchData, fetchLiveBench, buildOrgArenaBoards, cleanMediaShortName, buildMediaModels, buildSnapshotDiff, expectedCodingComponents, simplifyCodingAgent, canonicalizeCodingAgents, fetchModels, validateRows, writeSnapshot } = require('./fetch_data.cjs');
+const { modelMetadata, validateCodingScores, openBaseWeights, getBuffer, readCodingRows, readManifests, simplifyModel, simplifyCyberModel, simplifyChangelog, buildFrontierModels, eloToWinPct, buildModelArenaIndex, buildHumanArenaModels, fetchHumanArenas, parseSimpleCsv, parseLiveBenchData, fetchLiveBench, buildOrgArenaBoards, cleanMediaShortName, buildMediaModels, buildSnapshotDiff, expectedCodingComponents, simplifyCodingAgent, canonicalizeCodingAgents, fetchModels, validateRows, writeSnapshot } = require('./fetch_data.cjs');
 
 const model = { id: 'model-1', slug: 'example-model', name: 'Example Model', intelligenceIndex: 50, intelligenceIndexCostPerTask: { total: 0.5 } };
 const agent = { id: 'agent-1', displayLabel: 'Example Agent - Model', indexScore: 0.53, mean: { costUsd: 7.6 }, indexComponentCount: 3, modelCreators: [{ name: 'Example', color: '#123456' }] };
@@ -82,7 +82,7 @@ test('enriched model and coding-agent telemetry preserves open weights, subscore
   assert.equal(richModel.subscores.hallucination, 31.2);
   assert.equal(richModel.subscores.science, null);
 
-  const openSet = new Set(['example family']);
+  const openSet = openBaseWeights([{family:{name:'Example Family'},creator:{name:'Example'},isOpenWeights:true}]);
   const richAgent = simplifyCodingAgent({
     ...agent,
     agentRelease: { key: 'claude-code', name: 'Claude Code' },
@@ -118,10 +118,7 @@ test('enriched model and coding-agent telemetry preserves open weights, subscore
   assert.equal(cyber.mitigationStatus, 'Safeguards Active');
   assert.equal(cyber.isOpenWeights, true);
   assert.equal(cyber.releaseDate, '2026-09-01');
-  assert.equal(cyber.timeSec, 142.35);
-  assert.equal(cyber.subscores.frontierCode, 62.5);
-  assert.equal(cyber.domainScores.finance, 54.32);
-  assert.equal(cyber.providers.length, 2);
+  for (const key of ['timeSec','subscores','domainScores','providers','costBreakdown','outTokens']) assert.ok(!(key in cyber),key);
   assert.equal(simplifyCyberModel({ id: 'bad', name: 'Bad', score: 50, costPerTask: 0 }), null);
 
   const log = simplifyChangelog([
@@ -249,7 +246,7 @@ test('unchanged snapshots keep their original timestamp and a failed refresh pre
     child.stdout.resume();
     const exitCode = await new Promise((resolve, reject) => { child.once('error', reject); child.once('close', resolve); });
     assert.equal(exitCode, 1);
-    assert.match(errorOutput, /Could not find coding-agent benchmark rows/);
+    assert.match(errorOutput, /Could not find Artificial Analysis data manifest/);
     assert.deepEqual(JSON.parse(await fs.readFile(out, 'utf8')), original);
   } finally {
     await new Promise(resolve => server.close(resolve));
@@ -541,7 +538,7 @@ test('new hard benchmarks (MLCR, MMMU-Pro, SRE), 3D/Video/Slop, buildMediaModels
   const tts = media.find(x => x.mediaKind === 'tts');
   assert.equal(img.cost, 0.04);
   assert.equal(img.isOpenWeights, true);
-  assert.ok(img.mediaScores.t2i > 60 && img.mediaScores.imgEdit > 55);
+  assert.deepEqual(img.mediaScores, { t2i: 50, imgEdit: 50 }, "a single observation is the neutral percentile");
   assert.equal(vid.cost, 1);
   assert.equal(vid.shortName, 'Wan 3.0');
   assert.equal(tts.cost, 0.015);
@@ -688,9 +685,10 @@ test('buildModelArenaIndex, simplifyCyberModel, and cleanMediaShortName guard ag
     ...prevMedia.map(r => ({ ...r, intelligenceIndex: 59.5 })),
     { id: 'm-new', name: 'Flux Next', intelligenceIndex: 82, cost: 0.04, releaseDate: '2026-11-19' }
   ];
+  const withTask = r => ({...r, mediaKind:'image', mediaTask:'t2i', mediaCosts:{t2i:r.cost}, mediaScores:{t2i:r.intelligenceIndex}});
   const waveDiffs = buildSnapshotDiff(
-    { mediaModels: rescaledMedia },
-    { mediaModels: prevMedia, diffEvents: [{ date: '2026-11-18', kind: 'new', tab: 'models', id: 'prev-1', name: 'Prior Flagship', score: 63.2, cost: 2.1 }] },
+    { mediaModels: rescaledMedia.map(withTask) },
+    { mediaModels: prevMedia.map(withTask), diffEvents: [{ date: '2026-11-18', kind: 'new', tab: 'models', id: 'prev-1', name: 'Prior Flagship', score: 63.2, cost: 2.1 }] },
     '2026-11-19'
   );
   assert.equal(waveDiffs.filter(d => d.kind === 'score').length, 0);
@@ -810,4 +808,27 @@ test('buildModelArenaIndex, simplifyCyberModel, and cleanMediaShortName guard ag
     id: 'c-per', slug: 'astra-persistent', name: 'Astra (Persistent)', score: 61, costPerTask: 15
   });
   assert.deepEqual(cyberPer.effort, { slug: 'persistent', label: 'Persistent', level: 70 });
+});
+
+test('metadata cannot create fake pricing and agent weight evidence requires an unambiguous matched release', () => {
+  const meta = modelMetadata({...model, intelligenceIndex:undefined, intelligenceIndexCostPerTask:undefined});
+  assert.ok(meta && !('intelligenceIndex' in meta) && !('cost' in meta));
+  const m = {creator:{name:'Example'}, family:{name:'One'}, isOpenWeights:true};
+  const a = {...agent, model:{release:{shortName:'One'}}};
+  const marked = openBaseWeights([m]);
+  assert.equal(simplifyCodingAgent(a,3,marked).isOpenWeights,true);
+  assert.equal(simplifyCodingAgent({...a,isRouter:true},3,marked).isOpenWeights,false);
+  assert.equal(simplifyCodingAgent({...a,modelCreators:[{name:'Different'}]},3,marked).isOpenWeights,false);
+  const mixed = openBaseWeights([m,{...m,isOpenWeights:false}]);
+  assert.equal(simplifyCodingAgent(a,3,mixed).isOpenWeights,false);
+  assert.equal(simplifyCyberModel({id:'x',name:'Kimi New',score:61,costPerTask:1}).isOpenWeights,false);
+});
+
+test('coding index uses verified component names, coverage, and arithmetic mean', () => {
+  const row = {name:'Agent',intelligenceIndex:60,evalScores:['FrontierCode 2.0','Terminal-Bench v4','SWE-Atlas-QnA']
+    .map((name,i)=>({name,score:50+i*10}))};
+  validateCodingScores([row],'2.1');
+  assert.throws(()=>validateCodingScores([row],'3.0'),/Unverified/);
+  assert.throws(()=>validateCodingScores([{...row,intelligenceIndex:90}],'2.1'),/mismatch/);
+  assert.throws(()=>validateCodingScores([{...row,evalScores:row.evalScores.slice(1)}],'2.1'),/Incomplete/);
 });

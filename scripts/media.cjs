@@ -1,4 +1,7 @@
-const { creator, numOrNull, eloToWinPct, validateRows } = require('./normalize.cjs');
+const { creator, numOrNull, validateRows } = require('./normalize.cjs');
+
+const {rankScores} = require('../modules/benchmarks.mjs');
+const {MEDIA_TASKS, mediaTasks, mediaPercentile, projectMedia, mediaDivisor} = require('../modules/media.mjs');
 
 const GENERIC_MEDIA_TIERS = /^(?:standard|neural|generative|long-form|studio|journey|wavenet|polyglot|hd|turbo|flash|pro|lite|mini)$/i;
 
@@ -18,181 +21,143 @@ function cleanMediaShortName(raw, fullName = '', creatorName = '') {
   return cleaned;
 }
 
-function buildMediaModels({ imagePayload = null, videoPayload = null, ttsRows = [] } = {}) {
+// The public detail pages also contain separate silent-video experiments.
+// Only take intervals when the task, UUID and actual Elo all agree.
+function readDetail(records) {
+  const byId = new Map();
+  function visit(value) {
+    if (!value || typeof value !== 'object') return;
+    const row = value.values;
+    if (typeof row?.id === 'string' && Number.isFinite(row.elo) && row.storedRank > 0) {
+      const entries = byId.get(row.id) || [];
+      entries.push(row);
+      byId.set(row.id, entries);
+    } else for (const child of Object.values(value)) visit(child);
+  }
+  for (const record of records.values()) visit(record);
+  return byId;
+}
+
+async function mediaDetails({sourceUrl, get, readFlightRecords, imagePayload, videoPayload}) {
+  const results = {}, degraded = [];
+  await Promise.all(MEDIA_TASKS.filter(t => t.kind !== 'tts').map(async task => {
+    const source = (task.kind === 'image' ? imagePayload : videoPayload)?.media?.[task.field];
+    if (!source?.length) return;
+    try {
+      const page = (await get(new URL(task.path, sourceUrl).href)).toString('utf8');
+      const rows = readDetail(readFlightRecords(page));
+      if (source.filter(r => rows.has(r.id)).length < source.length * 0.8) throw new Error('incomplete board');
+      results[task.id] = {rows, version: page.match(/<title>(AA-[\w-]+ v[\d.]+) Leaderboard/)?.[1]};
+    } catch (e) {
+      degraded.push('media.details.' + task.id);
+      console.warn('Missing media details for ' + task.id + ': ' + e.message);
+    }
+  }));
+  return {results, degraded: degraded.sort()};
+}
+
+function taskScores(tasks) {
+  const ranks = rankScores(tasks, r => r.elo);
+  const sizes = new Map();
+  for (const {rank} of ranks.values()) sizes.set(rank, (sizes.get(rank) || 0) + 1);
+  return tasks.map(item => {
+    const {rank, count} = ranks.get(item.id);
+    const stats = {rank, last: rank + sizes.get(rank) - 1, count};
+    return {item, stats, score: mediaPercentile(stats)};
+  });
+}
+
+function openLink(url) {
+  return typeof url === 'string' && /^https:\/\//i.test(url);
+}
+
+function buildMediaModels({ imagePayload, videoPayload, ttsRows = [], details = {}, previous = [] } = {}) {
   const out = [];
-
-  if (imagePayload?.media) {
-    const lbMeta = new Map();
-    for (const arr of Object.values(imagePayload.imageLeaderboards || {})) {
-      if (!Array.isArray(arr)) continue;
-      for (const item of arr) {
-        if (item?.id && !lbMeta.has(item.id)) lbMeta.set(item.id, item);
-      }
-    }
+  const old = new Map(previous.map(r => [r.id, r]));
+  for (const [kind, payload, prefix, unitZh, unitEn] of [
+    ['image', imagePayload, 'img:', '每张图', '/ image'],
+    ['video', videoPayload, 'vid:', '每 5 秒视频', '/ 5s clip']
+  ]) {
+    if (!payload?.media) continue;
     const byId = new Map();
-    const ingestImg = (arr, field) => {
-      if (!Array.isArray(arr)) return;
-      for (const item of arr) {
-        if (!item?.id || typeof item.name !== 'string' || !Number.isFinite(item.price) || item.price <= 0 || !Number.isFinite(item.elo)) continue;
-        let rec = byId.get(item.id);
-        if (!rec) {
-          rec = { item, t2iElo: null, editElo: null, pricePer1k: item.price };
-          byId.set(item.id, rec);
-        }
-        rec[field] = Number(item.elo.toFixed(2));
-        if (item.price < rec.pricePer1k) rec.pricePer1k = item.price;
-      }
-    };
-    ingestImg(imagePayload.media.textToImage, 't2iElo');
-    ingestImg(imagePayload.media.imageEditing, 'editElo');
-
-    for (const [rawId, rec] of byId.entries()) {
-      const meta = lbMeta.get(rawId);
-      const t2i = rec.t2iElo !== null ? eloToWinPct(rec.t2iElo, 1010, 300) : null;
-      const imgEdit = rec.editElo !== null ? eloToWinPct(rec.editElo, 1025, 300) : null;
-      const parts = [t2i, imgEdit].filter(v => v !== null);
-      if (!parts.length) continue;
-      const idxScore = Number((parts.reduce((a, b) => a + b, 0) / parts.length).toFixed(2));
-      const isOpen = !!(meta?.openWeightsUrl || /\b(flux\.1\s*\[?(?:dev|schnell)|stable diffusion|sdxl|sd\s*3\.5|qwen-image|hidream|hunyuan|cogview|sana)\b/i.test(rec.item.name));
-      const imgCreator = creator(rec.item.creator || meta?.creator);
-      const entry = {
-        id: `img:${rawId}`,
-        slug: rec.item.slug || rawId,
-        name: GENERIC_MEDIA_TIERS.test(rec.item.name.trim()) && imgCreator.name !== 'Other' ? `${imgCreator.name} ${rec.item.name.trim()}` : rec.item.name,
-        shortName: cleanMediaShortName(meta?.shortName || rec.item.name, rec.item.name, imgCreator.name),
-        mediaKind: 'image',
-        intelligenceIndex: idxScore,
-        cost: Number((rec.pricePer1k / 1000).toFixed(6)),
-        creator: imgCreator,
-        isReasoning: false,
-        isOpenWeights: isOpen,
-        mediaScores: { t2i, imgEdit, t2v: null, i2v: null, vidEdit: null, tts: null },
-        mediaRaw: {
-          kind: 'image',
-          unitZh: '每张图',
-          unitEn: '/ image',
-          t2iElo: rec.t2iElo,
-          imgEditElo: rec.editElo,
-          pricePer1k: Number(rec.pricePer1k.toFixed(2))
-        }
-      };
-      if (meta?.releaseDate) entry.releaseDate = meta.releaseDate;
-      out.push(entry);
+    const metadata = new Map();
+    for (const arr of Object.values(payload[kind + 'Leaderboards'] || {})) {
+      for (const m of Array.isArray(arr) ? arr : []) if (m?.id) metadata.set(m.id, m);
     }
+    for (const {id: key, field} of mediaTasks(kind)) {
+      const raw = payload.media[field];
+      if (!Array.isArray(raw)) continue;
+      const measured = raw.filter(r => typeof r?.id === 'string' && r.id && r.name?.trim()
+        && Number.isFinite(r.elo) && r.elo > 0);
+      if (new Set(measured.map(r => r.id)).size !== measured.length) throw new Error('Duplicate UUID in ' + field);
+      for (const {item, stats, score} of taskScores(measured)) {
+        // Unpriced models still count toward the percentile distribution.
+        if (!Number.isFinite(item.price) || item.price <= 0) continue;
+        const rows = details[key]?.rows?.get(item.id) || [];
+        const matches = rows.filter(r => Math.abs(r.elo - item.elo) < 0.005);
+        const detail = matches.length === 1 ? matches[0] : null;
+        const meta = detail || rows[0] || metadata.get(item.id);
+        const id = prefix + item.id;
+        const vendor = creator(item.creator || meta?.creator);
+        const name = GENERIC_MEDIA_TIERS.test(item.name.trim()) && vendor.name !== 'Other'
+          ? vendor.name + ' ' + item.name.trim() : item.name;
+        const row = byId.get(id) || {
+          id, slug: item.slug || item.id, name,
+          shortName: cleanMediaShortName(meta?.shortName || item.name, name, vendor.name),
+          mediaKind: kind, mediaTask: key, creator: vendor, isReasoning: false, isOpenWeights: false,
+          mediaScores: {}, mediaCosts: {}, mediaStats: {}, mediaRaw: {kind, unitZh, unitEn}
+        };
+        const release = meta?.releaseDate || old.get(id)?.releaseDate;
+        if (release) row.releaseDate = release;
+        row.isOpenWeights ||= openLink(meta?.openWeightsUrl) || openLink(item.openWeightsUrl)
+          || (!meta && !!old.get(id)?.isOpenWeights && !!old.get(id).mediaStats);
+        if (details[key]?.version) stats.version = details[key].version;
+        if (Number.isFinite(item.ciDelta) && item.ciDelta >= 0) stats.ci = item.ciDelta;
+        if (Number.isInteger(detail?.appearances)) stats.votes = detail.appearances;
+        if (detail?.rankLower > 0 && detail.rankUpper >= detail.rankLower) {
+          stats.range = [detail.rankLower, detail.rankUpper];
+        }
+        row.mediaStats[key] = stats;
+        row.mediaRaw[key + 'Elo'] = numOrNull(item.elo, 2);
+        row.mediaScores[key] = score;
+        row.mediaCosts[key] = numOrNull(item.price / mediaDivisor(kind), 8);
+        byId.set(id, row);
+      }
+    }
+    for (const row of byId.values()) out.push(projectMedia(row, row.mediaTask));
   }
 
-  if (videoPayload?.media) {
-    const lbMeta = new Map();
-    for (const arr of Object.values(videoPayload.videoLeaderboards || {})) {
-      if (!Array.isArray(arr)) continue;
-      for (const item of arr) {
-        if (item?.id && !lbMeta.has(item.id)) lbMeta.set(item.id, item);
-      }
-    }
-    const byId = new Map();
-    const ingestVid = (arr, field) => {
-      if (!Array.isArray(arr)) return;
-      for (const item of arr) {
-        if (!item?.id || typeof item.name !== 'string' || !Number.isFinite(item.price) || item.price <= 0 || !Number.isFinite(item.elo)) continue;
-        let rec = byId.get(item.id);
-        if (!rec) {
-          rec = { item, t2vElo: null, i2vElo: null, vidEditElo: null, pricePerMin: item.price };
-          byId.set(item.id, rec);
-        }
-        rec[field] = Number(item.elo.toFixed(2));
-        if (item.price < rec.pricePerMin) rec.pricePerMin = item.price;
-      }
-    };
-    ingestVid(videoPayload.media.textToVideo, 't2vElo');
-    ingestVid(videoPayload.media.imageToVideo, 'i2vElo');
-    ingestVid(videoPayload.media.videoEditing, 'vidEditElo');
-
-    for (const [rawId, rec] of byId.entries()) {
-      const meta = lbMeta.get(rawId);
-      const t2v = rec.t2vElo !== null ? eloToWinPct(rec.t2vElo, 1050, 210) : null;
-      const i2v = rec.i2vElo !== null ? eloToWinPct(rec.i2vElo, 1050, 210) : null;
-      const vidEdit = rec.vidEditElo !== null ? eloToWinPct(rec.vidEditElo, 1050, 210) : null;
-      const parts = [t2v, i2v, vidEdit].filter(v => v !== null);
-      if (!parts.length) continue;
-      const idxScore = Number((parts.reduce((a, b) => a + b, 0) / parts.length).toFixed(2));
-      const isOpen = !!(meta?.openWeightsUrl || /\b(wan\s*2|hunyuanvideo|cogvideo|mochi|ltx-video|skyreels|step-video)\b/i.test(rec.item.name));
-      const vidCreator = creator(rec.item.creator || meta?.creator);
-      const entry = {
-        id: `vid:${rawId}`,
-        slug: rec.item.slug || rawId,
-        name: GENERIC_MEDIA_TIERS.test(rec.item.name.trim()) && vidCreator.name !== 'Other' ? `${vidCreator.name} ${rec.item.name.trim()}` : rec.item.name,
-        shortName: cleanMediaShortName(meta?.shortName || rec.item.name, rec.item.name, vidCreator.name),
-        mediaKind: 'video',
-        intelligenceIndex: idxScore,
-        cost: Number((rec.pricePerMin / 12).toFixed(5)),
-        creator: vidCreator,
-        isReasoning: false,
-        isOpenWeights: isOpen,
-        mediaScores: { t2i: null, imgEdit: null, t2v, i2v, vidEdit, tts: null },
-        mediaRaw: {
-          kind: 'video',
-          unitZh: '每 5 秒视频',
-          unitEn: '/ 5s clip',
-          t2vElo: rec.t2vElo,
-          i2vElo: rec.i2vElo,
-          vidEditElo: rec.vidEditElo,
-          pricePerMin: Number(rec.pricePerMin.toFixed(2))
-        }
-      };
-      if (meta?.releaseDate) entry.releaseDate = meta.releaseDate;
-      out.push(entry);
+  const speech = new Map();
+  for (const host of Array.isArray(ttsRows) ? ttsRows : []) {
+    const m = host?.model;
+    if (!host?.isRepresentative || !m?.id || !m.name?.trim() || !Number.isFinite(m.qualityElo) || m.qualityElo <= 0) continue;
+    const price = Number.isFinite(host.pricePer1mCharacters) && host.pricePer1mCharacters > 0 ? host.pricePer1mCharacters : Infinity;
+    if (!speech.has(m.id) || price < speech.get(m.id).price) {
+      speech.set(m.id, {id: m.id, elo: m.qualityElo, price, host});
     }
   }
-
-  if (Array.isArray(ttsRows) && ttsRows.length) {
-    const byModelId = new Map();
-    for (const h of ttsRows) {
-      const m = h?.model;
-      if (!h?.isRepresentative || !m?.id || typeof m.name !== 'string') continue;
-      if (!Number.isFinite(h.pricePer1mCharacters) || h.pricePer1mCharacters <= 0) continue;
-      if (!Number.isFinite(m.qualityElo) || m.qualityElo <= 0) continue;
-      const prev = byModelId.get(m.id);
-      if (!prev || h.pricePer1mCharacters < prev.pricePer1mCharacters) byModelId.set(m.id, h);
-    }
-    for (const [mId, h] of byModelId.entries()) {
-      const m = h.model;
-      const ttsScore = eloToWinPct(m.qualityElo, 1105, 300);
-      const timeSec = Number.isFinite(h.performance?.medianGenerationTimeSeconds) && h.performance.medianGenerationTimeSeconds > 0
-        ? Number(h.performance.medianGenerationTimeSeconds.toFixed(2))
-        : null;
-      const ttfaMs = Number.isFinite(h.latencyPerformance?.medianTimeToFirstAudioMs) && h.latencyPerformance.medianTimeToFirstAudioMs > 0
-        ? Math.round(h.latencyPerformance.medianTimeToFirstAudioMs)
-        : null;
-      const ttsCreator = creator(m.creator || h.host);
-      const ttsFullName = GENERIC_MEDIA_TIERS.test(m.name.trim()) && ttsCreator.name !== 'Other'
-        ? `${ttsCreator.name} ${m.name.trim()}`
-        : m.name;
-      const entry = {
-        id: `tts:${mId}`,
-        slug: m.slug || mId,
-        name: ttsFullName,
-        shortName: cleanMediaShortName(m.shortName || m.name, ttsFullName, ttsCreator.name),
-        mediaKind: 'tts',
-        intelligenceIndex: ttsScore,
-        cost: Number((h.pricePer1mCharacters / 1000).toFixed(6)),
-        creator: ttsCreator,
-        isReasoning: false,
-        isOpenWeights: !!m.isOpenWeights,
-        ...(timeSec ? { timeSec } : {}),
-        mediaScores: { t2i: null, imgEdit: null, t2v: null, i2v: null, vidEdit: null, tts: ttsScore },
-        mediaRaw: {
-          kind: 'tts',
-          unitZh: '每千字语音',
-          unitEn: '/ 1k chars',
-          ttsElo: Number(m.qualityElo.toFixed(1)),
-          pricePer1mChars: Number(h.pricePer1mCharacters.toFixed(2)),
-          ttfaMs,
-          cps: numOrNull(h.performance?.medianCharactersPerSecond, 1)
-        }
-      };
-      if (m.releaseDate) entry.releaseDate = m.releaseDate;
-      out.push(entry);
-    }
+  for (const {item, stats, score} of taskScores([...speech.values()])) {
+    if (!Number.isFinite(item.price)) continue;
+    const h = item.host, m = h.model;
+    const timeSec = numOrNull(h.performance?.medianGenerationTimeSeconds, 2);
+    const ttfaMs = numOrNull(h.latencyPerformance?.medianTimeToFirstAudioMs, 0);
+    const vendor = creator(m.creator || h.host);
+    const name = GENERIC_MEDIA_TIERS.test(m.name.trim()) && vendor.name !== 'Other'
+      ? vendor.name + ' ' + m.name.trim() : m.name;
+    out.push(projectMedia({
+      id: 'tts:' + m.id, slug: m.slug || m.id, name,
+      shortName: cleanMediaShortName(m.shortName || m.name, name, vendor.name),
+      mediaKind: 'tts', creator: vendor, isReasoning: false, isOpenWeights: m.isOpenWeights === true,
+      ...(m.releaseDate ? {releaseDate: m.releaseDate} : {}),
+      ...(timeSec > 0 ? {timeSec} : {}),
+      mediaScores: {tts: score}, mediaCosts: {tts: numOrNull(item.price / 1000, 8)},
+      mediaStats: {tts: stats},
+      mediaRaw: {
+        kind: 'tts', unitZh: '每千字符', unitEn: '/ 1k chars',
+        ttsElo: numOrNull(m.qualityElo, 2), pricePer1mChars: numOrNull(item.price, 4),
+        ttfaMs: ttfaMs > 0 ? ttfaMs : null, cps: numOrNull(h.performance?.medianCharactersPerSecond, 1)
+      }
+    }, 'tts'));
   }
 
   // Disambiguate duplicate shortNames within the same modality so chart/table labels stay unique.
@@ -234,4 +199,14 @@ function buildMediaModels({ imagePayload = null, videoPayload = null, ttsRows = 
   return out;
 }
 
-module.exports = { buildMediaModels, cleanMediaShortName };
+function degradedTasks(rows, previous, kind) {
+  const missing = [];
+  if (previous.length >= 5 && rows.length < previous.length * 0.65) missing.push(kind);
+  for (const {id} of mediaTasks(kind)) {
+    const count = list => list.filter(r => Number.isFinite(r.mediaScores?.[id])).length;
+    if (count(previous) >= 5 && count(rows) < count(previous) * 0.65) missing.push(id);
+  }
+  return missing;
+}
+
+module.exports = { degradedTasks, buildMediaModels, cleanMediaShortName, readDetail, mediaDetails };

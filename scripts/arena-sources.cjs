@@ -1,3 +1,4 @@
+const { validRelease } = require('../chart-math.mjs');
 const { getBuffer } = require('./http.cjs');
 const { buildModelArenaIndex } = require('./identity.cjs');
 const { numOrNull } = require('./normalize.cjs');
@@ -45,7 +46,7 @@ async function readOverall(config, get) {
         return { rows, date };
       }
       const day = r.leaderboard_publish_date;
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isFinite(Date.parse(day)) || (date && date !== day)) {
+      if (!validRelease(day) || day > new Date().toISOString().slice(0,10) || (date && date !== day)) {
         throw new Error('Mixed or missing publication dates');
       }
       date = day;
@@ -158,7 +159,7 @@ function rebindBoard(board, models, matcher = buildModelArenaIndex(models)) {
     return { model, kind };
   });
   const rows = board.rows.map((row, i) => {
-    const { modelId, matchKind, cost, name, ...rest } = row;
+    const { modelId: _id, matchKind: _kind, cost: _cost, name, ...rest } = row;
     const ref = bindings[i];
     if (!ref || winners.get(ref.model.id).i !== i) return { ...rest, name: row.rawName || name };
     const { model, kind } = ref;
@@ -204,7 +205,7 @@ function buildOrgArenaBoards(models, inputs = {}) {
       for (const [cat, map] of lookups) if (map.has(r.modelId)) suites[cat] = Math.round(map.get(r.modelId));
       return { rank, rawName: r.modelId, score: r.elo, winRate: r.winRate, battles: r.battles, avgCostUsd: r.avgCostUsd, suites };
     });
-    out.designArena = rebindBoard({ sourceUrl: 'https://intelligence.ai/leaderboard/website', rows, facets }, models, index);
+    out.designArena = rebindBoard({ sourceUrl: 'https://intelligence.ai/leaderboard/code/website', rows, facets }, models, index);
   }
   return out;
 }

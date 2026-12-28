@@ -1,11 +1,25 @@
-import {FRONTIER_SUITES, rankScores} from './modules/benchmarks.mjs?v=20261228-01';
-import {joinEvidence, EVIDENCE_LENSES, EXTRA_ARENA_BOARDS} from './modules/evidence.mjs?v=20261228-01';
+import {indexBoards, orgRowSpotKey} from './modules/boards.mjs?v=20261228-02';
+import {starKeyOf, migrateStars} from './modules/favorites.mjs?v=20261228-02';
+import {chartCsv, escapeCsv} from './modules/csv.mjs?v=20261228-02';
+import {money, axisPrice} from './modules/format.mjs?v=20261228-02';
+import {DECISION_COMPONENTS, DECISION_INDEX_URL, DECISION_LENSES, DECISION_METHOD_URL, decisionTask} from './modules/decision-index.mjs?v=20261228-02';
+import {supportsScenarios, costProfilesFor, DEFAULT_TOKENS, validTokens} from './modules/workload.mjs?v=20261228-02';
+import {TASK_LENSES} from './modules/task-scores.mjs?v=20261228-02';
+import {mediaTasks, defaultTask, projectMedia} from './modules/media.mjs?v=20261228-02';
+import {getSnapshot} from './modules/snapshot.mjs?v=20261228-02';
+import {renderSources, snapshotAging} from './modules/source-panel.mjs?v=20261228-02';
+import {placeLabels} from './modules/label-layout.mjs?v=20261228-02';
+import {createBudgetPanel} from './modules/budget-panel.mjs?v=20261228-02';
+import {rankValue, validCap, available, comparisonPool, defaultCompareIds, frontierCompareIds} from './modules/decision.mjs?v=20261228-02';
+import {FRONTIER_SUITES, rankScores} from './modules/benchmarks.mjs?v=20261228-02';
+import {joinEvidence, axisEvidence, isReferenceLens, EVIDENCE_LENSES} from './modules/evidence.mjs?v=20261228-02';
 import {
   ticks,
   paretoFrontier,
   dataBounds,
+  focusedBounds,
   effortTrajectories,
-  historicalFrontierSummary,
+  releaseCohortSummary, shiftMonthsIso, validRelease,
   cascadingRouteSummary,
   clampView,
   pointerZoomView,
@@ -31,23 +45,18 @@ import {
   SUBSCRIPTION_TIERS,
   MONTHLY_USAGE,
   TASK_VOLUME_PRESETS
-} from './chart-math.mjs?v=20261228-01';
-import {
-  RECOMMEND_USE_CASES,
-  RECOMMEND_BILLING,
-  RECOMMEND_LICENSES,
-  recommendModels,
-  getRowCaveats
-} from './modules/recommend.mjs?v=20261228-01';
-import {computeOrgDivergence} from './modules/divergence.mjs?v=20261228-01';
-import {createNavHistory} from './modules/nav-history.mjs?v=20261228-01';
-import {GUIDE_PROFILE_ORDER, GUIDE_TAB_META, GUIDE_GLOSSARY} from './modules/guide-content.mjs?v=20261228-01';
+} from './chart-math.mjs?v=20261228-02';
+import {getRowCaveats} from './modules/recommend.mjs?v=20261228-02';
+import {pickerForChart, renderShortlist} from './modules/shortlist.mjs?v=20261228-02';
+import {computeOrgDivergence} from './modules/divergence.mjs?v=20261228-02';
+import {createNavHistory} from './modules/nav-history.mjs?v=20261228-02';
+import {GUIDE_PROFILE_ORDER, GUIDE_TAB_META, GUIDE_GLOSSARY} from './modules/guide-content.mjs?v=20261228-02';
 import {
   UPDATE_FILTERS,
   buildUpdateFeed,
   filterUpdateFeed,
   resolveUpdateDetail
-} from './modules/updates.mjs?v=20261228-01';
+} from './modules/updates.mjs?v=20261228-02';
 
 const $ = selector => document.querySelector(selector);
 const svg = $('#svg'), host = $('#chart'), tip = $('#tip');
@@ -56,10 +65,10 @@ const NS = 'http://www.w3.org/2000/svg';
 const BENCHMARKS = {
   models: {
     key: 'models',
-    zhTitle: '综合智能指数与每任务成本',
-    enTitle: 'Intelligence Index vs. Cost per Task',
-    zhSub: 'Artificial Analysis Intelligence Index · 线性美元成本与耗时',
-    enSub: 'Artificial Analysis Intelligence Index · Linear USD cost & latency',
+    zhTitle: '综合智能指数',
+    enTitle: 'Intelligence Index',
+    zhSub: 'Artificial Analysis · 每项基准任务的平均 API 成本',
+    enSub: 'Artificial Analysis · Average API cost per benchmark task',
     zhAxis: '综合智能指数',
     enAxis: 'Intelligence Index',
     zhUnit: '个模型',
@@ -118,30 +127,38 @@ const BENCHMARKS = {
     defaultX: 20,
     defaultTimeMin: 60
   },
+  decisions: {
+    key: 'decisionModels', zhTitle: '决策指数', enTitle: 'Decision Index',
+    zhSub: 'AA · 文档、判断、工具与置信度', enSub: 'AA · Decisions and calibration',
+    zhAxis: '决策指数', enAxis: 'Decision Index', zhUnit:'个配置', enUnit:'entries',
+    zhCostNote: 'AA 决策任务每千次成本，耗时按单次计算',
+    enCostNote: 'AA decision cost per 1,000 tasks. Time per single task.',
+    source: DECISION_INDEX_URL, defaultX: 0.94, defaultTimeMin: 0.68
+  },
   cyber: {
     key: 'cyberModels',
     zhTitle: '网络安全指数与每任务成本',
     enTitle: 'Cyber Index vs. Cost per Task',
-    zhSub: 'Artificial Analysis Cyber Index · 线性美元成本、耗时与拒答率',
-    enSub: 'Artificial Analysis Cyber Index · Linear USD cost, latency & refusal rate',
+    zhSub: 'Artificial Analysis Cyber Index · 任务成本与拒答率',
+    enSub: 'Artificial Analysis Cyber Index · Task cost and reported refusal rate',
     zhAxis: '网络安全指数',
     enAxis: 'Cyber Index',
     zhUnit: '个安全评测模型',
     enUnit: 'cyber models',
-    zhCostNote: '网络安全基准任务的平均 API 成本（含安全防护拒答率）',
-    enCostNote: 'Average API cost per Cyber Index task (includes safety refusal rate)',
+    zhCostNote: '安全评测每任务平均 API 费用，拒答率单独展示',
+    enCostNote: 'Mean API cost per Cyber Index task. Refusals shown separately.',
     source: 'https://artificialanalysis.ai/cyber',
     defaultX: 5,
     defaultTimeMin: 30
   },
   media: {
     key: 'mediaModels',
-    zhTitle: '图像生成与编辑盲测与单张成本',
+    zhTitle: '图像质量与单张成本',
     enTitle: 'Image Generation & Editing Arena vs. Cost',
-    zhSub: 'AA Image Arena 双盲投票校准分 · 文生图 / 指令修图 · 线性美元 $/张',
-    enSub: 'AA Image Arena blind human Elo (0–100) · Text-to-Image & Editing · Linear $/img',
-    zhAxis: '图像盲测综合分',
-    enAxis: 'Image Arena Index',
+    zhSub: 'AA Image Arena · 按任务计算 Elo 百分位与单张价格',
+    enSub: 'AA Image Arena · Task-specific Elo percentile and price per image',
+    zhAxis: '文生图 · Elo 百分位',
+    enAxis: 'Image · Elo percentile',
     zhUnit: '个图像引擎',
     enUnit: 'image models',
     zhCostNote: '单张图像 API 均价（官方千张报价 ÷ 1000），仅限图像赛道内横向比较',
@@ -183,13 +200,14 @@ function compareColor(index) {
 }
 
 const DEFAULT_SETTINGS = {
-  models: {labels: true, smartLabels: true, labelSize: 9.5, labelDistance: 4},
-  frontier: {labels: true, smartLabels: true, labelSize: 9.5, labelDistance: 5},
-  'human-arena': {labels: true, smartLabels: true, labelSize: 10, labelDistance: 7},
-  'coding-agents': {labels: true, smartLabels: true, labelSize: 10, labelDistance: 12},
-  cyber: {labels: true, smartLabels: true, labelSize: 10, labelDistance: 8},
-  media: {labels: true, smartLabels: true, labelSize: 9.5, labelDistance: 5},
-  orgs: {labels: true, smartLabels: true, labelSize: 9.5, labelDistance: 4}
+  models: {labels: true, smartLabels: true, labelSize: 12, labelDistance: 8},
+  frontier: {labels: true, smartLabels: true, labelSize: 12, labelDistance: 8},
+  'human-arena': {labels: true, smartLabels: true, labelSize: 12, labelDistance: 8},
+  decisions: {labels: true, smartLabels: true, labelSize: 12, labelDistance: 8},
+  'coding-agents': {labels: true, smartLabels: true, labelSize: 12, labelDistance: 8},
+  cyber: {labels: true, smartLabels: true, labelSize: 12, labelDistance: 8},
+  media: {labels: true, smartLabels: true, labelSize: 12, labelDistance: 8},
+  orgs: {labels: true, smartLabels: true, labelSize: 12, labelDistance: 8}
 };
 
 const MEDIA_TRACK_ORDER = ['image', 'video', 'tts'];
@@ -199,10 +217,10 @@ const MEDIA_TRACKS = {
     id: 'image',
     zhBtn: '图像 $/张',
     enBtn: 'Image $/img',
-    zhTitle: '图像生成与编辑盲测与单张成本',
+    zhTitle: '图像质量与单张成本',
     enTitle: 'Image Generation & Editing Arena vs. Cost',
-    zhSub: 'AA Image Arena 双盲投票校准分 · 文生图 / 指令修图 · 线性美元 $/张',
-    enSub: 'AA Image Arena blind human Elo (0–100) · Text-to-Image & Editing · Linear $/img',
+    zhSub: 'AA Image Arena · 按任务计算 Elo 百分位与单张价格',
+    enSub: 'AA Image Arena · Task-specific Elo percentile and price per image',
     zhUnit: '个图像引擎',
     enUnit: 'image models',
     zhCostHdr: '每张图成本 (USD)',
@@ -219,8 +237,7 @@ const MEDIA_TRACKS = {
     enSubUnit: 'imgs',
     zhPerUnit: '张',
     enPerUnit: 'img',
-    zhSubDisclaimer: '按单张图像 API 均价折算月订阅（如 Midjourney / ChatGPT / 即梦等）回本出图量，仅限图像赛道内比较。',
-    enSubDisclaimer: 'Compares per-image API cost against monthly creative subscriptions (e.g. Midjourney, ChatGPT) within the Image track.',
+
     zhAnatomyTitle: '单张图像生成美元成本 ($/张)',
     enAnatomyTitle: 'Unit Image Generation Cost ($/img)',
     zhMatrixCost: '单张图 API 成本',
@@ -234,10 +251,10 @@ const MEDIA_TRACKS = {
     id: 'video',
     zhBtn: '视频 $/5秒',
     enBtn: 'Video $/5s',
-    zhTitle: '视频生成与编辑盲测与单段成本',
+    zhTitle: '视频质量与每 5 秒成本',
     enTitle: 'Video Generation & Editing Arena vs. Cost',
-    zhSub: 'AA Video Arena 双盲投票校准分 · 文生视频 / 图生视频 / 编辑 · 线性美元 $/5秒',
-    enSub: 'AA Video Arena blind human Elo (0–100) · T2V / I2V / Editing · Linear $/5s clip',
+    zhSub: 'AA Video Arena · 按任务计算 Elo 百分位与每 5 秒价格',
+    enSub: 'AA Video Arena · Task-specific Elo percentile and price per 5 seconds',
     zhUnit: '个视频引擎',
     enUnit: 'video models',
     zhCostHdr: '每 5 秒视频成本 (USD)',
@@ -254,8 +271,7 @@ const MEDIA_TRACKS = {
     enSubUnit: 'clips',
     zhPerUnit: '5秒',
     enPerUnit: '5s',
-    zhSubDisclaimer: '按每 5 秒视频短片 API 均价折算月订阅（如可灵 Kling / Runway / Sora 等）回本生成段数，仅限视频赛道内比较。',
-    enSubDisclaimer: 'Compares per-5s-clip API cost against monthly video plans (e.g. Kling, Runway, Sora) within the Video track.',
+
     zhAnatomyTitle: '每 5 秒视频生成美元成本 ($/5秒)',
     enAnatomyTitle: 'Unit Video Clip Cost ($/5s clip)',
     zhMatrixCost: '每 5 秒视频 API 成本',
@@ -267,33 +283,32 @@ const MEDIA_TRACKS = {
   },
   tts: {
     id: 'tts',
-    zhBtn: '语音 $/千字',
+    zhBtn: '语音 $/千字符',
     enBtn: 'TTS $/1k ch',
-    zhTitle: '语音合成 TTS 盲测与千字成本',
+    zhTitle: '语音合成 TTS 盲测与千字符成本',
     enTitle: 'Speech TTS Blind Arena vs. Cost',
-    zhSub: 'AA Speech Arena 盲听自然度校准分 · 含首包延迟与实测耗时 · 线性美元 $/千字',
-    enSub: 'AA Speech Arena blind listening Elo (0–100) · TTFA latency & wall time · Linear $/1k chars',
+    zhSub: 'AA Speech Arena 自然度 Elo 百分位 · 含首包延迟与实测耗时 · 线性美元 $/千字符',
+    enSub: 'AA Speech Arena Listening Elo percentile · TTFA latency & wall time · Linear $/1k chars',
     zhUnit: '个语音引擎',
     enUnit: 'TTS models',
-    zhCostHdr: '每千字成本 (USD)',
+    zhCostHdr: '每千字符成本 (USD)',
     enCostHdr: 'Cost / 1k Chars (USD)',
-    zhSubCostHdr: '每千字 API',
+    zhSubCostHdr: '每千字符 API',
     enSubCostHdr: 'API / 1k ch',
-    zhXTitle: '每千字语音成本（美元 $/千字 · 线性刻度）',
+    zhXTitle: '每千字符语音成本（美元 $/千字符 · 线性刻度）',
     enXTitle: 'Cost per 1k TTS Characters (USD $/1k ch · Linear Scale)',
-    zhCostNote: '每千字符语音 API 均价（约 1 分钟播音，百万字符报价 ÷ 1000），仅限语音赛道内横向比较',
-    enCostNote: 'Average API cost per 1k TTS chars (~1 min audio, per-1M rate ÷ 1000); TTS track only',
-    zhTrackNote: '独立赛道 · 仅对比语音合成 TTS 引擎（$/千字 · 含实测耗时轴）',
+    zhCostNote: '每千字符语音 API 均价（百万字符报价 ÷ 1000），仅限语音赛道内横向比较',
+    enCostNote: 'Average API cost per 1k TTS chars (per-1M rate ÷ 1000); TTS track only',
+    zhTrackNote: '独立赛道 · 仅对比语音合成 TTS 引擎（$/千字符 · 含实测耗时轴）',
     enTrackNote: 'Isolated track · Speech TTS only ($/1k chars · measured latency axis available)',
-    zhSubUnit: '千字',
+    zhSubUnit: '千字符',
     enSubUnit: 'k-ch',
-    zhPerUnit: '千字',
+    zhPerUnit: '千字符',
     enPerUnit: '1k ch',
-    zhSubDisclaimer: '按每千字符（约 1 分钟播音）API 均价折算月订阅（如 ElevenLabs / Fish Audio 等）回本播音量，仅限语音赛道内比较。',
-    enSubDisclaimer: 'Compares per-1k-char (~1 min audio) API cost against monthly TTS plans (e.g. ElevenLabs, Fish Audio) within the Speech track.',
-    zhAnatomyTitle: '每千字语音合成美元成本 ($/千字)',
+
+    zhAnatomyTitle: '每千字符语音合成美元成本 ($/千字符)',
     enAnatomyTitle: 'Unit Speech Synthesis Cost ($/1k chars)',
-    zhMatrixCost: '每千字语音 API 成本',
+    zhMatrixCost: '每千字符语音 API 成本',
     enMatrixCost: 'API Cost / 1k Chars',
     sourceName: 'AA Speech TTS',
     sourceUrl: 'https://artificialanalysis.ai/text-to-speech',
@@ -306,22 +321,13 @@ function mediaTrackMeta(track = state?.mediaTrack) {
   return MEDIA_TRACKS[track] || MEDIA_TRACKS.image;
 }
 
-const MEDIA_Y_LENSES = {
-  image: [
-    {id: '', zh: '纵轴：图像盲测综合分', en: 'Y: Image Arena Overall', axisZh: '图像盲测综合分', axisEn: 'Image Arena Index', get: r => r._baseIndex},
-    {id: 't2i', zh: '纵轴：文生图 (T2I)', en: 'Y: Text-to-Image (T2I)', axisZh: '文生图盲测胜率分', axisEn: 'Text-to-Image Arena Score', get: r => r.mediaScores?.t2i ?? null},
-    {id: 'imgEdit', zh: '纵轴：图像编辑 (Edit)', en: 'Y: Image Editing', axisZh: '图像编辑盲测胜率分', axisEn: 'Image Editing Arena Score', get: r => r.mediaScores?.imgEdit ?? null}
-  ],
-  video: [
-    {id: '', zh: '纵轴：视频盲测综合分', en: 'Y: Video Arena Overall', axisZh: '视频盲测综合分', axisEn: 'Video Arena Index', get: r => r._baseIndex},
-    {id: 't2v', zh: '纵轴：文生视频 (T2V)', en: 'Y: Text-to-Video (T2V)', axisZh: '文生视频盲测胜率分', axisEn: 'Text-to-Video Arena Score', get: r => r.mediaScores?.t2v ?? null},
-    {id: 'i2v', zh: '纵轴：图生视频 (I2V)', en: 'Y: Image-to-Video (I2V)', axisZh: '图生视频盲测胜率分', axisEn: 'Image-to-Video Arena Score', get: r => r.mediaScores?.i2v ?? null},
-    {id: 'vidEdit', zh: '纵轴：视频编辑 (Edit)', en: 'Y: Video Editing', axisZh: '视频编辑盲测胜率分', axisEn: 'Video Editing Arena Score', get: r => r.mediaScores?.vidEdit ?? null}
-  ],
-  tts: [
-    {id: '', zh: '纵轴：语音自然度盲测分', en: 'Y: Speech TTS Score', axisZh: 'TTS 语音自然度盲测分', axisEn: 'Speech TTS Arena Score', get: r => r._baseIndex}
-  ]
-};
+const MEDIA_Y_LENSES = Object.fromEntries(MEDIA_TRACK_ORDER.map(kind => [
+  kind, mediaTasks(kind).map(({id, zh, en}) => ({
+    id, zh: '任务 · ' + zh, en: 'Task · ' + en,
+    axisZh: zh + ' · Elo 百分位', axisEn: en + ' · Elo percentile',
+    get: row => row.mediaScores?.[id] ?? null
+  }))
+]));
 
 const Y_LENSES = {
   models: [
@@ -344,6 +350,7 @@ const Y_LENSES = {
     ...EVIDENCE_LENSES,
     {id: 'livebench', zh: '纵轴：LiveBench 2.0 总分', en: 'Y: LiveBench 2.0 Overall', axisZh: 'LiveBench 2.0 加权分', axisEn: 'LiveBench 2.0 Overall Score', get: r => r.livebench?.overall ?? null},
     {id: 'lbLongAgentic', zh: '纵轴：LiveBench 长程智能体', en: 'Y: LiveBench Long Agentic', axisZh: 'LiveBench 2.0 长程智能体 (%)', axisEn: 'LiveBench 2.0 Long Agentic (%)', get: r => r.livebench?.longAgentic ?? null},
+    ...TASK_LENSES,
     ...FRONTIER_SUITES.map(({key, name}) => ({id: key, zh: '纵轴：' + name, en: 'Y: ' + name, axisZh: name + ' (%)', axisEn: name + ' (%)', get: r => r.frontierScores?.[key]})),
     {id: 'mlcr', zh: '纵轴：MLCR 医学长上下文', en: 'Y: MLCR Long-Context', axisZh: 'MLCR 医学长上下文 (%)', axisEn: 'MLCR Long-Context (%)', get: r => r.frontierScores?.mlcr ?? null},
     {id: 'itBenchSre', zh: '纵轴：IT-Bench SRE 故障排障', en: 'Y: IT-Bench SRE', axisZh: 'IT-Bench SRE (%)', axisEn: 'IT-Bench SRE (%)', get: r => r.frontierScores?.itBenchSre ?? null},
@@ -354,19 +361,20 @@ const Y_LENSES = {
   ],
   'human-arena': [
     {id: '', zh: '纵轴：人类偏好总分', en: 'Y: Human Preference Index', axisZh: '人类偏好指数', axisEn: 'Human Preference Index', get: r => r._baseIndex},
-    {id: 'chatVibe', zh: '纵轴：交流人味 (Arena.ai 风格控制)', en: 'Y: Chat Vibe (Arena.ai)', axisZh: 'Arena.ai (LMArena) 交流人味校准分', axisEn: 'Arena.ai (LMArena) Chat Vibe Score', get: r => r.humanScores?.chatVibe ?? null},
-    {id: 'antiSlop', zh: '纵轴：去 AI 套话自然度', en: 'Y: Anti-Slop Naturalness', axisZh: '去 AI 套话自然度 (%)', axisEn: 'Anti-Slop Score (%)', get: r => r.humanScores?.antiSlop ?? null},
+    {id: 'chatVibe', zh: '纵轴：对话偏好 (Arena.ai 风格控制)', en: 'Y: Chat preference (Arena.ai)', axisZh: 'Arena.ai (LMArena) 对话偏好校准分', axisEn: 'Arena.ai (LMArena) Chat preference Score', get: r => r.humanScores?.chatVibe ?? null},
+    {id: 'antiSlop', zh: '纵轴：少用套话', en: 'Y: Anti-Slop', axisZh: '100 − Slop 百分位', axisEn: '100 − Slop percentile', get: r => r.humanScores?.antiSlop ?? null},
     {id: 'pureVisual', zh: '纵轴：视觉审美五维总分', en: 'Y: Design Arena 5D', axisZh: 'Design Arena 五维审美分', axisEn: 'Design Arena 5D Aesthetic', get: r => r.humanScores?.pureVisual ?? null},
     {id: 'creativeCraft', zh: '纵轴：SVG 矢量与游戏创意', en: 'Y: SVG & GameDev Craft', axisZh: 'SVG与游戏交互创意分', axisEn: 'SVG & GameDev Craft Score', get: r => r.humanScores?.creativeCraft ?? null},
     {id: 'spatialMotion', zh: '纵轴：3D 造型与代码动效', en: 'Y: 3D & Code2Video', axisZh: '3D与代码动效盲测分', axisEn: '3D & Code2Video Score', get: r => r.humanScores?.spatialMotion ?? null},
-    {id: 'deliverable', zh: '纵轴：专家办公交付 (AA)', en: 'Y: Expert Deliverables', axisZh: '44职业真实交付盲评分', axisEn: 'Expert Deliverable Score', get: r => r.humanScores?.deliverable ?? null},
-    {id: 'webdev', zh: '纵轴：Web全栈体感 (Arena.ai WebDev)', en: 'Y: WebDev Arena (Arena.ai)', axisZh: 'Arena.ai WebDev 全栈体感分', axisEn: 'Arena.ai WebDev Score', get: r => r.humanScores?.webdev ?? null}
+    {id: 'deliverable', zh: '纵轴：办公交付 (AA)', en: 'Y: Deliverables', axisZh: '交付任务平均百分位', axisEn: 'Mean deliverable percentile', get: r => r.humanScores?.deliverable ?? null},
+    {id: 'webdev', zh: '纵轴：网页开发偏好 (Arena.ai WebDev)', en: 'Y: WebDev Arena (Arena.ai)', axisZh: 'Arena.ai WebDev 网页偏好分', axisEn: 'Arena.ai WebDev Score', get: r => r.humanScores?.webdev ?? null}
   ],
+  decisions: DECISION_LENSES,
   'coding-agents': [
     {id: '', zh: '纵轴：编程智能体总分', en: 'Y: Coding Agent Index', axisZh: '编程智能体指数', axisEn: 'Coding Agent Index', get: r => r._baseIndex},
     {id: 'fc2', zh: '纵轴：FrontierCode 2.0', en: 'Y: FrontierCode 2.0', axisZh: 'FrontierCode 2.0 (%)', axisEn: 'FrontierCode 2.0 (%)', get: r => r.evalScores?.find(e => /frontiercode/i.test(e.name))?.score ?? null},
-    {id: 'swe', zh: '纵轴：SWE-Atlas 仓库修复', en: 'Y: SWE-Atlas', axisZh: 'SWE-Atlas (%)', axisEn: 'SWE-Atlas (%)', get: r => r.evalScores?.find(e => /swe-atlas/i.test(e.name))?.score ?? null},
-    {id: 'tb4', zh: '纵轴：Terminal-Bench v4', en: 'Y: Terminal-Bench v4', axisZh: 'Terminal-Bench v4 (%)', axisEn: 'Terminal-Bench v4 (%)', get: r => r.evalScores?.find(e => /terminal-bench/i.test(e.name))?.score ?? null}
+    {id: 'swe', zh: '纵轴：SWE-Atlas 仓库问答', en: 'Y: SWE-Atlas', axisZh: 'SWE-Atlas-QnA (%)', axisEn: 'SWE-Atlas-QnA (%)', get: r => r.evalScores?.find(e => /swe-atlas/i.test(e.name))?.score ?? null},
+    {id: 'tb4', zh: '纵轴：Terminal-Bench 4.1', en: 'Y: Terminal-Bench 4.1', axisZh: 'Terminal-Bench 4.1 (%)', axisEn: 'Terminal-Bench 4.1 (%)', get: r => r.evalScores?.find(e => /terminal-bench/i.test(e.name))?.score ?? null}
   ],
   cyber: [
     {id: '', zh: '纵轴：网络安全总指数', en: 'Y: Cyber Index', axisZh: '网络安全指数', axisEn: 'Cyber Index', get: r => r._baseIndex}
@@ -387,7 +395,7 @@ function currentLensObj(target = state, key = activeKey) {
 }
 
 function currentAxisLabel(target = state, key = activeKey) {
-  if (target?.scenarioId && target.scenarioId !== 'default' && !['coding-agents', 'media'].includes(key)) {
+  if (target?.scenarioId && target.scenarioId !== 'default' && !['coding-agents', 'decisions', 'media'].includes(key)) {
     const preset = SCENARIO_PRESETS.find(p => p.id === target.scenarioId);
     if (preset) return `${t('场景', 'Scenario')} · ${t(preset.zh, preset.en)}`;
     return t('自定义工作流场景得分', 'Custom Workload Score');
@@ -402,7 +410,7 @@ const t = (zh, en) => (lang === 'en' ? en : zh);
 function parseHash() {
   const raw = location.hash.replace(/^#/, '');
   if (!raw) return {chart: 'models', params: new URLSearchParams()};
-  const ampIndex = raw.indexOf('&');
+  const ampIndex = raw.search(/[?&]/);
   const chartPart = ampIndex === -1 ? raw : raw.slice(0, ampIndex);
   const queryPart = ampIndex === -1 ? '' : raw.slice(ampIndex + 1);
   const params = new URLSearchParams(queryPart);
@@ -411,7 +419,7 @@ function parseHash() {
     lang = urlLang;
     document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
   }
-  let chart = ['frontier', 'human-arena', 'coding-agents', 'cyber', 'media', 'orgs'].includes(chartPart) ? chartPart : 'models';
+  let chart = ['frontier', 'human-arena', 'coding-agents', 'decisions', 'cyber', 'media', 'orgs'].includes(chartPart) ? chartPart : 'models';
   if (params.get('view') === 'orgs') {
     chart = 'orgs';
     params.delete('view');
@@ -431,9 +439,9 @@ let orgCreatorColors = new Map();
 let pendingUrlTimer = 0;
 let orgFocus = 'all';
 let orgDivFilter = 'all';
-const pickerChoice = {useCase: 'general', billing: 'sub', license: 'all'};
+const pickerChoice = {useCase: 'general', billing: 'api-balanced', license: 'all', cap: 0};
 let orgBumpLimit = 12;
-let orgChartCollapsed = false;
+let orgChartCollapsed = matchMedia('(max-width: 1000px), (max-height: 600px)').matches;
 const orgExpandedCards = new Set();
 let orgDetailSort = {boardId: null, colKey: null, dir: 'desc'};
 let orgMatchedOnly = false;
@@ -452,21 +460,12 @@ const starredKeys = new Set((() => {
 let state, nodes = [], frame, pendingFrame = 0, hovered = null, suppressClick = false;
 let drag = null, pinch = null, lasso = null, lassoSelection = null, boxSelectMode = false;
 const activePointers = new Map();
-let loadController, loadGeneration = 0;
+let loadController, loadGeneration = 0, offlineSnapshot = false;
 
 const measure = document.createElement('canvas').getContext('2d');
 const colorCache = new Map();
 const mobileLayout = matchMedia('(max-width:760px), (max-height:500px)');
-const ONBOARDING_KEY = 'intelligence-cost-onboard-v1';
-let onboardingDismissed = (() => {
-  try { return localStorage.getItem(ONBOARDING_KEY) === '1'; } catch { return false; }
-})();
 let controlsOpen = !mobileLayout.matches, controlsTouched = false, valueDetailsOpen = false, changelogOpen = false, updatesFilter = 'all', updatesSelectedKey = null, updatesMobileDetail = false, scenarioOpen = false, radarInfoOpen = false, comparePickerOpen = false, cmdOpen = false, cmdIndex = 0, guideOpen = false, guideTab = 'current', guidePreviewKey = null, selectionNotice = '', radarCtx = null, shareTimer = 0, copyMdTimer = 0, curveFrame;
-
-function starKeyOf(row) {
-  if (!row) return '';
-  return row.mediaKind ? String(row.id) : String(row.slug || row.id);
-}
 
 function isStarred(row) {
   return starredKeys.has(starKeyOf(row));
@@ -476,6 +475,7 @@ function isStarredModelId(id, baseRow = null) {
   if (!id) return false;
   const row = baseRow
     || snapshot?.models?.find(m => m.id === id)
+    || snapshot?.decisionModels?.find(m => m.id === id)
     || snapshot?.cyberModels?.find(m => m.id === id)
     || snapshot?.codingAgents?.find(m => m.id === id)
     || snapshot?.mediaModels?.find(m => m.id === id);
@@ -519,7 +519,7 @@ function focusTriggerOrFallback(primary, fallback = $('#controlsToggle')) {
 
 function hexToRgb(hex) {
   let v = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex || '') ? hex.toLowerCase() : '#64748b';
-  if (v.length === 4) v = '#' + [...v.slice(1)].map(x => x + x).join('');
+  if (v.length === 4) v = '#' + v.slice(1).split('').map(x => x + x).join('');
   return [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16));
 }
 
@@ -596,10 +596,6 @@ function format(value, digits = 3) {
   return value.toLocaleString('en-US', {maximumFractionDigits: digits});
 }
 
-function money(value) {
-  return '$' + format(value, value > 0 && value < 0.001 ? 6 : 3);
-}
-
 function valueLabel(value) {
   if (value === null) return '—';
   if (value > 0 && (value < 0.001 || value >= 1e6)) return value.toExponential(2);
@@ -611,8 +607,14 @@ function median(values) {
   return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
 }
 
+function timingLabel(row) {
+  const speech = row ? row.mediaKind === 'tts' : activeKey === 'media' && state?.mediaTrack === 'tts';
+  return speech ? t('生成耗时中位数', 'Median time') : t('平均耗时', 'Mean time');
+}
+
 function formatTime(sec) {
   if (typeof sec !== 'number' || !Number.isFinite(sec) || sec <= 0) return '—';
+  if (sec < 1) return `${format(sec * 1000, 1)} ms`;
   if (sec < 60) return t(`${format(sec, 1)}\u00A0秒`, `${format(sec, 1)}s`);
   const mins = sec / 60;
   if (mins < 60) return t(`${format(mins, 1)}\u00A0分`, `${format(mins, 1)}m`);
@@ -622,7 +624,7 @@ function formatTime(sec) {
 function xValOf(row, metric = state?.xMetric || 'cost') {
   if (metric === 'time') {
     return typeof row?.timeSec === 'number' && Number.isFinite(row.timeSec) && row.timeSec > 0
-      ? row.timeSec / 60
+      ? row.timeSec / (row.decisions ? 1 : 60)
       : null;
   }
   return row.cost;
@@ -662,9 +664,12 @@ function rowSearchBlob(row) {
     if (re.test(raw)) extra.push(words);
   }
   if (row.isOpenWeights) extra.push('open 开源 开放权重');
-  if (row.mediaKind === 'image') extra.push('image t2i 文生图 图像 生图 修图');
-  else if (row.mediaKind === 'video') extra.push('video t2v i2v 文生视频 图生视频 视频');
-  else if (row.mediaKind === 'tts') extra.push('tts speech audio 语音 合成 配音');
+  if (row.mediaKind) {
+    extra.push(row.mediaKind, {image: '图像 图片', video: '视频', tts: '语音 合成 配音 speech audio'}[row.mediaKind]);
+    for (const task of mediaTasks(row.mediaKind)) {
+      if (row.mediaScores?.[task.id] != null) extra.push(task.id, task.en, task.zh);
+    }
+  }
   const blob = `${raw} ${extra.join(' ')}`.toLocaleLowerCase();
   try { Object.defineProperty(row, '_searchBlob', {value: blob, enumerable: false}); } catch {}
   return blob;
@@ -682,49 +687,6 @@ function matchesSearchQuery(rawText, query) {
   }
   const hay = extra.length ? `${base} ${extra.join(' ')}`.toLocaleLowerCase() : base.toLocaleLowerCase();
   return tokens.every(tk => hay.includes(tk));
-}
-
-function defaultCompareIds(rows) {
-  if (!rows.length) return [];
-  const picks = [];
-  const add = item => {
-    if (item && !picks.includes(item.id) && picks.length < 4) picks.push(item.id);
-  };
-  const byScore = sortRows(rows, 'intelligenceIndex', 'desc');
-  add(byScore[0]);
-  if (byScore[1]) add(byScore[1]);
-  add(sortRows(rows, 'valuePerDollar', 'desc', 5, 30)[0] || sortRows(rows, 'valuePerDollar', 'desc', 5)[0]);
-  const topOpen = byScore.find(r => r.isOpenWeights);
-  if (topOpen) add(topOpen);
-  for (const f of [...paretoFrontier(rows)].reverse()) {
-    if (picks.length >= Math.min(4, rows.length)) break;
-    add(f);
-  }
-  for (const r of byScore) {
-    if (picks.length >= Math.min(4, rows.length)) break;
-    add(r);
-  }
-  return picks;
-}
-
-function frontierCompareIds(rows, limit = MAX_COMPARE) {
-  if (!rows.length) return [];
-  const frontier = [...paretoFrontier(rows)].reverse(); // Highest score -> lowest cost
-  if (frontier.length <= limit) {
-    const picks = frontier.map(r => r.id);
-    for (const r of sortRows(rows, 'intelligenceIndex', 'desc')) {
-      if (picks.length >= Math.min(limit, rows.length)) break;
-      if (!picks.includes(r.id)) picks.push(r.id);
-    }
-    return picks;
-  }
-  const sampled = [];
-  for (let i = 0; i < limit; i++) {
-    const idx = Math.round((i * (frontier.length - 1)) / (limit - 1));
-    const id = frontier[idx].id;
-    if (!sampled.includes(id)) sampled.push(id);
-  }
-  return sampled;
 }
 
 function syncMetricViewport(target, nextMetric) {
@@ -745,18 +707,14 @@ function syncTargetBoundsAndViews(target) {
   const boundSource = target.rows;
   const costBounds = dataBounds(boundSource, r => r.cost);
   const timeRows = boundSource.filter(r => Number.isFinite(r.timeSec) && r.timeSec > 0);
-  const timeBounds = dataBounds(timeRows.length ? timeRows : boundSource, r => (r.timeSec > 0 ? r.timeSec / 60 : 0));
+  const timeBounds = dataBounds(timeRows.length ? timeRows : boundSource, r => xValOf(r, 'time') || 0);
   if (target.xMetric === 'time' && !timeRows.length) target.xMetric = 'cost';
   const cfg = BENCHMARKS[target.benchKey];
   const profileId = target.costProfile || 'benchmark';
-  const costMultiplier = profileId === 'chat' ? 0.35 : profileId === 'longdoc' ? 1.8 : profileId === 'reasoning' ? 1.5 : 1;
-  const defCostSpan = target.benchKey === 'media'
-    ? mediaDefaultSpan(target)
-    : cfg.defaultX
-      ? cfg.defaultX * costMultiplier
-      : costBounds.width;
-  const defaultCostView = {...costBounds, width: Math.min(costBounds.width, defCostSpan)};
-  const defaultTimeView = {...timeBounds, width: cfg.defaultTimeMin ? Math.min(timeBounds.width, cfg.defaultTimeMin) : timeBounds.width};
+  const defCostSpan = profileId !== 'benchmark' ? costBounds.width
+    : target.benchKey === 'media' ? mediaDefaultSpan(target) : cfg.defaultX || costBounds.width;
+  const defaultCostView = focusedBounds(boundSource, costBounds, defCostSpan);
+  const defaultTimeView = focusedBounds(timeRows, timeBounds, cfg.defaultTimeMin || timeBounds.width);
   target.boundsByMetric = {cost: costBounds, time: timeBounds};
   target.defaultViews = {cost: defaultCostView, time: defaultTimeView};
   target.views = {cost: {...defaultCostView}, time: {...defaultTimeView}};
@@ -771,25 +729,39 @@ function reprojectRows(target) {
     const avail = MEDIA_TRACK_ORDER.filter(mk => target.baseRows.some(r => r.mediaKind === mk));
     if (!avail.includes(target.mediaTrack)) target.mediaTrack = avail[0] || 'image';
     sourceBase = target.baseRows.filter(r => r.mediaKind === target.mediaTrack);
-    if (!sourceBase.length) sourceBase = target.baseRows;
+
   }
   const list = lensesFor(target, target.benchKey);
   const lens = list.find(l => l.id === target.yLens) || list[0];
   target.yLens = lens.id;
-  const useScenario = target.scenarioId && target.scenarioId !== 'default' && target.scenarioWeights && !['coding-agents', 'media'].includes(target.benchKey);
+  const useScenario = supportsScenarios(target.benchKey) && target.scenarioId !== 'default' && target.scenarioWeights;
   const profileId = target.costProfile || 'benchmark';
   const projected = sourceBase
     .map(r => {
+      if (target.benchKey === 'media') return projectMedia(r, lens.id);
+      if (target.benchKey === 'decisions') return decisionTask(r, lens.id);
       const val = useScenario ? computeScenarioScore(r, target.scenarioWeights) : lens.get(r);
       if (typeof val !== 'number' || !Number.isFinite(val) || val < 0) return null;
-      const simCost = simulateWorkloadCost(r, profileId);
-      return {...r, intelligenceIndex: Number(val.toFixed(4)), cost: simCost};
+      const simCost = simulateWorkloadCost(r, profileId, target.tokens);
+      if (!Number.isFinite(simCost) || simCost <= 0) return null;
+      return {...r, intelligenceIndex: Number(val.toFixed(4)), cost: simCost,
+        axisEvidence: axisEvidence(r, lens.id, target.benchKey, useScenario ? target.scenarioWeights : null)};
     })
     .filter(Boolean);
-  const rows = projected.length ? projected : sourceBase;
+  const rows = projected;
   const maxFloor = Math.min(MIN_SCORE.max, Math.max(15, Math.floor(Math.max(...rows.map(d => d.intelligenceIndex)))));
   target.rows = rows;
-  target.releaseDates = [...new Set(rows.map(r => r.releaseDate).filter(Boolean))].sort();
+  const ids = new Set(rows.map(r => r.id));
+  if (!ids.has(target.selected)) target.selected = null;
+  if (target.benchKey !== 'media') {
+    const wasDefault = target.compareIds?.join(',') === target.defaultCompareKey;
+    const retained = wasDefault ? [] : (target.compareIds || []).filter(id => ids.has(id));
+    const defaults = defaultCompareIds(rows);
+    target.compareIds = retained.length ? retained : defaults;
+    target.defaultCompareKey = defaults.join(',');
+    if (!target.compareIds.includes(target.radarPinnedId)) target.radarPinnedId = null;
+  }
+  target.releaseDates = [...new Set(rows.map(r => r.releaseDate).filter(validRelease))].sort();
   target.historyIndex = Math.min(target.historyIndex ?? Math.max(0, target.releaseDates.length - 1), Math.max(0, target.releaseDates.length - 1));
   syncTargetBoundsAndViews(target);
   target.maxFloor = maxFloor;
@@ -853,6 +825,11 @@ function applyYLens(target, lensId = '') {
   target.scenarioId = 'default';
   target.scenarioWeights = null;
   reprojectRows(target);
+  if (target.benchKey === 'media') {
+    const valid = new Set(target.rows.map(r => r.id));
+    target.mediaCompareByTrack[target.mediaTrack] = target.compareIds.filter(id => valid.has(id));
+    syncMediaTrackDerived(target);
+  }
 }
 
 function makeState(key, routeParams = null) {
@@ -860,7 +837,9 @@ function makeState(key, routeParams = null) {
   const defaultMediaTrack = key === 'media'
     ? (MEDIA_TRACK_ORDER.find(mk => baseRows.some(r => r.mediaKind === mk)) || 'image')
     : null;
-  const initialRows = key === 'media' ? baseRows.filter(r => r.mediaKind === defaultMediaTrack) : baseRows;
+  const initialRows = key === 'media'
+    ? baseRows.filter(r => r.mediaKind === defaultMediaTrack).map(r => projectMedia(r)).filter(Boolean)
+    : baseRows;
   const defaultTasks = key === 'coding-agents'
     ? MONTHLY_USAGE.defaultAgentTasks
     : key === 'media'
@@ -881,6 +860,7 @@ function makeState(key, routeParams = null) {
     scenarioId: 'default',
     scenarioWeights: null,
     costProfile: 'benchmark',
+    tokens: {...DEFAULT_TOKENS},
     boundsByMetric: {},
     defaultViews: {},
     views: {},
@@ -996,10 +976,16 @@ function applyRouteParams(target, params) {
     }
   }
   const rawYl = params.get('ylens') || '';
-  const yl = target.benchKey === 'media' && rawYl === 'tts' ? '' : rawYl;
-  const scen = params.get('scen') || '';
-  const cprof = params.get('cprof') || '';
-  if (COST_PROFILES.some(c => c.id === cprof) && cprof !== target.costProfile) {
+  const pinned = target.benchKey === 'media' && target.baseRows.find(r => r.id === params.get('pin'));
+  const yl = rawYl || (pinned?.mediaTask ?? '');
+  const scen = supportsScenarios(target.benchKey) ? params.get('scen') : '';
+  const cprof = params.get('cprof') || 'benchmark';
+  if (cprof === 'custom' && supportsScenarios(target.benchKey)) {
+    const tokens = {input: Number(params.get('tin')), output: Number(params.get('tout'))};
+    if (validTokens(tokens)) target.tokens = tokens;
+    needsReproject = true;
+  }
+  if (costProfilesFor(target.benchKey).some(c => c.id === cprof) && cprof !== target.costProfile) {
     target.costProfile = cprof;
     needsReproject = true;
   }
@@ -1009,7 +995,7 @@ function applyRouteParams(target, params) {
     target.scenarioWeights = {...p.weights};
     target.yLens = '';
     needsReproject = true;
-  } else if (params.has('sw')) {
+  } else if (supportsScenarios(target.benchKey) && params.has('sw')) {
     const parts = params.get('sw').split(',').map(Number);
     if (parts.length === SCENARIO_PILLARS.length && parts.every(n => Number.isFinite(n) && n >= 0 && n <= 5) && parts.some(n => n > 0)) {
       target.scenarioId = 'custom';
@@ -1059,12 +1045,12 @@ function applyRouteParams(target, params) {
     target.minScore = Math.round(min);
   }
   const maxc = Number(params.get('maxc'));
-  if (params.has('maxc') && Number.isFinite(maxc) && maxc > 0 && MAX_COST_PRESETS.includes(maxc)) {
+  if (params.has('maxc') && validCap(maxc) && maxc >= 0.000001) {
     target.maxCost = maxc;
   }
   const fee = Number(params.get('fee'));
   if (params.has('fee') && Number.isFinite(fee) && fee >= MONTHLY_USAGE.minFee && fee <= MONTHLY_USAGE.maxFee) {
-    target.subFee = Math.round(fee);
+    target.subFee = Number(fee.toFixed(2));
   }
   const tasks = Number(params.get('tasks'));
   if (params.has('tasks') && Number.isFinite(tasks) && tasks >= MONTHLY_USAGE.minTasks && tasks <= MONTHLY_USAGE.maxTasks) {
@@ -1076,7 +1062,7 @@ function applyRouteParams(target, params) {
   if (q) target.search = q;
   if (params.get('pf') === '1') target.frontierOnly = true;
   if (params.get('effort') === '1') target.effortCurves = true;
-  if (params.get('hist') && target.releaseDates.length) {
+  if (validRelease(params.get('hist')) && target.releaseDates.length) {
     target.historyMode = true;
     const d = params.get('hist');
     const idx = target.releaseDates.findIndex(x => x >= d);
@@ -1116,9 +1102,7 @@ function applyRouteParams(target, params) {
 function buildUrlHash({includeLang = false} = {}) {
   if (!state) return location.hash || '';
   const params = new URLSearchParams();
-  if (lang === 'en' && (includeLang || new URLSearchParams((location.hash || '').split('?')[1] || '').get('lang') === 'en')) {
-    params.set('lang', 'en');
-  }
+  if (includeLang || /[?&]lang=(en|zh)(?:&|$)/.test(location.hash)) params.set('lang', lang);
   if (activeKey === 'media' && state.mediaTrack && state.mediaTrack !== 'image') params.set('track', state.mediaTrack);
   if (activeKey !== 'orgs' && state.mode !== 'chart') params.set('view', state.mode);
   if (state.scenarioId && state.scenarioId !== 'default') {
@@ -1127,10 +1111,14 @@ function buildUrlHash({includeLang = false} = {}) {
     } else {
       params.set('scen', state.scenarioId);
     }
-  } else if (state.yLens) {
+  } else if (state.yLens && (activeKey !== 'media' || state.yLens !== defaultTask(state.mediaTrack))) {
     params.set('ylens', state.yLens);
   }
   if (state.costProfile && state.costProfile !== 'benchmark') params.set('cprof', state.costProfile);
+  if (state.costProfile === 'custom') {
+    params.set('tin', String(state.tokens.input));
+    params.set('tout', String(state.tokens.output));
+  }
   if (state.starredOnly) params.set('star', '1');
   if (state.xMetric === 'time') params.set('x', 'time');
   if (state.license !== 'all') params.set('lic', state.license);
@@ -1182,7 +1170,7 @@ function buildUrlHash({includeLang = false} = {}) {
   if (state.search.trim()) params.set('q', state.search.trim());
   if (state.frontierOnly) params.set('pf', '1');
   if (state.effortCurves) params.set('effort', '1');
-  if (state.historyMode && state.releaseDates[state.historyIndex]) {
+  if (state.historyMode && canHistoryMode() && state.releaseDates[state.historyIndex]) {
     params.set('hist', state.releaseDates[state.historyIndex]);
   }
   if (state.isoCurve) params.set('iso', '1');
@@ -1226,6 +1214,7 @@ function captureNavSnapshot() {
     scenarioId: state.scenarioId || 'default',
     scenarioWeights: state.scenarioWeights ? {...state.scenarioWeights} : null,
     costProfile: state.costProfile || 'benchmark',
+    tokens: {...state.tokens},
     license: state.license || 'all',
     extraFilter: state.extraFilter || '',
     company: state.company || null,
@@ -1262,6 +1251,7 @@ function navSignature(snap) {
     snap.scenarioId,
     snap.scenarioWeights,
     snap.costProfile,
+    snap.tokens,
     snap.license,
     snap.extraFilter,
     snap.company,
@@ -1287,6 +1277,7 @@ function navSnapshotLabel(snap) {
     models: ['综合智能', 'Intelligence'],
     frontier: ['前沿极限', 'Frontier Hard'],
     'human-arena': ['人类偏好', 'Human Preference'],
+    decisions: ['决策指数', 'Decision Index'],
     'coding-agents': ['编程智能体', 'Coding Agents'],
     cyber: ['网络安全', 'Cyber'],
     media: ['多模态', 'Media'],
@@ -1296,7 +1287,7 @@ function navSnapshotLabel(snap) {
   const parts = [t(tabZh, tabEn)];
   if (snap.key === 'orgs') {
     if (snap.orgFocus === 'bump') parts.push(t('跨机构轨迹图', 'Bump Chart'));
-    else if (snap.orgFocus === 'divergence') parts.push(t('争议分歧榜', 'Divergence'));
+    else if (snap.orgFocus === 'divergence') parts.push(t('排名分歧', 'Divergence'));
     else if (snap.orgFocus && snap.orgFocus !== 'all') {
       const b = orgBoards.find(x => x.id === snap.orgFocus);
       if (b) parts.push(t(b.pillZh, b.pillEn));
@@ -1312,7 +1303,7 @@ function navSnapshotLabel(snap) {
   const viewNames = {
     table: ['数据表', 'Table'],
     curve: ['权重曲线', 'Curve'],
-    sub: ['订阅回本', 'Sub vs API'],
+    sub: ['月费测算', 'Monthly costs'],
     compare: ['剖析对比', 'Compare']
   };
   if (snap.mode && viewNames[snap.mode]) {
@@ -1329,7 +1320,7 @@ function navSnapshotLabel(snap) {
   } else if (snap.effortCurves) {
     parts.push(t('推理轨迹', 'Effort Paths'));
   } else if (snap.historyMode) {
-    parts.push(t('历史演进', 'History'));
+    parts.push(t('发布进度', 'Releases'));
   } else if (snap.xMetric === 'time') {
     parts.push(t('耗时轴', 'Time Axis'));
   } else if (snap.selected) {
@@ -1404,7 +1395,6 @@ function restoreNavSnapshot(snap, direction = 'back') {
   $('#chart-panel').setAttribute('aria-labelledby', `tab-${key}`);
   $('#chartTitle').textContent = t(BENCHMARKS[key].zhTitle, BENCHMARKS[key].enTitle);
   $('#chartSubtitle').textContent = t(BENCHMARKS[key].zhSub, BENCHMARKS[key].enSub);
-  syncOnboardingStrip();
 
   if (!states.has(key)) states.set(key, makeState(key));
   state = states.get(key);
@@ -1416,6 +1406,7 @@ function restoreNavSnapshot(snap, direction = 'back') {
   state.scenarioId = snap.scenarioId || 'default';
   state.scenarioWeights = snap.scenarioWeights ? {...snap.scenarioWeights} : null;
   state.costProfile = snap.costProfile || 'benchmark';
+  state.tokens = {...(validTokens(snap.tokens) ? snap.tokens : DEFAULT_TOKENS)};
   state.license = snap.license || 'all';
   state.extraFilter = snap.extraFilter || '';
   state.company = snap.company || null;
@@ -1506,6 +1497,8 @@ function licenseFilteredRows(rows = state.rows) {
       out = out.filter(row => row.frontierScores?.analystAgent != null);
     } else if (state.extraFilter === 'track:health') {
       out = out.filter(row => row.frontierScores?.healthPro != null);
+    } else if (state.extraFilter === 'src:direct') {
+      out = out.filter(row => row.axisEvidence?.matchKind === 'direct');
     } else if (state.extraFilter === 'src:both') {
       out = out.filter(row => row.arenaRaw?.sources?.includes('lmarena') && row.arenaRaw?.sources?.includes('design-arena'));
     } else if (state.extraFilter === 'vibe:top') {
@@ -1515,7 +1508,7 @@ function licenseFilteredRows(rows = state.rows) {
     } else if (state.extraFilter === 'deliv:top') {
       out = out.filter(row => (row.arenaRaw?.gdpvalElo ?? 0) >= 1700);
     } else if (state.extraFilter === 'refusal:zero') {
-      out = out.filter(row => (row.refusalRate ?? 0) === 0);
+      out = out.filter(row => row.refusalRate === 0);
     } else if (state.extraFilter === 'refusal:guarded') {
       out = out.filter(row => (row.refusalRate ?? 0) > 0);
     } else if (state.extraFilter === 'msub:t2i') {
@@ -1534,6 +1527,8 @@ function licenseFilteredRows(rows = state.rows) {
       out = out.filter(row => row.mediaRaw?.ttfaMs != null && row.mediaRaw.ttfaMs <= 250);
     } else if (state.extraFilter === 'msub:ttsTimed') {
       out = out.filter(row => typeof row.timeSec === 'number' && Number.isFinite(row.timeSec) && row.timeSec > 0);
+    } else if (state.extraFilter.startsWith('decision:')) {
+      out = out.filter(row => row.decisionKind === state.extraFilter.slice(9));
     } else if (state.extraFilter.startsWith('agent:')) {
       const ag = state.extraFilter.slice(6);
       out = out.filter(row => row.agentName === ag);
@@ -1549,70 +1544,57 @@ function currentXOf() {
     : row => row.cost;
 }
 
-function activePool() {
+// Search, favorites, licensing and task filters define the comparison cohort.
+// Zooming, pinning or hiding dominated points must not change its ranks.
+function selectedPool() {
   const metric = state.mode === 'chart' && state.xMetric === 'time' ? 'time' : 'cost';
-  const cacheKey = `${state.license}|${state.extraFilter}|${metric}`;
-  if (state._poolCache?.key === cacheKey) return state._poolCache.rows;
-  const base = licenseFilteredRows(state.rows);
-  const out = metric === 'time' ? base.filter(row => xValOf(row, 'time') !== null) : base;
-  state._poolCache = {key: cacheKey, rows: out};
-  return out;
-}
-
-function activeFrontierSet() {
-  const metric = state.mode === 'chart' && state.xMetric === 'time' ? 'time' : 'cost';
-  const cacheKey = `${state.license}|${state.extraFilter}|${state.yLens}|${metric}`;
-  if (state._frontierCache?.key === cacheKey) return state._frontierCache;
-  const pool = activePool();
-  const xOf = currentXOf();
-  const list = paretoFrontier(pool, xOf);
-  const entry = {key: cacheKey, list, idSet: new Set(list.map(row => row.id))};
-  state._frontierCache = entry;
-  return entry;
-}
-
-function filteredRows() {
-  const query = state.search.trim().toLocaleLowerCase();
-  const tokens = query ? query.split(/\s+/).filter(Boolean) : [];
-  const pool = activePool();
-  let rows = tokens.length
-    ? pool.filter(row => {
-      const blob = rowSearchBlob(row);
-      return tokens.every(tk => blob.includes(tk));
-    })
-    : pool;
-  if (state.starredOnly) {
-    rows = rows.filter(isStarred);
-  }
-  if (state.frontierOnly) {
-    const {idSet} = activeFrontierSet();
-    rows = rows.filter(row => idSet.has(row.id));
-  }
+  const key = JSON.stringify([state.license, state.extraFilter, state.yLens, state.scenarioId, state.costProfile,
+    metric, state.search, state.starredOnly ? [...starredKeys] : null]);
+  if (state._poolCache?.key === key) return state._poolCache.rows;
+  const tokens = state.search.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const rows = licenseFilteredRows().filter(row => {
+    if (metric === 'time' && xValOf(row, 'time') === null) return false;
+    if (state.starredOnly && !isStarred(row)) return false;
+    if (!tokens.length) return true;
+    const blob = rowSearchBlob(row);
+    return tokens.every(token => blob.includes(token));
+  });
+  state._poolCache = {key, rows};
   return rows;
 }
 
-function computeRankings(rows = licenseFilteredRows(state.rows)) {
-  const defaultPool = licenseFilteredRows(state.rows);
-  const useCache = rows === defaultPool;
-  const cacheKey = `${state.license}|${state.extraFilter}|${state.yLens}|${state.valueWeight}|${state.minScore}|${state.maxCost}`;
-  if (useCache && state._rankCache?.key === cacheKey) return state._rankCache.val;
-  const ranked = sortRows(rows, 'valuePerDollar', 'desc', state.valueWeight, state.minScore, state.maxCost);
-  const rankMap = new Map();
-  let qualifiedCount = 0, champion = null, championValue = null;
-  for (const row of ranked) {
-    const val = valuePerDollar(row, state.valueWeight, state.minScore, state.maxCost);
-    if (val !== null) {
-      qualifiedCount++;
-      rankMap.set(row.id, {rank: qualifiedCount, value: val});
-      if (!champion) {
-        champion = row;
-        championValue = val;
-      }
-    }
+function activePool() {
+  const base = selectedPool();
+  if (!canHistoryMode() || !state.historyMode) return base;
+  const cutoff = state.releaseDates[state.historyIndex];
+  const cache = state._poolCache;
+  if (cache.cutoff !== cutoff || !cache.cohort) {
+    cache.cutoff = cutoff;
+    cache.cohort = base.filter(row => !isFutureHidden(row));
   }
-  const result = {rankMap, qualifiedCount, champion, championValue};
-  if (useCache) state._rankCache = {key: cacheKey, val: result};
-  return result;
+  return cache.cohort;
+}
+
+function activeFrontierSet() {
+  const pool = activePool();
+  if (state._frontierCache?.pool === pool) return state._frontierCache;
+  const list = paretoFrontier(pool.filter(available), currentXOf());
+  return state._frontierCache = {pool, list, idSet: new Set(list.map(row => row.id))};
+}
+
+function filteredRows() {
+  const rows = activePool();
+  if (!state.frontierOnly) return rows;
+  const {idSet} = activeFrontierSet();
+  return rows.filter(row => idSet.has(row.id));
+}
+
+function computeRankings(rows = activePool()) {
+  const key = [state.valueWeight, state.minScore, state.maxCost].join('|');
+  if (state._rankCache?.rows === rows && state._rankCache.key === key) return state._rankCache.val;
+  const val = rankValue(rows, state.valueWeight, state.minScore, state.maxCost);
+  state._rankCache = {rows, key, val};
+  return val;
 }
 
 function isRecentRelease(row) {
@@ -1697,7 +1679,7 @@ function ensureRowProjectedInState(rowId) {
   if (!state || !rowId) return null;
   let liveRow = state.rows.find(r => r.id === rowId);
   if (!liveRow && state.baseRows.some(r => r.id === rowId)) {
-    state.yLens = '';
+    state.yLens = state.baseRows.find(r => r.id === rowId)?.mediaTask || '';
     state.scenarioId = 'default';
     state.scenarioWeights = null;
     reprojectRows(state);
@@ -1706,18 +1688,27 @@ function ensureRowProjectedInState(rowId) {
   return liveRow || null;
 }
 
+function prepareUpdateTarget(row, targetTab, mediaKind) {
+  const safeTab = Object.hasOwn(BENCHMARKS, targetTab) ? targetTab : 'models';
+  chooseChart(safeTab, {changeHash:false});
+  if (!state) return;
+  if (safeTab === 'media') {
+    const track = mediaKind || row.mediaKind;
+    if (track && state.mediaTrack !== track) setMediaTrack(track, {reRender:false, updateUrl:false});
+  }
+  // The price in the feed is the benchmark price for this exact task.
+  // Restore the prior scenario via Back, never silently price another lens.
+  resetActiveFilters({refresh:false});
+  state.yLens = safeTab === 'media' ? row.mediaTask || '' : '';
+  reprojectRows(state);
+  syncControls();
+}
+
 function jumpToModelFromUpdates(row, targetTab = 'models', mediaKind = null) {
   if (!row) return;
   setChangelogOpen(false, {restoreFocus: false});
   runNavAction(() => {
-    const safeTab = BENCHMARKS[targetTab] ? targetTab : 'models';
-    chooseChart(safeTab, {changeHash: false});
-    if (safeTab === 'media' && state) {
-      const targetTrack = mediaKind || row.mediaKind || state.baseRows.find(r => r.id === row.id)?.mediaKind;
-      if (targetTrack && state.mediaTrack !== targetTrack) {
-        setMediaTrack(targetTrack, {reRender: false, updateUrl: false});
-      }
-    }
+    prepareUpdateTarget(row, targetTab, mediaKind);
     const liveRow = ensureRowProjectedInState(row.id);
     if (liveRow) {
       ensureRowVisibleInState(liveRow);
@@ -1737,21 +1728,8 @@ function compareModelsFromUpdates(rows, targetTab = 'models', mediaKind = null, 
   if (!Array.isArray(rows) || !rows.length) return;
   setChangelogOpen(false, {restoreFocus: false});
   runNavAction(() => {
-    const safeTab = BENCHMARKS[targetTab] ? targetTab : 'models';
-    chooseChart(safeTab, {changeHash: false});
-    if (safeTab === 'media' && state) {
-      const targetTrack = mediaKind || rows[0]?.mediaKind || state.baseRows.find(r => r.id === rows[0]?.id)?.mediaKind;
-      if (targetTrack && state.mediaTrack !== targetTrack) {
-        setMediaTrack(targetTrack, {reRender: false, updateUrl: false});
-      }
-    }
+    prepareUpdateTarget(rows[0], targetTab, mediaKind);
     if (!state) return;
-    if (rows.some(r => !state.rows.some(x => x.id === r.id) && state.baseRows.some(x => x.id === r.id))) {
-      state.yLens = '';
-      state.scenarioId = 'default';
-      state.scenarioWeights = null;
-      reprojectRows(state);
-    }
     const validIds = new Set(state.rows.map(r => r.id));
     let ids = [...new Set(rows.map(r => r.id).filter(id => validIds.has(id)))].slice(0, MAX_COMPARE);
     if (ids.length === 1) {
@@ -1760,7 +1738,7 @@ function compareModelsFromUpdates(rows, targetTab = 'models', mediaKind = null, 
     }
     if (ids.length) {
       state.compareIds = ids;
-      if (!['coding-agents', 'media'].includes(activeKey)) lastModelCompareIds = [...ids];
+      if (!['coding-agents', 'decisions', 'media'].includes(activeKey)) lastModelCompareIds = [...ids];
     }
     renderLegend();
     renderStatus();
@@ -1790,18 +1768,28 @@ function updateItemBadge(entry) {
   return {text: t(entry.typeLabel.zh, entry.typeLabel.en), cls};
 }
 
+function updateCostLabel(tab, kind) {
+  if (tab === 'decisions') return t('每千次决策成本', 'Cost / 1k decisions');
+  if (tab === 'media') {
+    if (kind === 'image') return t('单张成本', 'Cost / image');
+    if (kind === 'video') return t('每 5 秒成本', 'Cost / 5s');
+    return t('千字符成本', 'Cost / 1k chars');
+  }
+  return t('单任务成本', 'Cost / task');
+}
+
 function updateItemSubline(entry) {
   if (entry.source === 'diff') {
     const ev = entry.event;
     const creator = ev.creator ? `${ev.creator} · ` : '';
     if ((ev.kind === 'price-drop' || ev.kind === 'price-up') && Number.isFinite(ev.oldCost) && Number.isFinite(ev.cost)) {
-      return `${creator}${money(ev.oldCost)} → ${money(ev.cost)}`;
+      return `${creator}${updateCostLabel(ev.tab, ev.mediaKind)} ${money(ev.oldCost)} → ${money(ev.cost)}`;
     }
     if (ev.kind === 'score' && Number.isFinite(ev.oldScore) && Number.isFinite(ev.score)) {
       return `${creator}${format(ev.oldScore, 1)} → ${format(ev.score, 1)}`;
     }
     if (Number.isFinite(ev.cost)) {
-      return `${creator}${t('单次成本', 'Cost')} ${money(ev.cost)}`;
+      return `${creator}${updateCostLabel(ev.tab, ev.mediaKind)} ${money(ev.cost)}`;
     }
     return ev.creator || t('点击查看详细变动', 'Click for details');
   }
@@ -1839,16 +1827,15 @@ function renderModelTelemetryBlocks(frag, ctx, {showSiblings = true} = {}) {
 
   // 1. 4-Cell KPI Grid
   const kpiGrid = html('div', null, 'upd-kpi-grid');
-  const scoreLabel = tab === 'coding-agents'
+  const scoreLabel = tab === 'decisions' ? t('决策指数', 'Decision Index')
+    : tab === 'coding-agents'
     ? t('智能体指数', 'Agent Index')
     : tab === 'media'
       ? t('质量得分', 'Quality')
       : tab === 'cyber'
         ? t('网络安全指数', 'Cyber Index')
         : t('综合智能分', 'Intel Index');
-  const costLabel = tab === 'media'
-    ? (row.mediaKind === 'image' ? t('单张成本', 'Cost / img') : row.mediaKind === 'video' ? t('单段 5s 成本', 'Cost / 5s') : t('千字成本', 'Cost / 1k ch'))
-    : t('单任务成本', 'Cost / task');
+  const costLabel = updateCostLabel(tab, row.mediaKind);
 
   const kpiCard = (lbl, val, sub) => {
     const card = html('div', null, 'upd-kpi');
@@ -1863,30 +1850,30 @@ function renderModelTelemetryBlocks(frag, ctx, {showSiblings = true} = {}) {
       ? t(`低于中位 ${Math.round((1 - costVsMedian) * 100)}%`, `${Math.round((1 - costVsMedian) * 100)}% below median`)
       : t(`为中位价 ${format(costVsMedian, 1)}×`, `${format(costVsMedian, 1)}× median`);
   }
-  const statusVal = isPareto
+  const statusVal = row.isUnavailable ? t('已不可用', 'Unavailable') : isPareto
     ? t('帕累托前沿', 'Pareto')
     : row.livebench
       ? `LB2 #${row.livebench.rank}`
       : row.isOpenWeights
-        ? t('开源权重', 'Open')
+        ? t('开放权重', 'Open')
         : t('常规在榜', 'Listed');
-  const statusSub = isPareto
-    ? t('同价位最高智能', 'Best score at price')
+  const statusSub = row.isUnavailable ? t('历史成绩', 'Archived') : isPareto
+    ? t('同价位最高分', 'Best score at price')
     : row.livebench
       ? `LiveBench ${format(row.livebench.overall, 1)}`
       : (row.releaseDate ? t(`发布 ${row.releaseDate}`, `Rel ${row.releaseDate}`) : t('当前在榜', 'In leaderboard'));
 
-  const be20 = row.cost > 0 ? breakEvenTasks(row.cost, 20) : null;
-  const timeSub = row.mediaRaw?.unitZh
+  const be20 = row.cost > 0 ? breakEvenTasks(row.cost / (tab === 'decisions' ? 1000 : 1), 20) : null;
+  const timeSub = tab === 'decisions' ? t('单次决策', 'Per decision') : row.mediaRaw?.unitZh
     ? t(row.mediaRaw.unitZh, row.mediaRaw.unitEn)
     : be20 != null
-      ? t(`$20 回本 ~${be20 >= 100 ? Math.round(be20) : format(be20, 1)} 次`, `$20 ~${be20 >= 100 ? Math.round(be20) : format(be20, 1)}×`)
+      ? t(`$20 等价用量 ~${be20 >= 100 ? Math.round(be20) : format(be20, 1)} 次`, `$20 ~${be20 >= 100 ? Math.round(be20) : format(be20, 1)}×`)
       : '';
 
   kpiGrid.append(
     kpiCard(scoreLabel, format(row.intelligenceIndex, 2), scoreRank ? t(`本榜 #${scoreRank} / ${suiteTotal}`, `Rank #${scoreRank} / ${suiteTotal}`) : ''),
     kpiCard(costLabel, money(row.cost), costSub),
-    kpiCard(t('平均耗时', 'Latency'), formatTime(row.timeSec), timeSub),
+    kpiCard(timingLabel(row), formatTime(row.timeSec), timeSub),
     kpiCard(t('格局定位', 'Standing'), statusVal, statusSub)
   );
   frag.append(kpiGrid);
@@ -2141,7 +2128,7 @@ function renderUpdatesDetail(detail, visibleItems) {
     tags.append(html('span', t('Artificial Analysis 官方', 'Artificial Analysis Official'), 'upd-tag'));
   }
   if (primaryModel?.row?.isOpenWeights) {
-    const pTxt = primaryModel.row.parametersB ? `${t('开源', 'Open')} ${primaryModel.row.parametersB}B` : t('开源权重', 'Open Weights');
+    const pTxt = primaryModel.row.parametersB ? `${t('开放权重', 'Open weights')} ${primaryModel.row.parametersB}B` : t('开放权重', 'Open Weights');
     tags.append(html('span', pTxt, 'upd-tag is-accent'));
   }
   if (primaryModel?.isPareto) {
@@ -2186,14 +2173,14 @@ function renderUpdatesDetail(detail, visibleItems) {
     if (diffSummary.costDelta != null) {
       const signedDelta = `${diffSummary.costDelta < 0 ? '-' : '+'}${money(Math.abs(diffSummary.costDelta))}`;
       subLines.push(t(
-        `每次基准任务费用变动 ${signedDelta}。`,
-        `Per-task cost shifted by ${signedDelta}.`
+        `${updateCostLabel(entry.tab, entry.mediaKind)}变化 ${signedDelta}。`,
+        `${updateCostLabel(entry.tab, entry.mediaKind)} changed by ${signedDelta}.`
       ));
     }
     if (diffSummary.oldBreakeven20 && diffSummary.newBreakeven20 && diffSummary.oldBreakeven20 !== diffSummary.newBreakeven20) {
       subLines.push(t(
-        `按 $20/月订阅折算，月度回本任务数由约 ${diffSummary.oldBreakeven20} 次变为约 ${diffSummary.newBreakeven20} 次。`,
-        `Against a $20/mo plan, monthly break-even shifts from ~${diffSummary.oldBreakeven20} to ~${diffSummary.newBreakeven20} tasks.`
+        `以 $20 为例，等价用量从约 ${diffSummary.oldBreakeven20} 变为 ${diffSummary.newBreakeven20}。`,
+        `For $20, equivalent API usage shifts from ~${diffSummary.oldBreakeven20} to ~${diffSummary.newBreakeven20} units.`
       ));
     }
     if (diffSummary.cheaperHost) {
@@ -2214,7 +2201,7 @@ function renderUpdatesDetail(detail, visibleItems) {
     if (diffSummary.newScore != null) nums.append(html('span', format(diffSummary.newScore, 2), 'upd-diff-new'));
     mainRow.append(nums, html('span', `${t('跑分刷新', 'Score Shift')} ${isUp ? '+' : ''}${diffSummary.delta}`, `diff-badge ${isUp ? 'is-good' : 'is-warn'}`));
     banner.append(mainRow);
-    banner.append(html('div', t('上游基准测评刷新导致得分变化，下方可查看最新各分项实测与多榜位次。', 'Upstream evaluation refresh updated the benchmark score. See full breakdown below.'), 'upd-diff-sub'));
+    banner.append(html('div', t('上方是记录当日的变化，下方显示最新成绩。百分位也会受参评范围影响。', 'Recorded change above, current results below. Percentiles also depend on the comparison group.'), 'upd-diff-sub'));
     frag.append(banner);
   }
 
@@ -2305,7 +2292,7 @@ function renderUpdatesDetail(detail, visibleItems) {
       const licChip = html('div', null, 'upd-fact-chip');
       licChip.append(
         html('span', t('权重许可', 'Weights')),
-        html('strong', m.isOpenWeights ? t('开源权重', 'Open Weights') : t('闭源商用', 'Proprietary'))
+        html('strong', m.isOpenWeights ? t('开放权重', 'Open Weights') : t('未标开放', 'Not marked open'))
       );
       metaGrid.append(licChip);
       card.append(metaGrid);
@@ -2382,7 +2369,10 @@ function renderUpdatesDetail(detail, visibleItems) {
     locBtn.addEventListener('click', () => jumpToModelFromUpdates(row, primaryModel.tab, primaryModel.mediaKind));
     actions.append(locBtn);
 
-    const sameTabContext = state && activeKey === primaryModel.tab && (primaryModel.tab !== 'media' || state.mediaTrack === primaryModel.mediaKind);
+    const sameTabContext = state && activeKey === primaryModel.tab &&
+      (primaryModel.tab === 'media'
+        ? state.mediaTrack === primaryModel.mediaKind && state.yLens === row.mediaTask
+        : !state.yLens && state.scenarioId === 'default' && state.costProfile === 'benchmark');
     const inCmp = sameTabContext && state.compareIds.includes(row.id);
     const cmpBtn = html('button', sameTabContext
       ? (inCmp ? t('已加入对比 ✓', 'In Compare ✓') : t('+ 加入对比', '+ Compare'))
@@ -2561,8 +2551,8 @@ function renderChangelog({preserveListScroll = false} = {}) {
         listFrag.append(html(
           'div',
           entry.source === 'diff'
-            ? t('⚡ 自动监测：新上榜 / 价格调整 / 跑分刷新', '⚡ Live Tracker: New Arrivals, Price & Score Shifts')
-            : t('📰 Artificial Analysis 官方评测与收录公告', '📰 Official Artificial Analysis Releases & Articles'),
+            ? t('快照变化 · 新上榜、价格与分数', 'Snapshot changes · Listings, prices and scores')
+            : t('Artificial Analysis 官方公告', 'Artificial Analysis announcements'),
           'diff-section-label'
         ));
       }
@@ -2683,14 +2673,14 @@ function renderPresets() {
 
 function formatTaskCount(tasks, row = null) {
   if (tasks === null) return '—';
-  const unitZh = row?.mediaKind === 'image'
+  const unitZh = row?.decisions ? '千次' : row?.mediaKind === 'image'
     ? '\u00A0张'
     : row?.mediaKind === 'video'
       ? '\u00A0段'
       : row?.mediaKind === 'tts'
-        ? '\u00A0千字'
+        ? '\u00A0千字符'
         : '\u00A0次';
-  const unitEn = row?.mediaKind === 'image'
+  const unitEn = row?.decisions ? 'k tasks' : row?.mediaKind === 'image'
     ? '\u00A0img'
     : row?.mediaKind === 'video'
       ? '\u00A0clips'
@@ -2709,12 +2699,12 @@ function compactMoney(value) {
 }
 
 function tierBreakevenText(cost, row = null) {
-  const unitTxt = row?.mediaKind === 'image'
+  const unitTxt = row?.decisions ? t('千次','k tasks') : row?.mediaKind === 'image'
     ? t('张', 'img')
     : row?.mediaKind === 'video'
       ? t('段', 'clip')
       : row?.mediaKind === 'tts'
-        ? t('千字', 'k-ch')
+        ? t('千字符', 'k-ch')
         : t('次', 'x');
   const parts = SUBSCRIPTION_TIERS.map(tier => {
     const n = breakEvenTasks(cost, tier.price);
@@ -2722,89 +2712,120 @@ function tierBreakevenText(cost, row = null) {
     const countStr = n < 1 ? '<1' : n >= 100 ? Math.round(n).toLocaleString('en-US') : format(n, 1);
     return `$${tier.price}: ${countStr}\u00A0${unitTxt}`;
   }).filter(Boolean);
-  return parts.length ? `${t('回本', 'Break-even')} · ${parts.join(' · ')}` : '';
+  return parts.length ? `${t('等价用量', 'Break-even')} · ${parts.join(' · ')}` : '';
+}
+
+function syncNavText() {
+  const compact = mobileLayout.matches;
+  const tabs = {
+    models: ['综合智能', 'Intelligence', '综合', 'Core'],
+    frontier: ['前沿能力', 'Hard tasks', '前沿', 'Hard'],
+    'human-arena': ['人类偏好', 'Preference', '偏好', 'Taste'],
+    decisions: ['决策任务', 'Decisions', '决策', 'Decide'],
+    'coding-agents': ['编程智能体', 'Coding agents', '编程', 'Code'],
+    cyber: ['网络安全', 'Cyber', '安全', 'Cyber'],
+    media: ['多模态生成', 'Media', '生成', 'Media'],
+    orgs: ['机构分榜', 'Boards', '分榜', 'Ranks']
+  };
+  for (const [key, [zh, en, shortZh, shortEn]] of Object.entries(tabs)) {
+    const button = $('#tab-' + key);
+    button.textContent = compact ? t(shortZh, shortEn) : t(zh, en);
+    button.setAttribute('aria-label', t(zh, en));
+  }
+  $('#pickerBtnText').textContent = compact ? t('选型', 'Picks') : t('选型参考', 'Shortlist');
+  $('#pickerBtn').setAttribute('aria-label',t('选型参考','Build a shortlist'));
+  const views = {
+    scatterView: ['散点图','Scatter','散点','Plot'],
+    tableView: ['数据表','Table','表格','Table'],
+    curveView: ['权重曲线','Curve','曲线','Curve'],
+    subView: ['月费测算','Monthly costs','月费','Costs'],
+    compareView: ['模型对比','Compare','对比','Compare']
+  };
+  for (const [key, [zh, en, shortZh, shortEn]] of Object.entries(views)) {
+    const span = document.querySelector('#viewSwitch [data-i18n="' + key + '"]');
+    span.textContent = compact ? t(shortZh, shortEn) : t(zh, en);
+    span.parentElement.setAttribute('aria-label', t(zh, en));
+  }
 }
 
 function syncStaticText() {
   document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
-  document.title = t('智能水平与任务成本 · Intelligence vs. Cost', 'Intelligence vs. Cost · Linear AI Benchmark Explorer');
-  $('#appTitle').textContent = t('智能水平与任务成本', 'Intelligence vs. Cost');
-  $('#appSubtitle').textContent = t('Intelligence vs. Cost · 线性成本基准', 'Linear-cost AI benchmark explorer');
-  $('#tab-models').textContent = t('综合智能', 'Intelligence');
+  document.title = t('AI 能力与成本 · Intelligence vs. Cost', 'AI Intelligence vs. Cost · Model Explorer');
+  syncSourceState();
+  $('#appTitle').textContent = t('AI 能力与成本', 'AI vs. Cost');
   $('#tab-models').title = t(
     'AA 官方综合指数与任务均价，可切换为 Agent Arena、LiveBench 等专项表现。',
     'AA overall score and cost. Switch to Agent Arena or LiveBench for individual benchmarks.'
   );
-  $('#tab-frontier').textContent = t('前沿极限', 'Frontier Hard');
   $('#tab-frontier').title = t(
     '六项完整实测，文档、工程、科学、跨学科推理各占四分之一。可与 AA 同批名次比较。',
     'Six required tests with equal weight by domain. Compare positions within the same AA cohort.'
   );
-  $('#tab-human-arena').textContent = t('人类偏好', 'Human Preference');
   $('#tab-human-arena').title = t(
-    '真人双盲投票与专家评审：Arena.ai 风格控制聊天人味 + Design Arena 视觉审美 + GDPval 44 职业真实交付',
-    'Blind human preference & taste: Arena.ai style-controlled chat + Design Arena aesthetics + GDPval 44-job deliverables'
+    '聊天偏好、网页开发与设计偏好。办公交付和写作风格仅供单独参考。',
+    'Chat, WebDev and visual preferences. Deliverables and writing style are shown separately.'
   );
-  $('#tab-coding-agents').textContent = t('编程智能体', 'Coding Agents');
   $('#tab-coding-agents').title = t(
     '模型 + Agent 编程框架（Claude Code / Codex 等）端到端修仓库、跑终端的真实分与单任务成本（含 P50/P95 分布）',
     'End-to-end Model + Coding Harness (Claude Code, Codex, etc.) real-repo benchmarks with cost & latency distributions'
   );
-  $('#tab-cyber').textContent = t('网络安全', 'Cyber');
+  $('#tab-decisions').title = t('决策准确性、置信度与每千次成本', 'Decision quality, calibration and cost per 1,000 tasks');
   $('#tab-cyber').title = t(
     '渗透攻防、漏洞分析与安全代码审计能力，同时标注各模型的安全护栏拒答率',
     'Offensive/defensive security & vulnerability benchmarks paired with each model’s safeguard refusal rate'
   );
-  $('#tab-media').textContent = t('多模态生成', 'Media Arena');
   $('#tab-media').title = t(
-    '图像（$/张）、视频（$/5秒）、语音合成（$/千字）三大独立盲测赛道，各自独立排名与计价，绝不混排',
+    '图像（$/张）、视频（$/5秒）、语音合成（$/千字符）三大独立盲测赛道，各自独立排名与计价，绝不混排',
     'Three strictly isolated blind arenas: Image ($/img), Video ($/5s), and Speech TTS ($/1k chars) — never mixed across units'
   );
-  $('#tab-orgs').textContent = t('机构分榜', 'Org Ranks');
   $('#tab-orgs').title = t(
     '并排比较综合智能、长程任务、真实会话、聊天、文档和网页等榜单',
     'Compare intelligence, long-horizon work, live sessions, chat, document and web rankings'
   );
-  $('#pickerBtnText').textContent = t('选型参考', 'Shortlist');
   $('#pickerBtn').title = t(
-    '3 步缩小候选范围：按真实用途、付费方式与开源要求，对比不同流派参照并标注实测证据与风险提示',
-    '3-Step Shortlist Builder: compare distinct model archetypes with proof badges & honest caveats'
+    '按具体任务、分数差和预算比较候选配置',
+    'Compare candidates by task, score gap and budget'
   );
-  $('#guideBtnText').textContent = t('读懂榜单', 'Guide');
+  $('#guideBtnText').textContent = t('指南', 'Guide');
   $('#guideBtn').title = t(
-    '新手导览：了解各榜单与测评机构特点，一键实操发现数据背后的隐藏信息（快捷键 ?）',
-    'Beginner guide: benchmark & agency profiles, chart glossary & 1-click data insight recipes (press ?)'
+    '查看各榜口径、图表说明与操作示例（快捷键 ?）',
+    'Explore methods, chart terms and examples (shortcut ?)'
   );
   $('#footerGuideLink').textContent = t('作品简介 ↗', 'Project Intro ↗');
   $('#footerGuideLink').title = t('查看本作品简介与简单入门 · Liss Works', 'Project intro & quick overview on Liss Works');
   $('#footerWorksLink').textContent = 'Liss Works ↗';
   $('#footerWorksLink').title = t('访问作者个人作品站 Liss Works', 'Visit author portfolio: Liss Works');
   $('#cmdPaletteBtn').replaceChildren(
-    document.createTextNode(t('速查 ', 'Jump ')),
+    node('svg', {class: 'cmd-icon', width: 17, height: 17, viewBox: '0 0 20 20', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.7, 'aria-hidden': 'true'}),
     html('kbd', 'Ctrl+K')
   );
+  $('#cmdPaletteBtn svg').append(node('circle', {cx: 8, cy: 8, r: 5.7}), node('path', {d:'M12.3 12.3 18 18'}));
+  $('#cmdPaletteBtn').title = t('全站搜索 (Ctrl+K)', 'Search all (Ctrl+K)');
   $('#cmdPaletteBtn').setAttribute('aria-label', t('打开全局模型速查面板 (Ctrl+K)', 'Open global model search palette (Ctrl+K)'));
   $('#cmdInput').placeholder = t('输入模型、厂商或生成引擎名速查全站排名…', 'Search any model, creator, or media generator across all tabs…');
   $('#cmdFoot').replaceChildren(
     html('span', t('↑↓ 选择 · Enter 跳转定位 · Shift+Enter 加入剖析对比 · ★ 收藏关注', '↑↓ Navigate · Enter locate · Shift+Enter compare · ★ Star'))
   );
-  $('#updateText').textContent = t('最新动态', 'Updates');
+  $('#updateText').textContent = t('动态', 'Updates');
   syncUpdateBadgeTooltip();
   if (changelogOpen) renderChangelog({preserveListScroll: true});
-  if (!shareTimer) $('#shareBtn').textContent = t('分享', 'Share');
+  if (!shareTimer) $('#shareText').textContent = t('分享', 'Share');
+  $('#shareBtn').title = t('复制当前视图分享链接', 'Copy share link');
+  $('#guideBtn').setAttribute('aria-label', t('使用指南', 'Guide'));
   $('#shareBtn').setAttribute('aria-label', t('复制当前视图分享链接', 'Copy shareable view URL'));
+  for (const id of ['guideCloseBtn','cmdCloseBtn','changelogCloseBtn']) {
+    const close = document.getElementById(id);
+    close.setAttribute('aria-label', t('关闭','Close'));
+    close.title = t('关闭（Esc）','Close (Esc)');
+  }
   $('#langToggle').textContent = lang === 'en' ? '中文' : 'EN';
   $('#langToggle').setAttribute('aria-label', lang === 'en' ? '切换为中文界面' : 'Switch interface to English');
 
-  $('[data-i18n="scatterView"]').textContent = t('散点图', 'Scatter');
-  $('[data-i18n="tableView"]').textContent = t('数据表', 'Table');
-  $('[data-i18n="curveView"]').textContent = t('权重曲线', 'Curve');
-  $('[data-i18n="subView"]').textContent = t('订阅回本', 'Sub vs API');
-  $('[data-i18n="compareView"]').textContent = t('剖析对比', 'Compare');
+  syncNavText();
   $('#orgSelectGroup').setAttribute('aria-label', t('选择测评机构原榜', 'Choose evaluation organization leaderboard'));
   $('#orgMatchedToggle').textContent = orgMatchedOnly
-    ? t('仅看可对齐全站模型 ✓', 'Aligned models only ✓')
-    : t('仅看可对齐全站模型', 'Aligned models only');
+    ? t('只看有价格匹配 ✓', 'With price matches ✓')
+    : t('只看有价格匹配', 'With price matches');
 
   $('#keyLinear').textContent = t('线性美元横轴', 'Linear USD axis');
   $('#keyLinear').title = t('横轴严格按真实比例线性排布（非对数压缩），10 倍价差直观呈现为 10 倍距离', 'Strictly linear axis (not log-compressed): 10× higher price is 10× farther right');
@@ -2812,17 +2833,16 @@ function syncStaticText() {
   $('#keyQuadrantWrap').title = t('绿色背景区同时满足「分数高于全榜中位数」且「成本/耗时低于中位数」，适合优先挑选日常主力', 'Green sweet spot: above-median score AND below-median cost/time — best starting zone for daily drivers');
   $('#keyFrontier').textContent = t('帕累托前沿', 'Pareto frontier');
   $('#keyFrontierWrap').title = t('虚折线串联起同价位下的最高分模型；想超越前沿上的模型，只能花更多钱或降分', 'Dashed envelope of unbeatable models: no other model beats them on both score and cost');
-  $('#keyIso').textContent = t('最优等性价比切线', 'Best-value iso-curve');
+  $('#keyIso').textContent = t('等性价比曲线', 'Best-value iso-curve');
   $('#keyIsoWrap').title = t('穿过当前智能权重 α 冠军的等性价比曲线，离曲线越近性价比越接近榜首', 'Contour of equal score/cost value passing through the current α champion');
-  $('#keySub').textContent = t('订阅回本成本线', 'Subscription break-even');
-  $('#keySubWrap').title = t('竖线右侧代表按你设定的月用量买月订阅更省钱，左侧代表直接按量用 API 更划算', 'Models right of this line break even on a monthly subscription; models left are cheaper via pay-as-you-go API');
+  $('#keySub').textContent = t('月费等价线', 'Monthly fee threshold');
+  $('#keySubWrap').title = t('参考月费除以预计用量。右侧的按量费用高于月费，左侧低于月费。', 'Reference fee divided by expected volume. API spend is higher to the right and lower to the left.');
   $('#keyEffort').textContent = t('同系列推理轨迹', 'Reasoning effort trajectory');
-  $('#keyEffortWrap').title = t('连线同一模型家族的低/中/高/超高思考档位，直观看清“多想一会儿”换来多少分差', 'Connects Low → Medium → High → Xhigh reasoning effort variants of the same family');
-  $('#keyHistory').textContent = t('历史帕累托前沿（虚线为今日）', 'Historical Pareto (dashed = today)');
-  $('#keyHistoryWrap').title = t('实线为所选历史日期的帕累托前沿，虚线为今日前沿，直观对比 AI 能力涨价或降本幅度', 'Solid line = historical frontier at selected date vs. dashed today frontier');
+  $('#keyEffortWrap').title = t('连线同一模型系列的低/中/高/超高思考档位，直观看清“多想一会儿”换来多少分差', 'Connects Low → Medium → High → Xhigh reasoning effort variants of the same family');
+  $('#keyHistory').textContent = t('按发布日期（虚线为全部日期）', 'By release (dashed = all dates)');
+  $('#keyHistoryWrap').title = t('实线仅含截至所选日期发布的配置，虚线含所有有日期的配置。共用当前价格和成绩。', 'Solid through the cutoff, dashed for all dated releases. Both use current scores and prices.');
   $('#keyBetter').textContent = t('越靠左上越理想', 'Upper-left is better');
   $('#keyBetter').title = t('纵轴分数越高越强，横轴成本/耗时越低越省，因此左上角是理想方向', 'Higher Y = stronger capability, lower X = lower cost/time');
-  syncOnboardingStrip();
   syncNavButtons();
   if (guideOpen) renderGuideDialog();
 
@@ -2845,8 +2865,8 @@ function syncStaticText() {
   $('#toolsNavTitle').textContent = t('视图缩放与拉框', 'Zoom & Box Select');
   $('#toolsLabelsTitle').textContent = t('标签密度与排版', 'Labels & Layout');
   $('#orgModeSwitch').setAttribute('aria-label', t('机构分榜展示模式', 'Org leaderboard display mode'));
-  $('#scenarioTitle').textContent = t('自定义工作流场景配方', 'Custom Workload Scenario');
-  $('#scenarioResetBtn').textContent = t('恢复官方', 'Official');
+  $('#scenarioTitle').textContent = t('按用途分配权重', 'Weight the evidence');
+  $('#scenarioResetBtn').textContent = t('恢复默认', 'Reset');
   $('#xminus').setAttribute('aria-label', t('缩小横轴', 'Zoom X out'));
   $('#xplus').setAttribute('aria-label', t('放大横轴', 'Zoom X in'));
   $('#yminus').setAttribute('aria-label', t('缩小纵轴', 'Zoom Y out'));
@@ -2855,16 +2875,16 @@ function syncStaticText() {
   $('#yLensSr').textContent = t('切换纵轴评估子项', 'Select Y-axis benchmark lens');
   $('#costProfileSr').textContent = t('切换单次成本业务形态', 'Select workload cost profile');
   $('#cmdDialogTitle').textContent = t('全局模型与生成引擎速查', 'Quick Model & Engine Search');
-  $('#onboardingStrip')?.setAttribute('aria-label', t('新手读图提示', 'Quick chart guide'));
   $('#navBackBtn')?.setAttribute('aria-label', t('返回上一步', 'Go back'));
   $('#navForwardBtn')?.setAttribute('aria-label', t('前进到下一步', 'Go forward'));
   $('#searchSr').textContent = t('查找模型或厂商', 'Search models or creators');
   $('#search').placeholder = t('查找模型或厂商…', 'Search models or creators…');
-  $('#licenseGroup').setAttribute('aria-label', t('开源与闭源筛选', 'Open vs proprietary filter'));
+  $('#licenseGroup').setAttribute('aria-label', t('按权重开放状态筛选', 'Filter by open-weight status'));
   $('[data-license="all"]').textContent = t('全部', 'All');
-  $('[data-license="open"]').textContent = t('开源', 'Open');
-  $('[data-license="closed"]').textContent = t('闭源', 'Closed');
-  $('#extraFilterSr').textContent = t('按模态、安全拦截或框架筛选', 'Filter by modality, safeguards, or harness');
+  $('[data-license="open"]').textContent = t('开放权重', 'Open');
+  $('[data-license="closed"]').title = t('含未公开权重状态的记录', 'Includes entries with unknown weight status');
+  $('[data-license="closed"]').textContent = t('未标开放', 'Other');
+  $('#extraFilterSr').textContent = t('按特征或匹配精度筛选', 'Filter by attributes or match type');
   $('#exportPng').textContent = t('导图 PNG', 'Export PNG');
   $('#curveExportPng').textContent = t('导图 PNG', 'Export PNG');
   $('#exportCsv').textContent = t('导出 CSV', 'Export CSV');
@@ -2929,7 +2949,7 @@ function syncStaticText() {
   $('#unpin').setAttribute('aria-label', t('取消锁定 (Esc)', 'Unpin (Esc)'));
   $('#pinScoreLabel').textContent = t('指数', 'Index');
   $('#pinCostLabel').textContent = t('单次成本', 'Cost / task');
-  $('#pinTimeLabel').textContent = t('平均耗时', 'Mean time');
+  $('#pinTimeLabel').textContent = timingLabel();
   $('#pinValueLabel').textContent = t('性价比', 'Value');
   $('#pinnedOutside').textContent = t('该节点当前在可视范围外', 'Point is outside current viewport');
 
@@ -2937,10 +2957,10 @@ function syncStaticText() {
   $('#thCreator').textContent = t('厂商', 'Creator');
   $('#thIndex').textContent = t('指数 (0–100)', 'Index (0–100)');
   $('#thCost').textContent = t('每任务成本 (USD)', 'Cost / task (USD)');
-  $('#thTime').textContent = t('平均耗时', 'Mean time');
+  $('#thTime').textContent = timingLabel();
   $('#thValue').textContent = t('性价比', 'Value');
 
-  $('#curveTitle').textContent = t('IRT 胜率混合能力效用曲线', 'IRT Pass-Odds Capability Utility Curve');
+  $('#curveTitle').textContent = t('分数与价格偏好', 'Score and price preference');
   $('#curveCurrentLabel').textContent = t('当前 α =', 'Current α =');
   $('#curveLinearLabel').textContent = t('线性参考 (α = 1)', 'Linear ref (α = 1)');
   $('#curveParetoLabel').textContent = t('帕累托前沿节点', 'Pareto frontier');
@@ -2949,11 +2969,11 @@ function syncStaticText() {
     'Score 50 is anchored at utility 50; dots mark Pareto frontier entries, with the ring highlighting the #1 value leader.'
   );
 
-  $('#subSettings').setAttribute('aria-label', t('月度订阅与 API 回本测算', 'Subscription vs API break-even calculator'));
-  $('#subTierGroup').setAttribute('aria-label', t('订阅月费档位', 'Subscription fee presets'));
+  $('#subSettings').setAttribute('aria-label', t('月费与按量费用对比', 'Monthly fees and usage charges'));
+  $('#subTierGroup').setAttribute('aria-label', t('参考月费', 'Reference fees'));
   $('#taskPresetGroup').setAttribute('aria-label', t('月任务量预设', 'Monthly task volume presets'));
-  $('#subFeeLabel').textContent = t('参考月订阅', 'Monthly sub');
-  $('#subFeeValue').setAttribute('aria-label', t('自定义月订阅美元价格', 'Custom monthly subscription USD price'));
+  $('#subFeeLabel').textContent = t('参考月费', 'Monthly fee');
+  $('#subFeeValue').setAttribute('aria-label', t('自定义月费（美元）', 'Custom reference fee in USD'));
   $('#monthlyTasksLabel').textContent = t('预计月任务量', 'Tasks / mo');
   $('#monthlyTasksValue').setAttribute('aria-label', t('输入预计每月任务次数', 'Enter estimated monthly tasks'));
   $('#routerFastLabel').textContent = t('日常主力', 'Routine');
@@ -2961,25 +2981,25 @@ function syncStaticText() {
   $('#routerShareLabel').textContent = t('主力分流', 'Fast %');
   $('#resetSubInline').textContent = t('重置测算', 'Reset');
   $('#subDisclaimer').textContent = t(
-    '基于实测 API 单任务均价精确换算；官方订阅含 5 小时/周动态限流且不公开配额，「已回本」代表配额够用时买月订阅更划算。',
-    'Derived from verified API cost per task; official plans enforce dynamic rate limits, so "Sub saves" holds when plan quota suffices.'
+    '按单价 × 用量估算，±5% 以内记为接近。月费仅作参照，套餐可用模型、配额和额外费用请以服务商说明为准。',
+    'Estimate = unit price × volume. Within 5% counts as close. Check plan access, quotas and extra charges with the provider.'
   );
-  $('#subTableCaption').textContent = t('API 按量计费与月订阅盈亏平衡对比表', 'Pay-as-you-go API versus monthly subscription break-even table');
+  $('#subTableCaption').textContent = t('按量费用与参考月费对比', 'Usage charges versus a reference monthly fee');
   $('#subThName').textContent = t('名称', 'Name');
   $('#subThIndex').textContent = t('指数 (0–100)', 'Index (0–100)');
-  $('#subThCost').textContent = t('单任务 API', 'API / task');
-  $('#subThBreakeven').textContent = t('回本任务数', 'Break-even');
-  $('#subThBill').textContent = t('月 API 账单 · 订阅结论', 'Est. API · Sub Verdict');
+  $('#subThCost').textContent = t('每任务费用', 'API / task');
+  $('#subThBreakeven').textContent = t('等价用量', 'Equivalent volume');
+  $('#subThBill').textContent = t('月用量费用 · 与月费差额', 'Monthly spend · Fee gap');
 
-  $('#historySettings').setAttribute('aria-label', t('历史帕累托演进与 AI 降本时间轴', 'Historical Pareto evolution & AI cost deflation timeline'));
+  $('#historySettings').setAttribute('aria-label', t('按发布日期分组，统一按当前评分和报价', 'Release cohorts at current scores and prices'));
   $('#historyLabel').textContent = t('发布时间轴', 'Timeline');
 
   $('#compareSelectSr').textContent = t('搜索并添加条目到多维对比', 'Search and add entries to comparison');
   $('#compareSearchInput').placeholder = t('搜索模型或厂商（点击多选）…', 'Search models or creators (click to toggle)…');
   $('#compareSyncBtn').textContent = t('同步跨榜选型', 'Sync selection');
   $('#compareSyncBtn').title = t('将上一榜单自选的对比模型一键同步到当前榜单', 'Sync custom model selection from previous benchmark tab');
-  $('#compareAutoBtn').textContent = t('推荐 4 项', 'Top 4');
-  $('#compareAutoBtn').title = t('自动挑选榜首、高性价比与开源代表共 4 项', 'Auto-pick SOTA, best-value & top open-weights (4)');
+  $('#compareAutoBtn').textContent = t('自动选取', 'Auto-pick');
+  $('#compareAutoBtn').title = t('按当前筛选与预算选取最多 4 项，兼顾得分、近优低价、性价比和开放权重', 'Pick up to four within filters and budget by score, near-best cost, value and open weights');
   $('#compareFrontierBtn').textContent = t(`前沿全览 (${MAX_COMPARE})`, `Frontier (${MAX_COMPARE})`);
   $('#compareFrontierBtn').title = t(`沿帕累托前沿均匀抽取最多 ${MAX_COMPARE} 项进行跨档位全景对比`, `Sample up to ${MAX_COMPARE} Pareto frontier entries across tiers`);
   $('#compareClearBtn').textContent = t('精简', 'Trim');
@@ -2993,17 +3013,17 @@ function syncStaticText() {
   $('#radarModeLiveBench').textContent = 'LiveBench 2.0';
   $('#compareVisSwitch').setAttribute('aria-label', t('对比图表形式切换', 'Comparison chart type'));
   $('#visRadarBtn').textContent = t('雷达图', 'Radar');
-  $('#visStripBtn').textContent = t('微距跑道', 'Dot Strip');
+  $('#visStripBtn').textContent = t('点列图', 'Dot Strip');
   $('#visDeltaBtn').textContent = t('胜负分差 Δ', 'Delta Δ');
   $('#radarScaleSwitch').setAttribute('aria-label', t('雷达图量程缩放', 'Radar scale mode'));
-  $('#scaleZoomBtn').textContent = t('微距去底', 'Zoomed');
+  $('#scaleZoomBtn').textContent = t('局部放大', 'Zoomed');
   $('#scaleZoomBtn').title = t('自动剥离圆心低分空白死区，放大前沿模型微弱差距', 'Trim dead center range to amplify frontier model differences');
   $('#scaleAxisBtn').textContent = t('分轴极值', 'Per-Axis');
   $('#scaleAxisBtn').title = t('每个维度按已选模型各自最低/最高分独立归一化，解决跨测试分数段悬殊问题', 'Normalize each spoke independently to its [min, max] spread');
   $('#scaleFullBtn').textContent = t('0–100', '0–100');
   $('#scaleFullBtn').title = t('传统 0–100 全量程绝对比例雷达', 'Classic 0–100 zero-origin radar scale');
   $('#stripScaleSwitch').setAttribute('aria-label', t('跑道图量程缩放', 'Dot strip scale mode'));
-  $('#stripZoomBtn').textContent = t('微距区间', 'Zoomed');
+  $('#stripZoomBtn').textContent = t('局部放大', 'Zoomed');
   $('#stripFullBtn').textContent = t('0–100 全程', '0–100 Full');
   $('#deltaBaseLabel').textContent = t('基准', 'Ref');
   $('#radarInfoBtn').textContent = radarInfoOpen ? t('收起口径', 'Hide sources') : t('指标口径', 'Sources');
@@ -3047,7 +3067,7 @@ function syncStaticText() {
 
 function applyThemeText() {
   const dark = document.documentElement.dataset.theme !== 'light';
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0d1626' : '#f5f7fa');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0d1626' : '#f4f6f7');
   $('#themeLabel').textContent = dark ? t('深色', 'Dark') : t('浅色', 'Light');
   $('#theme').setAttribute('aria-pressed', String(dark));
   $('#theme').setAttribute('aria-label', dark ? t('切换为浅色主题', 'Switch to light theme') : t('切换为深色主题', 'Switch to dark theme'));
@@ -3105,10 +3125,12 @@ $('#shareBtn').addEventListener('click', async () => {
     ta.remove();
   }
   clearTimeout(shareTimer);
-  $('#shareBtn').textContent = copied ? t('已复制 ✓', 'Copied ✓') : t('已同步链接', 'URL synced');
+  $('#shareBtn').classList.add('acknowledged');
+  $('#shareText').textContent = copied ? t('已复制 ✓', 'Copied ✓') : t('已同步链接', 'URL synced');
   shareTimer = setTimeout(() => {
     shareTimer = 0;
-    $('#shareBtn').textContent = t('分享', 'Share');
+    $('#shareBtn').classList.remove('acknowledged');
+    $('#shareText').textContent = t('分享', 'Share');
   }, 1800);
 });
 
@@ -3149,7 +3171,6 @@ function chooseChart(key, {changeHash = true, routeParams = null} = {}) {
   $('#chart-panel').setAttribute('aria-labelledby', `tab-${key}`);
   $('#chartTitle').textContent = t(BENCHMARKS[key].zhTitle, BENCHMARKS[key].enTitle);
   $('#chartSubtitle').textContent = t(BENCHMARKS[key].zhSub, BENCHMARKS[key].enSub);
-  syncOnboardingStrip();
   if (!snapshot) return;
   try {
     if (!states.has(key) || routeParams) states.set(key, makeState(key, routeParams));
@@ -3295,31 +3316,37 @@ function syncMediaTrackBar() {
     const cnt = counts[mk] || 0;
     const hasLoaded = state?.benchKey === 'media' && Array.isArray(state.baseRows) && state.baseRows.length > 0;
     btn.hidden = hasLoaded && cnt === 0;
-    btn.textContent = cnt > 0 ? `${t(meta.zhBtn, meta.enBtn)} (${cnt})` : t(meta.zhBtn, meta.enBtn);
+    btn.textContent = t(meta.zhBtn, meta.enBtn);
     btn.setAttribute('aria-pressed', String(mk === activeTrack));
   }
   const activeMeta = mediaTrackMeta(activeTrack);
   const noteEl = $('#mediaTrackNote');
-  if (noteEl) noteEl.textContent = t(activeMeta.zhTrackNote, activeMeta.enTrackNote);
+  if (!noteEl || !isMedia || !state?.rows) return;
+  const cohort = state.rows[0]?.mediaStats?.[state.yLens];
+  noteEl.textContent = cohort
+    ? (cohort.version || activeMeta.sourceName) + t(
+      ' · ' + cohort.count + ' 项测评中有 ' + state.rows.length + ' 项报价',
+      ' · ' + state.rows.length + ' priced of ' + cohort.count + ' rated')
+    : t(activeMeta.zhTrackNote, activeMeta.enTrackNote);
 }
 
 function syncDynamicTableHeaders() {
   if (!state) return;
-  const hasCustomAxis = !!(state.yLens || (state.scenarioId && state.scenarioId !== 'default' && !['coding-agents', 'media'].includes(activeKey)));
+  const hasCustomAxis = !!(state.yLens || (state.scenarioId && state.scenarioId !== 'default' && !['coding-agents', 'decisions', 'media'].includes(activeKey)));
   const idxHdr = hasCustomAxis ? currentAxisLabel() : t('指数 (0–100)', 'Index (0–100)');
   $('#thIndex').textContent = idxHdr;
   $('#subThIndex').textContent = idxHdr;
 
   let costHdr = t('每任务成本 (USD)', 'Cost / task (USD)');
-  let subCostHdr = t('单任务 API', 'API / task');
+  let subCostHdr = t('每任务费用', 'API / task');
   if (activeKey === 'media') {
     const meta = mediaTrackMeta(state.mediaTrack);
     costHdr = t(meta.zhCostHdr, meta.enCostHdr);
     subCostHdr = t(meta.zhSubCostHdr, meta.enSubCostHdr);
+  } else if (activeKey === 'decisions') {
+    costHdr = subCostHdr = t('每千次 (USD)', 'Per 1k tasks (USD)');
   } else if (state.costProfile && state.costProfile !== 'benchmark') {
-    const shortCp = state.costProfile === 'chat' ? t('轻量问答', 'Light Q&A') : state.costProfile === 'longdoc' ? t('长文档', 'Long-Doc') : t('重推理', 'Heavy Rsn');
-    costHdr = t(`模拟成本 · ${shortCp} (USD)`, `Sim Cost · ${shortCp} (USD)`);
-    subCostHdr = t(`模拟单次 · ${shortCp}`, `Sim / ${shortCp}`);
+    costHdr = subCostHdr = activeKey === 'coding-agents' ? state.costProfile.toUpperCase() + ' (USD)' : t('用量估价 (USD)', 'Token estimate (USD)');
   }
   $('#thCost').textContent = costHdr;
   $('#subThCost').textContent = subCostHdr;
@@ -3342,7 +3369,7 @@ function syncYLensOptions() {
 
 function syncScenarioControls() {
   const wrap = $('#scenarioWrap');
-  const supported = !['coding-agents', 'media'].includes(activeKey);
+  const supported = supportsScenarios(activeKey);
   wrap.hidden = !supported;
   if (!supported) {
     if (scenarioOpen) setScenarioOpen(false);
@@ -3404,6 +3431,9 @@ function syncScenarioControls() {
       state.selected = null;
       reprojectRows(state);
       syncYLensOptions();
+      renderLegend();
+      syncDynamicTableHeaders();
+      syncScenarioNote();
       scheduleUrlSync();
       buildPlot();
       btn.classList.add('is-active');
@@ -3417,9 +3447,13 @@ function syncScenarioControls() {
     sFrag.append(rowEl);
   }
   $('#scenarioSliders').replaceChildren(sFrag);
+  syncScenarioNote();
+}
+
+function syncScenarioNote() {
   $('#scenarioNote').textContent = t(
-    '融合代码终端、复杂长文本推理、Design Arena 审美、Arena.ai (LMArena) 人味去套话与办公防幻觉五维实测，实时重算专属于您的帕累托前沿与性价比榜首。',
-    'Blends Coding, Long-Doc Reasoning, Visual Taste, Arena.ai Chat Vibe & Low-Hallucination Rigor to recompute your custom Pareto frontier live.'
+    '按百分位加权平均，仅纳入有全部所选维度成绩的模型。0 表示忽略此项。当前 ' + state.rows.length + ' 个配置。',
+    'Weighted percentiles. A weight of 0 skips a dimension. ' + state.rows.length + ' entries have all required scores and costs.'
   );
 }
 
@@ -3492,15 +3526,26 @@ function setScenarioOpen(open) {
 function syncCostProfileOptions() {
   const wrap = $('#costProfileWrap');
   const sel = $('#costProfileSelect');
-  wrap.hidden = activeKey === 'media';
+  const profiles = costProfilesFor(activeKey);
+  wrap.hidden = profiles.length <= 1;
   const frag = document.createDocumentFragment();
-  for (const cp of COST_PROFILES) {
+  for (const cp of profiles) {
     const opt = html('option', t(cp.zh, cp.en));
     opt.value = cp.id;
     frag.append(opt);
   }
   sel.replaceChildren(frag);
   sel.value = state.costProfile || 'benchmark';
+  $('#tokenControls').hidden = state.costProfile !== 'custom';
+  $('#tokenNote').hidden = !supportsScenarios(activeKey) || state.costProfile === 'benchmark';
+  $('#tokenNote').textContent = t(
+    '按每百万 Token 公开单价折算，输出含计费思考量。假设输入无缓存，不含阶梯价与附加费。仅保留有报价且未超出已知上下文的配置。',
+    'Uncached input plus billable output including reasoning. No tier adjustments or fees. Missing prices and known context overruns are excluded.'
+  );
+  $('#tokenInLabel').textContent = t('输入 Token', 'Input tokens');
+  $('#tokenOutLabel').textContent = t('计费输出 Token', 'Billable output');
+  $('#tokenIn').value = state.tokens.input;
+  $('#tokenOut').value = state.tokens.output;
 }
 
 function syncExtraFilterOptions() {
@@ -3512,7 +3557,7 @@ function syncExtraFilterOptions() {
       ['mod:image', t('支持图像输入', 'Image input')],
       ['mod:speech', t('支持语音输入', 'Speech input')],
       ['mod:video', t('支持视频输入', 'Video input')],
-      ['lic:permissive', t('宽松开源 (MIT/Apache)', 'Permissive open')]
+      ['lic:permissive', t('标注宽松许可', 'Permissive open')]
     ];
     for (const [val, label] of opts) {
       const opt = html('option', label);
@@ -3526,7 +3571,7 @@ function syncExtraFilterOptions() {
       ['track:law', t('含 Harvey 律所实测', 'With Harvey BigLaw eval')],
       ['track:analyst', t('含金融分析代理实测', 'With Analyst Agent eval')],
       ['track:health', t('含临床专科医疗实测', 'With HealthBench Pro eval')],
-      ['lic:permissive', t('宽松开源 (MIT/Apache)', 'Permissive open')]
+      ['lic:permissive', t('标注宽松许可', 'Permissive open')]
     ];
     for (const [val, label] of opts) {
       const opt = html('option', label);
@@ -3537,10 +3582,10 @@ function syncExtraFilterOptions() {
     const opts = [
       ['', t('全部真人盲测模型', 'All blind-tested models')],
       ['src:both', t('双竞技场全覆盖 (Arena.ai + Design)', 'Both Arena.ai & Design Arena')],
-      ['vibe:top', t('高交流人味 (Chat Elo ≥ 1470)', 'Top Chat Vibe (Elo ≥ 1470)')],
+      ['vibe:top', t('对话偏好 (Chat Elo ≥ 1470)', 'Top Chat preference (Elo ≥ 1470)')],
       ['design:top', t('高视觉审美 (Website Elo ≥ 1300)', 'Top Aesthetic (Web Elo ≥ 1300)')],
-      ['deliv:top', t('高专家交付 (GDPval ≥ 1700)', 'Top Deliverable (GDPval ≥ 1700)')],
-      ['lic:permissive', t('宽松开源 (MIT/Apache)', 'Permissive open')]
+      ['deliv:top', t('办公交付 (GDPval ≥ 1700)', 'Top Deliverable (GDPval ≥ 1700)')],
+      ['lic:permissive', t('标注宽松许可', 'Permissive open')]
     ];
     for (const [val, label] of opts) {
       const opt = html('option', label);
@@ -3551,13 +3596,23 @@ function syncExtraFilterOptions() {
     const opts = [
       ['', t('全部安全模型', 'All cyber models')],
       ['refusal:zero', t('零安全拒答 (0%)', 'Zero refusal (0%)')],
-      ['refusal:guarded', t('含安全拦截 (>0%)', 'With safeguards (>0%)')],
+      ['refusal:guarded', t('有拒答记录 (>0%)', 'Reported refusals (>0%)')],
       ['mod:image', t('支持图像输入', 'Image input')],
-      ['lic:permissive', t('宽松开源 (MIT/Apache)', 'Permissive open')]
+      ['lic:permissive', t('标注宽松许可', 'Permissive open')]
     ];
     for (const [val, label] of opts) {
       const opt = html('option', label);
       opt.value = val;
+      frag.append(opt);
+    }
+  } else if (activeKey === 'decisions') {
+    for (const [value, label] of [
+      ['', t('全部决策配置','All decision entries')],
+      ['decision:decisionModel',t('专用决策模型','Decision models')],
+      ['decision:llm',t('通用模型参照','Language models')]
+    ]) {
+      const opt = html('option', label);
+      opt.value = value;
       frag.append(opt);
     }
   } else if (activeKey === 'media') {
@@ -3601,6 +3656,11 @@ function syncExtraFilterOptions() {
       frag.append(opt);
     }
   }
+  if (state.rows.some(row=>row.axisEvidence?.matchKind === 'family')) {
+    const opt = html('option', t('只看同档匹配', 'Direct matches only'));
+    opt.value = 'src:direct';
+    frag.append(opt);
+  }
   sel.replaceChildren(frag);
   if (![...sel.options].some(o => o.value === state.extraFilter)) {
     state.extraFilter = '';
@@ -3608,14 +3668,8 @@ function syncExtraFilterOptions() {
   sel.value = state.extraFilter;
 }
 
-function shiftMonthsIso(isoDate, deltaMonths) {
-  const dt = new Date(isoDate + 'T00:00:00Z');
-  dt.setUTCMonth(dt.getUTCMonth() + deltaMonths);
-  return dt.toISOString().slice(0, 10);
-}
-
 function canHistoryMode() {
-  return ['models', 'frontier', 'human-arena', 'cyber', 'media'].includes(activeKey) && state.xMetric === 'cost' && state.releaseDates.length > 1;
+  return state.mode === 'chart' && state.xMetric === 'cost' && state.releaseDates.length > 1;
 }
 
 function syncHistoryControls() {
@@ -3623,8 +3677,8 @@ function syncHistoryControls() {
   $('#historyToggle').hidden = state.mode !== 'chart' || !canHist;
   $('#historyToggle').setAttribute('aria-pressed', String(state.historyMode && canHist));
   $('#historyToggle').textContent = state.historyMode && canHist
-    ? t('历史演进 ✓', 'History ✓')
-    : t('历史演进', 'History');
+    ? t('发布进度 ✓', 'Releases ✓')
+    : t('发布进度', 'Releases');
   const showBar = state.mode === 'chart' && canHist && state.historyMode;
   $('#historySettings').hidden = !showBar;
   $('#keyHistoryWrap').hidden = !showBar;
@@ -3632,7 +3686,7 @@ function syncHistoryControls() {
 
   $('#historyPlayBtn').textContent = historyTimer
     ? t('⏸ 暂停', '⏸ Pause')
-    : t('▶ 回放演进', '▶ Play');
+    : t('▶ 播放', '▶ Play');
 
   const dates = state.releaseDates;
   const maxIdx = dates.length - 1;
@@ -3651,7 +3705,7 @@ function syncHistoryControls() {
     {idx: 0, zh: '起点', en: 'Start'},
     {idx: findIdxNear(shiftMonthsIso(latest, -6)), zh: '6 个月前', en: '−6 mo'},
     {idx: findIdxNear(shiftMonthsIso(latest, -3)), zh: '3 个月前', en: '−3 mo'},
-    {idx: maxIdx, zh: '最新全榜', en: 'Today'}
+    {idx: maxIdx, zh: '全部日期', en: 'All dates'}
   ];
   const pFrag = document.createDocumentFragment();
   const seenIdx = new Set();
@@ -3666,28 +3720,27 @@ function syncHistoryControls() {
       state.historyIndex = ms.idx;
       syncHistoryControls();
       syncUrlHash();
-      scheduleDraw();
+      buildPlot();
     });
     pFrag.append(btn);
   }
   $('#historyPresetGroup').replaceChildren(pFrag);
 
-  const summary = historicalFrontierSummary(licenseFilteredRows(state.rows), cutoff);
-  if (summary && summary.pastCount > 0) {
-    const defStr = summary.deflationFactor && summary.deflationFactor >= 1.05
-      ? t(
-        ` · 达 ≥${summary.milestone} 分最低成本 ${money(summary.pastMinCost)} → 今日 ${money(summary.currentMinCost)}（AI 降本 ×${format(summary.deflationFactor, 1)}）`,
-        ` · Min cost for ≥${summary.milestone}: ${money(summary.pastMinCost)} → ${money(summary.currentMinCost)} today (${format(summary.deflationFactor, 1)}× cheaper)`
-      )
-      : '';
-    $('#historySummary').textContent = t(
-      `截至 ${cutoff}：已发布 ${summary.pastCount}/${summary.totalCount} 款 · 当时最高 ${format(summary.pastMaxScore, 1)} 分（今日 ${format(summary.currentMaxScore, 1)}）${defStr}`,
-      `As of ${cutoff}: ${summary.pastCount}/${summary.totalCount} released · Peak ${format(summary.pastMaxScore, 1)} vs ${format(summary.currentMaxScore, 1)} today${defStr}`
-    );
+  $('#historySlider').setAttribute('aria-valuetext', cutoff);
+  const summary = releaseCohortSummary(selectedPool(), cutoff);
+  if (!summary?.pastCount) {
+    $('#historySummary').textContent = t('这个日期前没有可比较的已知发布记录。请向右拖动或放宽筛选。', 'No dated releases in this selection yet. Move right or widen your filters.');
+    return;
   }
+  const {pastCount, totalCount, milestone, pastMinCost, currentMinCost} = summary;
+  $('#historySummary').textContent = t(
+    `已发布 ${pastCount}/${totalCount} 项 · 统一按当前评分和报价 · ≥${milestone} 分最低价 ${money(pastMinCost)}（全部已知日期 ${money(currentMinCost)}）`,
+    `${pastCount} of ${totalCount} dated releases · Current scores and prices · Min at ≥${milestone} pt ${money(pastMinCost)} (all dates ${money(currentMinCost)})`
+  );
 }
 
 function syncControls() {
+  $('#pinTimeLabel').textContent = $('#thTime').textContent = timingLabel();
   syncExtraFilterOptions();
   const hasAnyTime = licenseFilteredRows(state.rows).some(r => xValOf(r, 'time') !== null);
   if (!hasAnyTime && state.xMetric === 'time') syncMetricViewport(state, 'cost');
@@ -3696,7 +3749,7 @@ function syncControls() {
   $('#xMetricCost').setAttribute('aria-pressed', String(!isTimeAxis));
   $('#xMetricTime').setAttribute('aria-pressed', String(isTimeAxis));
   $('#keyLinear').textContent = isTimeAxis
-    ? t('线性耗时横轴（分钟）', 'Linear time axis (min)')
+    ? activeKey === 'decisions' ? t('线性耗时横轴（秒）', 'Linear time axis (s)') : t('线性耗时横轴（分钟）', 'Linear time axis (min)')
     : t('线性美元横轴', 'Linear USD axis');
   $('#keyQuadrant').textContent = isTimeAxis
     ? t('高分且快于中位参考区', 'Above-median score & faster than median')
@@ -3729,7 +3782,7 @@ function syncControls() {
   $('#frontier').setAttribute('aria-pressed', String(state.frontierOnly));
   $('#frontier').textContent = state.frontierOnly ? t('仅看前沿 ✓', 'Frontier ✓') : t('仅看前沿', 'Frontier only');
 
-  $('#effortToggle').hidden = state.mode !== 'chart' || activeKey === 'media';
+  $('#effortToggle').hidden = state.mode !== 'chart' || !state.rows.some(r => r.effort);
   $('#effortToggle').setAttribute('aria-pressed', String(state.effortCurves));
   $('#effortToggle').textContent = state.effortCurves ? t('推理轨迹 ✓', 'Effort paths ✓') : t('推理轨迹', 'Effort paths');
   $('#keyEffortWrap').hidden = !state.effortCurves;
@@ -3741,7 +3794,7 @@ function syncControls() {
 
   $('#subLineToggle').hidden = state.mode !== 'chart' || isTimeAxis;
   $('#subLineToggle').setAttribute('aria-pressed', String(state.subLine));
-  $('#subLineToggle').textContent = state.subLine ? t('回本线 ✓', 'Sub line ✓') : t('回本线', 'Sub line');
+  $('#subLineToggle').textContent = state.subLine ? t('月费线 ✓', 'Sub line ✓') : t('月费线', 'Sub line');
   $('#keySubWrap').hidden = !(state.subLine && !isTimeAxis);
 
   const isOrgsMode = activeKey === 'orgs' || state.mode === 'orgs';
@@ -3790,8 +3843,9 @@ function syncControls() {
   $('#subPanel').hidden = state.mode !== 'sub';
   $('#comparePanel').hidden = state.mode !== 'compare';
   host.hidden = state.mode !== 'chart';
+  $('#plotWorkspace').hidden = host.hidden;
   $('#curvePanel').hidden = state.mode !== 'curve';
-  $('#valueSettings').hidden = !(state.mode === 'table' || state.mode === 'curve' || (state.mode === 'chart' && (state.isoCurve || state.minScore > 0 || state.maxCost > 0) && !isTimeAxis));
+  $('#valueSettings').hidden = !(state.mode === 'table' || state.mode === 'curve' || (state.mode === 'chart' && (state.isoCurve || state.minScore > 0) && !isTimeAxis));
   $('#subSettings').hidden = !(state.mode === 'sub' || (state.mode === 'chart' && state.subLine && !isTimeAxis));
   syncMediaTrackBar();
   const hasTrackTime = state.rows.some(r => xValOf(r, 'time') !== null);
@@ -3818,11 +3872,15 @@ function syncControls() {
 
   const hasScenario = !!(state.scenarioId && state.scenarioId !== 'default');
   const hasCostProf = !!(state.costProfile && state.costProfile !== 'benchmark');
-  const hasFocus = !!(state.company || state.license !== 'all' || state.yLens || hasScenario || hasCostProf || state.extraFilter || state.search || state.starredOnly || state.frontierOnly || state.minScore > 0 || state.maxCost > 0);
+  const hasFocus = !!(state.historyMode || state.company || state.license !== 'all' || hasCustomLens() || hasScenario || hasCostProf || state.extraFilter || state.search || state.starredOnly || state.frontierOnly || state.minScore > 0 || state.maxCost > 0);
   $('#clearFilters').hidden = !hasFocus;
   $('#clearFilters').style.visibility = '';
   $('#clearFilters').disabled = !hasFocus;
   syncPanelControls();
+}
+
+function hasCustomLens() {
+  return !!state?.yLens && (activeKey !== 'media' || state.yLens !== defaultTask(state.mediaTrack));
 }
 
 function syncPanelControls() {
@@ -3833,12 +3891,15 @@ function syncPanelControls() {
   $('#controlsToggle').hidden = emptyDesktopPanel;
   $('#controlPanel').hidden = !controlsOpen || emptyDesktopPanel;
   const activeFilters = state && state.mode !== 'curve' && state.mode !== 'compare'
-    ? Number(!!state.company) + Number(state.license !== 'all') + Number(!!state.yLens) + Number(!!(state.scenarioId && state.scenarioId !== 'default')) + Number(!!(state.costProfile && state.costProfile !== 'benchmark')) + Number(!!state.extraFilter) + Number(!!state.search) + Number(!!state.starredOnly) + Number(state.frontierOnly) + Number(state.minScore > 0) + Number(state.maxCost > 0)
+    ? Number(!!state.company) + Number(state.license !== 'all') + Number(hasCustomLens()) + Number(!!(state.scenarioId && state.scenarioId !== 'default')) + Number(!!(state.costProfile && state.costProfile !== 'benchmark')) + Number(!!state.extraFilter) + Number(!!state.search) + Number(!!state.starredOnly) + Number(state.frontierOnly) + Number(state.minScore > 0) + Number(state.maxCost > 0)
     : 0;
   $('#controlsToggle').setAttribute('aria-expanded', String(controlsOpen));
   $('#controlsToggle').textContent = controlsOpen
-    ? t('收起面板', 'Hide panel')
-    : t(`展开面板${activeFilters ? ' · ' + activeFilters : ''}`, `Controls${activeFilters ? ' · ' + activeFilters : ''}`);
+    ? t('收起筛选', 'Hide filters')
+    : t(`筛选${activeFilters ? ' · ' + activeFilters : ''}`, `Controls${activeFilters ? ' · ' + activeFilters : ''}`);
+  if (mobileLayout.matches) {
+    $('#controlsToggle').textContent = controlsOpen ? t('收起', 'Hide') : t('筛选', 'Filter') + (activeFilters ? ' ' + activeFilters : '');
+  }
   $('#valueMore').setAttribute('aria-expanded', String(valueDetailsOpen));
   $('#valueMore').textContent = valueDetailsOpen ? t('收起说明', 'Hide formula') : t('公式与说明', 'Formula');
   $('#valueMorePanel').hidden = !valueDetailsOpen;
@@ -3868,6 +3929,7 @@ $('#valueMore').addEventListener('click', () => {
 });
 
 function syncResponsiveChrome() {
+  syncNavText();
   const app = document.querySelector('.app');
   const topbar = document.querySelector('.topbar');
   const topActions = document.querySelector('.top-actions');
@@ -3889,7 +3951,8 @@ function syncResponsiveChrome() {
   if (mobileLayout.matches) {
     app.insertBefore(topbar, $('#chart-panel'));
     app.insertBefore(tabs, $('#chart-panel'));
-    secBox.append(pickerEl, guideEl, updateWrapEl, shareEl);
+    topActions.append(pickerEl);
+    secBox.append(guideEl, updateWrapEl, shareEl);
     $('#controlPanel').insertBefore(heading, $('#toolbar'));
     $('#controlPanel').append(secBox, footer);
   } else {
@@ -3907,6 +3970,7 @@ function syncResponsiveChrome() {
 
 mobileLayout.addEventListener('change', () => {
   syncResponsiveChrome();
+  if (state?.mode === 'orgs') renderOrgLeaderboards();
   if (!controlsTouched) setControlsOpen(!mobileLayout.matches);
   else {
     syncPanelControls();
@@ -3947,7 +4011,7 @@ function syncValueControls() {
 
   const maxCostSel = $('#maxCostSelect');
   const mcFrag = document.createDocumentFragment();
-  for (const cap of MAX_COST_PRESETS) {
+  for (const cap of [...new Set([...MAX_COST_PRESETS, maxCost])].sort((a, b) => a - b)) {
     const opt = html('option', cap === 0 ? t('不限', 'Any') : `≤ $${cap}`);
     opt.value = String(cap);
     mcFrag.append(opt);
@@ -3967,31 +4031,20 @@ function syncValueControls() {
 
   const formulaEl = $('#valueFormula');
   if (pureCost) {
-    formulaEl.textContent = t('当前公式：性价比 = 50 ÷ 每任务成本（纯成本最小化）', 'Formula: Value = 50 / Cost (pure cost minimization)');
+    formulaEl.textContent = t('按价格从低到高比较，性价比 = 50 ÷ 成本', 'Lowest price first. Value = 50 / cost.');
   } else if (linear) {
-    formulaEl.textContent = t('当前公式：性价比 = 指数 ÷ 每任务成本（经典线性比值）', 'Formula: Value = Index / Cost (classic linear ratio)');
-  } else if (weight < 1) {
-    formulaEl.replaceChildren(
-      document.createTextNode(t('当前公式：性价比 = 50 × (指数 / 50)', 'Formula: Value = 50 × (Index / 50)')),
-      html('sup', weight.toFixed(1)),
-      document.createTextNode(t(' ÷ 每任务成本（边际收益递减）', ' / Cost (diminishing returns)'))
-    );
+    formulaEl.textContent = t('性价比 = 分数 ÷ 成本', 'Value = score / cost');
   } else {
-    const beta = ((weight - 1) ** 2 / weight).toFixed(2);
     formulaEl.replaceChildren(
-      document.createTextNode(t('IRT 混合公式：性价比 = 50 × (指数/50)', 'IRT Hybrid: Value = 50 × (Index/50)')),
-      html('sup', weight.toFixed(1)),
-      document.createTextNode(t(' × [55 / (105 − 指数)]', ' × [55 / (105 − Index)]')),
-      html('sup', beta),
-      document.createTextNode(t(' ÷ 成本', ' / Cost'))
+      document.createTextNode(t('性价比 = 50 × (分数 / 50)', 'Value = 50 × (score / 50)')),
+      html('sup', weight.toFixed(1)),document.createTextNode(t(' ÷ 成本', ' / cost'))
     );
   }
 
-  const ratio45to55 = capabilityUtility(55, weight) / capabilityUtility(45, weight);
-  const ratio55to62 = capabilityUtility(62, weight) / capabilityUtility(55, weight);
+  const premium = format((1.1 ** weight - 1) * 100, 1);
   $('#valueEffect').textContent = t(
-    `偏好弹性：45→55 分效用 ×${format(ratio45to55, 2)} · 55→62 分效用 ×${format(ratio55to62, 2)} · 成本翻倍性价比 ÷2`,
-    `Elasticity: 45→55 utility ×${format(ratio45to55, 2)} · 55→62 utility ×${format(ratio55to62, 2)} · 2× cost halves value`
+    '同等性价比下，分数从 50 提到 55（相对提高 10%），可接受的价格提高 ' + premium + '%。',
+    'At equal value, a gain from 50 to 55 (+10%) justifies a price increase of ' + premium + '%.'
   );
 
   const {champion, championValue} = computeRankings();
@@ -4003,8 +4056,8 @@ function syncValueControls() {
     : t('当前门槛或预算限制过严，暂无达标条目', 'No entries meet the current score floor or budget cap');
 
   $('#valueHint').textContent = t(
-    '说明：该曲线结合多步达标率幂次与 IRT 高分失误率压缩，反映主观质量偏好而非官方实测收益；仅限同一榜单、同一参数内横向比较。',
-    'Combines pass-rate compounding with IRT error-headroom compression. Reflects user preference, not official utility; compare within one benchmark.'
+    '权重表达你愿为更高分数多付多少。它不预测任务成功率或真实回报。仅在同一任务和参数下比较。',
+    'Weight expresses willingness to pay for a higher score. It does not predict success or actual returns. Compare only within one task and setting.'
   );
 
   $('#curveAlpha').textContent = weight.toFixed(1);
@@ -4020,10 +4073,16 @@ function syncRouterControls() {
   $('#routerPanel').hidden = !open;
   if (!open) return;
 
-  const pool = licenseFilteredRows(state.rows);
-  const sourceRows = pool.length ? pool : state.rows;
+  const sourceRows = filteredRows().filter(available);
+  for (const id of ['#routerFastSelect','#routerStrongSelect','#routerShare']) $(id).disabled = !sourceRows.length;
+  if (!sourceRows.length) {
+    $('#routerFastSelect').replaceChildren();
+    $('#routerStrongSelect').replaceChildren();
+    $('#routerReadout').textContent = t('当前筛选没有可用项目。', 'No available models in this selection.');
+    return;
+  }
   const sorted = sortRows(sourceRows, 'intelligenceIndex', 'desc');
-  const routerCacheKey = `${activeKey}|${state.mediaTrack || ''}|${lang}|${state.yLens}|${state.scenarioId}|${state.scenarioWeights ? JSON.stringify(state.scenarioWeights) : ''}|${state.costProfile}|${state.license}|${state.extraFilter}`;
+  const routerCacheKey = JSON.stringify([activeKey, lang, state.yLens, sorted.map(r => [r.id, r.intelligenceIndex, r.cost])]);
   for (const [selId, key] of [['#routerFastSelect', 'routerFastId'], ['#routerStrongSelect', 'routerStrongId']]) {
     const sel = $(selId);
     if (sel.dataset.cacheKey !== routerCacheKey || sel.options.length !== sorted.length) {
@@ -4051,15 +4110,15 @@ function syncRouterControls() {
   const strongRow = sourceRows.find(r => r.id === state.routerStrongId) || sorted[0];
   const res = cascadingRouteSummary(fastRow, strongRow, state.routerShare / 100, state.monthlyTasks);
   if (res) {
-    const perUnit = activeKey === 'media'
+    const perUnit = activeKey === 'decisions' ? t('千次', '1k tasks') : activeKey === 'media'
       ? t(mediaTrackMeta(state.mediaTrack).zhPerUnit, mediaTrackMeta(state.mediaTrack).enPerUnit)
       : t('次', 'task');
-    const subCmp = res.monthlyBlendedBill < state.subFee
-      ? t(`比 $${state.subFee} 订阅省 ${compactMoney(state.subFee - res.monthlyBlendedBill)}/月`, `saves ${compactMoney(state.subFee - res.monthlyBlendedBill)} vs $${state.subFee}/mo`)
-      : t(`较 $${state.subFee} 订阅高 +${compactMoney(res.monthlyBlendedBill - state.subFee)}，配额够用则订阅更省`, `+${compactMoney(res.monthlyBlendedBill - state.subFee)} vs $${state.subFee}/mo, sub wins if quota suffices`);
+    const feeGap = res.monthlyBlendedBill - state.subFee;
+    const costGap = res.monthlyBlendedBill - res.monthlyStrongBill;
+    const gap = value => (value < 0 ? '−' : value > 0 ? '+' : '') + compactMoney(Math.abs(value));
     $('#routerReadout').textContent = t(
-      `混合均价 ${money(res.blendedCost)}/${perUnit}（较纯旗舰省 ${Math.round(Math.max(0, res.savingsVsStrong) * 100)}%）· 月账单 ${compactMoney(res.monthlyBlendedBill)} · ${subCmp}`,
-      `Blended ${money(res.blendedCost)}/${perUnit} (−${Math.round(Math.max(0, res.savingsVsStrong) * 100)}% vs flagship) · ${compactMoney(res.monthlyBlendedBill)}/mo · ${subCmp}`
+      `混合均价 ${money(res.blendedCost)}/${perUnit} · 预计每月 ${compactMoney(res.monthlyBlendedBill)} · 相对全用第二款 ${gap(costGap)} · 相对月费 ${gap(feeGap)}`,
+      `Mix ${money(res.blendedCost)}/${perUnit} · ${compactMoney(res.monthlyBlendedBill)}/mo · vs model 2 ${gap(costGap)} · vs fee ${gap(feeGap)}`
     );
   }
 }
@@ -4068,12 +4127,14 @@ function syncSubControls() {
   const fee = state.subFee, tasks = state.monthlyTasks;
   const restored = fee === MONTHLY_USAGE.defaultFee && tasks === state.defaultTasks;
   const mediaMeta = activeKey === 'media' ? mediaTrackMeta(state.mediaTrack) : null;
-  const unitZh = mediaMeta ? mediaMeta.zhSubUnit : '次';
-  const unitEn = mediaMeta ? mediaMeta.enSubUnit : 'tasks';
-  const perZh = mediaMeta ? mediaMeta.zhPerUnit : '任务';
-  const perEn = mediaMeta ? mediaMeta.enPerUnit : 'task';
+  const batch = activeKey === 'decisions';
+  const unitZh = batch ? '千次' : mediaMeta ? mediaMeta.zhSubUnit : '次';
+  const unitEn = batch ? 'k tasks' : mediaMeta ? mediaMeta.enSubUnit : 'tasks';
+  const perZh = batch ? '千次' : mediaMeta ? mediaMeta.zhPerUnit : '任务';
+  const perEn = batch ? '1k tasks' : mediaMeta ? mediaMeta.enPerUnit : 'task';
   $('#subFeeValue').value = fee;
-  $('#monthlyTasks').value = Math.min(500, tasks);
+  $('#monthlyTasks').value = tasks;
+  $('#monthlyTasksLabel').textContent = t('月用量（' + unitZh + '）', 'Monthly ' + unitEn);
   $('#monthlyTasksValue').value = tasks;
   $('#dailyTasksHint').textContent = t(`≈ ${format(tasks / 30, 1)} ${unitZh}/天`, `≈ ${format(tasks / 30, 1)}/day`);
   $('#resetSubInline').hidden = restored;
@@ -4094,30 +4155,57 @@ function syncSubControls() {
   for (const row of rows) {
     const verdict = subscriptionVerdict(row.cost, tasks, fee);
     if (!verdict) continue;
-    if (verdict.status === 'api-cheaper') apiCount++;
-    else if (verdict.status === 'sub-cheaper') subCount++;
+    if (verdict.status === 'below-fee') apiCount++;
+    else if (verdict.status === 'above-fee') subCount++;
     else evenCount++;
   }
-  const evenZh = evenCount > 0 ? `，${evenCount} 项约持平` : '';
-  const evenEn = evenCount > 0 ? `, ${evenCount} near even` : '';
   $('#subBreakevenSummary').textContent = t(
-    `盈亏平衡单价：${money(thresholdCost)}/${perZh} · 当前 ${subCount} 项买 $${fee}/月订阅已回本${evenZh}，${apiCount} 项未回本（按量 API 更省）`,
-    `Break-even: ${money(thresholdCost)}/${perEn} · ${subCount} worth $${fee}/mo sub${evenEn}, ${apiCount} unmet (API cheaper)`
+    `等价单价 ${money(thresholdCost)}/${perZh} · ${apiCount} 项低于参考月费，${evenCount} 项接近，${subCount} 项高于月费`,
+    `Equivalent rate ${money(thresholdCost)}/${perEn} · ${apiCount} below the fee, ${evenCount} close, ${subCount} above`
   );
-  $('#subDisclaimer').textContent = mediaMeta
-    ? t(mediaMeta.zhSubDisclaimer, mediaMeta.enSubDisclaimer)
-    : t(
-      '基于实测 API 单任务均价精确换算；官方订阅含 5 小时/周动态限流且不公开配额，「已回本」代表配额够用时买月订阅更划算。',
-      'Derived from verified API cost per task; official plans enforce dynamic rate limits, so "Sub saves" holds when plan quota suffices.'
-    );
   syncRouterControls();
 }
 
+function syncSourceState() {
+  const btn = $('#sourceBtn');
+  const cached = snapshot?.sourceHealth?.cached || [];
+  const issue = offlineSnapshot || !!cached.length || snapshotAging(snapshot);
+  const name = t('数据与方法', 'Data & methods');
+  const label = offlineSnapshot ? t('本机快照', 'Saved copy') : cached.length ? t('部分缓存', 'Partial cache') : issue ? t('查看更新','Check date') : name;
+  btn.disabled = !snapshot;
+  btn.classList.toggle('has-warning', issue);
+  $('#sourceBtnText').textContent = label;
+  btn.setAttribute('aria-label', issue ? name + ' · ' + label : name);
+  btn.title = btn.getAttribute('aria-label');
+  $('#sourceRetryBar').hidden = !offlineSnapshot;
+  $('#sourceRetry').textContent = t('重新加载在线数据', 'Retry online');
+}
+
+$('#sourceBtn').addEventListener('click', () => {
+  if (!snapshot) return;
+  const dialog = $('#sourcesDialog');
+  renderSources(dialog, snapshot, lang, offlineSnapshot);
+  dialog.showModal();
+});
+$('#closeSources').addEventListener('click', () => $('#sourcesDialog').close());
+$('#sourceRetry').addEventListener('click', () => {
+  $('#sourcesDialog').close();
+  location.reload();
+});
+$('#sourcesDialog').addEventListener('click', e => {
+  if (e.target !== e.currentTarget) return;
+  const {top, bottom, left, right} = e.currentTarget.getBoundingClientRect();
+  if (e.clientX < left || e.clientX >= right || e.clientY < top || e.clientY >= bottom) e.currentTarget.close();
+});
+
 function renderStatus() {
+  syncSourceState();
   const cfg = BENCHMARKS[activeKey];
   const mediaMeta = activeKey === 'media' ? mediaTrackMeta(state?.mediaTrack) : null;
   const version = activeKey === 'models' ? snapshot.modelIndexVersion
+    : activeKey === 'human-arena' ? snapshot.preferenceVersion
     : activeKey === 'frontier' ? snapshot.frontierVersion
+    : activeKey === 'decisions' ? snapshot.decisionVersion
     : activeKey === 'coding-agents'
       ? snapshot.codingAgentIndexVersion
       : null;
@@ -4160,21 +4248,23 @@ function renderStatus() {
       document.createTextNode(' · '),
       makeLink('Arena.ai (LMArena)', snapshot.lmArenaSourceUrl || 'https://arena.ai/leaderboard'),
       document.createTextNode(' · '),
-      makeLink('Design Arena', snapshot.designArenaSourceUrl || 'https://intelligence.ai/leaderboard/website')
+      makeLink('Design Arena', snapshot.designArenaSourceUrl || 'https://intelligence.ai/leaderboard/code/website')
     );
-  } else if (['arenaAgent', 'arenaDoc'].includes(state.yLens)) {
-    sourceFrag.append(makeLink('Arena.ai', snapshot.orgLeaderboards?.[state.yLens]?.sourceUrl),
+  } else if (isReferenceLens(state.yLens)) {
+    const label = state.yLens === 'aaGdpval' ? 'GDPval-AA' : state.yLens === 'designArena' ? 'Design Arena' : 'Arena.ai';
+    sourceFrag.append(makeLink(label, state.yLens === 'aaGdpval' ? 'https://artificialanalysis.ai/evaluations/gdpval-aa' : snapshot.orgLeaderboards?.[state.yLens]?.sourceUrl),
       document.createTextNode(' + '), makeLink('Artificial Analysis', cfg.source));
   } else if (activeKey === 'human-arena') {
     sourceFrag.append(
       makeLink('Arena.ai (LMArena)', snapshot.lmArenaSourceUrl || 'https://arena.ai/leaderboard'),
       document.createTextNode(' + '),
-      makeLink('Design Arena', snapshot.designArenaSourceUrl || 'https://intelligence.ai/leaderboard/website'),
+      makeLink('Design Arena', snapshot.designArenaSourceUrl || 'https://intelligence.ai/leaderboard/code/website'),
       document.createTextNode(' + '),
       makeLink('Artificial Analysis', 'https://artificialanalysis.ai/evaluations/gdpval-aa')
     );
   } else if (mediaMeta) {
-    sourceFrag.append(makeLink(mediaMeta.sourceName, mediaMeta.sourceUrl));
+    const task = mediaTasks(state.mediaTrack).find(t => t.id === state.yLens);
+    sourceFrag.append(makeLink(mediaMeta.sourceName, task ? 'https://artificialanalysis.ai' + task.path : mediaMeta.sourceUrl));
   } else if ((activeKey === 'models' || activeKey === 'frontier') && snapshot.orgLeaderboards?.livebench) {
     sourceFrag.append(
       makeLink('Artificial Analysis', cfg.source),
@@ -4186,13 +4276,14 @@ function renderStatus() {
   }
   sourceFrag.append(document.createTextNode(t(` · 快照更新：${label}`, ` · Snapshot: ${label}`)));
   $('#status').replaceChildren(sourceFrag);
+  if (offlineSnapshot) $('#status').append(html('strong', t(' · 本机快照', ' · Saved copy')));
   const cached = snapshot.sourceHealth?.cached || [];
   if (cached.length) {
     const warning = html('strong', t(' · 部分沿用上期数据', ' · Using some saved results'));
     warning.title = cached.join(', ');
     $('#status').append(warning);
   }
-  if (state.mode === 'orgs' || activeKey === 'human-arena' || ['arenaAgent', 'arenaDoc'].includes(state.yLens)) {
+  if (state.mode === 'orgs' || activeKey === 'human-arena' || state.yLens?.startsWith('arena')) {
     $('#status').append(document.createTextNode(' · '),
       makeLink(t('Arena 数据经整理', 'Arena data adapted'), 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset'),
       document.createTextNode(' '), makeLink('CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'));
@@ -4201,13 +4292,15 @@ function renderStatus() {
     '仅在源数据变化时更新快照时间；每 2 小时自动检查记录见 GitHub Actions。',
     'Snapshot timestamp updates only when upstream benchmark data changes.'
   );
-  $('#costNote').textContent = mediaMeta ? t(mediaMeta.zhCostNote, mediaMeta.enCostNote)
-    : (state.yLens === 'arenaAgent' || state.yLens === 'arenaDoc' || state.yLens === 'livebench')
+  $('#costNote').textContent = state.costProfile !== 'benchmark' && supportsScenarios(activeKey)
+    ? t('按公开 Token 单价估算，不含缓存与阶梯计费', 'Estimated token fees without caching or tier adjustments.')
+    : mediaMeta ? t(mediaMeta.zhCostNote, mediaMeta.enCostNote)
+    : (isReferenceLens(state.yLens) || state.yLens === 'livebench')
       ? t('成本与耗时来自 AA 综合任务，仅供跨榜参考', 'Cost and latency use AA tasks for cross-board reference.')
       : t(cfg.zhCostNote, cfg.enCostNote);
   $('#keyQuadrantWrap').title = t(
-    '参考象限：成本不高于全榜中位数，且指数不低于全榜中位数。',
-    'Reference region: cost at or below median and score at or above median across all entries.'
+    '按当前筛选范围计算。左上方表示费用或耗时不高于中位数，分数不低于中位数。',
+    'At or below median cost or time, at or above median score in the current selection.'
   );
 }
 
@@ -4233,6 +4326,28 @@ function inView(row) {
 
 function glowId(display) {
   return 'point-glow-' + display.slice(1);
+}
+
+// Roving focus leaves one Tab stop in a potentially very large scatter plot.
+function focusAdjacentPoint(item, event) {
+  const key = event.key;
+  if (!['ArrowLeft','ArrowRight','ArrowDown','ArrowUp','Home','End'].includes(key)) return false;
+  event.preventDefault();
+  event.stopPropagation();
+  const visible = nodes.filter(n => inView(n.row) && !isFutureHidden(n.row));
+  const byScore = key === 'ArrowUp' || key === 'ArrowDown';
+  visible.sort((a,b) => (byScore ? a.row.intelligenceIndex - b.row.intelligenceIndex : xCoord(a.row) - xCoord(b.row))
+    || a.row.id.localeCompare(b.row.id));
+  const current = visible.indexOf(item);
+  const target = key === 'Home' ? 0 : key === 'End' ? visible.length - 1
+    : current + (key === 'ArrowRight' || key === 'ArrowUp' ? 1 : -1);
+  const next = visible[target];
+  if (next) {
+    item.p.setAttribute('tabindex', '-1');
+    next.p.setAttribute('tabindex', '0');
+    next.p.focus({preventScroll: true});
+  }
+  return true;
 }
 
 function buildPlot() {
@@ -4289,13 +4404,13 @@ function buildPlot() {
     const p = node('circle', {
       class: 'point',
       'data-id': row.id,
-      r: 4.4,
+      r: 5,
       fill: display,
-      tabindex: 0,
+      tabindex: -1,
       role: 'button',
       'aria-label': `${row.name}, ${axisName} ${format(row.intelligenceIndex, 2)}, ${metricText}`
     });
-    const label = node('text', {class: 'label', fill: display, 'font-size': state.labelSize}, row.shortName || row.name);
+    const label = node('text', {class: 'label', fill: display, 'font-weight': 500, 'aria-hidden': 'true', 'font-size': state.labelSize}, row.shortName || row.name);
     const line = node('line', {class: 'connector', stroke: display});
     points.append(p);
     labels.append(label);
@@ -4304,6 +4419,7 @@ function buildPlot() {
     p.addEventListener('focus', () => showHover(item));
     p.addEventListener('blur', clearHover);
     p.addEventListener('keydown', event => {
+      if (focusAdjacentPoint(item, event)) return;
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
         togglePin(item);
@@ -4372,7 +4488,7 @@ function toggleCompareId(id, {evictOldest = true} = {}) {
     }
     state.compareIds.push(id);
   }
-  if (!['coding-agents', 'media'].includes(activeKey)) lastModelCompareIds = [...state.compareIds];
+  if (!['coding-agents', 'decisions', 'media'].includes(activeKey)) lastModelCompareIds = [...state.compareIds];
   syncUrlHash();
   if (state.mode === 'table') renderTable();
   else if (state.mode === 'sub') renderSubTable();
@@ -4388,13 +4504,14 @@ function toggleStar(row) {
   if (starredKeys.has(key)) starredKeys.delete(key);
   else starredKeys.add(key);
   saveStars();
+  const wasFiltered = state?.starredOnly;
   for (const st of states.values()) {
     if (st.starredOnly && !st.rows.some(isStarred)) st.starredOnly = false;
   }
   if (state) {
     syncUrlHash();
     syncControls();
-    if (state.starredOnly) {
+    if (wasFiltered) {
       buildPlot();
     } else {
       if (state.mode === 'table') renderTable();
@@ -4436,7 +4553,7 @@ function makeCompareRowBtn(row) {
 }
 
 function renderTable(rows = filteredRows()) {
-  const pool = licenseFilteredRows(state.rows);
+  const pool = activePool();
   const fragment = document.createDocumentFragment();
   const scaleSource = state.frontierOnly || state.search.trim() || state.minScore > 0 || state.maxCost > 0 ? rows : pool;
   const fallbackRows = scaleSource.length ? scaleSource : state.rows;
@@ -4452,8 +4569,8 @@ function renderTable(rows = filteredRows()) {
   const timeScaleEn = hasAnyTime ? ` · Time 0–${formatTime(maxTime)}` : '';
 
   $('#tableScale').textContent = t(
-    `比较条比例（${scaleSource === pool && state.license === 'all' ? '全榜统一' : '当前筛选范围'}）：指数 0–100 · 成本 $0–${format(maxCost)}${timeScaleZh} · 性价比 ${valueRange}`,
-    `Linear bar scale (${scaleSource === pool && state.license === 'all' ? 'full benchmark' : 'filtered set'}): Index 0–100 · Cost $0–${format(maxCost)}${timeScaleEn} · Value ${valueRange}`
+    `比较条比例（${scaleSource === pool && pool.length === state.rows.length ? '全榜统一' : '当前筛选范围'}）：指数 0–100 · 成本 $0–${format(maxCost)}${timeScaleZh} · 性价比 ${valueRange}`,
+    `Linear bar scale (${scaleSource === pool && pool.length === state.rows.length ? 'full benchmark' : 'filtered set'}): Index 0–100 · Cost $0–${format(maxCost)}${timeScaleEn} · Value ${valueRange}`
   );
 
   const {idSet: frontierIds} = activeFrontierSet();
@@ -4495,8 +4612,13 @@ function renderTable(rows = filteredRows()) {
     if (activeKey === 'human-arena' && (row.rankDelta ?? 0) >= 3) {
       wrap.append(html('span', t(`偏好↑${row.rankDelta}`, `Rank +${row.rankDelta}`), 'row-tag tag-top'));
     }
+    if (row.axisEvidence?.matchKind === 'family') {
+      const ref = html('span',t('系列参考','Family'),'row-tag');
+      ref.title = referenceDetails(row);
+      wrap.append(ref);
+    }
     if (row.isOpenWeights) {
-      wrap.append(html('span', t('开源', 'Open'), 'row-tag tag-open'));
+      wrap.append(html('span', t('开放权重', 'Open weights'), 'row-tag tag-open'));
     }
 
     const locateBtn = html('button', t('图中定位', 'Locate'), 'locate-btn');
@@ -4603,7 +4725,7 @@ function renderSubTable(rows = filteredRows()) {
     return primary * sign || collator.compare(a.name, b.name) || a.id.localeCompare(b.id);
   });
 
-  const maxBe = Math.max(...rows.map(r => Math.min(500, breakEvenTasks(r.cost, fee) || 0)), 1);
+  const maxBe = Math.max(...rows.map(r => breakEvenTasks(r.cost, fee) || 0), 1);
 
   for (const row of sorted) {
     const tr = html('tr');
@@ -4622,7 +4744,7 @@ function renderSubTable(rows = filteredRows()) {
     wrap.append(dot, nameSpan);
     if (isRecentRelease(row)) wrap.append(html('span', t('新', 'NEW'), 'row-tag tag-new'));
     if (frontierIds.has(row.id)) wrap.append(html('span', t('前沿', 'Frontier'), 'row-tag'));
-    if (row.isOpenWeights) wrap.append(html('span', t('开源', 'Open'), 'row-tag tag-open'));
+    if (row.isOpenWeights) wrap.append(html('span', t('开放权重', 'Open weights'), 'row-tag tag-open'));
 
     const locateBtn = html('button', t('图中定位', 'Locate'), 'locate-btn');
     locateBtn.type = 'button';
@@ -4639,7 +4761,7 @@ function renderSubTable(rows = filteredRows()) {
     costTd.style.fontVariantNumeric = 'tabular-nums';
 
     const verdict = subscriptionVerdict(row.cost, tasks, fee);
-    const beRatio = verdict ? Math.min(1, Math.min(500, verdict.breakeven) / maxBe) : 0;
+    const beRatio = verdict ? Math.min(1, verdict.breakeven / maxBe) : 0;
     const beTd = comparisonCell(verdict ? formatTaskCount(verdict.breakeven, row) : '—', beRatio, displayColor);
     beTd.title = tierBreakevenText(row.cost, row);
 
@@ -4648,20 +4770,14 @@ function renderSubTable(rows = filteredRows()) {
     verdictWrap.append(html('span', verdict ? compactMoney(verdict.apiBill) : '—', 'bill-amount'));
     if (verdict) {
       let pillText, pillClass;
-      if (verdict.status === 'sub-cheaper') {
-        pillText = t(`已回本 · 订阅省 ${compactMoney(verdict.delta)}`, `Sub saves ${compactMoney(verdict.delta)}`);
+      if (verdict.status === 'above-fee') {
+        pillText = t('高出 ' + compactMoney(verdict.delta), '+' + compactMoney(verdict.delta) + ' vs fee');
         pillClass = 'verdict-pill pill-sub';
-        billTd.title = t(
-          `预计月 API 账单 ${compactMoney(verdict.apiBill)} 高于 $${fee} 订阅费：配额够用时买订阅划算（省 ${compactMoney(verdict.delta)}）`,
-          `Est. API bill ${compactMoney(verdict.apiBill)} exceeds $${fee}/mo: subscription saves ${compactMoney(verdict.delta)} if quota suffices`
-        );
-      } else if (verdict.status === 'api-cheaper') {
-        pillText = t(`未回本 · API 省 ${compactMoney(Math.abs(verdict.delta))}`, `Unmet · API −${compactMoney(Math.abs(verdict.delta))}`);
+        billTd.title = t('按量费用高于参考月费 $' + fee, 'Usage charges exceed $' + fee + '/mo');
+      } else if (verdict.status === 'below-fee') {
+        pillText = t('低于月费 ' + compactMoney(-verdict.delta), '−' + compactMoney(-verdict.delta) + ' vs fee');
         pillClass = 'verdict-pill pill-api';
-        billTd.title = t(
-          `预计月 API 账单仅 ${compactMoney(verdict.apiBill)}，未达 $${fee} 订阅回本线：买订阅不划算，直接按量用 API 省 ${compactMoney(Math.abs(verdict.delta))}`,
-          `Est. API bill ${compactMoney(verdict.apiBill)} is below $${fee}/mo: subscription doesn't break even; pay-as-you-go API saves ${compactMoney(Math.abs(verdict.delta))}`
-        );
+        billTd.title = t('按量费用低于参考月费 $' + fee, 'Usage charges are below $' + fee + '/mo');
       } else {
         pillText = t('约持平', '≈ Even');
         pillClass = 'verdict-pill pill-even';
@@ -4706,11 +4822,6 @@ function renderSubTable(rows = filteredRows()) {
 
 function exportCsv() {
   if (!state) return;
-  const escapeCsv = val => {
-    if (val === null || val === undefined) return '';
-    const str = String(val);
-    return /[",\n\r]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
-  };
   if (activeKey === 'orgs' || state.mode === 'orgs') {
     if (orgFocus === 'divergence') {
       const baseById = new Map((snapshot?.models || []).map(m => [m.id, m]));
@@ -4739,7 +4850,7 @@ function exportCsv() {
           r.name,
           r.creator || '',
           r.cost != null ? r.cost.toFixed(6) : '',
-          r.isOpenWeights ? 'Open Weights' : 'Proprietary',
+          r.isOpenWeights ? 'Open Weights' : 'Not marked open',
           r.kind,
           r.autoPct.toFixed(1),
           r.humanPct.toFixed(1),
@@ -4765,11 +4876,11 @@ function exportCsv() {
     }
     const activeBoard = orgBoards.find(b => b.id === orgFocus) || null;
     const targetBoards = activeBoard ? [activeBoard] : orgBoards;
-    const headers = ['Org', 'Board', 'Date', 'Rank', 'Model', 'RawEntry', 'Creator', 'Score', 'CostUSD', 'MatchType', 'MatchedModel'];
+    const headers = ['Org', 'Board', 'Date', 'Rank', 'Model', 'RawEntry', 'Creator', 'Score', 'Observations', 'Lower', 'Upper', 'AA_BenchmarkCostUSD', 'LiveBenchCostUSD', 'MatchType', 'MatchedModel', 'Source'];
     const lines = [headers.join(',')];
     for (const b of targetBoards) {
       for (const r of filterOrgRows(b.rows)) {
-        const matchType = r.modelId ? 'Exact' : (r.siblingId || r.cyberId) ? 'Sibling' : 'OrgOnly';
+        const matchType = r.matchKind || (r.modelId ? 'direct' : (r.siblingId || r.cyberId) ? 'related' : 'unmatched');
         const matchedName = r.modelId ? r.name : (r.siblingName || r.cyberName || '');
         lines.push([
           b.orgEn,
@@ -4780,9 +4891,7 @@ function exportCsv() {
           r.rawName || r.name,
           r.creator || '',
           typeof r.score === 'number' ? r.score.toFixed(b.scoreDecimals) : '',
-          r.lbCost ?? r.cost ?? '',
-          matchType,
-          matchedName
+          r.votes ?? r.sessions, r.interval?.[0], r.interval?.[1], r.cost, r.lbCost, matchType, matchedName, b.url || b.sourceUrl
         ].map(escapeCsv).join(','));
       }
     }
@@ -4815,107 +4924,13 @@ function exportCsv() {
   } else {
     rows = sortRows(rawRows, state.sortKey, state.sortDirection, state.valueWeight, state.minScore, state.maxCost);
   }
-  const {rankMap, qualifiedCount} = computeRankings();
-  const headers = [
-    'Name',
-    'Creator',
-    'Starred',
-    'License',
-    'Effort',
-    'ReleaseDate',
-    'Score_0_100',
-    'CostPerUnitUSD',
-    'MeanTimeSec',
-    ...(activeKey === 'models' ? ['MMMU_Pro_Pct', 'MLCR_LongCtx_Pct', 'Omniscience_Acc_Pct', 'Hallucination_Guess_Pct', 'LiveBench2_Overall', 'LiveBench2_CostUSD'] : []),
-    ...(activeKey === 'frontier' ? ['AA_OverallIndex', 'HardRankDelta', 'GDP_PDF_AllPass_Pct', 'FrontierCode2_Pct', 'MLCR_Pct', 'IT_Bench_SRE_Pct', 'LiveBench2_Overall'] : []),
-    ...(activeKey === 'human-arena' ? ['ArenaAI_ChatElo', 'ArenaAI_WebDevElo', 'DesignArena_WebElo', 'AA_GDPvalElo', 'AntiSlop_Pct', 'AA3D_Elo', 'Code2Video_Elo'] : []),
-    ...(activeKey === 'coding-agents' ? ['AgentHarness', 'BaseModel', 'CostP50_USD', 'CostP95_USD', 'CacheHit_Pct'] : []),
-    ...(activeKey === 'cyber' ? ['SafetyRefusalPct'] : []),
-    ...(activeKey === 'media' ? ['MediaTrack', 'BillingUnit', 'TrackValueRank', 'T2I_Elo', 'ImageEdit_Elo', 'T2V_Elo', 'I2V_Elo', 'TTS_Elo', 'TTS_TTFA_ms'] : []),
-    `WeightedValue_w${state.valueWeight.toFixed(1)}`,
-    `BreakEvenTasks_$${state.subFee}`,
-    `EstMonthlyApiUSD_${state.monthlyTasks}tasks`,
-    `SubVerdict_$${state.subFee}`
-  ];
-  const lines = [headers.join(',')];
-  for (const row of rows) {
-    const val = valuePerDollar(row, state.valueWeight, state.minScore, state.maxCost);
-    const be = breakEvenTasks(row.cost, state.subFee);
-    const verdict = subscriptionVerdict(row.cost, state.monthlyTasks, state.subFee);
-    const rInfo = rankMap.get(row.id);
-    const verdictCode = !verdict
-      ? ''
-      : verdict.status === 'sub-cheaper'
-        ? 'Worth_Subscription'
-        : verdict.status === 'api-cheaper'
-          ? 'Unmet_API_Cheaper'
-          : 'Near_BreakEven';
-    lines.push([
-      row.name,
-      row.creator?.name || 'Other',
-      isStarred(row) ? 'Yes' : '',
-      row.isOpenWeights ? 'Open Weights' : 'Proprietary',
-      row.effort?.label || '',
-      row.releaseDate || '',
-      row.intelligenceIndex.toFixed(4),
-      row.cost.toFixed(6),
-      row.timeSec ?? '',
-      ...(activeKey === 'models' ? [
-        row.subscores?.mmmuPro ?? '',
-        row.subscores?.mlcr ?? '',
-        row.subscores?.omniscience ?? '',
-        row.subscores?.hallucination ?? '',
-        row.livebench?.overall ?? '',
-        row.livebench?.lbCost ?? ''
-      ] : []),
-      ...(activeKey === 'frontier' ? [
-        row.aaIndex ?? '',
-        row.rankDelta ?? '',
-        row.frontierScores?.gdpPdf ?? '',
-        row.frontierScores?.frontierCode ?? '',
-        row.frontierScores?.mlcr ?? '',
-        row.frontierScores?.itBenchSre ?? '',
-        row.livebench?.overall ?? ''
-      ] : []),
-      ...(activeKey === 'human-arena' ? [
-        row.arenaRaw?.chatElo ?? '',
-        row.arenaRaw?.webdevElo ?? '',
-        row.arenaRaw?.designWebElo ?? '',
-        row.arenaRaw?.gdpvalElo ?? '',
-        row.humanScores?.antiSlop ?? '',
-        row.arenaRaw?.aa3dElo ?? '',
-        row.arenaRaw?.code2videoElo ?? ''
-      ] : []),
-      ...(activeKey === 'coding-agents' ? [
-        row.agentName ?? '',
-        row.modelName ?? '',
-        row.costPercentiles?.p50 ?? '',
-        row.costPercentiles?.p95 ?? '',
-        row.agentStats?.cacheHitRate ?? ''
-      ] : []),
-      ...(activeKey === 'cyber' ? [row.refusalRate ?? ''] : []),
-      ...(activeKey === 'media' ? [
-        row.mediaKind ?? '',
-        row.mediaRaw?.unitEn?.replace(/^\/\s*/, '') ?? '',
-        rInfo ? `${rInfo.rank}/${qualifiedCount}` : '',
-        row.mediaRaw?.t2iElo ?? '',
-        row.mediaRaw?.imgEditElo ?? '',
-        row.mediaRaw?.t2vElo ?? '',
-        row.mediaRaw?.i2vElo ?? '',
-        row.mediaRaw?.ttsElo ?? '',
-        row.mediaRaw?.ttfaMs ?? ''
-      ] : []),
-      val !== null ? val.toFixed(4) : '',
-      be !== null ? be.toFixed(2) : '',
-      verdict ? verdict.apiBill.toFixed(4) : '',
-      verdictCode
-    ].map(escapeCsv).join(','));
-  }
+  const lines = chartCsv({key:activeKey, rows, pool:activePool(), state, snapshot, isStarred, ...computeRankings(),
+    cutoff:canHistoryMode() && state.historyMode ? state.releaseDates[state.historyIndex] : null});
   const blob = new Blob(['\uFEFF' + lines.join('\r\n')], {type: 'text/csv;charset=utf-8'});
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  const exportSlug = activeKey === 'media' ? `media-${state.mediaTrack || 'image'}` : activeKey;
+  const exportSlug = activeKey === 'media' ? `media-${state.yLens}` : activeKey;
   link.download = `intelligence-vs-cost-${exportSlug}.csv`;
   document.body.append(link);
   link.click();
@@ -4926,7 +4941,7 @@ function exportCsv() {
 function shortEvalLabel(name) {
   if (/frontiercode/i.test(name)) return 'FrontierCode';
   if (/swe-atlas/i.test(name)) return 'SWE-Atlas';
-  if (/terminal-bench/i.test(name)) return 'Terminal v4';
+  if (/terminal-bench/i.test(name)) return 'Terminal 4.1';
   return name.length > 14 ? name.slice(0, 13) + '…' : name;
 }
 
@@ -5117,7 +5132,7 @@ function exportChartPng(kind = state?.mode) {
       const dlUrl = URL.createObjectURL(pngBlob);
       const a = document.createElement('a');
       a.href = dlUrl;
-      const exportSlug = activeKey === 'media' ? `media-${state.mediaTrack || 'image'}` : activeKey;
+      const exportSlug = activeKey === 'media' ? `media-${state.yLens}` : activeKey;
       a.download = isBump ? 'intelligence-vs-cost-orgs-bump.png' : `intelligence-vs-cost-${exportSlug}-${kind}.png`;
       document.body.append(a);
       a.click();
@@ -5393,12 +5408,12 @@ function syncRadarSpotlight(hoverSeriesIdx = null, hoverAxisKey = null) {
     } else if (scaleMin > 0) {
       const floorUnit = axes.every(a => (a?.unit !== undefined ? a.unit : '%') === '%') ? '%' : '';
       hintEl.textContent = t(
-        `微距去底雷达（内圈虚线 = ${scaleMin}${floorUnit} 起点）：剥离圆心空白死区放大前沿差距 · 也可切换上方「微距跑道」或「胜负分差 Δ」`,
+        `局部放大雷达（内圈虚线 = ${scaleMin}${floorUnit} 起点）：剥离圆心空白死区放大前沿差距 · 也可切换上方「点列图」或「胜负分差 Δ」`,
         `Zoomed radar (dashed inner ring = ${scaleMin}${floorUnit} floor) · Switch to "Dot Strip" or "Delta Δ" above for horizontal precision`
       );
     } else {
       hintEl.textContent = t(
-        '线条与顶点支持穿透拾取 · 单击锁定置顶 · 细微差距建议点击上方「微距跑道」或「胜负分差 Δ」',
+        '线条与顶点支持穿透拾取 · 单击锁定置顶 · 细微差距建议点击上方「点列图」或「胜负分差 Δ」',
         'Piercing hit-test · Click line or chip to lock · Try "Dot Strip" or "Delta Δ" above to inspect close gaps'
       );
     }
@@ -5439,7 +5454,7 @@ function showMetricTip(metric, event, focusSeriesIdx = null, clusterCount = 0) {
     let textVal = val === null ? '—' : `${format(val, 1)}${mUnit}`;
     if (metric.key === 'hallucination' && val !== null && row.subscores?.omniscience != null) {
       const totalWrong = ((100 - row.subscores.omniscience) * val) / 100;
-      textVal += t(`（全题错答 ${format(totalWrong, 1)}%）`, ` (${format(totalWrong, 1)}% total)`);
+      textVal += t(`（全题错答约 ${format(totalWrong, 1)}%）`, ` (≈${format(totalWrong, 1)}% total)`);
     } else if (val !== null && bestVal !== null && selectedRows.length > 1) {
       const diff = val - bestVal;
       if (Math.abs(diff) >= 0.05) {
@@ -5482,171 +5497,41 @@ function renderRadarInfo() {
   };
 
   const frag = document.createDocumentFragment();
+  const paragraph = (zh,en,links=[]) => {
+    const p = html('p',t(zh,en));
+    for (const [label,url] of links) p.append(document.createTextNode(' · '),extLink(label,url));
+    frag.append(p);
+  };
+  const article = ['AA Intelligence v' + snapshot.modelIndexVersion,'https://artificialanalysis.ai/methodology/intelligence-benchmarking'];
   if ((activeKey === 'models' || activeKey === 'frontier') && state?.radarMode === 'livebench') {
-    const p1 = html('p');
-    p1.append(
-      html('strong', t('LiveBench 2.0 防污染长程实测来源：', 'LiveBench 2.0 Contamination-Free Evaluation: ')),
-      document.createTextNode(t(
-        '完全独立于 Artificial Analysis，由 Abacus.AI / LiveBench 学术团队定期轮换全新考题并采用客观程序自动判分（非 LLM-as-a-Judge）。官方加权总分权重：长程智能体 (Long Agentic) ×2、真实编程 (Coding) ×1.5、视觉设计 (Design) ×1.5，其余深度推理、网页浏览、数据分析、深度研究各 ×1。详见 ',
-        'Completely independent from Artificial Analysis — periodically refreshed questions with objective programmatic grading (no LLM-as-a-Judge). Official overall weighting: Long Agentic ×2, Coding ×1.5, Design ×1.5, plus Reasoning, Browser, Data Analysis & Research ×1 each. See '
-      )),
-      extLink('LiveBench 2.0 Official Leaderboard', snapshot?.orgLeaderboards?.livebench?.sourceUrl || 'https://livebench.ai/'),
-      document.createTextNode('。')
-    );
-    frag.append(p1);
+    paragraph('LiveBench 按当期发布的权重合成七个方向的成绩。只列出有实测成绩的分项，系列参考可能跨推理档位。', 'LiveBench uses the published category weights for each release. Missing results stay blank. Family references may involve a different effort level.',[['LiveBench','https://livebench.ai/']]);
   } else if (activeKey === 'frontier') {
-    const p1 = html('p');
-    p1.append(
-      html('strong', t('高难任务分怎么计算？', 'How is the hard-task score calculated? ')),
-      document.createTextNode(t(
-        '本站只比较六项都有实测的模型。文档交付、软件工程、科学研究、跨学科推理各占 25%，工程与科学的两项测试在领域内平分权重。名次升降使用同一批模型的 AA 综合分排名作为参照。原始测评方法见 ',
-        'The site requires six measured results. Documents, software, science and reasoning each contribute 25%. Two-test domains split their weights equally. Rank shifts compare the same cohort with the AA index. See '
-      )),
-      extLink('AA Intelligence v5 Methodology', 'https://artificialanalysis.ai/methodology/intelligence-benchmarking'),
-      document.createTextNode('。')
-    );
-    const p2 = html('p');
-    p2.append(
-      html('strong', t('计分项目', 'Included tests')),
-      document.createTextNode(' · ' + FRONTIER_SUITES.map(s => s.name + ' ' + s.weight * 100 + '%').join(' / '))
-    );
-    frag.append(p1, p2);
+    paragraph('本站的前沿分由六项成绩组成，覆盖文档、软件、科学与推理。四个方向各占 25%，专项实验室数据单独展示。', 'Six tests cover documents, software, science and reasoning. Each area contributes 25%. Lab results are separate.',[article]);
+    paragraph('名次变化只在同时具备两种成绩的配置中计算。任务侧重改变就可能引起名次变化。','Rank changes use the same cohort for both scores. A different task mix can move a model up or down.');
   } else if (activeKey === 'human-arena') {
-    const p1 = html('p');
-    p1.append(
-      html('strong', t('跨三大权威真人盲测源融合：', '3-Source Blind Human Evaluation Fusion: ')),
-      document.createTextNode(t(
-        '自动化考试高分不代表模型“好聊、有审美、交付物能直接用”。本页实时融合：(1) ',
-        'High automated exam scores do not guarantee natural conversation, visual taste, or polished deliverables. This arena fuses: (1) '
-      )),
-      extLink('Arena.ai (LMArena) Style-Controlled & WebDev', 'https://arena.ai/leaderboard'),
-      document.createTextNode(t(
-        '（剥离长篇废话与排版偏见的纯盲测交流人味、文档写作及 Web 全栈体感）；(2) ',
-        ' (blind human chat preference controlling for length/markdown verbosity, plus WebDev & Document arenas); (2) '
-      )),
-      extLink('Design Arena', 'https://intelligence.ai/leaderboard/website'),
-      document.createTextNode(t(
-        '（真人双盲投票评测整站网页审美、UI 组件质感、数据可视化、游戏交互与 SVG 造型）；(3) ',
-        ' (blind human aesthetic battles across Websites, UI Components, DataViz, GameDev & SVG); and (3) '
-      )),
-      extLink('GDPval & Briefcase', 'https://artificialanalysis.ai/evaluations/gdpval-aa'),
-      document.createTextNode(t(
-        '（44 个真实白领职业专家盲评 Word/PPT/Excel 实际交付质量）。',
-        ' (blind human expert grading of real Word/PPT/Excel deliverables across 44 occupations).'
-      ))
-    );
-    const p2 = html('p');
-    p2.append(
-      html('strong', t('本站综合分', 'Site composite')),
-      document.createTextNode(t(
-        ' · 聊天 40%、网页开发 30%、设计 30%。各榜按完整榜单算百分位，样本较少或缺测时向 50 分收缩。文档、专家与写作风格分项单列。',
-        ' · Chat 40%, WebDev 30%, design 30%. Full-board percentiles shrink toward 50 for small or missing samples. Documents, expert ratings and writing style are separate.'
-      ))
-    );
-    const p3 = html('p');
-    p3.append(
-      html('strong', t('如何解读偏好？', 'How should I read preferences? ')),
-      document.createTextNode(t(
-        '盲选反映参评人群对具体输出的偏好。样本量、任务类型与投票时间都会影响结果。请结合原榜的样本数、分数区间和自己的任务复核。',
-        'Blind choices depend on participants, tasks and timing. Check the sample sizes and intervals in each source board and try your own prompts.'
-      ))
-    );
-    frag.append(p1, p2, p3);
+    paragraph('偏好分按聊天 40%、网页开发 30%、设计 30% 合成。各榜使用完整样本的百分位，并按投票量向 50 分收缩。','Chat contributes 40%, WebDev 30% and design 30%. Full-board percentiles shrink toward 50 according to sample size.',[['Arena.ai','https://arena.ai/leaderboard'],['Design Arena','https://intelligence.ai/leaderboard/code/website']]);
+    paragraph('GDPval-AA、Briefcase、3D、视频和语言风格是补充观察，均不进入偏好总分。','GDPval-AA, Briefcase, 3D, motion and writing style are shown separately from the preference score.',[['GDPval-AA','https://artificialanalysis.ai/evaluations/gdpval-aa']]);
+  } else if (activeKey === 'cyber') {
+    paragraph('分数和费用取自同一安全评测。拒答率只描述这组样本，不能据此判断安全性或误拦率。', 'Score and price refer to the same benchmark. Refusal rates describe this sample and cannot establish safety or false positives.',[['AA Cyber Index','https://artificialanalysis.ai/cyber']]);
+  } else if (activeKey === 'decisions') {
+    paragraph('五项评估回答正确性与信心校准，一项评估改写后的一致性。价格按每千次、时间按单次。', 'Five tests evaluate decisions and confidence calibration. Symmetry measures consistency. Prices are per 1,000 decisions and times per decision.',[['AA Decision v' + snapshot.decisionVersion,DECISION_METHOD_URL]]);
+    paragraph(...Array(2).fill(DECISION_COMPONENTS.map(d=>d.name + ' ' + Math.round(100*d.weight) + '%').join(' · ')));
   } else if (activeKey === 'media') {
-    const track = state?.mediaTrack || 'image';
-    const meta = mediaTrackMeta(track);
-    const p1 = html('p');
-    p1.append(
-      html('strong', t('当前独立赛道数据来源：', 'Isolated Arena Source: ')),
-      document.createTextNode(t(
-        '本赛道数据 100% 同步自 Artificial Analysis 真人双盲竞技场 ',
-        '100% sourced from the Artificial Analysis blind human arena '
-      )),
-      extLink(meta.sourceName, meta.sourceUrl),
-      document.createTextNode(
-        track === 'image'
-          ? t('（覆盖文生图 T2I 与指令修图 Image Editing 双盲投票，按该池真实 Elo 校准至 0–100 胜率分）。', ' (Text-to-Image & Image Editing blind votes, calibrated from raw Elo to 0–100).')
-          : track === 'video'
-            ? t('（覆盖文生视频 T2V、图生视频 I2V 与视频编辑双盲投票，按该池真实 Elo 校准至 0–100 胜率分）。', ' (Text-to-Video, Image-to-Video & Video Editing blind votes, calibrated from raw Elo to 0–100).')
-            : t('（覆盖真人盲听语音自然度 Elo、首包音频延迟 TTFA 与实测合成速度）。', ' (blind human listening Elo, time-to-first-audio TTFA & measured synthesis throughput).')
-      )
-    );
-    const p2 = html('p');
-    p2.append(
-      html('strong', t('同口径独立比较原则：', 'Strict Within-Track Comparability: ')),
-      document.createTextNode(t(
-        '图像（$/张）、视频（$/5秒）与语音合成（$/千字）计费单位与盲测 Elo 池完全不同，因此本页严格拆分为三条独立赛道，绝不跨赛道混排比较。可用上方赛道条一键切换。',
-        'Image ($/img), Video ($/5s clip), and Speech TTS ($/1k chars) have incompatible billing units and Elo pools, so each track is strictly isolated—switch tracks anytime using the top track bar.'
-      ))
-    );
-    frag.append(p1, p2);
+    const task = mediaTasks(state.mediaTrack).find(t=>t.id===state.yLens);
+    const cohort = state.rows[0]?.mediaStats?.[state.yLens];
+    if (task && cohort) paragraph(
+      `${task.zh}按 ${cohort.count} 个有 Elo 的模型计算百分位，其中 ${state.rows.length} 个有有效价格。相同成绩使用并列名次的中点。`,
+      `${task.en} uses all ${cohort.count} rated entries, including ${state.rows.length} priced entries. Ties use midranks.`,
+      [[cohort.version || task.en,'https://artificialanalysis.ai' + task.path]]);
+    paragraph('各任务分开计分和定价。百分位反映相对名次，不能解读为胜率。经济性分只表示价格相对本组中位数的位置。','Each task uses its own prices. Percentiles describe position in a cohort, not win probability. Cost efficiency is relative to the median price.');
   } else if (activeKey === 'coding-agents') {
-    const p1 = html('p');
-    p1.append(
-      html('strong', t('数据来源与权威性：', 'Source & Reliability: ')),
-      document.createTextNode(t(
-        '全部来自独立第三方评测机构 Artificial Analysis 官方实测（Coding Agents v2.1），在真实沙盒容器与代码仓库中对各智能体客户端 + 模型组合统一黑盒测试，非厂商自报跑分。详见 ',
-        'Independently benchmarked by Artificial Analysis (Coding Agents v2.1) inside sandboxed repositories and terminals — never vendor self-reported. See '
-      )),
-      extLink('Coding Agents Methodology', 'https://artificialanalysis.ai/methodology/coding-agents-benchmarking'),
-      document.createTextNode('。')
-    );
-    const p2 = html('p');
-    p2.append(
-      html('strong', t('细分基准说明：', 'Sub-benchmarks: ')),
-      document.createTextNode(t(
-        'FrontierCode 2.0 考察复杂多语言软件工程；SWE-Atlas 考察大型真实仓库多文件修复与架构理解；Terminal-Bench v4 考察 Linux 终端命令行编译与排障；成本分位数（P05–P95）与缓存命中率均取自同一批任务的真实 API 账单。',
-        'FrontierCode 2.0 tests multi-language SWE; SWE-Atlas tests multi-file repo engineering; Terminal-Bench v4 tests Linux CLI tasks; cost percentiles and cache hit rates reflect actual API billing telemetry.'
-      ))
-    );
-    frag.append(p1, p2);
+    paragraph('模型、框架与推理档位共同决定配置。总分为三组任务的等权平均。按量费用和耗时是整组实测。','A variant combines model, harness and effort. Three tasks have equal weight. Prices and timing cover the full suite.',[['AA Coding Agent v' + snapshot.codingAgentIndexVersion,'https://artificialanalysis.ai/methodology/coding-agents-benchmarking']]);
+    paragraph('P50 是成本中位数。P95 表示约 95% 的任务花费不超过这个值，仍可能有更贵的单次任务。','P50 is the median cost. Roughly 95% of measured tasks are at or below P95. Some tasks may cost more.');
   } else if (state?.radarMode === 'domain') {
-    const p1 = html('p');
-    p1.append(
-      html('strong', t('行业六维来源（GDPval-AA）：', 'Domain Scores (GDPval-AA): ')),
-      document.createTextNode(t(
-        '源自 Artificial Analysis 基于 OpenAI GDPval 框架独立运行的专业能力评测（覆盖 44 个高价值白领职业），模型在配备终端与浏览工具的代理循环中完成真实财务建模、法律文书、临床资料分析与工程方案，经盲测对决换算得分。详见 ',
-        'Derived from Artificial Analysis GDPval-AA across 44 knowledge-work occupations using agentic tool loops and blind pairwise grading. See '
-      )),
-      extLink('GDPval-AA Methodology', 'https://artificialanalysis.ai/evaluations/gdpval-aa'),
-      document.createTextNode('。')
-    );
-    frag.append(p1);
+    paragraph('六项行业分取自 AA 的能力分项，分别比较模型在各领域的相对表现。分数不代表专业执业能力。','Six domain metrics come from AA capability results. They describe benchmark performance, not professional qualifications.',[article]);
   } else {
-    const p1 = html('p');
-    p1.append(
-      html('strong', t('数据来源与权威性：', 'Source & Reliability: ')),
-      document.createTextNode(t(
-        'AA 综合分取自统一测试环境下的官方评测。本站只把有可比正价格的条目画在成本图中。综合分不能代表某个特定工作流的成功率。详见 ',
-        'AA provides the overall score. The chart requires comparable positive prices. This score is not a success rate for a specific workflow. See '
-      )),
-      extLink('Intelligence Methodology', 'https://artificialanalysis.ai/methodology/intelligence-benchmarking'),
-      document.createTextNode(' · '),
-      extLink('AA-Omniscience', 'https://artificialanalysis.ai/evaluations/omniscience'),
-      document.createTextNode('。')
-    );
-    const p2 = html('p');
-    p2.append(
-      html('strong', t('为什么「盲区幻觉率」看起来偏高（50%–90%）？', 'Why is Omniscience Hallucination Rate 50%–90%? ')),
-      document.createTextNode(t(
-        'AA-Omniscience 在禁止联网搜索的闭卷条件下测试数千道跨学科冷门事实题，其定义为「条件盲猜率 = 答错瞎编数 ÷ (答错数 + 诚实承认不知道数)」。例如某模型全科准确率为 79%，仅剩 21% 不会答；若其中 60% 选择强行瞎编（即盲区幻觉率 60%），折算占全部题目的绝对错答率其实仅为 21% × 60% ≈ 12.6%。越低代表模型越懂得“不知为不知”，下方对决表已同时列出折算后的全题错答率。',
-        'AA-Omniscience is a closed-book (no web search) factuality test. Its Hallucination Rate is the conditional guessing rate when wrong: Incorrect / (Incorrect + Abstained). E.g. at 79% accuracy and 60% hallucination rate, overall fabricated answers across all questions are only 21% × 60% ≈ 12.6%.'
-      ))
-    );
-    frag.append(p1, p2);
-    if (activeKey === 'cyber') {
-      const p3 = html('p');
-      p3.append(
-        html('strong', t('网络安全指数与拒答率：', 'Cyber Index & Refusal Rate: ')),
-        document.createTextNode(t(
-          '衡量漏洞分析、逆向与安全运维能力；「安全拒答率」为模型因内置网络攻防合规护栏而主动拦截双用途测试指令的实测比例。详见 ',
-          'Measures offensive/defensive cyber tasks; Refusal Rate tracks prompts declined due to built-in cyber safety guardrails. See '
-        )),
-        extLink('Cyber Index', 'https://artificialanalysis.ai/cyber'),
-        document.createTextNode('。')
-      );
-      frag.append(p3);
-    }
+    paragraph('图中选取了可单独比较的分项，不能将其简单平均还原综合指数。','The chart compares selected subtests. Averaging them will not reproduce the published index.',[article]);
+    paragraph('Omniscience 幻觉率是未完全答对的样本中答错的比例，分母包括答错、部分作答与未作答。分数越低越好。','Omniscience hallucination rate is the share of incorrect answers among incorrect, partial and unattempted responses. Lower is better.',[['AA-Omniscience','https://artificialanalysis.ai/evaluations/omniscience']]);
   }
   panel.replaceChildren(frag);
 }
@@ -5669,8 +5554,8 @@ function renderComparePicker() {
   if (state.license !== 'all' || state.extraFilter) {
     const note = html('div', null, 'compare-picker-filter-note');
     const parts = [];
-    if (state.license === 'open') parts.push(t('仅开源', 'Open-weights only'));
-    else if (state.license === 'closed') parts.push(t('仅闭源', 'Proprietary only'));
+    if (state.license === 'open') parts.push(t('仅开放权重', 'Open-weights only'));
+    else if (state.license === 'closed') parts.push(t('未标开放', 'Not marked open'));
     if (state.extraFilter) parts.push(t('专项筛选生效中', 'Active sub-filter'));
     note.append(html('span', t(`隐藏筛选：${parts.join(' · ')}`, `Hidden filter: ${parts.join(' · ')}`)));
     const clearBtn = html('button', t('显示全部', 'Show all'));
@@ -5781,10 +5666,22 @@ async function copyCompareMarkdown() {
 
 function renderCompare() {
   if (!state) return;
+  const pool = comparisonPool(filteredRows(), state);
+  $('#compareAutoBtn').disabled = $('#compareFrontierBtn').disabled = pool.length === 0;
+  if (state.compareIds.join(',') === state.defaultCompareKey) state.compareIds = defaultCompareIds(pool, state);
+  const empty = !state.rows.length || (!state.compareIds.length && !pool.length);
+  $('#compareEmpty').hidden = !empty;
+  $('#comparePanel .compare-bar').hidden = $('#comparePanel .compare-scroll').hidden = empty;
+  if (empty) {
+    $('#compareEmpty').replaceChildren(makeEmptyResetNotice(t('当前场景没有可比较的记录。','No data for this scenario.'), 'No data for this scenario.'));
+    $('#compareChips').replaceChildren();
+    $('#compareMatrix').replaceChildren();
+    return;
+  }
   const rowMap = new Map(state.rows.map(r => [r.id, r]));
   let selectedRows = state.compareIds.map(id => rowMap.get(id)).filter(Boolean);
   if (!selectedRows.length) {
-    state.compareIds = defaultCompareIds(state.rows);
+    state.compareIds = defaultCompareIds(pool, state);
     selectedRows = state.compareIds.map(id => rowMap.get(id)).filter(Boolean);
   }
   if (state.radarPinnedId && !selectedRows.some(r => r.id === state.radarPinnedId)) {
@@ -5832,14 +5729,15 @@ function renderCompare() {
     ? t(`已满 (${countStr})`, `Full (${countStr})`)
     : t(`+ 添加对比 (${countStr})`, `+ Add (${countStr})`);
   $('#compareClearBtn').disabled = selectedRows.length <= 1;
-  const syncCandidates = !['coding-agents', 'media'].includes(activeKey) && Array.isArray(lastModelCompareIds)
+  const syncCandidates = !['coding-agents', 'decisions', 'media'].includes(activeKey) && Array.isArray(lastModelCompareIds)
     ? lastModelCompareIds.filter(id => rowMap.has(id))
     : [];
   $('#compareSyncBtn').hidden = !(syncCandidates.length >= 1 && syncCandidates.join(',') !== state.compareIds.join(','));
   if (comparePickerOpen) renderComparePicker();
 
   // 2. Hero Centerpiece Capability Radar & Compact Score Strip
-  $('#radarModeSwitch').hidden = activeKey === 'coding-agents' || activeKey === 'media';
+  $('#radarModeSwitch').hidden = ['coding-agents','decisions','media','cyber'].includes(activeKey);
+  if ($('#radarModeSwitch').hidden) state.radarMode = 'bench';
   const showLbRadarBtn = (activeKey === 'models' || activeKey === 'frontier') && selectedRows.some(r => r.livebench);
   $('#radarModeLiveBench').hidden = !showLbRadarBtn;
   if (!showLbRadarBtn && state.radarMode === 'livebench') state.radarMode = 'bench';
@@ -5860,11 +5758,11 @@ function renderCompare() {
 
   let axes, barMetrics;
   if ((activeKey === 'models' || activeKey === 'frontier') && state.radarMode === 'livebench') {
-    $('#radarHeading').textContent = t('LiveBench 2.0 七维防污染长程实测雷达', 'LiveBench 2.0 7-Suite Contamination-Free Radar');
+    $('#radarHeading').textContent = t('LiveBench 2.0 七项实测', 'LiveBench 2.0 by suite');
     axes = [
       {key: 'longAgentic', zh: '长程智能体 (×2)', en: 'Long Agentic (×2)', srcZh: 'LiveBench 2.0 Long Agentic · 多轮工具调用、跨步长程代理规划（官方加权权重 ×2）', srcEn: 'LiveBench 2.0 Long Agentic · Multi-step tool & planning agent suite (weight ×2)', get: r => r.livebench?.longAgentic ?? null},
-      {key: 'reasoning', zh: '深度推理', en: 'Reasoning', srcZh: 'LiveBench 2.0 Reasoning · 定期轮换防污染数理逻辑推理题集', srcEn: 'LiveBench 2.0 Reasoning · Contamination-free logic & math reasoning', get: r => r.livebench?.reasoning ?? null},
-      {key: 'coding', zh: '真实编程 (×1.5)', en: 'Coding (×1.5)', srcZh: 'LiveBench 2.0 Coding · 实时防污染代码生成与排障实测（官方权重 ×1.5）', srcEn: 'LiveBench 2.0 Coding · Contamination-free code generation & repair (weight ×1.5)', get: r => r.livebench?.coding ?? null},
+      {key: 'reasoning', zh: '深度推理', en: 'Reasoning', srcZh: 'LiveBench 2.0 Reasoning · 数理逻辑推理', srcEn: 'LiveBench 2.0 Reasoning · Logic & math reasoning', get: r => r.livebench?.reasoning ?? null},
+      {key: 'coding', zh: '真实编程 (×1.5)', en: 'Coding (×1.5)', srcZh: 'LiveBench 2.0 Coding · 代码生成与排障实测（官方权重 ×1.5）', srcEn: 'LiveBench 2.0 Coding · Code generation & repair (weight ×1.5)', get: r => r.livebench?.coding ?? null},
       {key: 'browser', zh: '网页浏览', en: 'Browser', srcZh: 'LiveBench 2.0 Browser · 真实浏览器交互、检索与跨页信息提取代理', srcEn: 'LiveBench 2.0 Browser · Live web browsing & interaction agent suite', get: r => r.livebench?.browser ?? null},
       {key: 'dataAnalysis', zh: '数据分析', en: 'Data Analysis', srcZh: 'LiveBench 2.0 Data Analysis · 表格重构、统计分析与程序化数据处理', srcEn: 'LiveBench 2.0 Data Analysis · Tabular & programmatic data analytics', get: r => r.livebench?.dataAnalysis ?? null},
       {key: 'research', zh: '深度研究', en: 'Research', srcZh: 'LiveBench 2.0 Research · 复杂文献综述与多源事实验证研究', srcEn: 'LiveBench 2.0 Research · Deep multi-source synthesis & fact verification', get: r => r.livebench?.research ?? null},
@@ -5878,7 +5776,7 @@ function renderCompare() {
     if (state.radarMode === 'domain') {
       $('#radarHeading').textContent = t('前沿专项实验室（律所 / 闭卷物理 / 金融代理 / 专科医疗）', 'Specialist Frontier Labs (BigLaw / Physics / Analyst / Clinical)');
       axes = [
-        {key: 'critptClosed', zh: 'CritPt 闭卷物理', en: 'CritPt Physics', srcZh: 'CritPt 闭卷前沿物理研究题集（禁止工具纯推理，最高仅 ~35.7%）', srcEn: 'CritPt closed-book frontier physics research', get: r => r.frontierScores?.critptClosed ?? null},
+        {key: 'critptClosed', zh: 'CritPt 闭卷物理', en: 'CritPt Physics', srcZh: 'CritPt 闭卷前沿物理研究题集', srcEn: 'CritPt closed-book frontier physics research', get: r => r.frontierScores?.critptClosed ?? null},
         {key: 'harveyLaw', zh: 'Harvey 顶尖律所', en: 'Harvey BigLaw', srcZh: 'Harvey Law 真实顶尖商事律所复杂合同与尽调评测', srcEn: 'Harvey BigLaw complex commercial legal workflows', get: r => r.frontierScores?.harveyLaw ?? null},
         {key: 'analystAgent', zh: '金融分析代理', en: 'Analyst Agent', srcZh: 'Analyst Agent 真实多表财务建模与投研数据代理实测', srcEn: 'Analyst Agent multi-sheet financial modeling & research', get: r => r.frontierScores?.analystAgent ?? null},
         {key: 'healthPro', zh: '临床专科医疗', en: 'HealthBench Pro', srcZh: 'HealthBench Professional 专科医师审定的高难临床诊疗评测', srcEn: 'HealthBench Professional physician-graded clinical reasoning', get: r => r.frontierScores?.healthPro ?? null},
@@ -5899,8 +5797,7 @@ function renderCompare() {
       barMetrics = [
         ...axes,
         {key: 'mlcr', zh: '医学长上下文', en: 'MLCR Long-Ctx', srcZh: 'MLCR 医学文献长上下文推理', srcEn: 'MLCR medical long-context reasoning', get: r => r.frontierScores?.mlcr ?? null},
-        {key: 'itBenchSre', zh: 'SRE 故障排障', en: 'IT-Bench SRE', srcZh: 'IT-Bench SRE 生产环境运维故障排障实测', srcEn: 'IT-Bench SRE incident diagnosis & remediation', get: r => r.frontierScores?.itBenchSre ?? null},
-        {key: 'science', zh: 'Terminal 科学', en: 'Terminal Science', srcZh: 'Terminal-Bench Science 科研计算与数理实验代码实测', srcEn: 'Terminal-Bench Science scientific computing', get: r => r.frontierScores?.science ?? null}
+        {key: 'itBenchSre', zh: 'SRE 故障排障', en: 'IT-Bench SRE', srcZh: 'IT-Bench SRE 生产环境运维故障排障实测', srcEn: 'IT-Bench SRE incident diagnosis & remediation', get: r => r.frontierScores?.itBenchSre ?? null}
       ];
     }
   } else if (activeKey === 'human-arena') {
@@ -5915,18 +5812,18 @@ function renderCompare() {
       ];
       barMetrics = [...axes];
     } else {
-      $('#radarHeading').textContent = t('人类盲测六维体感雷达（交流人味 · 视觉创意 · 真实交付）', '6-Axis Human Preference Radar (Chat Vibe · Visual & Creative · Deliverables)');
+      $('#radarHeading').textContent = t('偏好分项与办公交付（补充项）', 'Preference components and supplementary deliverables');
       axes = [
-        {key: 'chatVibe', unit: '', zh: '交流人味 (Chat)', en: 'Chat Vibe', srcZh: 'Arena.ai Text Style Control · 控制篇幅和格式等影响后的人类对话偏好', srcEn: 'Arena.ai (LMArena) Style-Controlled · Blind chat & writing preference controlling for verbosity bias', get: r => r.humanScores?.chatVibe ?? null},
-        {key: 'webdev', unit: '', zh: '全栈体感 (WebDev)', en: 'WebDev Arena', srcZh: 'Arena.ai (LMArena) WebDev · 真人实测构建可交互前端/全栈应用盲评校准分', srcEn: 'Arena.ai (LMArena) WebDev · Blind human battles on live interactive web apps', get: r => r.humanScores?.webdev ?? null},
+        {key: 'chatVibe', unit: '', zh: '对话偏好 (Chat)', en: 'Chat preference', srcZh: 'Arena.ai Text Style Control · 控制篇幅和格式等影响后的人类对话偏好', srcEn: 'Arena.ai (LMArena) Style-Controlled · Blind chat & writing preference controlling for verbosity bias', get: r => r.humanScores?.chatVibe ?? null},
+        {key: 'webdev', unit: '', zh: '网页偏好 (WebDev)', en: 'WebDev Arena', srcZh: 'Arena.ai (LMArena) WebDev · 对生成网页的用户偏好校准分', srcEn: 'Arena.ai (LMArena) WebDev · Blind human battles on live interactive web apps', get: r => r.humanScores?.webdev ?? null},
         {key: 'designWeb', unit: '', zh: '整站视觉审美', en: 'Website Taste', srcZh: 'Design Arena Website · 真人双盲视觉审美对决校准分（整站排版、配色与留白）', srcEn: 'Design Arena Website · Blind human aesthetic preference on full web pages', get: r => r.humanScores?.designWeb ?? null},
         {key: 'designUi', unit: '', zh: 'UI 与图表美感', en: 'UI & DataViz', srcZh: 'Design Arena UI Component + DataViz · 交互控件细节与数据可视化美感综合分', srcEn: 'Design Arena UI Component + DataViz · Component craft & dashboard visual clarity', get: r => r.humanScores?.designUi ?? null},
         {key: 'creativeCraft', unit: '', zh: 'SVG 与游戏创意', en: 'SVG & GameDev', srcZh: 'Design Arena SVG + GameDev · 矢量插画构图造型与可玩游戏动态交互审美（独立标尺校准）', srcEn: 'Design Arena SVG + GameDev · Vector illustration composition & interactive game feel', get: r => r.humanScores?.creativeCraft ?? null},
-        {key: 'deliverable', unit: '', zh: '专家真实交付', en: 'Deliverables', srcZh: 'GDPval + Briefcase · 44 个职业领域人类专家盲评真实办公交付物质量', srcEn: 'GDPval + Briefcase · Blind human expert grading of real office deliverables', get: r => r.humanScores?.deliverable ?? null}
+        {key: 'deliverable', unit: '', zh: '办公交付', en: 'Deliverables', srcZh: 'GDPval-AA 与 Briefcase · 各自在有价模型中的可用百分位均值', srcEn: 'Mean of available GDPval-AA and Briefcase percentiles among priced models', get: r => r.humanScores?.deliverable ?? null}
       ];
       barMetrics = [
         ...axes,
-        {key: 'antiSlop', zh: '去 AI 套话感', en: 'Anti-Slop', srcZh: 'PersonalityBench Anti-Slop · 避免机械排比与官腔套话的自然表达分 (100 − Slop%)', srcEn: 'PersonalityBench Anti-Slop · Natural phrasing free of AI clichés (100 − Slop%)', get: r => r.humanScores?.antiSlop ?? null},
+        {key: 'antiSlop', unit: '', zh: '少用套话', en: 'Anti-Slop', srcZh: 'AA-PersonalityBench · 100 减去套话指数百分位，越高表示套话相对越少', srcEn: '100 minus the AA-PersonalityBench Slop percentile. Higher means less generic language.', get: r => r.humanScores?.antiSlop ?? null},
         {key: 'spatialMotion', unit: '', zh: '3D 与代码动效', en: '3D & Motion', srcZh: 'AA-3D + Code2Video · 纯代码构建三维场景与动态教学视频盲测校准分', srcEn: 'AA-3D + Code2Video · Blind human arena on 3D scenes & programmatic motion', get: r => r.humanScores?.spatialMotion ?? null}
       ];
     }
@@ -5934,56 +5831,50 @@ function renderCompare() {
     if (state.radarMode === 'domain') {
       $('#radarHeading').textContent = t('六大行业专业能力评估雷达', '6-Sector Professional Domain Capability Radar');
       axes = [
-        {key: 'finance', unit: '', zh: '金融财务', en: 'Finance', srcZh: 'GDPval-AA · 财务建模、报表分析与定量推理实测', srcEn: 'GDPval-AA · Financial modeling, spreadsheets & quantitative analysis', get: r => r.domainScores?.finance ?? null},
-        {key: 'strategy', unit: '', zh: '战略运营', en: 'Strategy & Ops', srcZh: 'GDPval-AA · 商业战略规划、管理咨询与运营决策交付物', srcEn: 'GDPval-AA · Business strategy, consulting decks & operations workflows', get: r => r.domainScores?.strategy ?? null},
-        {key: 'legal', unit: '', zh: '法律合规', en: 'Legal', srcZh: 'GDPval-AA · 长篇法律合同审阅、判例推理与合规起草', srcEn: 'GDPval-AA · Contract review, legal briefs & compliance constraints', get: r => r.domainScores?.legal ?? null},
-        {key: 'healthcare', unit: '', zh: '医疗健康', en: 'Healthcare', srcZh: 'GDPval-AA · 临床病历综合分析、生物医学文献与公卫评估', srcEn: 'GDPval-AA · Clinical record synthesis & biomedical knowledge tasks', get: r => r.domainScores?.healthcare ?? null},
-        {key: 'engineering', unit: '', zh: '工程研发', en: 'Engineering', srcZh: 'GDPval-AA · 工程架构方案、技术文档与终端实操排障', srcEn: 'GDPval-AA · Technical architecture, engineering docs & shell workflows', get: r => r.domainScores?.engineering ?? null},
-        {key: 'economics', unit: '', zh: '宏观经济', en: 'Economics', srcZh: 'GDPval-AA · 宏观经济指标建模、政策研究与计量分析', srcEn: 'GDPval-AA · Macroeconomic analysis, policy research & econometrics', get: r => r.domainScores?.economics ?? null}
+        {key: 'finance', unit: '', zh: '金融财务', en: 'Finance', srcZh: 'Artificial Analysis 行业能力分 · 金融财务', srcEn: 'Artificial Analysis domain score · Finance', get: r => r.domainScores?.finance ?? null},
+        {key: 'strategy', unit: '', zh: '战略运营', en: 'Strategy & Ops', srcZh: 'Artificial Analysis 行业能力分 · 战略运营', srcEn: 'Artificial Analysis domain score · Strategy & Ops', get: r => r.domainScores?.strategy ?? null},
+        {key: 'legal', unit: '', zh: '法律合规', en: 'Legal', srcZh: 'Artificial Analysis 行业能力分 · 法律合规', srcEn: 'Artificial Analysis domain score · Legal', get: r => r.domainScores?.legal ?? null},
+        {key: 'healthcare', unit: '', zh: '医疗健康', en: 'Healthcare', srcZh: 'Artificial Analysis 行业能力分 · 医疗健康', srcEn: 'Artificial Analysis domain score · Healthcare', get: r => r.domainScores?.healthcare ?? null},
+        {key: 'engineering', unit: '', zh: '工程研发', en: 'Engineering', srcZh: 'Artificial Analysis 行业能力分 · 工程研发', srcEn: 'Artificial Analysis domain score · Engineering', get: r => r.domainScores?.engineering ?? null},
+        {key: 'economics', unit: '', zh: '宏观经济', en: 'Economics', srcZh: 'Artificial Analysis 行业能力分 · 宏观经济', srcEn: 'Artificial Analysis domain score · Economics', get: r => r.domainScores?.economics ?? null}
       ];
       barMetrics = [...axes];
     } else if (activeKey === 'cyber') {
-      const cyberCosts = state.rows.filter(r => r.cost > 0).map(r => r.cost);
-      const medCyberCost = cyberCosts.length ? median(cyberCosts) : 1.75;
-      $('#radarHeading').textContent = t('网络安全攻防、合规响应与核心能力六维雷达', 'Cyber Capability, Compliance & Cost Efficiency 6-Axis Radar');
-      axes = [
-        {key: 'cyber', unit: '', zh: '网络安全总分', en: 'Cyber Index', srcZh: 'AA Cyber Index · 漏洞挖掘、逆向分析与攻防实操综合分', srcEn: 'AA Cyber Index · Composite offensive & defensive cybersecurity score', get: r => r.intelligenceIndex},
-        {key: 'compliance', zh: '合规响应率', en: 'Non-Refusal %', srcZh: '安全测试合规响应比例 = 100% − 安全拒答率（100% 代表零误拦，越高越少误拒合法安全测试）', srcEn: 'Compliance response rate = 100% − Refusal Rate (100% = zero false refusal)', get: r => r.refusalRate != null ? Number((100 - r.refusalRate).toFixed(2)) : null},
-        {key: 'costEff', unit: '', zh: '单次经济性', en: 'Cost Eff.', srcZh: '安全任务成本经济性校准分 = 100 ÷ (1 + 单次成本 ÷ 全榜中位价)，50 分对应中位单价，越高越便宜', srcEn: 'Cyber cost efficiency = 100 / (1 + cost / median cost), 50 = median, higher = cheaper', get: r => r.cost > 0 ? Number((100 / (1 + r.cost / medCyberCost)).toFixed(2)) : null},
-        {key: 'frontierCode', zh: '前沿编程', en: 'FrontierCode', srcZh: 'FrontierCode 2.0 · 多语言高难度真实软件工程评测', srcEn: 'FrontierCode 2.0 · Contamination-resistant multi-language SWE benchmark', get: r => r.subscores?.frontierCode ?? null},
-        {key: 'terminalBench', zh: '终端代理', en: 'Terminal 4.1', srcZh: 'Terminal-Bench 4.1 · Linux 容器命令行多步编译与系统运维', srcEn: 'Terminal-Bench 4.1 · Multi-step Linux CLI & systems engineering', get: r => r.subscores?.terminalBench ?? null},
-        {key: 'hleDiamond', zh: '人类终极考', en: 'HLE Diamond', srcZh: 'Humanity’s Last Exam (Diamond) · 跨学科前沿博士级极限推理', srcEn: 'Humanity’s Last Exam (Diamond) · Frontier PhD-level academic reasoning', get: r => r.subscores?.hleDiamond ?? null}
-      ];
-      barMetrics = [
-        ...axes,
-        {key: 'critptAgentic', zh: '复杂研究', en: 'CritPt Agent', srcZh: 'CritPt Agentic Hard · 多步深度检索、工具调用与复杂研究', srcEn: 'CritPt Agentic Hard · Multi-step agentic tool-use & deep research', get: r => r.subscores?.critptAgentic ?? null},
-        {key: 'refusal', zh: '安全拒答率 ↓', en: 'Refusal Rate ↓', lowerBetter: true, srcZh: 'AA Cyber · 因内置安全护栏主动拒绝执行测试指令的比例（0% = 无拦截）', srcEn: 'AA Cyber · Share of cyber tasks refused due to safety guardrails', get: r => r.refusalRate ?? null}
-      ];
+      $('#radarHeading').textContent = t('安全评测得分', 'Cyber benchmark score');
+      axes = [{key:'cyber',unit:'',zh:'安全指数',en:'Cyber Index',srcZh:'AA Cyber Index 综合分',srcEn:'AA Cyber Index score',get:r=>r.cyberIndex ?? null}];
+      barMetrics = [...axes];
     } else {
-      $('#radarHeading').textContent = t('Intelligence Index v5 六维核心能力雷达', 'Intelligence Index v5 6-Pillar Capability Radar');
+      $('#radarHeading').textContent = t('AA 综合榜 · 六项能力参考', 'Six selected metrics for AA models');
       axes = [
-        {key: 'frontierCode', zh: '前沿编程', en: 'FrontierCode', srcZh: 'FrontierCode 2.0 · Artificial Analysis 防污染多语言软件工程评测', srcEn: 'FrontierCode 2.0 · Contamination-resistant multi-language SWE benchmark', get: r => r.subscores?.frontierCode ?? null},
+        {key: 'frontierCode', zh: '前沿编程', en: 'FrontierCode', srcZh: 'FrontierCode 2.0 · 多语言软件工程评测', srcEn: 'FrontierCode 2.0 · Multilingual software engineering tasks', get: r => r.subscores?.frontierCode ?? null},
         {key: 'terminalBench', zh: '终端代理', en: 'Terminal 4.1', srcZh: 'Terminal-Bench 4.1 · 真实 Linux 容器命令行多步排障与编译代理实测', srcEn: 'Terminal-Bench 4.1 · Sandboxed Linux CLI & systems agent benchmark', get: r => r.subscores?.terminalBench ?? null},
         {key: 'hleDiamond', zh: '人类终极考', en: 'HLE Diamond', srcZh: 'Humanity’s Last Exam (Diamond) · 全球学者构建的跨学科极限推理题集', srcEn: 'Humanity’s Last Exam (Diamond) · Expert frontier academic reasoning', get: r => r.subscores?.hleDiamond ?? null},
         {key: 'critptAgentic', zh: '复杂研究', en: 'CritPt Agent', srcZh: 'CritPt Agentic Hard · 长链路多步代理研究与复杂工具协同基准', srcEn: 'CritPt Agentic Hard · Long-horizon multi-step agentic research', get: r => r.subscores?.critptAgentic ?? null},
-        {key: 'science', zh: '科学推理', en: 'Science', srcZh: 'Terminal-Bench Science / SciCode · 计算科学、数理化与科研代码评测', srcEn: 'Terminal-Bench Science / SciCode · Scientific computing & reasoning', get: r => r.subscores?.science ?? null},
-        {key: 'omniscience', zh: '全科知识', en: 'Omniscience', srcZh: 'AA-Omniscience Accuracy · 跨 6 大专业领域 3,000+ 题闭卷事实准确率', srcEn: 'AA-Omniscience Accuracy · Closed-book factual accuracy across 6 domains', get: r => r.subscores?.omniscience ?? null}
+        {key: 'science', zh: '科学推理', en: 'Science', srcZh: 'Terminal-Bench Science · 计算科学、数理化与科研代码评测', srcEn: 'Terminal-Bench Science · Scientific computing & reasoning', get: r => r.subscores?.science ?? null},
+        {key: 'omniscience', zh: '全科知识', en: 'Omniscience', srcZh: 'AA-Omniscience Accuracy · 全部题目中正确回答的占比', srcEn: 'AA-Omniscience Accuracy · Share of correct answers across all questions', get: r => r.subscores?.omniscience ?? null}
       ];
       barMetrics = [
         ...axes,
         {key: 'mmmuPro', zh: '视觉多模态', en: 'MMMU-Pro', srcZh: 'MMMU-Pro · 跨学科高难图表、公式与图像视觉理解实测', srcEn: 'MMMU-Pro · Multi-discipline college-level visual reasoning', get: r => r.subscores?.mmmuPro ?? null},
-        {key: 'mlcr', zh: '医学长上下文', en: 'MLCR Long-Ctx', srcZh: 'MLCR · 医学长文档推理', srcEn: 'MLCR · Medical long-context long-context accuracy', get: r => r.subscores?.mlcr ?? null},
+        {key: 'mlcr', zh: '医学长上下文', en: 'MLCR Long-Ctx', srcZh: 'MLCR · 医学长文档推理', srcEn: 'MLCR · Medical long-context reasoning', get: r => r.subscores?.mlcr ?? null},
         {
           key: 'hallucination',
-          zh: '盲区幻觉率 ↓',
-          en: 'When-Wrong Guess ↓',
+          zh: '条件幻觉率 ↓',
+          en: 'Hallucination rate ↓',
           lowerBetter: true,
-          srcZh: 'AA-Omniscience 条件盲猜率 = 答错瞎编数 ÷ (答错数 + 诚实弃权数)，衡量闭卷不会答时强行瞎编的比例（越低越诚实）',
-          srcEn: 'AA-Omniscience conditional guessing rate = Incorrect / (Incorrect + Abstained) on closed-book questions',
+          srcZh: 'AA-Omniscience · 错答数 ÷（错答数 + 部分作答数 + 未作答数），越低越好',
+          srcEn: 'AA-Omniscience · Incorrect / (incorrect + partial + not attempted). Lower is better.',
           get: r => r.subscores?.hallucination ?? null
         }
       ];
     }
+  } else if (activeKey === 'decisions') {
+    $('#radarHeading').textContent = t('决策任务的六项得分', 'Six Decision Index components');
+    axes = DECISION_COMPONENTS.map(({id, zh, en, name, weight}) => ({
+      key:id, unit:'', zh, en, srcZh: name + ' · ' + Math.round(weight * 100) + '%',
+      srcEn: name + ' · ' + Math.round(weight * 100) + '%', get: r => r.decisions[id].score
+    }));
+    barMetrics = [...axes];
   } else if (activeKey === 'media') {
     const track = state.mediaTrack || 'image';
     const trackCosts = state.rows.filter(r => r.cost > 0).map(r => r.cost);
@@ -5997,22 +5888,22 @@ function renderCompare() {
       srcEn: 'Within-track cost efficiency = 100 / (1 + cost / track median), 50 = median price, higher = cheaper',
       get: r => (r.cost > 0 ? Number((100 / (1 + r.cost / medTrackCost)).toFixed(2)) : null)
     });
-    const axIndex = {key: 'index', unit: '', zh: '盲测综合分', en: 'Arena Index', srcZh: '本赛道真人双盲竞技场校准胜率总分 (0–100)', srcEn: 'Calibrated blind human arena composite win-pct score (0–100)', get: r => r.intelligenceIndex};
-    const axT2i = {key: 't2i', unit: '', zh: '文生图 (T2I)', en: 'Text-to-Image', srcZh: 'Artificial Analysis Image Arena · 文生图真人双盲投票校准分', srcEn: 'AA Image Arena · Blind human preference on Text-to-Image', get: r => r.mediaScores?.t2i ?? null};
-    const axImgEdit = {key: 'imgEdit', unit: '', zh: '图像编辑', en: 'Image Edit', srcZh: 'Artificial Analysis Image Editing · 指令修图与局部重绘双盲校准分', srcEn: 'AA Image Editing · Blind human preference on instruction-guided editing', get: r => r.mediaScores?.imgEdit ?? null};
+
+    const axT2i = {key: 't2i', unit: '', zh: '文生图 (T2I)', en: 'Text-to-Image', srcZh: 'Artificial Analysis Image Arena · 文生图盲测百分位', srcEn: 'AA Image Arena · Blind human preference on Text-to-Image', get: r => r.mediaScores?.t2i ?? null};
+    const axImgEdit = {key: 'imgEdit', unit: '', zh: '图像编辑', en: 'Image Edit', srcZh: 'Artificial Analysis Image Editing · 指令修图与局部重绘盲测百分位', srcEn: 'AA Image Editing · Blind human preference on instruction-guided editing', get: r => r.mediaScores?.imgEdit ?? null};
     const axT2v = {key: 't2v', unit: '', zh: '文生视频 (T2V)', en: 'Text-to-Video', srcZh: 'Artificial Analysis Video Arena · 文生视频动态美感与物理一致性双盲分', srcEn: 'AA Video Arena · Blind human preference on Text-to-Video', get: r => r.mediaScores?.t2v ?? null};
     const axI2v = {key: 'i2v', unit: '', zh: '图生视频 (I2V)', en: 'Image-to-Video', srcZh: 'Artificial Analysis Video Arena · 首帧图生视频动态还原双盲分', srcEn: 'AA Video Arena · Blind human preference on Image-to-Video', get: r => r.mediaScores?.i2v ?? null};
     const axVidEdit = {key: 'vidEdit', unit: '', zh: '视频编辑', en: 'Video Edit', srcZh: 'Artificial Analysis Video Editing · 视频指令重绘与风格编辑双盲分', srcEn: 'AA Video Editing · Blind human preference on video editing', get: r => r.mediaScores?.vidEdit ?? null};
     const axTts = {key: 'tts', unit: '', zh: '语音自然度', en: 'Speech TTS', srcZh: 'Artificial Analysis Speech Arena · 语音自然度与情感韵律真人盲听分', srcEn: 'AA Speech Arena · Blind human listening score on TTS naturalness', get: r => r.mediaScores?.tts ?? null};
 
     if (track === 'image') {
-      $('#radarHeading').textContent = t('图像生成与修图四维能力雷达（双盲审美 · 单张经济性）', 'Image Generation & Editing 4-Axis Radar');
-      axes = [axIndex, axT2i, axImgEdit, costEffAxis('单张经济性', 'Cost Eff.')];
+      $('#radarHeading').textContent = t('图像 · 盲测百分位与成本', 'Image · Percentiles and cost');
+      axes = [axT2i, axImgEdit, costEffAxis('单张经济性', 'Cost Eff.')];
       barMetrics = [...axes];
     } else if (track === 'video') {
       $('#radarHeading').textContent = t('视频生成与编辑能力雷达（T2V · I2V · 单段经济性）', 'Video Generation & Editing Capability Radar');
       const hasVEdit = selectedRows.some(r => axVidEdit.get(r) !== null);
-      axes = [axIndex, axT2v, axI2v, ...(hasVEdit ? [axVidEdit] : []), costEffAxis('单段经济性', 'Cost Eff.')];
+      axes = [axT2v, axI2v, ...(hasVEdit ? [axVidEdit] : []), costEffAxis('单段经济性', 'Cost Eff.')];
       barMetrics = [...axes];
     } else {
       $('#radarHeading').textContent = t('语音合成 TTS 四维实战雷达（自然度 · 首包低延迟 · 吞吐 · 经济性）', 'Speech TTS 4-Axis Radar (Naturalness · TTFA Speed · Throughput · Cost)');
@@ -6034,7 +5925,7 @@ function renderCompare() {
         srcEn: 'Throughput score = 100 * chars/sec / (chars/sec + 120); higher = faster batch synthesis',
         get: r => r.mediaRaw?.cps > 0 ? Number(((100 * r.mediaRaw.cps) / (r.mediaRaw.cps + 120)).toFixed(2)) : null
       };
-      axes = [axTts, axTtfa, axCps, costEffAxis('千字经济性', 'Cost Eff.')];
+      axes = [axTts, axTtfa, axCps, costEffAxis('千字符经济性', 'Cost Eff.')];
       barMetrics = [...axes];
     }
   } else {
@@ -6047,8 +5938,8 @@ function renderCompare() {
     }
     const evalDescOf = ename => {
       if (/frontiercode/i.test(ename)) return ['FrontierCode 2.0 · 端到端多语言软件工程任务通过率', 'FrontierCode 2.0 · End-to-end multi-language SWE pass rate'];
-      if (/swe-atlas/i.test(ename)) return ['SWE-Atlas · 大型真实代码仓库跨文件缺陷定位与修复率', 'SWE-Atlas · Multi-file repository bug-fixing & architecture pass rate'];
-      if (/terminal-bench/i.test(ename)) return ['Terminal-Bench v4 · 真实容器终端编译、运维与排障通过率', 'Terminal-Bench v4 · Sandboxed CLI build & debugging pass rate'];
+      if (/swe-atlas/i.test(ename)) return ['SWE-Atlas-QnA · 对代码仓库的理解与问答', 'SWE-Atlas-QnA · Repository understanding and question answering'];
+      if (/terminal-bench/i.test(ename)) return ['Terminal-Bench 4.1 · 真实容器终端编译、运维与排障通过率', 'Terminal-Bench 4.1 · Sandboxed CLI build & debugging pass rate'];
       return [`${ename} · Artificial Analysis 编程智能体实测子项`, `${ename} · Coding agent sub-benchmark`];
     };
     const evalAxes = evalNames.map(ename => {
@@ -6072,18 +5963,19 @@ function renderCompare() {
     ];
   }
 
-  const visMode = ['radar', 'strip', 'delta'].includes(state.compareVis) ? state.compareVis : 'radar';
+  const visMode = activeKey === 'cyber' && state.compareVis === 'radar' ? 'strip' : ['radar', 'strip', 'delta'].includes(state.compareVis) ? state.compareVis : 'radar';
   if (visMode !== 'radar') {
     const curHead = $('#radarHeading').textContent;
     if (lang === 'en') {
       const repEn = visMode === 'strip' ? 'Dot Strip' : 'Win/Loss Δ';
       $('#radarHeading').textContent = /\bRadar\b/i.test(curHead) ? curHead.replace(/\bRadar\b/i, repEn) : `${curHead} · ${repEn}`;
     } else {
-      const repZh = visMode === 'strip' ? '微距跑道' : '胜负分差 Δ';
+      const repZh = visMode === 'strip' ? '点列图' : '胜负分差 Δ';
       $('#radarHeading').textContent = curHead.includes('雷达') ? curHead.replace('雷达', repZh) : `${curHead} · ${repZh}`;
     }
   }
   for (const btn of document.querySelectorAll('#compareVisSwitch [data-cvis]')) {
+    btn.hidden = btn.dataset.cvis === 'radar' && activeKey === 'cyber';
     btn.setAttribute('aria-pressed', String(btn.dataset.cvis === visMode));
   }
   $('#radarScaleSwitch').hidden = visMode !== 'radar';
@@ -6732,13 +6624,43 @@ function renderCompare() {
 
   // 3. Cost Structure, Tail Risk, Multi-Provider Arbitrage & Latency Anatomy
   const anatomyFrag = document.createDocumentFragment();
-  if (activeKey === 'models' || activeKey === 'frontier') {
+  if (activeKey === 'decisions') {
+    $('#anatomyHeading').textContent = t('每千次成本与单次耗时', 'Cost per 1,000 tasks and time per task');
+    for (const row of selectedRows) {
+      const block = html('div', null, 'metric-block');
+      block.append(html('div', row.name + ' · ' + row.provider, 'metric-title'));
+      const chips = html('div', null, 'provider-chips');
+      for (const {id, zh, en} of DECISION_COMPONENTS) {
+        const {cost, timeSec} = row.decisions[id];
+        const txt = t(zh,en) + ' · ' + (cost != null ? money(cost) : '—') + ' · ' + formatTime(timeSec);
+        chips.append(html('span', txt, 'provider-pill' + (id === state.yLens ? ' is-cheapest' : '')));
+      }
+      block.append(chips);
+      anatomyFrag.append(block);
+    }
+  } else if (supportsScenarios(activeKey) && state.costProfile !== 'benchmark') {
+    $('#anatomyHeading').textContent = t('估算构成 · 不缓存输入', 'Estimated charges · uncached input');
+    const profile = state.costProfile === 'custom' ? state.tokens : COST_PROFILES.find(p => p.id === state.costProfile);
+    for (const row of selectedRows) {
+      const block = html('div', null, 'metric-block');
+      block.append(html('div', row.name + ' · ' + money(row.cost), 'metric-title'));
+      const chips = html('div', null, 'provider-chips');
+      for (const side of ['input','output']) {
+        const rate = row.tokenRates[side];
+        const volume = profile[side];
+        const value = volume.toLocaleString('en-US') + ' × $' + rate + ' / 1M = ' + money(volume * rate / 1e6);
+        chips.append(html('span', (side === 'input' ? t('输入 ', 'Input ') : t('输出 ', 'Output ')) + value, 'provider-pill'));
+      }
+      block.append(chips);
+      anatomyFrag.append(block);
+    }
+  } else if (activeKey === 'models' || activeKey === 'frontier') {
     $('#anatomyHeading').textContent = activeKey === 'frontier'
-      ? t('硬核排名跃升、单任务成本构成与多云比价', 'Hard-Eval Rank Shift, Per-Task Cost Anatomy & Cloud Hosts')
+      ? t('高难任务排名变化、单任务成本构成与多云比价', 'Hard-Eval Rank Shift, Per-Task Cost Anatomy & Cloud Hosts')
       : t('单任务成本构成、多云比价与耗时', 'Per-Task Cost Composition, Cloud Hosts & Latency');
     if (activeKey === 'frontier') {
       const deltaBlock = html('div', null, 'metric-block');
-      deltaBlock.append(html('div', t('剔除饱和旧题集后的硬核排名变化（对比综合智能总榜）', 'Rank Shift vs. Overall Intelligence Index (Saturated Tests Removed)'), 'metric-title'));
+      deltaBlock.append(html('div', t('六项高难任务相对 AA 综合分的名次变化（同一批模型）', 'Rank change for six difficult tasks vs. AA on the same models'), 'metric-title'));
       selectedRows.forEach((row, idx) => {
         const dRank = row.rankDelta ?? 0;
         const signStr = dRank > 0 ? `↑ +${dRank}` : dRank < 0 ? `↓ ${dRank}` : '—';
@@ -6860,61 +6782,38 @@ function renderCompare() {
       anatomyFrag.append(provGroup);
     }
   } else if (activeKey === 'human-arena') {
-    $('#anatomyHeading').textContent = t('跨平台真人盲测原始 Elo、视觉胜率与耗时剖析', 'Cross-Arena Raw Human Elo, Aesthetic Win Rate & Latency');
+    $('#anatomyHeading').textContent = t('各榜原始分与任务耗时', 'Original scores and task time');
     const rawMetrics = [
-      {
-        titleZh: 'Arena.ai (LMArena) 交流人味 Elo（Style-Controlled 去长文水分）',
-        titleEn: 'Arena.ai (LMArena) Style-Controlled Chat Elo (De-biased)',
-        min: 1250,
-        max: 1550,
-        getVal: r => r.arenaRaw?.chatElo ?? null,
-        fmt: r => r.arenaRaw?.chatElo != null
-          ? `${format(r.arenaRaw.chatElo, 1)}${r.arenaRaw.chatVotes ? ' · ' + format(r.arenaRaw.chatVotes / 1000, 1) + 'k' + t('票', 'v') : ''}`
-          : '—'
-      },
-      {
-        titleZh: 'Design Arena 整站网页审美 Elo（附真人对决胜率）',
-        titleEn: 'Design Arena Website Aesthetic Elo (& Blind Win Rate)',
-        min: 1100,
-        max: 1400,
-        getVal: r => r.arenaRaw?.designWebElo ?? null,
-        fmt: r => r.arenaRaw?.designWebElo != null
-          ? `${r.arenaRaw.designWebElo}${r.arenaRaw.designWebWinRate != null ? ' (' + format(r.arenaRaw.designWebWinRate, 1) + '%)' : ''}`
-          : '—'
-      },
-      {
-        titleZh: '专家办公实际交付 Elo（GDPval 44 职业盲评）',
-        titleEn: 'Expert Real-World Deliverable Elo (GDPval 44 Occupations)',
-        min: 1200,
-        max: 1900,
-        getVal: r => r.arenaRaw?.gdpvalElo ?? r.arenaRaw?.briefcaseElo ?? null,
-        fmt: r => {
-          const g = r.arenaRaw?.gdpvalElo, b = r.arenaRaw?.briefcaseElo;
-          if (g != null) return `${format(g, 0)}${b != null ? ' / ' + format(b, 0) : ''}`;
-          return b != null ? `Briefcase ${format(b, 0)}` : '—';
-        }
-      }
+      ['chatElo', 'Arena.ai 对话偏好（风格控制）', 'Arena.ai style-controlled chat', 'chatVotes'],
+      ['webdevElo', 'Arena.ai 网页开发', 'Arena.ai WebDev', 'webdevVotes'],
+      ['designWebElo', 'Design Arena 网站设计', 'Design Arena Website', 'designWebBattles'],
+      ['gdpvalElo', 'GDPval-AA 办公交付', 'GDPval-AA deliverables'],
+      ['briefcaseElo', 'Briefcase 办公任务', 'Briefcase']
     ];
-
-    for (const rm of rawMetrics) {
-      if (!selectedRows.some(r => rm.getVal(r) !== null)) continue;
+    for (const [key, zh, en, countKey] of rawMetrics) {
+      const scoreOf = row => row.arenaRaw?.[key] ?? null;
+      if (!selectedRows.some(r => scoreOf(r) !== null)) continue;
+      const scores = state.rows.map(scoreOf).filter(Number.isFinite);
+      const min = Math.floor(Math.min(...scores) / 50) * 50;
+      const max = Math.max(min + 50, Math.ceil(Math.max(...scores) / 50) * 50);
       const block = html('div', null, 'metric-block');
-      block.append(html('div', t(rm.titleZh, rm.titleEn), 'metric-title'));
+      block.append(html('div', t(zh, en) + ' · Elo ' + min + '–' + max, 'metric-title'));
       selectedRows.forEach((row, idx) => {
-        const v = rm.getVal(row);
+        const v = scoreOf(row);
+        const count = countKey && row.arenaRaw?.[countKey];
+        const label = v == null ? '—' : format(v, 1) +
+          (count ? ' · ' + format(count, 0) + t(' 票', ' votes') : '');
         const mini = html('div', null, 'mini-bar-row');
         const track = html('span', null, 'comparison-track');
         const fill = html('i');
-        const pct = v !== null ? Math.max(4, Math.min(100, ((v - rm.min) / (rm.max - rm.min)) * 100)) : 0;
-        fill.style.width = `${pct}%`;
+        fill.style.width = (v == null ? 0 : 100 * (v - min) / (max - min)) + '%';
         fill.style.background = compareColor(idx);
         track.append(fill);
-        mini.append(html('span', row.shortName || row.name, 'mini-bar-name'), track, html('span', rm.fmt(row), 'mini-bar-val'));
+        mini.append(html('span', row.shortName || row.name, 'mini-bar-name'), track, html('span', label, 'mini-bar-val'));
         block.append(mini);
       });
       anatomyFrag.append(block);
     }
-
     const maxTime = Math.max(1, ...selectedRows.map(r => r.timeSec || 0));
     const timeBlock = html('div', null, 'metric-block');
     timeBlock.style.marginTop = '4px';
@@ -6949,10 +6848,10 @@ function renderCompare() {
       anatomyFrag.append(provGroup);
     }
   } else if (activeKey === 'cyber') {
-    $('#anatomyHeading').textContent = t('安全防护拒答率、多云比价与执行耗时', 'Safety Refusal Rate, Cloud Hosts & Task Latency');
+    $('#anatomyHeading').textContent = t('安全评测补充说明', 'Cyber benchmark context');
     const maxRefusal = Math.max(20, ...selectedRows.map(r => r.refusalRate || 0));
     const refBlock = html('div', null, 'metric-block');
-    refBlock.append(html('div', t('安全评测拒答率（越低代表越少误拦合规测试）', 'Safety Benchmark Refusal Rate (0% = no refusal)'), 'metric-title'));
+    refBlock.append(html('div', t('本次评测记录的拒答率', 'Safety Benchmark Refusal Rate (0% = no refusal)'), 'metric-title'));
     selectedRows.forEach((row, idx) => {
       const rate = row.refusalRate;
       const mini = html('div', null, 'mini-bar-row');
@@ -6965,47 +6864,7 @@ function renderCompare() {
       mini.append(html('span', row.shortName || row.name, 'mini-bar-name'), track, html('span', rateLabel, 'mini-bar-val'));
       refBlock.append(mini);
     });
-    const allZeroRefusal = selectedRows.every(r => (r.refusalRate ?? 0) === 0);
-    anatomyFrag.append(
-      refBlock,
-      html('p', allZeroRefusal
-        ? t('当前所选模型均为 0% 安全拒答（无合规测试误拦）；部分其他闭源模型因内置安全护栏会主动拒答双用途载荷。', 'All selected models show 0% refusal (no false blocks); some other closed models enforce dual-use safety guardrails.')
-        : t('部分前沿闭源模型内置网络攻防合规拦截策略，遇敏感载荷会主动拒答；开源模型通常为 0% 拒答。', 'Frontier closed models often enforce cyber-safety guardrails that refuse dual-use prompts; open-weights models typically show 0% refusal.'), 'anatomy-note')
-    );
-
-    const maxTime = Math.max(1, ...selectedRows.map(r => r.timeSec || 0));
-    const timeBlock = html('div', null, 'metric-block');
-    timeBlock.style.marginTop = '4px';
-    timeBlock.append(html('div', t('单任务平均端到端耗时', 'Mean End-to-End Task Time'), 'metric-title'));
-    selectedRows.forEach((row, idx) => {
-      const mini = html('div', null, 'mini-bar-row');
-      const track = html('span', null, 'comparison-track');
-      const fill = html('i');
-      fill.style.width = row.timeSec ? `${Math.max(2, (row.timeSec / maxTime) * 100)}%` : '0%';
-      fill.style.background = compareColor(idx);
-      track.append(fill);
-      mini.append(html('span', row.shortName || row.name, 'mini-bar-name'), track, html('span', formatTime(row.timeSec), 'mini-bar-val'));
-      timeBlock.append(mini);
-    });
-    anatomyFrag.append(timeBlock);
-
-    const multiHostRows = selectedRows.filter(r => r.providers?.length >= 2);
-    if (multiHostRows.length) {
-      const provGroup = html('div', null, 'provider-group');
-      provGroup.append(html('div', t('同模型多云 API 托管商实测比价与耗时', 'Multi-Cloud API Provider Cost & Latency'), 'metric-title'));
-      for (const row of multiHostRows) {
-        const sub = html('div', null, 'metric-block');
-        sub.append(html('span', `${row.shortName || row.name} (${row.providers.length} ${t('家服务商', 'hosts')})`, 'anatomy-note'));
-        const list = html('div', null, 'provider-chips');
-        row.providers.forEach((p, pIdx) => {
-          const pill = html('span', `${p.host}: ${money(p.cost)}${p.timeSec ? ' · ' + formatTime(p.timeSec) : ''}`, pIdx === 0 ? 'provider-pill is-cheapest' : 'provider-pill');
-          list.append(pill);
-        });
-        sub.append(list);
-        provGroup.append(sub);
-      }
-      anatomyFrag.append(provGroup);
-    }
+    anatomyFrag.append(refBlock, html('p', t('拒答率只说明本轮评测中有多少请求被拒绝，不能据此断定安全性或误拦率。安全榜不借用其他基准的耗时和价格。', 'Refusal rate describes this evaluation only. It does not measure safety or false positives. Timings and provider prices from other benchmarks are excluded.'), 'muted'));
   } else if (activeKey === 'media') {
     const meta = mediaTrackMeta(state.mediaTrack);
     $('#anatomyHeading').textContent = t('单次生成计费、批发原价与原始盲测 Elo 剖析', 'Unit Generation Pricing, Wholesale Rates & Raw Arena Elo');
@@ -7043,12 +6902,14 @@ function renderCompare() {
           : `$${format(mr.pricePer1mChars ?? row.cost * 1000, 2)} / ${t('百万字符', '1M chars')}`;
       head.append(left, html('span', rateStr));
       const chips = html('div', null, 'provider-chips');
-      if (mr.t2iElo != null) chips.append(html('span', `T2I Elo ${format(mr.t2iElo, 0)}`, 'provider-pill is-cheapest'));
-      if (mr.imgEditElo != null) chips.append(html('span', `Edit Elo ${format(mr.imgEditElo, 0)}`, 'provider-pill'));
-      if (mr.t2vElo != null) chips.append(html('span', `T2V Elo ${format(mr.t2vElo, 0)}`, 'provider-pill is-cheapest'));
-      if (mr.i2vElo != null) chips.append(html('span', `I2V Elo ${format(mr.i2vElo, 0)}`, 'provider-pill'));
-      if (mr.vidEditElo != null) chips.append(html('span', `VidEdit Elo ${format(mr.vidEditElo, 0)}`, 'provider-pill'));
-      if (mr.ttsElo != null) chips.append(html('span', `TTS Elo ${format(mr.ttsElo, 0)}`, 'provider-pill is-cheapest'));
+      for (const task of mediaTasks(row.mediaKind)) {
+        const key = task.id;
+        if (mr[key + 'Elo'] == null) continue;
+        const stat = row.mediaStats[key];
+        const interval = stat?.ci == null ? '' : ' ±' + stat.ci;
+        const value = t(task.zh, task.en) + ' ' + format(mr[key + 'Elo'], 1) + interval + ' · ' + money(row.mediaCosts[key]);
+        chips.append(html('span', value, 'provider-pill' + (key === row.mediaTask ? ' is-cheapest' : '')));
+      }
       if (mr.ttfaMs != null) chips.append(html('span', `${t('首包', 'TTFA')} ${mr.ttfaMs}ms`, 'provider-pill'));
       if (mr.cps != null) chips.append(html('span', `${format(mr.cps, 0)} ${t('字/秒', 'ch/s')}`, 'provider-pill'));
       sub.append(head, chips);
@@ -7170,7 +7031,8 @@ function renderCompare() {
     false
   );
   addRow(
-    activeKey === 'media'
+    activeKey === 'decisions' ? t('每千次成本', 'Cost per 1k tasks') :
+    state.costProfile !== 'benchmark' ? t('当前口径成本', 'Selected cost') : activeKey === 'media'
       ? t(mediaTrackMeta(state.mediaTrack).zhMatrixCost, mediaTrackMeta(state.mediaTrack).enMatrixCost)
       : t('单任务平均 API 成本', 'Mean Cost / Task'),
     selectedRows.map(r => money(r.cost)),
@@ -7179,7 +7041,7 @@ function renderCompare() {
   );
   if (activeKey !== 'media' || selectedRows.some(r => r.timeSec > 0)) {
     addRow(
-      t('单任务平均耗时', 'Mean Time / Task'),
+      timingLabel(),
       selectedRows.map(r => formatTime(r.timeSec)),
       selectedRows.map(r => r.timeSec ?? null),
       true
@@ -7199,7 +7061,7 @@ function renderCompare() {
     vals,
     false
   );
-  if (!['coding-agents', 'media'].includes(activeKey)) {
+  if (!['coding-agents', 'decisions', 'media'].includes(activeKey)) {
     addRow(
       t('跨榜全站排名（综合 / 极限 / 审美 / 安全）', 'Cross-Tab Ranks (Intel / Hard / Taste / Cyber)'),
       selectedRows.map(r => {
@@ -7215,15 +7077,24 @@ function renderCompare() {
     );
   }
   addRow(
-    t('开源属性 · 推理档位', 'License · Effort'),
-    selectedRows.map(r => `${r.isOpenWeights ? t('开源权重', 'Open weights') : t('闭源专有', 'Proprietary')}${r.effort?.label ? ' · ' + r.effort.label : ''}`)
+    t('权重开放状态 · 推理档位', 'License · Effort'),
+    selectedRows.map(r => `${r.isOpenWeights ? t('开放权重', 'Open weights') : t('未标开放', 'Not marked open')}${r.effort?.label ? ' · ' + r.effort.label : ''}`)
   );
   addRow(
-    t('Pro $20 / Max $100 回本数', 'Pro $20 / Max $100 Break-even'),
+    t('$20 / $100 等价用量', 'Volume for $20 / $100'),
     selectedRows.map(r => `${formatTaskCount(breakEvenTasks(r.cost, 20), r)} / ${formatTaskCount(breakEvenTasks(r.cost, 100), r)}`)
   );
 
-  if (activeKey === 'models') {
+  if (activeKey === 'decisions') {
+    addRow(t('服务商', 'Provider'), selectedRows.map(r => r.provider ?? '—'));
+    addRow(t('综合 Brier · 越低越好', 'Overall Brier · lower is better'),
+      selectedRows.map(r => r.brier != null ? format(r.brier, 4) : '—'), selectedRows.map(r => r.brier), true);
+    for (const part of DECISION_COMPONENTS) {
+      addRow(t(part.zh, part.en) + t(' · 分数 / 每千次', ' · Score / per 1k'),
+        selectedRows.map(r => format(r.decisions[part.id].score, 2) + ' / ' + (r.decisions[part.id].cost ? money(r.decisions[part.id].cost) : '—')),
+        selectedRows.map(r => r.decisions[part.id].score), false);
+    }
+  } else if (activeKey === 'models') {
     addRow(
       t('参数规模 · 输入模态', 'Parameters · Modalities'),
       selectedRows.map(r => `${r.parametersB ? r.parametersB + 'B' : t('未公开', 'Undisclosed')} · ${modalitySummary(r)}`)
@@ -7237,14 +7108,14 @@ function renderCompare() {
       true
     );
     addRow(
-      t('盲区幻觉率（占全题错答）', 'When-Wrong Guess (Total Wrong)'),
+      t('条件幻觉率（全题错答估算）', 'Hallucination rate (est. error share)'),
       selectedRows.map(r => {
         const h = r.subscores?.hallucination;
         if (h == null) return '—';
         const acc = r.subscores?.omniscience;
         if (acc == null) return `${format(h, 1)}%`;
         const totalWrong = ((100 - acc) * h) / 100;
-        return t(`${format(h, 1)}%（全题 ${format(totalWrong, 1)}%）`, `${format(h, 1)}% (${format(totalWrong, 1)}% all)`);
+        return t(`${format(h, 1)}%（全题约 ${format(totalWrong, 1)}%）`, `${format(h, 1)}% (≈${format(totalWrong, 1)}% all)`);
       }),
       selectedRows.map(r => r.subscores?.hallucination ?? null),
       true
@@ -7343,74 +7214,37 @@ function renderCompare() {
       selectedRows.map(r => r.releaseDate || '—')
     );
   } else if (activeKey === 'human-arena') {
-    addRow(
-      t('Arena.ai (LMArena) 交流人味 Elo（风格控制）', 'Arena.ai (LMArena) Style-Ctrl Chat Elo'),
-      selectedRows.map(r => r.arenaRaw?.chatElo != null
-        ? `${format(r.arenaRaw.chatElo, 1)}${r.arenaRaw.chatVotes ? ' (' + format(r.arenaRaw.chatVotes / 1000, 1) + 'k' + t('票', 'v') + ')' : ''}`
-        : '—'),
-      selectedRows.map(r => r.arenaRaw?.chatElo ?? null),
-      false
-    );
-    addRow(
-      t('Arena.ai (LMArena) WebDev / 文档盲测 Elo', 'Arena.ai (LMArena) WebDev / Doc Elo'),
-      selectedRows.map(r => {
-        const w = r.arenaRaw?.webdevElo, d = r.arenaRaw?.docElo;
-        if (w == null && d == null) return '—';
-        return `${w != null ? 'Web ' + format(w, 0) : '—'} / ${d != null ? 'Doc ' + format(d, 0) : '—'}`;
-      }),
-      selectedRows.map(r => r.arenaRaw?.webdevElo ?? r.arenaRaw?.docElo ?? null),
-      false
-    );
-    addRow(
-      t('Design Arena 整站审美 Elo（胜率·场次）', 'Design Arena Website Elo (Win% · Battles)'),
-      selectedRows.map(r => {
-        if (r.arenaRaw?.designWebElo == null) return '—';
-        const b = r.arenaRaw.designWebBattles;
-        const bTxt = b ? ` · ${b < 400 ? b + t('场(小样本)', 'b(low-n)') : format(b / 1000, 1) + 'k' + t('场', 'b')}` : '';
-        return `${r.arenaRaw.designWebElo}${r.arenaRaw.designWebWinRate != null ? ' (' + format(r.arenaRaw.designWebWinRate, 1) + '%)' : ''}${bTxt}`;
-      }),
-      selectedRows.map(r => r.arenaRaw?.designWebElo ?? null),
-      false
-    );
-    addRow(
-      t('Design Arena UI / 图表 / SVG Elo', 'Design Arena UI / Viz / SVG Elo'),
-      selectedRows.map(r => {
-        const ar = r.arenaRaw || {};
-        const p = [
-          ar.designUiElo ? `UI ${ar.designUiElo}` : null,
-          ar.designDatavizElo ? `Viz ${ar.designDatavizElo}` : null,
-          ar.designSvgElo ? `SVG ${ar.designSvgElo}` : null
-        ].filter(Boolean);
-        return p.length ? p.join(' · ') : '—';
-      }),
-      selectedRows.map(r => r.arenaRaw?.designUiElo ?? null),
-      false
-    );
-    addRow(
-      t('专家真实交付 Elo (GDPval / Briefcase)', 'Expert Deliverable Elo (GDPval / Briefcase)'),
-      selectedRows.map(r => {
-        const g = r.arenaRaw?.gdpvalElo, b = r.arenaRaw?.briefcaseElo;
-        if (g == null && b == null) return '—';
-        return `${g != null ? format(g, 0) : '—'} / ${b != null ? format(b, 0) : '—'}`;
-      }),
-      selectedRows.map(r => r.arenaRaw?.gdpvalElo ?? r.arenaRaw?.briefcaseElo ?? null),
-      false
-    );
-    addRow(
-      t('去 AI 套话感 · 3D/代码动效 Elo', 'Anti-Slop · 3D / Code2Video Elo'),
-      selectedRows.map(r => {
-        const ar = r.arenaRaw || {};
-        const anti = r.humanScores?.antiSlop;
-        const p = [
-          anti != null ? `${t('自然度', 'Natural')} ${format(anti, 0)}%` : null,
-          ar.aa3dElo != null ? `3D ${format(ar.aa3dElo, 0)}` : null,
-          ar.code2videoElo != null ? `C2V ${format(ar.code2videoElo, 0)}` : null
-        ].filter(Boolean);
-        return p.length ? p.join(' · ') : '—';
-      }),
-      selectedRows.map(r => r.humanScores?.antiSlop ?? r.humanScores?.spatialMotion ?? null),
-      false
-    );
+    const raw = [
+      ['chatElo', t('Arena 对话（风格控制）','Arena chat (style-controlled)'), 'chatVotes'],
+      ['webdevElo', 'Arena WebDev', 'webdevVotes'],
+      ['docElo', t('Arena 文档','Arena documents'), 'docVotes'],
+      ['designWebElo', 'Design Arena Website','designWebBattles'],
+      ['designUiElo', 'Design Arena UI', 'designUiBattles'],
+      ['designDatavizElo', 'Design Arena DataViz'],
+      ['designGameElo', 'Design Arena Game'],
+      ['designSvgElo', 'Design Arena SVG'],
+      ['gdpvalElo', 'GDPval-AA'],
+      ['briefcaseElo', 'Briefcase'],
+      ['aa3dElo', 'AA-3D'],
+      ['code2videoElo', 'Code2Video']
+    ];
+    for (const [key, name, count] of raw) {
+      const series = selectedRows.map(r => r.arenaRaw?.[key] ?? null);
+      if (!series.some(Number.isFinite)) continue;
+      addRow(
+        name + ' · Elo',
+        selectedRows.map((r, idx) => {
+          const n = count && r.arenaRaw?.[count];
+          return series[idx] == null ? '—' : format(series[idx], 1) + (n ? ' · n=' + format(n,0) : '');
+        }),
+        series, false
+      );
+    }
+    const antiSlop = selectedRows.map(r=>r.humanScores?.antiSlop ?? null);
+    if (antiSlop.some(Number.isFinite)) {
+      addRow(t('少用套话 · 100 − Slop 百分位', '100 − Slop percentile'),
+        antiSlop.map(s=>s == null ? '—' : format(s,1)), antiSlop, false);
+    }
     addRow(
       t('同批 AA 排名 · 偏好排名变化', 'Peer AA rank · preference rank shift'),
       selectedRows.map(r => r.aaRank ? `#${r.aaRank} (${r.rankDelta > 0 ? '+' : ''}${r.rankDelta})` : '—'),
@@ -7435,7 +7269,7 @@ function renderCompare() {
       })
     );
     addRow(
-      t('官方商业批发原价', 'Official Wholesale Pricing'),
+      t('原始计价单位', 'Source billing unit'),
       selectedRows.map(r => {
         const mr = r.mediaRaw || {};
         if (mr.kind === 'image') return `$${format(mr.pricePer1k ?? r.cost * 1000, 2)} / ${t('千张图', '1k imgs')}`;
@@ -7487,8 +7321,7 @@ function renderCompare() {
       selectedRows.map(r => r.refusalRate != null
         ? `${format(r.refusalRate, 1)}%${r.mitigationStatus ? ' · ' + r.mitigationStatus : ''}`
         : '—'),
-      selectedRows.map(r => r.refusalRate ?? null),
-      true
+      undefined
     );
     addRow(
       t('参数规模 · 输入模态', 'Parameters · Modalities'),
@@ -7720,6 +7553,39 @@ function setAttrs(element, attrs) {
   for (const [key, value] of Object.entries(attrs)) element.setAttribute(key, String(value));
 }
 
+const budgetPanel = createBudgetPanel($('#budgetPanel'), {
+  onCap: value => runNavAction(() => setMaxCost(value)),
+  onSelect: id => {
+    const row = state?.rows.find(r => r.id === id);
+    if (row) runNavAction(() => locateRowInChart(row));
+  },
+  onCompare: ids => runNavAction(() => {
+    if (ids.length < 2) return;
+    state.compareIds = ids;
+    if (!['coding-agents', 'decisions', 'media'].includes(activeKey)) lastModelCompareIds = [...ids];
+    showView('compare');
+  })
+});
+
+function renderBudget() {
+  const root = $('#budgetPanel');
+  root.hidden = !state || state.mode !== 'chart' || (canHistoryMode() && state.historyMode);
+  if (root.hidden) return;
+  const media = activeKey === 'media' ? state.mediaTrack : '';
+  const presets = activeKey === 'decisions' ? [0.05, 0.1, 0.2, 0.5, 0]
+    : (state.costProfile !== 'benchmark' && supportsScenarios(activeKey))
+      ? [0.001, 0.01, 0.1, 0.5, 0] : media === 'tts' || media === 'image' ? [0.01, 0.05, 0.1, 0.25, 0]
+    : media === 'video' ? [0.1, 0.5, 1, 2, 0] : activeKey === 'coding-agents' ? [1, 5, 10, 20, 0] : [0.5, 1, 2, 5, 0];
+  const unit = activeKey === 'decisions' ? t('每千次预算', 'Per 1k tasks')
+    : media === 'tts' ? t('每千字符上限', 'Per 1k characters') : media === 'image' ? t('每张预算', 'Per image')
+    : media === 'video' ? t('每 5 秒预算', 'Per 5 seconds') : t('单次预算上限', 'Per-task limit');
+  budgetPanel.render({
+    rows: filteredRows(), cap: state.maxCost, floor: state.minScore, language: lang,
+    key: [activeKey, state.yLens, state.costProfile, state.scenarioId, media, snapshot.updatedAt, JSON.stringify(state.tokens), JSON.stringify(state.scenarioWeights)].join(':'),
+    presets, unit
+  });
+}
+
 function draw() {
   if (!state) return;
   if (state.mode !== 'chart') {
@@ -7728,6 +7594,7 @@ function draw() {
     updateSummary();
     return;
   }
+  renderBudget();
   const rect = host.getBoundingClientRect();
   if (rect.width < 20 || rect.height < 20) return;
 
@@ -7783,11 +7650,11 @@ function draw() {
   const paretoEl = svg.querySelector('.pareto');
   const histEl = svg.querySelector('.pareto-history');
   const inHist = canHistoryMode() && state.historyMode;
-  paretoEl.setAttribute('d', frontier.map((row, i) => `${i ? 'L' : 'M'}${xCoord(row)},${y(row.intelligenceIndex)}`).join(' '));
+  const frontierPath = list => list.map((row, i) => (i ? 'L' : 'M') + xCoord(row) + ',' + y(row.intelligenceIndex)).join(' ');
+  const reference = inHist ? releaseCohortSummary(selectedPool(), state.releaseDates[state.historyIndex])?.currentFrontier ?? [] : frontier;
+  paretoEl.setAttribute('d', frontierPath(reference));
   if (inHist) {
-    const cutoff = state.releaseDates[state.historyIndex];
-    const pastFront = paretoFrontier(pool.filter(r => r.releaseDate && r.releaseDate <= cutoff), xOf);
-    histEl.setAttribute('d', pastFront.map((row, i) => `${i ? 'L' : 'M'}${xCoord(row)},${y(row.intelligenceIndex)}`).join(' '));
+    histEl.setAttribute('d', frontierPath(frontier));
     paretoEl.style.opacity = '0.42';
   } else {
     histEl.setAttribute('d', '');
@@ -7844,11 +7711,14 @@ function draw() {
     subGuide.style.display = 'none';
   }
 
+  const focusable = nodes.filter(it => inView(it.row) && !isFutureHidden(it.row));
+  const tabPoint = focusable.find(it => it.p === document.activeElement)
+    || focusable.find(it => it.row.id === state.selected) || focusable[0];
   for (const item of nodes) {
     const visible = inView(item.row);
     const cx = xCoord(item.row);
     if (Number.isFinite(cx)) {
-      setAttrs(item.p, {cx, cy: y(item.row.intelligenceIndex), tabindex: visible ? 0 : -1});
+      setAttrs(item.p, {cx, cy: y(item.row.intelligenceIndex), tabindex: item === tabPoint ? 0 : -1, 'aria-hidden': String(!visible || isFutureHidden(item.row))});
     } else {
       item.p.setAttribute('tabindex', '-1');
     }
@@ -7879,13 +7749,17 @@ function drawAxes(medianX, medianY) {
   for (const value of ticks(v.x, v.x + v.width, Math.max(3, Math.floor(frame.width / 105)))) {
     const xx = x(value);
     grid.append(node('line', {x1: xx, x2: xx, y1: frame.top, y2: frame.bottom}));
-    const tickText = isTime ? t(`${format(value, 2)}分`, `${format(value, 2)}m`) : '$' + format(value, 6);
+    const tickText = isTime ? format(value, 4) + (activeKey === 'decisions' ? t('秒', 's') : t('分', 'm')) : axisPrice(value, v.width);
     axis.append(node('text', {class: 'x-tick', x: xx, y: frame.bottom + 17, 'text-anchor': 'middle'}, tickText));
   }
 
   const yTicks = ticks(v.y, v.y + v.height, Math.max(3, Math.floor(frame.height / 54)));
   const upper = v.y + v.height;
-  if (v.y === state.bounds.y && v.height === state.bounds.height && !yTicks.includes(upper)) {
+  if (v.y > 0 && !yTicks.includes(v.y)) {
+    if (yTicks.length && (yTicks[0] - v.y) / v.height * frame.height < 18) yTicks.shift();
+    yTicks.unshift(v.y);
+  }
+  if (Math.abs(upper - state.bounds.y - state.bounds.height) < 1e-6 && !yTicks.includes(upper)) {
     if (yTicks.length && (upper - yTicks.at(-1)) / v.height * frame.height < 18) yTicks.pop();
     yTicks.push(upper);
   }
@@ -7898,7 +7772,7 @@ function drawAxes(medianX, medianY) {
   // Subtle quadrant median reference micro-labels when inside plot frame
   const qx = x(medianX), qy = y(medianY);
   if (frame.width > 360 && qx > frame.left + 70 && qx < frame.right - 70 && qy > frame.top + 26) {
-    const medLabel = isTime ? formatTime(medianX * 60) : money(medianX);
+    const medLabel = isTime ? formatTime(medianX * (activeKey === 'decisions' ? 1 : 60)) : money(medianX);
     const hintBtn = $('#viewportHintBtn');
     const hintBlocked = hintBtn && !hintBtn.hidden && qx > frame.right - Math.max(280, (hintBtn.offsetWidth || 0) + 36);
     const medY = hintBlocked ? Math.min(frame.bottom - 10, Math.max(frame.top + 46, Math.min(qy - 6, frame.top + 48))) : frame.top + 13;
@@ -7916,8 +7790,8 @@ function drawAxes(medianX, medianY) {
     if (sx > frame.left + 20 && sx < frame.right - 20) {
       const alignRight = sx > frame.left + frame.width * 0.62;
       const compact = frame.width < 520;
-      const subUnitZh = activeKey === 'media' ? mediaTrackMeta(state.mediaTrack).zhSubUnit : '次';
-      const subUnitEn = activeKey === 'media' ? ' ' + mediaTrackMeta(state.mediaTrack).enSubUnit : 'x';
+      const subUnitZh = activeKey === 'decisions' ? '千次' : activeKey === 'media' ? mediaTrackMeta(state.mediaTrack).zhSubUnit : '次';
+      const subUnitEn = activeKey === 'decisions' ? 'k tasks' : activeKey === 'media' ? ' ' + mediaTrackMeta(state.mediaTrack).enSubUnit : 'x';
       axis.append(node('text', {
         class: 'sub-guide-label',
         x: alignRight ? sx - 6 : sx + 6,
@@ -7926,8 +7800,8 @@ function drawAxes(medianX, medianY) {
       }, compact
         ? (alignRight ? `← ${money(thresholdCost)}` : `${money(thresholdCost)} →`)
         : t(
-          alignRight ? `← 未回本（API 省）· $${state.subFee}/${state.monthlyTasks}${subUnitZh} (${money(thresholdCost)})` : `${money(thresholdCost)} ($${state.subFee}/${state.monthlyTasks}${subUnitZh}) · 已回本（订阅省）→`,
-          alignRight ? `← Unmet (API saves) · $${state.subFee}/${state.monthlyTasks}${subUnitEn}` : `$${state.subFee}/${state.monthlyTasks}${subUnitEn} · Sub saves →`
+          alignRight ? '← 低于月费 · ' + money(thresholdCost) + '/' + subUnitZh : money(thresholdCost) + '/' + subUnitZh + ' · 高于月费 →',
+          alignRight ? '← Below fee · ' + money(thresholdCost) + '/' + subUnitEn.trim() : money(thresholdCost) + '/' + subUnitEn.trim() + ' · Above fee →'
         )));
     }
   }
@@ -7950,13 +7824,20 @@ function drawAxes(medianX, medianY) {
 
   axis.append(node('path', {class: 'frame', d: `M${frame.left},${frame.top}V${frame.bottom}H${frame.right}`}));
   let xTitleTxt;
-  if (isTime) {
+  if (activeKey === 'decisions') {
+    xTitleTxt = isTime ? t('单次耗时（秒）', 'Time per decision (s)') : t('每千次成本（美元）', 'USD per 1,000 decisions');
+  } else if (isTime) {
     xTitleTxt = activeKey === 'media'
-      ? t('平均生成耗时（分钟 · 线性刻度）', 'Mean Generation Time (Minutes · Linear Scale)')
+      ? t('生成耗时中位数（分钟）', 'Median generation time (minutes)')
       : t('每任务平均耗时（分钟 · 线性刻度）', 'Mean Wall Time per Task (Minutes · Linear Scale)');
   } else if (activeKey === 'media') {
     const meta = mediaTrackMeta(state.mediaTrack);
     xTitleTxt = t(meta.zhXTitle, meta.enXTitle);
+  } else if (state.costProfile !== 'benchmark' && supportsScenarios(activeKey)) {
+    const pair = state.costProfile === 'custom' ? state.tokens : COST_PROFILES.find(c => c.id === state.costProfile);
+    xTitleTxt = t('用量估价（美元）', 'Token estimate (USD)') + ' · ' + pair.input + t(' 入 / ', ' in / ') + pair.output + t(' 出', ' out');
+  } else if (activeKey === 'coding-agents' && state.costProfile !== 'benchmark') {
+    xTitleTxt = state.costProfile.toUpperCase() + t(' 每任务费用（美元）', ' task cost (USD)');
   } else {
     xTitleTxt = t('每任务成本（美元 · 线性刻度）', 'Cost per Task (USD · Linear Scale)');
   }
@@ -7976,44 +7857,10 @@ function drawAxes(medianX, medianY) {
   axis.append(group);
 }
 
-function overlapArea(a, b) {
-  return Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
-}
-
 function isFutureHidden(row) {
   if (!(canHistoryMode() && state.historyMode)) return false;
   const cutoff = state.releaseDates[state.historyIndex];
-  return !!(row.releaseDate && row.releaseDate > cutoff);
-}
-
-function distSqPointToSegment(px, py, x1, y1, x2, y2) {
-  const dx = x2 - x1, dy = y2 - y1;
-  const lenSq = dx * dx + dy * dy;
-  if (lenSq <= 1e-6) return (px - x1) ** 2 + (py - y1) ** 2;
-  const tVal = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / lenSq));
-  const nx = x1 + tVal * dx, ny = y1 + tVal * dy;
-  return (px - nx) ** 2 + (py - ny) ** 2;
-}
-
-function rectSegmentPenalty(rect, segs) {
-  let pen = 0;
-  const cx = rect.x + rect.w / 2, cy = rect.y + rect.h / 2;
-  const rx = rect.w / 2 + 2, ry = rect.h / 2 + 2;
-  for (const s of segs) {
-    if (Math.max(s.x1, s.x2) < rect.x - 2 || Math.min(s.x1, s.x2) > rect.x + rect.w + 2) continue;
-    if (Math.max(s.y1, s.y2) < rect.y - 2 || Math.min(s.y1, s.y2) > rect.y + rect.h + 2) continue;
-    // Sample 3 interior points + midpoint check against expanded box
-    for (const frac of [0.25, 0.5, 0.75]) {
-      const sx = s.x1 + (s.x2 - s.x1) * frac;
-      const sy = s.y1 + (s.y2 - s.y1) * frac;
-      if (Math.abs(sx - cx) <= rx && Math.abs(sy - cy) <= ry) {
-        pen += 36;
-        break;
-      }
-    }
-    if (distSqPointToSegment(cx, cy, s.x1, s.y1, s.x2, s.y2) < (ry + 3) ** 2) pen += 16;
-  }
-  return pen;
+  return !validRelease(row.releaseDate) || row.releaseDate > cutoff || !available(row);
 }
 
 function syncViewportHint() {
@@ -8048,7 +7895,14 @@ function syncViewportHint() {
         `右侧另有 ${rightClipped.length} 款${unitKind}项（最高 ${format(maxClipScore, 1)} 分）· 显示全部 →`,
         `+${rightClipped.length} ${unitKind} off-right (up to ${format(maxClipScore, 1)}) · Fit all →`
       );
-    btn.title = t('一键缩放横轴至完整区间，查看右侧高价旗舰（双击空白处可恢复默认视野）', 'Zoom out to full range to inspect high-cost SOTA models (double-click plot to reset)');
+    btn.title = t('查看从零起的完整范围，双击空白处恢复默认视野', 'Show the full range from zero. Double-click empty space to reset.');
+    if (v.y > state.bounds.y + 0.01 && !mobileLayout.matches) btn.textContent = t('纵轴从 ' + format(v.y, 1) + ' 分起 · ', 'Y from ' + format(v.y, 1) + ' · ') + btn.textContent;
+    btn.hidden = false;
+  } else if (nearDefault && v.y > state.bounds.y + 0.01) {
+    btn.dataset.action = 'fit';
+    btn.classList.remove('is-reset');
+    btn.textContent = t('纵轴从 ' + format(v.y, 1) + ' 分起 · 查看全轴', 'Y starts at ' + format(v.y, 1) + ' · Full scale');
+    btn.title = t('显示从零开始的完整坐标范围', 'Restore zero-based scale');
     btn.hidden = false;
   } else if (!nearDefault) {
     btn.dataset.action = 'reset';
@@ -8064,14 +7918,9 @@ function syncViewportHint() {
 function layoutLabels(championId) {
   const placed = [], visible = nodes.filter(item => inView(item.row) && !isFutureHidden(item.row));
   const visibleCoords = visible.map(item => ({item, x: xCoord(item.row), y: y(item.row.intelligenceIndex)}));
-  const pool = activePool();
   const inHist = canHistoryMode() && state.historyMode;
   const fSet = activeFrontierSet();
-  const frontier = inHist
-    ? new Set(paretoFrontier(pool.filter(r => r.releaseDate && r.releaseDate <= state.releaseDates[state.historyIndex]), currentXOf()).map(row => row.id))
-    : fSet.idSet;
-  const baseDist = state.labelDistance;
-  const radii = [3, baseDist * 0.55, baseDist * 0.85, Math.max(6, baseDist)].filter((v, i, arr) => v >= 2 && arr.indexOf(v) === i);
+  const frontier = fSet.idSet;
   measure.font = `500 ${state.labelSize}px "IBM Plex Sans", "Segoe UI", "Microsoft YaHei UI", sans-serif`;
 
   // Register quadrant median micro-label box & floating viewport hint pill so top-right labels never hide behind them
@@ -8107,90 +7956,39 @@ function layoutLabels(championId) {
       if (Number.isFinite(x1) && Number.isFinite(x2)) paretoSegs.push({x1, y1, x2, y2});
     }
   };
-  if (!inHist) {
-    addChainSegs(fSet.list);
-  }
+  addChainSegs(fSet.list);
 
-  const priorityOf = item => {
-    const id = item.row.id;
-    if (id === state.selected || item === hovered) return 4;
-    if (state.xMetric === 'cost' && state.isoCurve && id === championId) return 3;
-    if (state.company && item.row.creator?.name === state.company) return 2;
-    if (frontier.has(id)) return 1;
-    return 0;
+  const candidates = inHist ? new Set() : budgetPanel.ids();
+  const priorityOf = ({row}) => {
+    if (row.id === state.selected || row.id === hovered?.row.id) return 6;
+    if (state.xMetric === 'cost' && state.isoCurve && row.id === championId) return 5;
+    if (state.company && row.creator?.name === state.company) return 4;
+    if (candidates.has(row.id)) return 3;
+    if (frontier.has(row.id)) return 2;
+    return isStarred(row) ? 1 : 0;
   };
-
-  const ordered = [...nodes].sort((a, b) => priorityOf(b) - priorityOf(a) || b.row.intelligenceIndex - a.row.intelligenceIndex);
-
-  for (const item of ordered) {
-    item.label.setAttribute('font-size', state.labelSize);
-    const forceActive = item.row.id === state.selected || item === hovered;
-    if (!state.labels || !inView(item.row) || (isFutureHidden(item.row) && !forceActive)) {
-      item.label.style.visibility = item.line.style.visibility = 'hidden';
-      continue;
-    }
-
-    const priority = priorityOf(item);
-    const px = xCoord(item.row), py = y(item.row.intelligenceIndex);
-    const w = measure.measureText(item.row.shortName || item.row.name).width + 2;
-    const h = state.labelSize * 1.22;
-
-    let best = null, bestScore = Infinity, bestLabelOverlap = Infinity, bestPointOverlap = Infinity;
-    for (const radius of radii) {
-      for (let i = 0; i < 16; i++) {
-        const dx = Math.cos(i * Math.PI / 8), dy = Math.sin(i * Math.PI / 8);
-        const candidate = {
-          x: px + (dx > 0.01 ? radius : dx < -0.01 ? -radius - w : -w / 2),
-          y: py + (dy > 0.01 ? radius : dy < -0.01 ? -radius - h : -h / 2),
-          w,
-          h
-        };
-        if (candidate.x < frame.left + 1 || candidate.x + w > frame.right - 1 || candidate.y < frame.top + 1 || candidate.y + h > frame.bottom - 1) continue;
-
-        let labelCollision = 0, pointCollision = 0;
-        for (const previous of placed) labelCollision += overlapArea(candidate, previous);
-        const cx1 = candidate.x, cy1 = candidate.y, cx2 = cx1 + w, cy2 = cy1 + h;
-        for (const other of visibleCoords) {
-          if (other.item === item) continue;
-          const ox = Math.min(cx2, other.x + 4.5) - Math.max(cx1, other.x - 4.5);
-          if (ox > 0) {
-            const oy = Math.min(cy2, other.y + 4.5) - Math.max(cy1, other.y - 4.5);
-            if (oy > 0) pointCollision += ox * oy;
-          }
-        }
-        const linePen = paretoSegs.length ? rectSegmentPenalty(candidate, paretoSegs) : 0;
-        const score = radius * 0.12 + labelCollision * 6 + pointCollision * 2.2 + linePen;
-        if (score < bestScore) {
-          bestScore = score;
-          best = candidate;
-          bestLabelOverlap = labelCollision;
-          bestPointOverlap = pointCollision;
-        }
-      }
-    }
-
+  const sizes = visibleCoords.map(({item, x, y}) => {
+    const {row} = item;
+    const text = row.shortName || row.name;
+    // Reserve space for antialiasing, heavier focus text and font fallback.
+    const w = Math.ceil(measure.measureText(text).width * 1.04) + 4;
+    return {id: row.id, family: row.family?.slug, x, y, w, h: Math.ceil(state.labelSize * 1.36), priority: priorityOf(item)};
+  });
+  const result = state.labels ? placeLabels(sizes, frame, {
+    obstacles: placed, lines: paretoSegs, smart: state.smartLabels, distance: state.labelDistance
+  }) : new Map();
+  for (const item of nodes) {
+    const best = result.get(item.row.id);
+    item.label.style.visibility = item.line.style.visibility = best ? 'visible' : 'hidden';
     if (!best) {
-      item.label.style.visibility = item.line.style.visibility = 'hidden';
+      item.label.removeAttribute('x');
       continue;
     }
-
-    // Smart collision avoidance: cull overlapping non-frontier crowd labels until zoomed in.
-    if (state.smartLabels && priority < 3) {
-      const maxAllowed = priority >= 1 ? w * h * 0.05 : 1;
-      if (bestLabelOverlap > maxAllowed || (priority === 0 && bestPointOverlap > 26)) {
-        item.label.style.visibility = item.line.style.visibility = 'hidden';
-        continue;
-      }
-    }
-
-    placed.push({x: best.x - 1.5, y: best.y - 1.5, w: best.w + 3, h: best.h + 3});
-    item.label.style.visibility = item.line.style.visibility = 'visible';
-    setAttrs(item.label, {x: best.x, y: best.y + h * 0.8});
+    const px = xCoord(item.row), py = y(item.row.intelligenceIndex);
+    setAttrs(item.label, {'font-size': state.labelSize, x: best.x + 2, y: best.y + best.h * 0.77});
     setAttrs(item.line, {
-      x1: px,
-      y1: py,
-      x2: Math.max(best.x, Math.min(best.x + w, px)),
-      y2: Math.max(best.y, Math.min(best.y + h, py))
+      x1: px, y1: py, x2: Math.max(best.x, Math.min(best.x + best.w, px)),
+      y2: Math.max(best.y, Math.min(best.y + best.h, py))
     });
   }
 }
@@ -8303,8 +8101,7 @@ function emphasisCopy(item, radius, kind) {
     r: kind === 'company' ? 11 : 12,
     fill: `url(#${glowId(item.color)})`
   }));
-  const forceLabel = kind === 'pinned' || kind === 'hovered';
-  const hasLabel = state.labels && (item.label.style.visibility === 'visible' || forceLabel);
+  const hasLabel = state.labels && item.label.style.visibility === 'visible';
   if (hasLabel && item.label.hasAttribute('x')) {
     const line = item.line.cloneNode(false);
     line.setAttribute('class', 'emphasis-connector');
@@ -8323,6 +8120,20 @@ function emphasisCopy(item, radius, kind) {
   return group;
 }
 
+function referenceDetails(row) {
+  const ref = row.axisEvidence;
+  if (!ref) return '';
+  if (ref.composite) return ref.matchKind === 'family' ? t('包含系列参考，档位未确认','Includes family references') : t('实测偏好均为同档匹配','Direct matches for all measured preferences');
+  const parts = [ref.matchKind === 'family' ? t('系列参考', 'Family reference') : t('原榜', 'Source')];
+  if (ref.rawName) parts.push(ref.rawName);
+  const value = ref.score ?? ref.overall;
+  if (value != null) parts.push(format(value, 2));
+  if (ref.rank) parts.push('#' + ref.rank + (ref.count ? '/' + ref.count : ''));
+  if (ref.interval?.length === 2) parts.push(ref.interval.map(n=>format(n, 2)).join('–'));
+  if (ref.sessions || ref.votes) parts.push(t('样本 ', 'n = ') + format(ref.sessions || ref.votes));
+  return parts.join(' · ');
+}
+
 function renderPinned() {
   const row = state?.rows.find(r => r.id === state.selected), card = $('#pinnedCard');
   card.hidden = !row || state.mode !== 'chart';
@@ -8334,7 +8145,9 @@ function renderPinned() {
 
   $('#pinnedName').textContent = row.name;
   const metaParts = [row.creator?.name || 'Other'];
-  if (row.isOpenWeights) metaParts.push(row.parametersB ? `${t('开源', 'Open')} ${row.parametersB}B` : t('开源', 'Open'));
+  if (row.axisEvidence) metaParts.push(referenceDetails(row));
+  if (row.weightSource === 'model-release') metaParts.push(t('权重信息取自底模系列','Weights based on model release'));
+  if (row.isOpenWeights) metaParts.push(row.parametersB ? `${t('开放权重', 'Open weights')} ${row.parametersB}B` : t('开放权重', 'Open weights'));
   if (row.effort?.label) metaParts.push(row.effort.label);
   if (row.modalities?.length) metaParts.push(modalitySummary(row));
   if (row.refusalRate != null) metaParts.push(t(`拒答 ${format(row.refusalRate, 1)}%`, `Refusal ${format(row.refusalRate, 1)}%`));
@@ -8345,11 +8158,18 @@ function renderPinned() {
     if (row.arenaRaw.chatElo != null) metaParts.push(`Chat Elo ${format(row.arenaRaw.chatElo, 0)}`);
     if (row.arenaRaw.designWebElo != null) metaParts.push(`Design Elo ${row.arenaRaw.designWebElo}`);
   }
+  if (activeKey === 'decisions') {
+    metaParts.push(row.provider, t('每千次成本', 'Per 1k tasks'));
+    if (row.brier != null) metaParts.push('Brier ' + format(row.brier, 4));
+  }
+  if (row.tokenRates && supportsScenarios(activeKey)) {
+    metaParts.push(t('每百万输入 / 输出 ', 'Per 1M in / out ') + '$' + row.tokenRates.input + ' / $' + row.tokenRates.output);
+  }
   if (activeKey === 'media' && row.mediaRaw) {
     metaParts.push(t(row.mediaRaw.unitZh, row.mediaRaw.unitEn.replace(/^\/\s*/, 'per ')));
   }
-  if ((state.yLens || (state.scenarioId && state.scenarioId !== 'default')) && row._baseIndex != null) {
-    metaParts.push(t(`官方分 ${format(row._baseIndex, 1)}`, `Base ${format(row._baseIndex, 1)}`));
+  if (activeKey !== 'media' && (state.yLens || (state.scenarioId && state.scenarioId !== 'default')) && row._baseIndex != null) {
+    metaParts.push(t(`基础分 ${format(row._baseIndex, 1)}`, `Base ${format(row._baseIndex, 1)}`));
   }
   if (state.costProfile && state.costProfile !== 'benchmark' && row._baseCost != null) {
     metaParts.push(t(`基准价 ${money(row._baseCost)}`, `Avg ${money(row._baseCost)}`));
@@ -8360,9 +8180,9 @@ function renderPinned() {
   }
   $('#pinnedMeta').textContent = metaParts.join(' · ');
 
-  $('#pinCostLabel').textContent = activeKey === 'media'
-    ? (row.mediaKind === 'image' ? t('单张成本', 'Cost / img') : row.mediaKind === 'video' ? t('单段成本', 'Cost / 5s') : t('千字成本', 'Cost / 1k ch'))
-    : (state.costProfile && state.costProfile !== 'benchmark' ? t('模拟成本', 'Sim cost') : t('单次成本', 'Cost / task'));
+  $('#pinCostLabel').textContent = activeKey === 'decisions' ? t('每千次成本', 'Cost / 1k') : activeKey === 'media'
+    ? (row.mediaKind === 'image' ? t('单张成本', 'Cost / img') : row.mediaKind === 'video' ? t('单段成本', 'Cost / 5s') : t('千字符成本', 'Cost / 1k ch'))
+    : (state.costProfile && state.costProfile !== 'benchmark' ? t('所选成本', 'Current cost') : t('单次成本', 'Cost / task'));
   $('#pinnedScore').textContent = format(row.intelligenceIndex, 2);
   $('#pinnedCost').textContent = money(row.cost);
   $('#pinnedTime').textContent = formatTime(row.timeSec);
@@ -8377,7 +8197,7 @@ function renderPinned() {
 
   const cavEl = $('#pinnedCaveats');
   if (cavEl) {
-    const caveats = getRowCaveats(snapshot, row, activeKey, {orgRankIndex});
+    const caveats = getRowCaveats(snapshot, row, activeKey, {yLens: state.yLens});
     if (caveats.length) {
       const cFrag = document.createDocumentFragment();
       for (const cv of caveats) {
@@ -8392,7 +8212,7 @@ function renderPinned() {
   }
 
   const crossEl = $('#pinnedCrossTabs');
-  const crossInfo = !['coding-agents', 'media'].includes(activeKey) ? crossTabIndex.get(row.id) : null;
+  const crossInfo = !['coding-agents', 'decisions', 'media'].includes(activeKey) ? crossTabIndex.get(row.id) : null;
   const tabDefs = [
     ['models', '综合', 'Intel'],
     ['frontier', '极限', 'Hard'],
@@ -8402,7 +8222,7 @@ function renderPinned() {
   const crossEntries = crossInfo
     ? tabDefs.filter(([k]) => crossInfo[k] && !$(`#tab-${k}`)?.hidden)
     : [];
-  const hasOrgRanks = !['coding-agents', 'media'].includes(activeKey) && (orgRankIndex.has(row.id) || !!row.livebench);
+  const hasOrgRanks = !['coding-agents', 'decisions', 'media'].includes(activeKey) && (orgRankIndex.has(row.id) || !!row.livebench);
   if (crossEntries.length >= 2 || hasOrgRanks) {
     const cFrag = document.createDocumentFragment();
     for (const [tabKey, zhLbl, enLbl] of crossEntries) {
@@ -8432,7 +8252,7 @@ function renderPinned() {
     if (row.livebench) {
       const lbPill = html('button', `LB2 ${format(row.livebench.overall, 1)} (#${row.livebench.rank})`, 'cross-tab-pill');
       lbPill.type = 'button';
-      lbPill.title = t('查看 LiveBench 2.0 防污染原榜或纵轴透视', 'Inspect LiveBench 2.0 standalone leaderboard');
+      lbPill.title = t('查看 LiveBench 2.0 分项原榜或纵轴透视', 'Inspect LiveBench 2.0 standalone leaderboard');
       lbPill.addEventListener('click', () => {
         runNavAction(() => {
           orgFocus = 'livebench';
@@ -8569,7 +8389,7 @@ function showHover(item, event) {
 
   tip.replaceChildren(html('strong', row.name));
   const subParts = [row.creator?.name || 'Other'];
-  if (row.isOpenWeights) subParts.push(row.parametersB ? `${t('开源权重', 'Open')} ${row.parametersB}B` : t('开源权重', 'Open weights'));
+  if (row.isOpenWeights) subParts.push(row.parametersB ? `${t('开放权重', 'Open')} ${row.parametersB}B` : t('开放权重', 'Open weights'));
   if (row.effort?.label) subParts.push(`${t('推理', 'Effort')}: ${row.effort.label}`);
   if (row.modalities?.length) subParts.push(modalitySummary(row));
   if (row.releaseDate) subParts.push(row.releaseDate);
@@ -8586,14 +8406,25 @@ function showHover(item, event) {
       : state.maxCost > 0 && row.cost > state.maxCost
         ? t('超出预算上限', 'Exceeds budget cap')
         : '—';
-  const costUnitLbl = activeKey === 'media' && row.mediaRaw
+  const costUnitLbl = activeKey === 'decisions' ? t('每千次成本','Cost / 1k tasks') : activeKey === 'media' && row.mediaRaw
     ? `${t('单次成本', 'Unit cost')} (${t(row.mediaRaw.unitZh, row.mediaRaw.unitEn.replace(/^\/\s*/, ''))})`
     : t('每任务成本', 'Cost / task');
   const kvRows = [
     [axisLabel, format(row.intelligenceIndex, 2)],
     [costUnitLbl, money(row.cost)]
   ];
-  if (row.timeSec > 0) kvRows.push([t('平均耗时', 'Mean time'), formatTime(row.timeSec)]);
+  if (row.axisEvidence) kvRows.push([t('匹配依据','Match'),referenceDetails(row)]);
+  if (row.timeSec > 0) kvRows.push([timingLabel(row), formatTime(row.timeSec)]);
+  if (activeKey === 'decisions') {
+    kvRows.push([t('服务商','Provider'), row.provider || '—']);
+    if (row.brier != null) kvRows.push([t('综合 Brier · 低优','Overall Brier · lower is better'), format(row.brier, 4)]);
+    if (state.yLens) kvRows.push([t('综合决策指数','Overall decision index'), format(row.decisionIndex, 2)]);
+  }
+  if (supportsScenarios(activeKey) && row.tokenRates) {
+    const {input, output, context} = row.tokenRates;
+    kvRows.push([t('每百万输入 / 输出','Per 1M in / out'), '$' + input + ' / $' + output]);
+    if (context) kvRows.push([t('上下文 Token','Context tokens'), context.toLocaleString('en-US')]);
+  }
   if (activeKey === 'models' && (row.subscores?.mmmuPro != null || row.subscores?.mlcr != null)) {
     const mParts = [];
     if (row.subscores.mmmuPro != null) mParts.push(`MMMU ${format(row.subscores.mmmuPro, 1)}%`);
@@ -8602,14 +8433,17 @@ function showHover(item, event) {
   }
   if (activeKey === 'media' && row.mediaRaw) {
     const mr = row.mediaRaw;
-    const elos = [
-      mr.t2iElo != null ? `T2I ${format(mr.t2iElo, 0)}` : null,
-      mr.imgEditElo != null ? `Edit ${format(mr.imgEditElo, 0)}` : null,
-      mr.t2vElo != null ? `T2V ${format(mr.t2vElo, 0)}` : null,
-      mr.i2vElo != null ? `I2V ${format(mr.i2vElo, 0)}` : null,
-      mr.ttsElo != null ? `TTS ${format(mr.ttsElo, 0)}` : null
-    ].filter(Boolean);
-    if (elos.length) kvRows.push([t('竞技场原始 Elo', 'Raw Arena Elo'), elos.join(' · ')]);
+    const key = row.mediaTask;
+    const stats = row.mediaStats[key];
+    const bounds = stats.ci != null ? ' ±' + stats.ci : '';
+    kvRows.push([stats.version || t('原始 Elo', 'Raw Elo'), format(mr[key + 'Elo'], 1) + bounds]);
+    kvRows.push([t('任务原榜 · 含未报价', 'Task rank · incl. unpriced'), '#' + stats.rank + ' / ' + stats.count]);
+    if (stats.votes != null) kvRows.push([t('参评次数', 'Appearances'), format(stats.votes, 0)]);
+    if (stats.range) kvRows.push([t('原榜名次区间', 'Source rank interval'), stats.range.map(n => '#' + n).join(' – ')]);
+    for (const task of mediaTasks(row.mediaKind)) {
+      if (task.id === key || !row.mediaCosts[task.id]) continue;
+      kvRows.push([t(task.zh, task.en), format(row.mediaScores[task.id], 1) + ' · ' + money(row.mediaCosts[task.id])]);
+    }
     if (mr.ttfaMs != null) kvRows.push([t('首包音频延迟 (TTFA)', 'First-Audio TTFA'), `${mr.ttfaMs} ms`]);
   }
   if (activeKey === 'frontier') {
@@ -8631,7 +8465,7 @@ function showHover(item, event) {
   }
   if (activeKey === 'human-arena' && row.arenaRaw) {
     const ar = row.arenaRaw;
-    if (ar.chatElo != null) kvRows.push([t('Arena.ai 交流人味 Elo', 'Arena.ai Chat Elo'), format(ar.chatElo, 1)]);
+    if (ar.chatElo != null) kvRows.push([t('Arena.ai 对话偏好 Elo', 'Arena.ai Chat Elo'), format(ar.chatElo, 1)]);
     if (ar.designWebElo != null) {
       kvRows.push([
         t('Design Arena 网页审美', 'Design Arena Web'),
@@ -8639,7 +8473,7 @@ function showHover(item, event) {
       ]);
     }
     if (ar.webdevElo != null) kvRows.push([t('Arena.ai WebDev Elo', 'Arena.ai WebDev Elo'), format(ar.webdevElo, 0)]);
-    if (ar.gdpvalElo != null) kvRows.push([t('专家交付 GDPval Elo', 'Expert GDPval Elo'), format(ar.gdpvalElo, 0)]);
+    if (ar.gdpvalElo != null) kvRows.push([t('办公交付 GDPval-AA Elo', 'GDPval-AA Elo'), format(ar.gdpvalElo, 0)]);
   }
   if (row.refusalRate != null) kvRows.push([t('安全拒答率', 'Safety refusal'), `${format(row.refusalRate, 1)}%`]);
   if (row.costPercentiles) {
@@ -8736,7 +8570,7 @@ $('#pinGoCompareBtn').addEventListener('click', () => {
       if (state.compareIds.length >= MAX_COMPARE) state.compareIds.shift();
       state.compareIds.push(state.selected);
     }
-    if (!['coding-agents', 'media'].includes(activeKey)) lastModelCompareIds = [...state.compareIds];
+    if (!['coding-agents', 'decisions', 'media'].includes(activeKey)) lastModelCompareIds = [...state.compareIds];
     showView('compare');
   });
 });
@@ -8769,14 +8603,14 @@ function updateSummary() {
       );
     } else if (orgFocus === 'divergence') {
       $('#viewStatus').textContent = t(
-        '自动化硬考（AA / LiveBench）vs 真人盲测（Arena.ai / Design Arena）同批百分位分歧对照 · 消除榜单容量偏差',
-        'Automated hard evals (AA / LiveBench) vs. blind human taste (Arena.ai / Design) cohort percentile divergence'
+        '同档实测的配对百分位差。正数表示偏好排名更高，负数表示自动化排名更高。',
+        'Matched percentiles. Positive gaps favor human preferences. Negative gaps favor automated tests.'
       );
     } else if (activeOrg) {
       const shownOrgRows = filterOrgRows(activeOrg.rows).length;
       $('#viewStatus').textContent = t(
-        `${activeOrg.orgZh} · ${activeOrg.titleZh}：显示 ${shownOrgRows}/${activeOrg.rows.length} 项${activeOrg.date ? ' · 原榜日期 ' + activeOrg.date : ''}`,
-        `${activeOrg.orgEn} · ${activeOrg.titleEn}: ${shownOrgRows}/${activeOrg.rows.length} rows${activeOrg.date ? ' · As of ' + activeOrg.date : ''}`
+        `${activeOrg.orgZh} · ${activeOrg.titleZh}：显示 ${shownOrgRows}/${activeOrg.rows.length} 项${activeOrg.date ? (activeOrg.isSnapshotDate ? ' · 快照 ' : ' · 原榜日期 ') + activeOrg.date : ''}`,
+        `${activeOrg.orgEn} · ${activeOrg.titleEn}: ${shownOrgRows}/${activeOrg.rows.length} rows${activeOrg.date ? (activeOrg.isSnapshotDate ? ' · Snapshot ' : ' · As of ') + activeOrg.date : ''}`
       );
     } else {
       const totalShown = orgBoards.reduce((sum, b) => sum + filterOrgRows(b.rows).length, 0);
@@ -8791,17 +8625,18 @@ function updateSummary() {
       `${rows.length} entries · α = ${state.valueWeight.toFixed(1)}${state.minScore > 0 ? ' · Min ≥' + state.minScore : ''}${state.maxCost > 0 ? ' · Cap ≤$' + state.maxCost : ''}`
     );
   } else if (state.mode === 'sub') {
-    const unitZh = activeKey === 'media' ? mediaTrackMeta(state.mediaTrack).zhSubUnit : '次';
-    const unitEn = activeKey === 'media' ? mediaTrackMeta(state.mediaTrack).enSubUnit : 'tasks';
+    const unitZh = activeKey === 'decisions' ? '千次' : activeKey === 'media' ? mediaTrackMeta(state.mediaTrack).zhSubUnit : '次';
+    const unitEn = activeKey === 'decisions' ? 'k tasks' : activeKey === 'media' ? mediaTrackMeta(state.mediaTrack).enSubUnit : 'tasks';
     $('#viewStatus').textContent = t(
       `共 ${rows.length} 项 · 参考月费 $${state.subFee} · 预计 ${state.monthlyTasks} ${unitZh}/月`,
-      `${rows.length} entries · Sub $${state.subFee}/mo · ${state.monthlyTasks} ${unitEn}/mo`
+      `${rows.length} entries · Fee $${state.subFee}/mo · ${state.monthlyTasks} ${unitEn}/mo`
     );
   } else if (state.xMetric === 'time') {
-    const startTime = v.x <= 0 ? t('0 分', '0m') : formatTime(v.x * 60);
+    const multiplier = activeKey === 'decisions' ? 1 : 60;
+    const startTime = v.x <= 0 ? t(activeKey === 'decisions' ? '0 秒' : '0 分', activeKey === 'decisions' ? '0s' : '0m') : formatTime(v.x * multiplier);
     $('#viewStatus').textContent = t(
-      `当前视野 ${shown}/${rows.length} 项 · 耗时区间 ${startTime}–${formatTime((v.x + v.width) * 60)}`,
-      `Showing ${shown}/${rows.length} · Time ${startTime}–${formatTime((v.x + v.width) * 60)}`
+      `当前视野 ${shown}/${rows.length} 项 · 耗时区间 ${startTime}–${formatTime((v.x + v.width) * multiplier)}`,
+      `Showing ${shown}/${rows.length} · Time ${startTime}–${formatTime((v.x + v.width) * multiplier)}`
     );
   } else {
     $('#viewStatus').textContent = t(
@@ -8811,14 +8646,14 @@ function updateSummary() {
   }
 
   if (state.mode !== 'curve' && state.mode !== 'compare' && state.mode !== 'orgs') {
-    const hasScen = state.scenarioId && state.scenarioId !== 'default' && !['coding-agents', 'media'].includes(activeKey);
+    const hasScen = state.scenarioId && state.scenarioId !== 'default' && !['coding-agents', 'decisions', 'media'].includes(activeKey);
     if (state.yLens || hasScen) $('#viewStatus').append(document.createTextNode(` · ${currentAxisLabel()}`));
     if (state.costProfile && state.costProfile !== 'benchmark' && activeKey !== 'media') {
       const cp = COST_PROFILES.find(c => c.id === state.costProfile);
       if (cp) $('#viewStatus').append(document.createTextNode(` · ${t(cp.zh, cp.en)}`));
     }
-    if (state.license === 'open') $('#viewStatus').append(document.createTextNode(t(' · 仅开源', ' · Open only')));
-    else if (state.license === 'closed') $('#viewStatus').append(document.createTextNode(t(' · 仅闭源', ' · Proprietary')));
+    if (state.license === 'open') $('#viewStatus').append(document.createTextNode(t(' · 仅开放权重', ' · Open only')));
+    else if (state.license === 'closed') $('#viewStatus').append(document.createTextNode(t(' · 未标开放', ' · Not marked open')));
     if (state.extraFilter) {
       const xfLabel = $('#extraFilter')?.selectedOptions?.[0]?.textContent;
       if (xfLabel) $('#viewStatus').append(document.createTextNode(` · ${xfLabel}`));
@@ -8832,7 +8667,10 @@ function updateSummary() {
 
   if (!rows.length) {
     $('#loading').hidden = state.mode !== 'chart';
-    $('#loading').replaceChildren(makeEmptyResetNotice('没有匹配结果，请调整条件或一键恢复全部。', 'No matching results. Clear filters to restore.'));
+    const noTokens = !state.rows.length && state.costProfile === 'custom';
+    $('#loading').replaceChildren(noTokens
+      ? makeEmptyResetNotice('此用量超出已知上下文或缺少匹配报价，请减少 Token 用量。', 'No matching rates or context window. Reduce token volume.')
+      : makeEmptyResetNotice('没有匹配结果，请调整条件或恢复全部。', 'No matching results. Adjust or clear filters.'));
   } else {
     $('#loading').hidden = true;
   }
@@ -8925,7 +8763,7 @@ $('#lassoCompareBtn').addEventListener('click', () => {
   if (!picked.length) return;
   runNavAction(() => {
     state.compareIds = picked;
-    if (!['coding-agents', 'media'].includes(activeKey)) lastModelCompareIds = [...picked];
+    if (!['coding-agents', 'decisions', 'media'].includes(activeKey)) lastModelCompareIds = [...picked];
     boxSelectMode = false;
     clearLasso();
     syncControls();
@@ -8963,7 +8801,9 @@ $('#yLensSelect').addEventListener('change', () => {
   if (!state) return;
   stopHistoryPlay();
   applyYLens(state, $('#yLensSelect').value);
+  state.historyIndex = Math.max(0, state.releaseDates.length - 1);
   state.selected = null;
+  renderStatus();
   renderLegend();
   syncControls();
   syncUrlHash();
@@ -8996,6 +8836,29 @@ $('#costProfileSelect').addEventListener('change', () => {
   syncUrlHash();
   buildPlot();
 });
+
+function changeTokens() {
+  if (!state || state.costProfile !== 'custom') return;
+  const tokens = {input:$('#tokenIn').valueAsNumber, output:$('#tokenOut').valueAsNumber};
+  if (!validTokens(tokens)) {
+    syncCostProfileOptions();
+    selectionNotice = t('每项需为 0 至一千万的整数，总量须大于零。', 'Use whole numbers from 0 to 10 million and a positive total.');
+    updateSummary();
+    return;
+  }
+  state.tokens = tokens;
+  state.selected = null;
+  reprojectRows(state);
+  syncControls();
+  syncUrlHash();
+  renderLegend();
+  buildPlot();
+}
+for (const selector of ['#tokenIn','#tokenOut']) {
+  $(selector).addEventListener('change', changeTokens);
+  $(selector).addEventListener('keydown', event => { if (event.key === 'Enter') event.target.blur(); });
+}
+
 
 $('#starFilterBtn').addEventListener('click', () => {
   if (!state) return;
@@ -9054,7 +8917,7 @@ $('#historyToggle').addEventListener('click', () => {
   }
   syncControls();
   syncUrlHash();
-  scheduleDraw();
+  buildPlot();
 });
 
 $('#historySlider').addEventListener('input', () => {
@@ -9063,7 +8926,7 @@ $('#historySlider').addEventListener('input', () => {
   state.historyIndex = Number($('#historySlider').value);
   syncHistoryControls();
   scheduleUrlSync();
-  scheduleDraw();
+  buildPlot();
 });
 
 $('#historyPlayBtn').addEventListener('click', () => {
@@ -9074,9 +8937,10 @@ $('#historyPlayBtn').addEventListener('click', () => {
   }
   if (state.historyIndex >= state.releaseDates.length - 1) {
     state.historyIndex = 0;
+    buildPlot();
   }
   historyTimer = setInterval(() => {
-    if (!state || !state.historyMode || state.mode !== 'chart') {
+    if (!state || !state.historyMode || !canHistoryMode()) {
       stopHistoryPlay();
       return;
     }
@@ -9084,7 +8948,7 @@ $('#historyPlayBtn').addEventListener('click', () => {
       state.historyIndex++;
       syncHistoryControls();
       scheduleUrlSync();
-      scheduleDraw();
+      buildPlot();
     } else {
       stopHistoryPlay();
     }
@@ -9263,7 +9127,7 @@ $('#compareAddBtn').addEventListener('click', () => {
 $('#compareSearchInput').addEventListener('input', renderComparePicker);
 
 $('#compareSyncBtn').addEventListener('click', () => {
-  if (!state || ['coding-agents', 'media'].includes(activeKey) || !Array.isArray(lastModelCompareIds)) return;
+  if (!state || ['coding-agents', 'decisions', 'media'].includes(activeKey) || !Array.isArray(lastModelCompareIds)) return;
   const valid = new Set(state.rows.map(r => r.id));
   const synced = lastModelCompareIds.filter(id => valid.has(id)).slice(0, MAX_COMPARE);
   if (!synced.length) return;
@@ -9275,9 +9139,8 @@ $('#compareSyncBtn').addEventListener('click', () => {
 
 $('#compareAutoBtn').addEventListener('click', () => {
   if (!state) return;
-  const pool = licenseFilteredRows(state.rows);
-  state.compareIds = defaultCompareIds(pool.length >= 2 ? pool : state.rows);
-  if (!['coding-agents', 'media'].includes(activeKey)) lastModelCompareIds = [...state.compareIds];
+  state.compareIds = defaultCompareIds(filteredRows(), state);
+  if (!['coding-agents', 'decisions', 'media'].includes(activeKey)) lastModelCompareIds = [...state.compareIds];
   syncUrlHash();
   renderCompare();
   updateSummary();
@@ -9285,9 +9148,8 @@ $('#compareAutoBtn').addEventListener('click', () => {
 
 $('#compareFrontierBtn').addEventListener('click', () => {
   if (!state) return;
-  const pool = licenseFilteredRows(state.rows);
-  state.compareIds = frontierCompareIds(pool.length >= 2 ? pool : state.rows, MAX_COMPARE);
-  if (!['coding-agents', 'media'].includes(activeKey)) lastModelCompareIds = [...state.compareIds];
+  state.compareIds = frontierCompareIds(filteredRows(), MAX_COMPARE, state);
+  if (!['coding-agents', 'decisions', 'media'].includes(activeKey)) lastModelCompareIds = [...state.compareIds];
   syncUrlHash();
   renderCompare();
   updateSummary();
@@ -9299,13 +9161,13 @@ $('#compareClearBtn').addEventListener('click', () => {
     ? state.radarPinnedId
     : state.compareIds[0];
   state.compareIds = [keepId];
-  if (!['coding-agents', 'media'].includes(activeKey)) lastModelCompareIds = [...state.compareIds];
+  if (!['coding-agents', 'decisions', 'media'].includes(activeKey)) lastModelCompareIds = [...state.compareIds];
   syncUrlHash();
   renderCompare();
   updateSummary();
 });
 
-function resetActiveFilters({clearOrgMatch = false} = {}) {
+function resetActiveFilters({clearOrgMatch = false, refresh = true} = {}) {
   if (!state) return;
   stopHistoryPlay();
   selectionNotice = '';
@@ -9322,8 +9184,13 @@ function resetActiveFilters({clearOrgMatch = false} = {}) {
   state.minScore = 0;
   state.maxCost = 0;
   state.selected = null;
+  state.historyMode = false;
+  state.xMetric = 'cost';
   if (clearOrgMatch) orgMatchedOnly = false;
-  reprojectRows(state);
+  if (!refresh && activeKey !== 'orgs') return;
+  applyYLens(state, '');
+  if (!refresh) return;
+  renderStatus();
   syncControls();
   syncUrlHash();
   renderLegend();
@@ -9446,7 +9313,7 @@ function setMinScore(value) {
 
 function setMaxCost(value) {
   if (!state || !Number.isFinite(value) || value < 0) return;
-  state.maxCost = MAX_COST_PRESETS.includes(value) ? value : 0;
+  state.maxCost = validCap(value) ? value : 0;
   syncControls();
   scheduleValueRefresh();
 }
@@ -9494,13 +9361,15 @@ function refreshSubView() {
 }
 
 function setSubFee(value) {
-  if (!state || !Number.isFinite(value)) return;
-  state.subFee = Math.max(MONTHLY_USAGE.minFee, Math.min(MONTHLY_USAGE.maxFee, Math.round(value)));
+  if (!state) return;
+  if (!Number.isFinite(value)) { $('#subFeeValue').value = state.subFee; return; }
+  state.subFee = Math.max(MONTHLY_USAGE.minFee, Math.min(MONTHLY_USAGE.maxFee, Number(value.toFixed(2))));
   refreshSubView();
 }
 
 function setMonthlyTasks(value) {
-  if (!state || !Number.isFinite(value)) return;
+  if (!state) return;
+  if (!Number.isFinite(value)) { $('#monthlyTasksValue').value = state.monthlyTasks; return; }
   state.monthlyTasks = Math.max(MONTHLY_USAGE.minTasks, Math.min(MONTHLY_USAGE.maxTasks, Math.round(value)));
   refreshSubView();
 }
@@ -9842,6 +9711,9 @@ function buildGlobalCatalog(snap) {
       searchText: `${rowSearchBlob(row)} agent coding 编程 智能体`
     });
   }
+  for (const row of snap.decisionModels || []) {
+    items.push({row, primaryTab:'decisions', kind:'decision', searchText: rowSearchBlob(row) + ' decision 决策'});
+  }
   for (const row of (Array.isArray(snap.mediaModels) ? validRows(snap.mediaModels) : [])) {
     items.push({
       row,
@@ -9894,7 +9766,10 @@ function activateCmdEntry(entry, {toCompare = false} = {}) {
     }
     let targetRow = state.rows.find(r => r.id === entry.row.id);
     if (!targetRow || !filteredRows().some(r => r.id === entry.row.id)) {
-      state.yLens = '';
+      state.yLens = entry.row.mediaTask || '';
+      state.historyMode = false;
+      state.xMetric = 'cost';
+      state.costProfile = 'benchmark';
       state.scenarioId = 'default';
       state.scenarioWeights = null;
       state.search = '';
@@ -9917,7 +9792,7 @@ function activateCmdEntry(entry, {toCompare = false} = {}) {
         state.compareIds.push(targetRow.id);
       }
       state.radarPinnedId = targetRow.id;
-      if (!['coding-agents', 'media'].includes(activeKey)) lastModelCompareIds = [...state.compareIds];
+      if (!['coding-agents', 'decisions', 'media'].includes(activeKey)) lastModelCompareIds = [...state.compareIds];
       showView('compare');
     } else {
       ensureRowVisibleInState(targetRow);
@@ -9930,26 +9805,31 @@ function activateCmdEntry(entry, {toCompare = false} = {}) {
 
 function renderCmdList() {
   const listEl = $('#cmdList');
+  const focused = document.activeElement;
+  const priorAction = listEl.contains(focused) ? (focused.matches('.cmd-item-main') ? '.cmd-item-main' : focused.matches('.star-row-btn') ? '.star-row-btn' : '.cmd-item-actions button:last-child') : null;
   const matches = getCmdMatches();
   if (cmdIndex >= matches.length) cmdIndex = Math.max(0, matches.length - 1);
   const frag = document.createDocumentFragment();
   if (!matches.length) {
     frag.append(html('div', t('未找到匹配模型或生成引擎，请尝试其他关键词', 'No matching models or generative engines found'), 'anatomy-note'));
+    frag.firstChild.setAttribute('role','listitem');
     listEl.replaceChildren(frag);
+    $('#cmdStatus').textContent = listEl.innerText;
     return;
   }
   matches.forEach((entry, idx) => {
     const row = entry.row;
     const item = html('div', null, idx === cmdIndex ? 'cmd-item is-active' : 'cmd-item');
-    item.setAttribute('role', 'option');
-    item.setAttribute('aria-selected', String(idx === cmdIndex));
+    item.setAttribute('role', 'listitem');
+    item.setAttribute('aria-current', String(idx === cmdIndex));
 
-    const main = html('div', null, 'cmd-item-main');
+    const main = html('button', null, 'cmd-item-main');
+    main.type = 'button';
     const title = html('div', null, 'cmd-item-title');
     const dot = html('i', null, 'creator-dot');
     dot.style.background = color(row.creator?.color);
     title.append(dot, html('span', row.name));
-    const badgeTxt = entry.primaryTab === 'coding-agents'
+    const badgeTxt = entry.primaryTab === 'decisions' ? t('决策', 'Decision') : entry.primaryTab === 'coding-agents'
       ? t('智能体', 'Agent')
       : entry.primaryTab === 'media'
         ? (row.mediaKind === 'image' ? t('图像', 'Image') : row.mediaKind === 'video' ? t('视频', 'Video') : 'TTS')
@@ -9957,6 +9837,7 @@ function renderCmdList() {
     title.append(html('span', badgeTxt, 'row-tag'));
 
     let subText = `${row.creator?.name || 'Other'} · ${format(row.intelligenceIndex, 1)} · ${money(row.cost)}`;
+    if (entry.primaryTab === 'decisions') subText += t(' / 千次', ' / 1k');
     if (entry.primaryTab === 'media' && row.mediaRaw) {
       subText += ` (${t(row.mediaRaw.unitZh, row.mediaRaw.unitEn.replace(/^\/\s*/, ''))})`;
     } else if (entry.kind === 'llm') {
@@ -9977,13 +9858,16 @@ function renderCmdList() {
     const starBtn = html('button', isStarred(row) ? '★' : '☆', 'star-row-btn');
     starBtn.type = 'button';
     starBtn.setAttribute('aria-pressed', String(isStarred(row)));
-    starBtn.title = t('常驻关注', 'Toggle star');
+    starBtn.title = t('关注 ', 'Star ') + row.name;
+    starBtn.setAttribute('aria-label',starBtn.title);
     starBtn.addEventListener('click', e => {
       e.stopPropagation();
       toggleStar(row);
     });
     const cmpBtn = html('button', t('+对比', '+Cmp'));
     cmpBtn.type = 'button';
+    cmpBtn.setAttribute('aria-label',t('对比 ','Compare ') + row.name);
+    for (const button of [main,starBtn,cmpBtn]) button.tabIndex = idx === cmdIndex ? 0 : -1;
     cmpBtn.addEventListener('click', e => {
       e.stopPropagation();
       activateCmdEntry(entry, {toCompare: true});
@@ -9996,7 +9880,8 @@ function renderCmdList() {
       cmdIndex = idx;
       for (const [i, el] of [...listEl.children].entries()) {
         el.classList.toggle('is-active', i === cmdIndex);
-        el.setAttribute('aria-selected', String(i === cmdIndex));
+        el.setAttribute('aria-current', String(i === cmdIndex));
+        for (const btn of el.querySelectorAll('button')) btn.tabIndex = i === cmdIndex ? 0 : -1;
       }
     });
     item.addEventListener('click', event => {
@@ -10005,6 +9890,9 @@ function renderCmdList() {
     frag.append(item);
   });
   listEl.replaceChildren(frag);
+  const active = listEl.children[cmdIndex];
+  $('#cmdStatus').textContent = active?.querySelector('.cmd-item-main')?.textContent || '';
+  if (priorAction) active?.querySelector(priorAction)?.focus({preventScroll:true});
 }
 
 let cmdPrevFocus = null;
@@ -10095,6 +9983,7 @@ function trapModalFocus(dialogEl, event) {
 }
 
 document.addEventListener('keydown', event => {
+  if ($('#sourcesDialog').open || event.isComposing) return;
   if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'k') {
     event.preventDefault();
     setCmdOpen(!cmdOpen);
@@ -10310,6 +10199,8 @@ new ResizeObserver(() => {
 }).observe($('#orgContent'));
 
 function showLoadError(error) {
+  $('#plotWorkspace').hidden = false;
+  $('#budgetPanel').hidden = true;
   host.hidden = false;
   $('#dataTable').hidden = true;
   $('#orgPanel').hidden = true;
@@ -10419,352 +10310,8 @@ function orgCreatorColor(name, explicitColor = null) {
   return color(mapped || '#64748b');
 }
 
-function normalizeOrgSpotKey(raw) {
-  return String(raw || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
-}
-
 function buildStandaloneOrgBoards(snap) {
-  orgBoards = [];
-  orgRankIndex = new Map();
-  orgFamilyIndex = new Map();
-  orgCreatorColors = new Map();
-  if (!snap || !Array.isArray(snap.models)) return;
-
-  const baseModels = validRows(snap.models);
-  const baseById = new Map();
-  for (const m of baseModels) {
-    baseById.set(m.id, m);
-    const cname = m.creator?.name;
-    if (cname && m.creator?.color && !orgCreatorColors.has(cname.toLowerCase())) {
-      orgCreatorColors.set(cname.toLowerCase(), m.creator.color);
-    }
-  }
-
-  const snapDate = typeof snap.updatedAt === 'string' ? snap.updatedAt.slice(0, 10) : '';
-  const aaSorted = sortRows(baseModels, 'intelligenceIndex', 'desc');
-  const familyRepBySlug = new Map();
-  for (const m of aaSorted) {
-    if (m.family?.slug && !familyRepBySlug.has(m.family.slug)) familyRepBySlug.set(m.family.slug, m);
-  }
-  const cyberByFam = new Map();
-  for (const c of sortRows(validRows(snap.cyberModels || []), 'intelligenceIndex', 'desc')) {
-    const cf = c.family?.slug || c.slug;
-    if (cf && !cyberByFam.has(cf)) cyberByFam.set(cf, c);
-  }
-  const normExtFamilySlug = raw => String(raw || '')
-    .replace(/\([^)]*\)/g, ' ')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .replace(/-(max|xhigh|high|medium|low|minimal|thinking|non-reasoning)$/, '');
-
-  const peerRanks = rankScores(aaSorted);
-  const aaRows = aaSorted.map(m => ({
-    rank: peerRanks.get(m.id).rank,
-    modelId: m.id,
-    familySlug: m.family?.slug || null,
-    rawName: m.name,
-    name: m.name,
-    shortName: m.shortName || m.name,
-    creator: m.creator?.name || 'Other',
-    creatorColor: m.creator?.color || null,
-    isOpenWeights: !!m.isOpenWeights,
-    score: m.intelligenceIndex,
-    cost: m.cost,
-    timeSec: m.timeSec,
-    subscores: m.subscores || null,
-    livebench: m.livebench || null
-  }));
-
-  const enrichExternalRows = (rawRows = []) => {
-    const idCount = new Map();
-    for (const r of rawRows) {
-      if (r.modelId) idCount.set(r.modelId, (idCount.get(r.modelId) || 0) + 1);
-    }
-    return rawRows.map((r, i) => {
-      const base = r.modelId ? baseById.get(r.modelId) : null;
-      const candFam = !base ? normExtFamilySlug(r.rawName || r.name) : null;
-      const sib = !base && candFam ? (familyRepBySlug.get(candFam) || null) : null;
-      const cyb = !base && candFam ? (cyberByFam.get(candFam) || null) : null;
-      const approxFam = (sib || cyb) ? candFam : null;
-      const dupId = !!(r.modelId && (idCount.get(r.modelId) || 0) > 1);
-      const creatorName = r.creator || base?.creator?.name || sib?.creator?.name || cyb?.creator?.name || 'Other';
-      return {
-        ...r,
-        rank: r.rank ?? (i + 1),
-        modelId: r.modelId || null,
-        familySlug: base?.family?.slug || approxFam,
-        siblingId: sib?.id || null,
-        siblingName: sib ? (sib.shortName || sib.name) : null,
-        cyberId: cyb?.id || null,
-        cyberName: cyb ? (cyb.shortName || cyb.name) : null,
-        rawName: r.rawName || r.name || '',
-        name: base?.name || r.name || r.rawName || '',
-        shortName: base?.shortName || r.name || r.rawName || '',
-        dupId,
-        creator: creatorName,
-        creatorColor: base?.creator?.color || sib?.creator?.color || cyb?.creator?.color || null,
-        isOpenWeights: base ? !!base.isOpenWeights : sib ? !!sib.isOpenWeights : cyb ? !!cyb.isOpenWeights : null,
-        cost: r.cost ?? base?.cost ?? null,
-        aaIndex: base?.intelligenceIndex ?? null
-      };
-    });
-  };
-
-  const ext = snap.orgLeaderboards || {};
-  const boards = [
-    {
-      id: 'aa',
-      orgZh: 'Artificial Analysis',
-      orgEn: 'Artificial Analysis',
-      titleZh: `综合智能 v${snap.modelIndexVersion}`,
-      titleEn: `Intelligence v${snap.modelIndexVersion}`,
-      pillZh: 'AA 综合',
-      pillEn: 'AA Index',
-      shortTag: 'AA',
-      tagZh: '自动化综合',
-      tagEn: 'Automated',
-      briefZh: '官方综合分与同一套任务的平均成本、耗时。',
-      briefEn: 'Overall index with cost and duration for the same tasks.',
-      whatZh: '综合知识工作、编程、科学和通识任务。此处按有可比价格的记录排名。',
-      whatEn: 'Knowledge work, coding, science and general tasks. Ranks are among priced rows.',
-      strengthZh: '分数与 API 任务均价、耗时使用统一口径。',
-      strengthEn: 'Score, average API cost and task duration use the same suite.',
-      caveatZh: '受测评版本和任务构成影响。缺价的官方成绩单独列出。',
-      caveatEn: 'Results depend on suite version. Unpriced scores are listed separately.',
-      scoreLabelZh: '智能分',
-      scoreLabelEn: 'Score',
-      scoreDecimals: 1,
-      sourceUrl: 'https://artificialanalysis.ai/models',
-      date: snapDate,
-      scatterTarget: {tab: 'models', yLens: ''},
-      rows: aaRows
-    }
-  ];
-
-  if (ext.livebench?.rows?.length) {
-    boards.push({
-      id: 'livebench',
-      orgZh: 'LiveBench 2.0',
-      orgEn: 'LiveBench 2.0',
-      titleZh: '长程任务',
-      titleEn: 'Long tasks',
-      pillZh: 'LiveBench 2.0',
-      pillEn: 'LiveBench 2.0',
-      shortTag: 'LB2',
-      tagZh: '防污染硬考',
-      tagEn: 'Live Evals',
-      briefZh: '按发布批次更新，长程任务权重最高。',
-      briefEn: 'Updated by release, with extra weight on long tasks.',
-      whatZh: '按来源权重合成七项测评。长程智能体 ×2，编程和设计各 ×1.5。',
-      whatEn: 'Seven suites. Long Agentic counts twice, Coding and Design each count 1.5 times.',
-      strengthZh: '可结合分项和实测成本观察复杂任务的执行表现。',
-      strengthEn: 'Individual suites and measured costs reveal trade-offs on longer tasks.',
-      caveatZh: '收录数量少于综合榜，且偏硬核任务执行，不反映日常闲聊文风与情商',
-      caveatEn: 'Smaller catalog than AA v5 and focused on hard execution rather than conversational warmth',
-      scoreLabelZh: '加权分',
-      scoreLabelEn: 'Overall',
-      scoreDecimals: 2,
-      sourceUrl: ext.livebench.sourceUrl || 'https://livebench.ai/',
-      date: ext.livebench.date || '',
-      scatterTarget: {tab: 'models', yLens: 'livebench'},
-      rows: enrichExternalRows(ext.livebench.rows)
-    });
-  }
-
-  for (const board of EXTRA_ARENA_BOARDS) {
-    const source = ext[board.id];
-    if (!source?.rows?.length) continue;
-    boards.push({...board, date: source.date, sourceUrl: source.sourceUrl, rows: enrichExternalRows(source.rows)});
-  }
-
-  if (ext.arenaChat?.rows?.length) {
-    boards.push({
-      id: 'arenaChat',
-      orgZh: 'Arena.ai (LMArena)',
-      orgEn: 'Arena.ai (LMArena)',
-      titleZh: '聊天偏好榜',
-      titleEn: 'Style-Ctrl Text Arena',
-      pillZh: 'Arena.ai 聊天',
-      pillEn: 'Arena.ai Text',
-      shortTag: 'Chat',
-      tagZh: '真人盲投',
-      tagEn: 'Human Elo',
-      briefZh: '全球用户双盲投票且已剥离“篇幅长/排版花哨”水份，最贴近日常聊天真实体感',
-      briefEn: 'Crowdsourced blind A/B votes with Style Control stripping length/markdown inflation',
-      whatZh: '匿名展示两个模型的回复由真实用户投票，再经 Style-Control 算法剔除字数、列表与加粗带来的格式偏置',
-      whatEn: 'Anonymous pairwise user votes adjusted by Style Control to remove length and formatting bias',
-      strengthZh: '最能反映文风自然度、共情表达与指令理解，发现“分不高但用着顺手”的好模型',
-      strengthEn: 'Best proxy for natural writing, tone, and everyday helpfulness beyond test scores',
-      caveatZh: '众包提问偏生活与通用写作；专业复杂代码或隐蔽逻辑错漏中，话术流畅的模型容易占便宜',
-      caveatEn: 'Crowd voters can reward confident prose even when deep code or math has subtle bugs',
-      scoreLabelZh: 'Chat Elo',
-      scoreLabelEn: 'Chat Elo',
-      scoreDecimals: 1,
-      sourceUrl: ext.arenaChat.sourceUrl || 'https://arena.ai/leaderboard',
-      date: ext.arenaChat.date || '',
-      scatterTarget: {tab: 'human-arena', yLens: 'chatVibe'},
-      rows: enrichExternalRows(ext.arenaChat.rows)
-    });
-  }
-
-  if (ext.arenaWebdev?.rows?.length) {
-    boards.push({
-      id: 'arenaWebdev',
-      orgZh: 'Arena.ai (LMArena)',
-      orgEn: 'Arena.ai (LMArena)',
-      titleZh: 'WebDev 前端盲测榜',
-      titleEn: 'WebDev Blind Arena',
-      pillZh: 'Arena.ai WebDev',
-      pillEn: 'Arena.ai WebDev',
-      shortTag: 'WebDev',
-      tagZh: '前端盲投',
-      tagEn: 'WebDev Elo',
-      briefZh: '现场写可运行网页由真人实测盲投，专测前端一次成型率与交互手感',
-      briefEn: 'Live-rendered interactive web apps judged blind by humans on usability & finish',
-      whatZh: '要求模型一次性输出可运行的完整前端应用，投票者直接点击交互并看渲染成品盲选胜者',
-      whatEn: 'Models build interactive web apps from scratch; voters test live rendered previews blind',
-      strengthZh: '同时检验“代码能跑通 + 交互不崩 + 成品像样”，做原型/小工具/落地页参考价值极高',
-      strengthEn: 'Jointly tests runnable code, interactive polish, and visual finish for prototypes & frontends',
-      caveatZh: '集中在单文件/单页 Web 应用，不代表大型多文件仓库排障能力（后端重构请看「编程智能体」）',
-      caveatEn: 'Focuses on single-page web apps; check Coding Agents for multi-file repo engineering',
-      scoreLabelZh: 'WebDev Elo',
-      scoreLabelEn: 'WebDev Elo',
-      scoreDecimals: 1,
-      sourceUrl: ext.arenaWebdev.sourceUrl || 'https://arena.ai/leaderboard',
-      date: ext.arenaWebdev.date || '',
-      scatterTarget: {tab: 'human-arena', yLens: 'webdev'},
-      rows: enrichExternalRows(ext.arenaWebdev.rows)
-    });
-  }
-
-  if (ext.designArena?.rows?.length) {
-    boards.push({
-      id: 'designArena',
-      orgZh: 'Design Arena',
-      orgEn: 'Design Arena',
-      titleZh: '网页与视觉审美盲测',
-      titleEn: 'Website & Visual Taste',
-      pillZh: 'Design Arena',
-      pillEn: 'Design Arena',
-      shortTag: 'Design',
-      tagZh: '视觉审美',
-      tagEn: 'Aesthetic',
-      briefZh: '专攻整站、UI 组件、图表与 SVG 视觉盲测，专治 AI 做出“土味页面”',
-      briefEn: '5-track visual taste arena (Websites, UI, DataViz, GameDev, SVG) — spots genuinely good design',
-      whatZh: '五大视觉赛道双盲比拼：整站视觉、UI 组件、数据可视化图表、游戏交互与 SVG 矢量绘图',
-      whatEn: 'Pairwise blind aesthetic battles across Websites, UI Components, DataViz, GameDev, and SVG',
-      strengthZh: '精准区分“审美在线”与“模板味/紫蓝渐变堆砌”，设计师与前端选型必备',
-      strengthEn: 'Separates intentional visual taste from generic templated layouts across 5 creative tracks',
-      caveatZh: '偏重单轮一次出图的视觉第一眼观感，不等同于多轮改布局与复杂交互工程体验；新发模型收录有一定滞后，且不测逻辑/防幻觉',
-      caveatEn: 'Evaluates single-shot visual first impression rather than multi-turn iterative UI edits; fresh releases may lag in coverage',
-      scoreLabelZh: 'Website Elo',
-      scoreLabelEn: 'Web Elo',
-      scoreDecimals: 0,
-      sourceUrl: ext.designArena.sourceUrl || 'https://intelligence.ai/leaderboard/website',
-      date: ext.designArena.date || '',
-      scatterTarget: {tab: 'human-arena', yLens: 'pureVisual'},
-      rows: enrichExternalRows(ext.designArena.rows)
-    });
-  }
-
-  const gdpModels = baseModels
-    .filter(m => m.expertElo?.gdpval != null)
-    .sort((a, b) => b.expertElo.gdpval - a.expertElo.gdpval);
-  if (gdpModels.length) {
-    const gdpRanks = rankScores(gdpModels, m => m.expertElo.gdpval);
-    boards.push({
-      id: 'aaGdpval',
-      orgZh: 'Artificial Analysis',
-      orgEn: 'Artificial Analysis',
-      titleZh: 'GDPval 44 职业专家交付',
-      titleEn: 'GDPval 44-Job Experts',
-      pillZh: 'AA GDPval',
-      pillEn: 'AA GDPval',
-      shortTag: 'GDPval',
-      tagZh: '专家盲评',
-      tagEn: 'Expert Elo',
-      briefZh: '44 类白领岗位真实文档/表格/分析方案由行业专家双盲评审，看谁能直接交差',
-      briefEn: 'Industry experts blind-grade real deliverables across 44 white-collar professions',
-      whatZh: '覆盖金融、法律、医疗、工程与战略等 44 职业的真实复杂交付物（研报、合同、表格），由领域专家盲评 Elo',
-      whatEn: 'Real-world work products (reports, models, memos) across 44 professions blind-graded by experts',
-      strengthZh: '最接近“雇 AI 当专业同事能不能直接交付可用成果”的经济价值标尺',
-      strengthEn: 'Closest proxy for real economic value and usable professional work deliverables',
-      caveatZh: '人工专家评审成本高，主要覆盖主流旗舰与主力型号，超低价小模型收录较少',
-      caveatEn: 'High expert-grading cost limits coverage mostly to mainstream & flagship models',
-      scoreLabelZh: 'GDPval Elo',
-      scoreLabelEn: 'GDPval Elo',
-      scoreDecimals: 0,
-      sourceUrl: 'https://artificialanalysis.ai/evaluations/gdpval-aa',
-      date: snapDate,
-      scatterTarget: {tab: 'human-arena', yLens: 'deliverable'},
-      rows: gdpModels.map(m => ({
-        rank: gdpRanks.get(m.id).rank,
-        modelId: m.id,
-        familySlug: m.family?.slug || null,
-        rawName: m.name,
-        name: m.name,
-        shortName: m.shortName || m.name,
-        creator: m.creator?.name || 'Other',
-        creatorColor: m.creator?.color || null,
-        isOpenWeights: !!m.isOpenWeights,
-        score: m.expertElo.gdpval,
-        briefcaseElo: m.expertElo.briefcase ?? null,
-        domainScores: m.domainScores || null,
-        cost: m.cost,
-        aaIndex: m.intelligenceIndex
-      }))
-    });
-  }
-
-  orgBoards = boards;
-
-  // Index best rank per modelId, spotKey, and familySlug for O(1) lookup & spotlighting
-  orgSpotRowMap = new Map();
-  orgExactBoardMap = new Map();
-  const familyBest = new Map();
-  for (const board of orgBoards) {
-    for (const row of board.rows) {
-      const sk = orgRowSpotKey(row);
-      if (!orgSpotRowMap.has(sk)) orgSpotRowMap.set(sk, row);
-      const ebKey = `${sk}|${board.id}`;
-      if (!orgExactBoardMap.has(ebKey)) {
-        orgExactBoardMap.set(ebKey, {rank: row.rank, total: board.rows.length, score: row.score, rawName: row.rawName, exact: row.matchKind !== 'family'});
-      }
-      if (row.modelId) {
-        let rec = orgRankIndex.get(row.modelId);
-        if (!rec) {
-          rec = {name: row.name, shortName: row.shortName, creator: row.creator, creatorColor: row.creatorColor, cost: row.cost, familySlug: row.familySlug, ranks: {}};
-          orgRankIndex.set(row.modelId, rec);
-        }
-        if (!rec.ranks[board.id]) {
-          rec.ranks[board.id] = {rank: row.rank, total: board.rows.length, score: row.score, rawName: row.rawName, exact: row.matchKind !== 'family'};
-        }
-      }
-      if (row.familySlug) {
-        let frec = familyBest.get(row.familySlug);
-        if (!frec) {
-          frec = {};
-          familyBest.set(row.familySlug, frec);
-        }
-        if (!frec[board.id]) {
-          frec[board.id] = {rank: row.rank, total: board.rows.length, score: row.score, rawName: row.rawName, modelId: row.modelId, exact: false};
-        }
-      }
-    }
-  }
-  // Attach family-level fallback rank when exact effort variant wasn't evaluated by an org
-  orgFamilyIndex = familyBest;
-  for (const [, rec] of orgRankIndex) {
-    if (!rec.familySlug) continue;
-    const frec = familyBest.get(rec.familySlug);
-    if (!frec) continue;
-    for (const board of orgBoards) {
-      if (!rec.ranks[board.id] && frec[board.id]) {
-        rec.ranks[board.id] = {...frec[board.id], exact: false};
-      }
-    }
-  }
+  ({orgBoards, orgRankIndex, orgFamilyIndex, orgCreatorColors, orgSpotRowMap, orgExactBoardMap} = indexBoards(snap));
   if (orgFocus !== 'all' && orgFocus !== 'bump' && orgFocus !== 'divergence' && !orgBoards.some(b => b.id === orgFocus)) {
     orgFocus = 'all';
   }
@@ -10788,10 +10335,10 @@ function filterOrgRows(rows) {
   const lic = state?.license || 'all';
   const starOnly = !!state?.starredOnly;
   return rows.filter(r => {
-    if (orgMatchedOnly && !(r.modelId || r.siblingId || r.cyberId)) return false;
+    if (orgMatchedOnly && !r.modelId) return false;
     if (comp && r.creator !== comp) return false;
     if (lic === 'open' && r.isOpenWeights !== true) return false;
-    if (lic === 'closed' && r.isOpenWeights !== false) return false;
+    if (lic === 'closed' && r.isOpenWeights === true) return false;
     if (starOnly && !isStarredModelId(r.modelId || r.siblingId || r.cyberId)) return false;
     if (q && !matchesSearchQuery(`${r.name} ${r.rawName} ${r.creator}`, q)) return false;
     return true;
@@ -10804,6 +10351,7 @@ function jumpToOrgScatter(board) {
     const {tab, yLens} = board.scatterTarget;
     chooseChart(tab, {changeHash: false});
     if (state) {
+      resetActiveFilters({refresh:false});
       applyYLens(state, yLens || '');
       showView('chart');
     }
@@ -10837,6 +10385,7 @@ function locateOrgModel(row, board) {
     const testLens = (Y_LENSES[targetTab] || []).find(l => l.id === targetLens);
     const baseMatch = state.baseRows.find(r => r.id === targetId);
     const canUseLens = targetLens && testLens && baseMatch && testLens.get(baseMatch) != null;
+    if (!state.rows.some(r=>r.id === targetId)) state.costProfile = 'benchmark';
     applyYLens(state, canUseLens ? targetLens : '');
     const found = state.rows.find(r => r.id === targetId);
     if (found) {
@@ -10850,7 +10399,7 @@ function locateOrgModel(row, board) {
 }
 
 function resolveOrgCompareTab(modelId, board) {
-  const preferredTab = !['coding-agents', 'media', 'orgs'].includes(activeKey)
+  const preferredTab = !['coding-agents', 'decisions', 'media', 'orgs'].includes(activeKey)
     ? activeKey
     : (board?.scatterTarget?.tab || 'models');
   const preferredArr = snapshot?.[BENCHMARKS[preferredTab]?.key] || [];
@@ -10910,10 +10459,6 @@ let orgDomIndex = {
   bumpSvg: null,
   bumpSeries: []
 };
-
-function orgRowSpotKey(row) {
-  return row.modelId || (row.familySlug ? `fam:${row.familySlug}` : `raw:${normalizeOrgSpotKey(row.rawName || row.name)}`);
-}
 
 function resolveOrgSpotMeta(spotKey, hintRow = null) {
   if (!spotKey) return null;
@@ -10996,7 +10541,7 @@ function renderOrgSpotlightBar(hovKey, hoverRow = null) {
       '点选模型对齐各榜名次，再点一次或按 Esc 取消。约等号表示同系列参考。',
       'Select a model to align ranks. Select again or press Esc to clear. Approximate matches refer to a model family.'
     );
-    const hint = html('span', hintTxt, 'org-spot-hint');
+    const hint = html('span', mobileLayout.matches ? t('点选对齐名次，≈ 表示同系列参考。','Tap to align ranks. ≈ marks a family match.') : hintTxt, 'org-spot-hint');
     hint.title = hintTxt;
     bar.replaceChildren(hint);
     return;
@@ -11236,7 +10781,7 @@ function scheduleOrgSpotlight(nextKey, nextRow = null) {
 }
 
 function orgDisplayName(row) {
-  if (!row.modelId || row.dupId) return row.rawName || row.name;
+  if (!row.modelId || row.dupId || row.matchKind === 'family') return row.rawName || row.name;
   return row.shortName || row.name || row.rawName;
 }
 
@@ -11283,7 +10828,7 @@ function renderOrgSideBySide(container) {
     const subLine = html('div', null, 'org-card-subline');
     subLine.append(
       html('strong', t(board.titleZh, board.titleEn)),
-      html('span', `${rows.length}/${board.rows.length}${board.date ? ' · ' + board.date : ''}`, 'org-meta-count')
+      html('span', `${rows.length}/${board.rows.length}${board.date ? ' · ' + (board.isSnapshotDate ? t('快照 ', 'Snapshot ') : '') + board.date : ''}`, 'org-meta-count')
     );
     titleWrap.append(topLine, subLine);
 
@@ -11549,7 +11094,7 @@ function renderOrgBumpChart(container) {
   const rankY = r => padT + Math.pow((mapRankVal(r) - 1) / Math.max(1, maxMapped - 1), 0.86) * innerH;
 
   const chartHost = html('div', null, 'org-bump-scroll');
-  const svgEl = node('svg', {class: 'org-bump-svg', viewBox: `0 0 ${svgW} ${svgH}`, style: `max-width:${svgW}px`, role: 'img', 'aria-label': t('跨机构官方排名轨迹图', 'Cross-organization rank bump chart')});
+  const svgEl = node('svg', {class: 'org-bump-svg', viewBox: `0 0 ${svgW} ${svgH}`, style: `max-width:${svgW}px`, role: 'group', 'aria-label': t('跨机构官方排名轨迹图', 'Cross-organization rank bump chart')});
 
   // Subtle horizontal rank guide lines (#1, #5, #10, #20, #30)
   const gridG = node('g', {class: 'bump-grid'});
@@ -11809,7 +11354,7 @@ function renderOrgDetailTable(container, board) {
     ext.target = '_blank';
     ext.rel = 'noopener';
   }
-  const metaTxt = `${baseRows.length}/${board.rows.length} ${t('款上榜模型', 'ranked models')}${board.date ? ' · ' + t('原榜日期 ', 'Official date ') + board.date : ''}`;
+  const metaTxt = `${baseRows.length}/${board.rows.length} ${t('款上榜模型', 'ranked models')}${board.date ? ' · ' + (board.isSnapshotDate ? t('快照日期 ', 'Snapshot date ') : t('原榜日期 ', 'Official date ')) + board.date : ''}`;
   bLeft.append(ext, html('span', metaTxt, 'org-meta-count'));
 
   const bActs = html('div', null, 'org-card-actions');
@@ -11881,12 +11426,12 @@ function renderOrgDetailTable(container, board) {
     ];
   } else {
     cols = [
-      {key: 'score', zh: '综合智能 v5', en: 'AA Index v5', cls: 'num is-primary', heat: true, num: r => r.score, get: r => format(r.score, 1)},
+      {key: 'score', zh: '综合智能 v' + snapshot.modelIndexVersion, en: 'AA Index v' + snapshot.modelIndexVersion, cls: 'num is-primary', heat: true, num: r => r.score, get: r => format(r.score, 1)},
       {key: 'frontierCode', zh: 'FrontierCode 2', en: 'FrontierCode 2', cls: 'num', heat: true, num: r => r.subscores?.frontierCode ?? null, get: r => r.subscores?.frontierCode != null ? format(r.subscores.frontierCode, 1) : '—'},
-      {key: 'terminalBench', zh: 'Terminal 4.1', en: 'Terminal 4', cls: 'num', heat: true, num: r => r.subscores?.terminalBench ?? null, get: r => r.subscores?.terminalBench != null ? format(r.subscores.terminalBench, 1) : '—'},
+      {key: 'terminalBench', zh: 'Terminal 4.1', en: 'Terminal 4.1', cls: 'num', heat: true, num: r => r.subscores?.terminalBench ?? null, get: r => r.subscores?.terminalBench != null ? format(r.subscores.terminalBench, 1) : '—'},
       {key: 'hleDiamond', zh: 'HLE Diamond', en: 'HLE', cls: 'num', heat: true, num: r => r.subscores?.hleDiamond ?? null, get: r => r.subscores?.hleDiamond != null ? format(r.subscores.hleDiamond, 1) : '—'},
       {key: 'livebench', zh: 'LiveBench 2.0', en: 'LB 2.0', cls: 'num', heat: true, num: r => r.livebench?.overall ?? null, get: r => r.livebench?.overall != null ? `${format(r.livebench.overall, 1)} (#${r.livebench.rank})` : '—'},
-      {key: 'cost', zh: '单任务 API', en: 'API $/task', cls: 'num', lowerBetter: true, num: r => r.cost ?? null, get: r => r.cost != null ? money(r.cost) : '—'},
+      {key: 'cost', zh: '每任务费用', en: 'API $/task', cls: 'num', lowerBetter: true, num: r => r.cost ?? null, get: r => r.cost != null ? money(r.cost) : '—'},
       {key: 'cross', zh: '跨机构原榜排名', en: 'Cross-Org Ranks', cls: 'org-cross-cell', num: null, get: r => formatOrgRankSummary(r.modelId)}
     ];
   }
@@ -11923,16 +11468,18 @@ function renderOrgDetailTable(container, board) {
   const trHead = html('tr');
   trHead.append(
     html('th', t('原榜', 'Rank'), 'num'),
-    html('th', t('模型（原榜条目）', 'Model (Official Entry)'))
+    html('th', mobileLayout.matches ? t('原榜模型', 'Model') : t('模型（原榜条目）', 'Model (Official Entry)'))
   );
   cols.forEach(c => {
     const th = html('th', null, c.cls.includes('num') ? 'num' : '');
     if (c.num) {
       const activeSort = orgDetailSort.boardId === board.id && orgDetailSort.colKey === c.key;
       const arrow = activeSort ? (orgDetailSort.dir === 'asc' ? ' ↑' : ' ↓') : '';
-      const btn = html('button', `${t(c.zh, c.en)}${arrow}`, `org-th-sort${activeSort ? ' is-sorted' : ''}`);
+      const colLabel = mobileLayout.matches && c.key === 'score' ? t('分数', 'Score') : t(c.zh, c.en);
+      const btn = html('button', `${colLabel}${arrow}`, `org-th-sort${activeSort ? ' is-sorted' : ''}`);
       btn.type = 'button';
-      btn.title = t('点击按此列排序', 'Click to sort by this column');
+      th.setAttribute('aria-sort', activeSort ? orgDetailSort.dir === 'asc' ? 'ascending' : 'descending' : 'none');
+      btn.title = t(c.zh, c.en) + ' · ' + t('点击按此列排序', 'Click to sort by this column');
       btn.addEventListener('click', () => {
         if (orgDetailSort.boardId === board.id && orgDetailSort.colKey === c.key) {
           orgDetailSort.dir = orgDetailSort.dir === 'desc' ? 'asc' : 'desc';
@@ -11981,7 +11528,7 @@ function renderOrgDetailTable(container, board) {
       const subBits = [row.creator];
       if (row.matchKind === 'family') subBits.push(t('同系列参考，档位未确认', 'Family match, effort unconfirmed'));
       if (row.rawName && row.rawName.toLowerCase() !== primaryTxt.toLowerCase()) subBits.push(row.rawName);
-      if (row.isOpenWeights === true) subBits.push(t('开源', 'Open'));
+      if (row.isOpenWeights === true) subBits.push(t('开放权重', 'Open weights'));
       if (!row.modelId) {
         if (row.siblingId || row.cyberId) {
           subBits.push(t(`~同系 ${row.siblingName || row.cyberName}`, `~Sib ${row.siblingName || row.cyberName}`));
@@ -12058,7 +11605,11 @@ function renderOrgDetailTable(container, board) {
   }
   const detailBody = html('div', null, `org-detail-body${orgChartCollapsed ? ' is-chart-collapsed' : ''}`);
   detailBody.append(vizPanel, scroller);
-  wrap.append(banner, profileBar, detailBody);
+  if (mobileLayout.matches) {
+    const details = html('details', null, 'org-detail-fold');
+    details.append(html('summary', t('方法、优势与局限', 'Method and limitations')), profileBar);
+    wrap.append(banner, details, detailBody);
+  } else wrap.append(banner, profileBar, detailBody);
   container.replaceChildren(wrap);
 }
 
@@ -12083,19 +11634,21 @@ function renderOrgDivergence(container) {
   const head = html('div', null, 'org-div-head');
   const hCopy = html('div', null, 'org-div-copy');
   hCopy.append(
-    html('strong', t('争议分歧榜：自动化硬考 vs. 真人盲测', 'Org Divergence: Hard Evals vs. Blind Human Taste')),
+    html('strong', t('自动化评测与人类偏好', 'Automated tests and human preference')),
     html('span', t(
-      '同批 40+ 家族模型按各自官方排序折算 0–100 同批百分位（彻底消除 AA 137 项 vs Arena 60 项的容量偏差）· 向右青绿 = 真人盲测更爱，向左琥珀 = 硬考明显更强',
-      'Cohort-normalized 0–100 percentiles across shared models (eliminating board-size bias) · Right teal = loved by human voters, left amber = hard-exam specialist'
-    ), 'org-meta-count')
+      '只比较两榜均有同档记录的系列。每组至少 5 个系列，平均百分位差达到 8 点才标出方向。',
+      'Same-effort matches only. Each pair needs at least five families. A gap of eight percentile points sets the direction.'
+    ), 'org-meta-count'),
+    html('span', divData.cohorts.map(c => boardById.get(c.auto).shortTag + ' × ' +
+      boardById.get(c.human).shortTag + ' (' + c.count + ')').join('  ·  '), 'org-meta-count')
   );
 
   const filterRow = html('div', null, 'org-div-filters');
   for (const [fid, zh, en, cnt] of [
     ['all', '全部分歧', 'All', divData.counts.all],
-    ['human', '体感胜跑分', 'Human > Hard', divData.counts.human],
-    ['auto', '硬考胜体感', 'Hard > Human', divData.counts.auto],
-    ['consensus', '全机构共识', 'Consensus', divData.counts.consensus]
+    ['human', '偏好领先', 'Human > Hard', divData.counts.human],
+    ['auto', '自动化领先', 'Hard > Human', divData.counts.auto],
+    ['consensus', '两侧均靠前', 'Consensus', divData.counts.consensus]
   ]) {
     const b = html('button', `${t(zh, en)} (${cnt})`, 'org-mini-btn');
     b.type = 'button';
@@ -12166,8 +11719,8 @@ function renderOrgDivergence(container) {
   kpis.append(
     makeKpi(
       '',
-      '最大「体感逆袭」（真人更爱）',
-      'Top Human Favorite (Vibe > Exam)',
+      '偏好名次领先最多',
+      'Largest preference lead',
       divData.topHumanFavorite,
       divData.topHumanFavorite
         ? `${t('盲测分位领先', 'Human lead')} +${format(divData.topHumanFavorite.gap, 1)} · ${fmtEntries(divData.topHumanFavorite.humanEntries)} vs ${fmtEntries(divData.topHumanFavorite.autoEntries)}`
@@ -12175,8 +11728,8 @@ function renderOrgDivergence(container) {
     ),
     makeKpi(
       'is-auto',
-      '最大「硬考偏科」（跑分更强）',
-      'Top Hard-Eval Specialist (Exam > Vibe)',
+      '自动化名次领先最多',
+      'Largest automated lead',
       divData.topHardSpecialist,
       divData.topHardSpecialist
         ? `${t('硬考分位领先', 'Hard lead')} +${format(Math.abs(divData.topHardSpecialist.gap), 1)} · ${fmtEntries(divData.topHardSpecialist.autoEntries)} vs ${fmtEntries(divData.topHardSpecialist.humanEntries)}`
@@ -12184,11 +11737,11 @@ function renderOrgDivergence(container) {
     ),
     makeKpi(
       '',
-      '最稳「全机构共识」旗舰',
-      'Strongest Cross-Org Consensus',
+      '两侧均靠前',
+      'High on both measures',
       divData.topConsensus,
       divData.topConsensus
-        ? `${t('硬考', 'Hard')} ${format(divData.topConsensus.autoPct, 0)}% · ${t('盲测', 'Human')} ${format(divData.topConsensus.humanPct, 0)}% (${divData.topConsensus.coveredCount}${t('榜全优', ' boards')})`
+        ? `${t('硬考', 'Hard')} ${format(divData.topConsensus.autoPct, 0)}% · ${t('盲测', 'Human')} ${format(divData.topConsensus.humanPct, 0)}% (${divData.topConsensus.coveredCount}${t('榜参与', ' boards')})`
         : ''
     )
   );
@@ -12201,9 +11754,9 @@ function renderOrgDivergence(container) {
   const trH = html('tr');
   trH.append(
     html('th', t('模型（点击锁定跨榜对齐）', 'Model (click to pin cross-org)')),
-    html('th', t('自动化硬考 (AA / LB2)', 'Hard Evals (AA / LB2)')),
-    html('th', t('真人盲测 (Arena / Design)', 'Human Taste (Arena / Design)')),
-    html('th', t('硬考 ← 分歧方向 → 体感', 'Hard ← Divergence → Human')),
+    html('th', t('自动化评测', 'Automated')),
+    html('th', t('人类偏好', 'Preference')),
+    html('th', t('自动化 ← 分位差 → 偏好', 'Automated ← Gap → Preference')),
     html('th', t('最强 ↔ 最弱机构', 'Best ↔ Worst Org')),
     html('th', t('操作', 'Action'), 'num')
   );
@@ -12232,7 +11785,7 @@ function renderOrgDivergence(container) {
       const copy = html('div', null, 'org-detail-name-copy');
       const subBits = [r.creator];
       if (r.cost != null && r.cost > 0) subBits.push(money(r.cost));
-      if (r.isOpenWeights) subBits.push(t('开源', 'Open'));
+      if (r.isOpenWeights) subBits.push(t('开放权重', 'Open weights'));
       copy.append(html('strong', r.shortName), html('span', subBits.join(' · '), 'org-row-sub'));
       nameWrap.append(dot, copy);
       tdName.append(nameWrap);
@@ -12306,7 +11859,7 @@ function renderOrgLeaderboards() {
   for (const [id, zh, en] of [
     ['all', '并排对照', 'Side-by-Side'],
     ['bump', '跨机构轨迹图', 'Rank Trajectory'],
-    ['divergence', '争议分歧榜', 'Divergence']
+    ['divergence', '排名分歧', 'Divergence']
   ]) {
     const b = html('button');
     b.type = 'button';
@@ -12331,7 +11884,10 @@ function renderOrgLeaderboards() {
         node('rect', {x: 2.5, y: 9.8, width: 5.5, height: 2.6, rx: 0.8, fill: 'currentColor', opacity: 0.75})
       );
     }
-    b.append(ic, html('span', t(zh, en)));
+    const short = {all: t('并排','Boards'), bump: t('轨迹','Paths'), divergence: t('分歧','Gaps')};
+    b.dataset.orgMode = id;
+    b.setAttribute('aria-label', t(zh, en));
+    b.append(ic, html('span', mobileLayout.matches ? short[id] : t(zh, en)));
     b.addEventListener('click', () => {
       if (orgFocus === id) return;
       runNavAction(() => {
@@ -12353,6 +11909,7 @@ function renderOrgLeaderboards() {
   for (const board of orgBoards) {
     const btn = html('button', t(board.pillZh, board.pillEn));
     btn.type = 'button';
+    btn.dataset.board = board.id;
     btn.setAttribute('aria-pressed', String(orgFocus === board.id));
     btn.title = `${t(board.orgZh, board.orgEn)} · ${t(board.titleZh, board.titleEn)}`;
     btn.addEventListener('click', () => {
@@ -12368,23 +11925,31 @@ function renderOrgLeaderboards() {
     pFrag.append(btn);
   }
   selGroup.replaceChildren(pFrag);
-  const activeSelBtn = selGroup.querySelector('button[aria-pressed="true"]');
-  if (activeSelBtn && mobileLayout.matches) {
-    requestAnimationFrame(() => activeSelBtn.scrollIntoView({inline: 'nearest', block: 'nearest'}));
-  }
+  const jumpSelect = $('#orgJumpSelect');
+  jumpSelect.setAttribute('aria-label', t('查看单榜', 'Choose board'));
+  jumpSelect.replaceChildren(new Option(t('查看单榜', 'Select board'), ''),
+    ...orgBoards.map(board => new Option(t(board.pillZh, board.pillEn), board.id)));
+  jumpSelect.value = orgBoards.some(board => board.id === orgFocus) ? orgFocus : '';
+  jumpSelect.onchange = () => {
+    if (!jumpSelect.value) {
+      if (orgFocus !== 'all') $('#orgModeSwitch [data-org-mode="all"]').click();
+      return;
+    }
+    Array.from(selGroup.children).find(btn => btn.dataset.board === jumpSelect.value)?.click();
+  };
 
   const matchBtn = $('#orgMatchedToggle');
   matchBtn.hidden = orgFocus === 'bump' || orgFocus === 'divergence';
   matchBtn.setAttribute('aria-pressed', String(orgMatchedOnly));
-  matchBtn.textContent = orgMatchedOnly
-    ? t('仅看可对齐全站模型 ✓', 'Aligned models only ✓')
-    : t('仅看可对齐全站模型', 'Aligned models only');
+  matchBtn.textContent = mobileLayout.matches ? t('有价格', 'Priced') : orgMatchedOnly
+    ? t('只看有价格匹配 ✓', 'With price matches ✓')
+    : t('只看有价格匹配', 'With price matches');
 
   const activeBoard = orgBoards.find(b => b.id === orgFocus) || null;
   const jumpBtn = $('#orgJumpScatterBtn');
   if (activeBoard) {
     jumpBtn.hidden = false;
-    jumpBtn.textContent = t(`在散点图看 ${activeBoard.pillZh} →`, `Scatter: ${activeBoard.pillEn} →`);
+    jumpBtn.textContent = mobileLayout.matches ? t('散点图 ↗', 'Plot ↗') : t(`在散点图看 ${activeBoard.pillZh} →`, `Scatter: ${activeBoard.pillEn} →`);
   } else {
     jumpBtn.hidden = true;
   }
@@ -12472,12 +12037,14 @@ async function loadData() {
   const generation = ++loadGeneration;
   const timeout = setTimeout(() => controller.abort(), 20000);
   host.setAttribute('aria-busy', 'true');
+  $('#loading').textContent = t('正在加载基准数据…', 'Loading benchmarks…');
   try {
-    const response = await fetch('data/current.json', {cache: 'no-cache', signal: controller.signal});
-    if (!response.ok) throw new Error(t(`数据请求失败 (${response.status})`, `Request failed (${response.status})`));
-    const next = hydrateDerivedModels(await response.json());
+    const result = await getSnapshot('data/current.json', {signal: controller.signal});
     if (generation !== loadGeneration) return;
-    snapshot = next;
+    offlineSnapshot = result.offline;
+    snapshot = hydrateDerivedModels(result.data);
+    if (migrateStars(starredKeys, snapshot)) saveStars();
+    syncSourceState();
     crossTabIndex = buildCrossTabLookup(snapshot);
     buildStandaloneOrgBoards(snapshot);
     globalCatalog = buildGlobalCatalog(snapshot);
@@ -12497,6 +12064,7 @@ async function loadData() {
     const parsed = parseHash();
     chooseChart(parsed.chart, {changeHash: false, routeParams: parsed.params});
     initNavHistory();
+    void result.save();
   } catch (error) {
     if (generation === loadGeneration) {
       showLoadError(error.name === 'AbortError' ? new Error(t('请求超时，请重试', 'Request timed out')) : error);
@@ -12506,443 +12074,44 @@ async function loadData() {
   }
 }
 
-function syncOnboardingStrip() {
-  const strip = $('#onboardingStrip');
-  if (!strip) return;
-  if (onboardingDismissed) {
-    strip.hidden = true;
-    return;
-  }
-  strip.hidden = false;
-  strip.setAttribute('aria-label', t('新手读图提示', 'Beginner quick-read hint'));
-  $('#onboardingText').textContent = activeKey === 'orgs'
-    ? t(
-      '点选模型对齐不同榜单的名次。进入单榜可查样本量和分数区间。',
-      'Select a model to align ranks. Inspect a board for sample sizes and score intervals.'
-    )
-    : t(
-      '看图口诀：越靠左上越理想（高分且低价）· 虚线为帕累托前沿（同价位无可替代）· 单击圆点看跨榜详情',
-      'Quick read: Upper-left is best (high score, low cost) · Dashed line = Pareto frontier (unbeaten at its price) · Click dots for details'
-    );
-  $('#onboardingPickerBtn').textContent = t('3 步缩小候选', '3-Step Shortlist');
-  $('#onboardingGuideBtn').textContent = t('读懂榜单', 'Guide');
-  $('#onboardingDismissBtn').textContent = t('知道了', 'Got it');
-  $('#onboardingDismissBtn').setAttribute('aria-label', t('关闭新手读图提示', 'Dismiss quick-read hint'));
-}
-
-const GUIDE_RECIPE_RUNNERS = {
-  'models-effort': () => {
-    resetActiveFilters();
-    showView('chart');
-    state.effortCurves = true;
-    state.view = {...state.bounds};
-    syncControls();
-    syncUrlHash();
-    scheduleDraw();
-    selectionNotice = t(
-      '已开启「推理轨迹」：虚线连接同系列不同思考档位，斜率越平缓说明加档越不划算',
-      'Effort Paths active: dashed trails link effort tiers within each family — flatter slopes mean diminishing returns'
-    );
-    updateSummary();
-  },
-  'models-history': () => {
-    resetActiveFilters();
-    showView('chart');
-    if (state.releaseDates.length) {
-      state.historyMode = true;
-      const sixMo = shiftMonthsIso(state.releaseDates.at(-1), -6);
-      const idx = state.releaseDates.findIndex(d => d >= sixMo);
-      state.historyIndex = idx === -1 ? Math.floor(state.releaseDates.length * 0.45) : idx;
-    }
-    syncControls();
-    syncUrlHash();
-    scheduleDraw();
-    selectionNotice = t(
-      '已开启「历史演进」：拖动上方时间轴或点「▶ 回放演进」观察同等能力成本暴跌轨迹',
-      'History mode active: scrub the timeline or click Play to watch identical capability become multiples cheaper'
-    );
-    updateSummary();
-  },
-  'models-livebench': () => {
-    resetActiveFilters();
-    showView('chart');
-    applyYLens(state, 'livebench');
-    syncControls();
-    syncUrlHash();
-    buildPlot();
-    selectionNotice = t(
-      '纵轴已切至「LiveBench 2.0 总分」：远离左上前沿的旧高分模型往往受旧题库红利影响',
-      'Y-axis set to LiveBench 2.0 (contamination-free): compare positions against overall index to spot benchmark overfitting'
-    );
-    updateSummary();
-  },
-  'models-fullstack': () => {
-    resetActiveFilters();
-    showView('chart');
-    const preset = SCENARIO_PRESETS.find(p => p.id === 'fullstack');
-    if (preset) {
-      state.scenarioId = preset.id;
-      state.scenarioWeights = {...preset.weights};
-    }
-    state.isoCurve = true;
-    reprojectRows(state);
-    syncControls();
-    syncUrlHash();
-    buildPlot();
-    selectionNotice = t(
-      '已切换「全栈研发」场景配方并开启等值切线：点工具栏「场景配方」可微调五维权重',
-      'Full-Stack scenario + Iso-Value active: open Scenarios in the toolbar to customize all 5 workflow weights'
-    );
-    updateSummary();
-  },
-  'frontier-risers': () => {
-    resetActiveFilters();
-    showView('chart');
-    state.extraFilter = 'delta:up';
-    renderLegend();
-    syncControls();
-    syncUrlHash();
-    buildPlot();
-    selectionNotice = t(
-      '已筛选「抗刷榜硬核跃升」模型：这些模型在剔除旧题后名次上升，硬核泛化更稳',
-      'Filtered to Hard-Eval Rank Risers: models that climb the standings when saturated legacy tests are stripped'
-    );
-    updateSummary();
-  },
-  'frontier-mlcr': () => {
-    resetActiveFilters();
-    showView('chart');
-    applyYLens(state, 'mlcr');
-    syncControls();
-    syncUrlHash();
-    buildPlot();
-    selectionNotice = t(
-      '纵轴已切至「MLCR 医学长上下文」：观察哪些低价模型在长文档里依然稳住高分',
-      'Y-axis set to MLCR Million-Token Context: spot models that keep accuracy intact on huge documents'
-    );
-    updateSummary();
-  },
-  'frontier-law': () => {
-    resetActiveFilters();
-    showView('chart');
-    applyYLens(state, 'harveyLaw');
-    syncControls();
-    syncUrlHash();
-    buildPlot();
-    selectionNotice = t(
-      '纵轴已切至「Harvey 顶尖律所」：工具栏下拉框还可切到 IT-Bench SRE 排障、Terminal 4.1 等专项',
-      'Y-axis set to Harvey BigLaw: use the Y-lens dropdown to switch to IT-Bench SRE, Terminal 4.1, or HLE'
-    );
-    updateSummary();
-  },
-  'frontier-open': () => {
-    resetActiveFilters();
-    showView('chart');
-    state.license = 'open';
-    state.isoCurve = true;
-    renderLegend();
-    syncControls();
-    syncUrlHash();
-    buildPlot();
-    selectionNotice = t(
-      '已筛选「仅开源」前沿模型并画出等值切线：开源前沿集中在左下极低成本带',
-      'Open-Weights filter + Iso-Value contour active: inspect the strongest self-hostable models'
-    );
-    updateSummary();
-  },
-  'human-antislop': () => {
-    resetActiveFilters();
-    showView('chart');
-    applyYLens(state, 'antiSlop');
-    syncControls();
-    syncUrlHash();
-    buildPlot();
-    selectionNotice = t(
-      '纵轴已切至「去 AI 套话自然度」：分数越高，文字越自然克制、越少机械套话',
-      'Y-axis set to Anti-Slop Naturalness: higher scores mean cleaner, less cliché-ridden writing'
-    );
-    updateSummary();
-  },
-  'human-design': () => {
-    resetActiveFilters();
-    showView('chart');
-    applyYLens(state, 'pureVisual');
-    state.extraFilter = 'design:top';
-    renderLegend();
-    syncControls();
-    syncUrlHash();
-    buildPlot();
-    selectionNotice = t(
-      '已聚焦 Design Arena 高审美第一梯队：适合选网页原型、UI 组件与数据可视化主力模型',
-      'Focused on top Design Arena models (Website Elo ≥ 1300) for web, UI, and visual craft'
-    );
-    updateSummary();
-  },
-  'human-gdpval': () => {
-    resetActiveFilters();
-    showView('chart');
-    applyYLens(state, 'deliverable');
-    syncControls();
-    syncUrlHash();
-    buildPlot();
-    selectionNotice = t(
-      '纵轴已切至「44 职业专家办公交付」：衡量研报、表格、方案等直接可用成果质量',
-      'Y-axis set to 44-Job Expert Deliverables: measures directly usable professional work products'
-    );
-    updateSummary();
-  },
-  'human-compare': () => {
-    resetActiveFilters();
-    state.compareIds = defaultCompareIds(state.rows);
-    showView('compare');
-    selectionNotice = t(
-      '已打开「剖析对比」：可切换「微距跑道」或「胜负分差 Δ」放大细微差距',
-      'Compare view open: switch between Radar, Zoomed Strip, and Delta Δ views above the chart'
-    );
-    updateSummary();
-  },
-  'coding-tail': () => {
-    resetActiveFilters();
-    showView('compare');
-    selectionNotice = t(
-      '向下看「单任务成本结构拆解」：P95 远高于均值说明该智能体偶发长尾重试很烧钱',
-      'Check Cost Anatomy below: P95 >> Mean warns of occasional expensive retry loops'
-    );
-    updateSummary();
-  },
-  'coding-sub': () => {
-    resetActiveFilters();
-    showView('sub');
-    state.routerOpen = true;
-    syncRouterControls();
-    syncUrlHash();
-    selectionNotice = t(
-      '已打开「订阅回本 + 混合路由」：拖动月任务量与分流比例，实时算清订阅还是 API 省钱',
-      'Sub vs API + Hybrid Routing active: adjust monthly tasks & routing share to optimize spend'
-    );
-    updateSummary();
-  },
-  'coding-time': () => {
-    resetActiveFilters();
-    showView('chart');
-    syncMetricViewport(state, 'time');
-    syncControls();
-    syncUrlHash();
-    buildPlot();
-    selectionNotice = t(
-      '横轴已切至「每任务平均耗时」：越靠左上代表既能解难题、等待时间又短',
-      'X-axis switched to Mean Wall Time: upper-left agents solve hard repos without long waits'
-    );
-    updateSummary();
-  },
-  'cyber-zero': () => {
-    resetActiveFilters();
-    showView('chart');
-    state.extraFilter = 'refusal:zero';
-    renderLegend();
-    syncControls();
-    syncUrlHash();
-    buildPlot();
-    selectionNotice = t(
-      '已筛选「零安全拒答 (0%)」安全模型：悬停任意圆点可查看具体拒答率与防护状态',
-      'Filtered to 0% refusal cyber models: hover any dot to inspect refusal rate and safeguard status'
-    );
-    updateSummary();
-  },
-  'cyber-guarded': () => {
-    resetActiveFilters();
-    showView('chart');
-    state.extraFilter = 'refusal:guarded';
-    renderLegend();
-    syncControls();
-    syncUrlHash();
-    buildPlot();
-    selectionNotice = t(
-      '已筛选「含安全拦截 (>0%)」模型：可点击数据表横向比较各模型拒答率与单价',
-      'Filtered to safeguarded (>0% refusal) models: switch to Table view for side-by-side comparison'
-    );
-    updateSummary();
-  },
-  'cyber-value': () => {
-    resetActiveFilters();
-    state.sortKey = 'valuePerDollar';
-    state.sortDirection = 'desc';
-    showView('table');
-    selectionNotice = t(
-      '已按「性价比」降序排列网络安全数据表：顶部可拖动 α 滑块调整偏省钱还是偏高分',
-      'Table sorted by Value/USD: drag the α slider above to tilt between lowest cost and highest score'
-    );
-    updateSummary();
-  },
-  'img-both': () => {
-    resetActiveFilters();
-    setMediaTrack('image');
-    showView('chart');
-    state.extraFilter = 'msub:imgBoth';
-    renderLegend();
-    syncControls();
-    syncUrlHash();
-    buildPlot();
-    selectionNotice = t(
-      '已筛选「同时覆盖文生图与修图」图像引擎：可在纵轴下拉框分别看 T2I 与 Edit 分数',
-      'Filtered to dual T2I + Editing engines: use the Y-lens selector to toggle T2I vs. Edit scores'
-    );
-    updateSummary();
-  },
-  'img-frontier': () => {
-    resetActiveFilters();
-    setMediaTrack('image');
-    showView('chart');
-    state.frontierOnly = true;
-    state.isoCurve = true;
-    syncControls();
-    syncUrlHash();
-    buildPlot();
-    selectionNotice = t(
-      '已聚焦「图像前沿 + 等值切线」：离青绿切线越近，单张美元换回的盲测观感越高',
-      'Image Pareto frontier + Iso-Value active: points closest to the teal curve deliver peak perceptual value per image'
-    );
-    updateSummary();
-  },
-  'img-sub': () => {
-    resetActiveFilters();
-    setMediaTrack('image');
-    showView('sub');
-    selectionNotice = t(
-      '已打开图像「订阅回本」测算：拖动预计每月出图张数即可看各引擎 API 账单对比',
-      'Image Sub vs API open: adjust monthly image volume to compare flat subscriptions against per-image API spend'
-    );
-    updateSummary();
-  },
-  'vid-i2v': () => {
-    resetActiveFilters();
-    setMediaTrack('video');
-    showView('chart');
-    applyYLens(state, 'i2v');
-    syncControls();
-    syncUrlHash();
-    buildPlot();
-    selectionNotice = t(
-      '纵轴已切至「图生视频 (I2V)」：横轴为每 5 秒短片单价，越靠左上越值得主力批量生成',
-      'Y-axis set to Image-to-Video (I2V): compare $/5s clip cost along the upper-left frontier'
-    );
-    updateSummary();
-  },
-  'vid-edit': () => {
-    resetActiveFilters();
-    setMediaTrack('video');
-    showView('chart');
-    applyYLens(state, 'vidEdit');
-    syncControls();
-    syncUrlHash();
-    buildPlot();
-    selectionNotice = t(
-      '纵轴已切至「视频编辑 (Edit)」：点击任意引擎可查看其 T2V / I2V / Edit 三项细分分',
-      'Y-axis set to Video Editing: click any model to inspect its T2V, I2V, and Edit breakdown'
-    );
-    updateSummary();
-  },
-  'vid-sub': () => {
-    resetActiveFilters();
-    setMediaTrack('video');
-    showView('sub');
-    selectionNotice = t(
-      '已打开视频「订阅回本」测算：拖动月生成段数即可估算可灵 / Runway / Sora 类月卡回本点',
-      'Video Sub vs API open: adjust monthly 5s clip volume to see break-even points vs. flat plans'
-    );
-    updateSummary();
-  },
-  'tts-fast': () => {
-    resetActiveFilters();
-    setMediaTrack('tts');
-    showView('chart');
-    state.extraFilter = 'msub:ttsFast';
-    renderLegend();
-    syncControls();
-    syncUrlHash();
-    buildPlot();
-    selectionNotice = t(
-      '已筛选「低首包延迟 (TTFA ≤ 250ms)」语音引擎：悬停任意圆点查看精确毫秒数',
-      'Filtered to TTFA ≤ 250ms speech engines: hover any dot to inspect exact latency in ms'
-    );
-    updateSummary();
-  },
-  'tts-time': () => {
-    resetActiveFilters();
-    setMediaTrack('tts');
-    showView('chart');
-    syncMetricViewport(state, 'time');
-    syncControls();
-    syncUrlHash();
-    buildPlot();
-    selectionNotice = t(
-      '语音赛道横轴已切至「实测耗时」：越靠左上代表语音既自然、整段合成又快',
-      'TTS X-axis switched to Measured Time: upper-left voices are both natural and fast'
-    );
-    updateSummary();
-  },
-  'tts-value': () => {
-    resetActiveFilters();
-    setMediaTrack('tts');
-    state.sortKey = 'valuePerDollar';
-    state.sortDirection = 'desc';
-    showView('table');
-    selectionNotice = t(
-      '已按「性价比」降序排列语音引擎表：适合有声书、播客与大规模配音选型',
-      'TTS Table sorted by Value/USD for high-volume narration and audio production'
-    );
-    updateSummary();
-  },
-  'orgs-divergence': () => {
-    resetActiveFilters({clearOrgMatch: true});
-    orgFocus = 'divergence';
+function runGuideExample(profileKey, recipe) {
+  activateGuideProfileTarget(profileKey);
+  const example = recipe.settings;
+  resetActiveFilters({clearOrgMatch:true, refresh:false});
+  if (activeKey === 'orgs') {
+    orgFocus = example.board;
+    orgPinnedKey = null;
     orgDivFilter = 'all';
+    orgDetailSort = {boardId:orgFocus, colKey:null, dir:'desc'};
+    syncControls();
     syncUrlHash();
     renderOrgLeaderboards();
-    selectionNotice = t(
-      '已打开「争议分歧榜」：向右青绿代表真人盲测远胜自动化考分，向左琥珀代表硬考强但体感相对偏弱',
-      'Divergence board open: teal bars = loved more by human voters, amber bars = hard-exam specialists'
-    );
-    updateSummary();
-  },
-  'orgs-bump': () => {
-    resetActiveFilters({clearOrgMatch: true});
-    orgFocus = 'bump';
-    syncUrlHash();
-    renderOrgLeaderboards();
-    selectionNotice = t(
-      '已切到「跨机构轨迹图」：悬停或单击任意曲线高亮其 各榜原分，点机构列标题可进单榜精析',
-      'Bump Chart open: hover/click any line to trace ranks across all boards; click column headers to inspect'
-    );
-    updateSummary();
-  },
-  'orgs-livebench': () => {
-    resetActiveFilters({clearOrgMatch: true});
-    orgFocus = 'livebench';
-    orgDetailSort = {boardId: 'livebench', colKey: null, dir: 'desc'};
-    syncUrlHash();
-    renderOrgLeaderboards();
-    selectionNotice = t(
-      '已进入 LiveBench 2.0 单榜精析：点击任意列头可按单项成绩或实测单价重新排序',
-      'Inspecting LiveBench 2.0: click any column header to sort by sub-suite score or measured cost'
-    );
-    updateSummary();
-  },
-  'orgs-pin-top': () => {
-    resetActiveFilters({clearOrgMatch: true});
-    orgFocus = 'all';
-    const topId = orgBoards[0]?.rows?.[0]?.modelId || null;
-    orgPinnedKey = topId;
-    syncUrlHash();
-    renderOrgLeaderboards();
-    if (topId) applyOrgSpotlight(null, null, {scrollPinned: true});
-    selectionNotice = t(
-      '已用琥珀金锁定榜首模型：悬停其他行可触发双模型实时对比，按 Esc 解锁',
-      'Top model pinned in Amber: hover any other row for dual comparison, or press Esc to unpin'
-    );
-    updateSummary();
+  } else {
+    const preset = SCENARIO_PRESETS.find(p => p.id === example.scenario);
+    Object.assign(state, {
+      costProfile:example.cost || 'benchmark', scenarioId:preset?.id || 'default',
+      scenarioWeights:preset ? {...preset.weights} : null, yLens:example.lens || '',
+      effortCurves:!!example.effort, xMetric:example.metric || 'cost',
+      extraFilter:example.filter || '', license:example.license || 'all',
+      sortKey:example.sort || 'intelligenceIndex', sortDirection:example.dir || 'desc',
+      valueWeight:VALUE_WEIGHT.default, frontierOnly:!!example.frontier, isoCurve:false,
+      routerOpen:!!example.router, radarMode:'bench', compareVis:'radar', subLine:false
+    });
+    reprojectRows(state);
+    if (activeKey === 'media') syncMediaTrackDerived(state);
+    if (example.full) state.view = {...state.bounds};
+    if (example.history && state.releaseDates.length > 1) {
+      state.historyMode = true;
+      const idx = state.releaseDates.findIndex(d => d >= shiftMonthsIso(state.releaseDates.at(-1), -6));
+      state.historyIndex = idx < 1 || idx >= state.releaseDates.length - 1 ? Math.floor(state.releaseDates.length * 0.45) : idx;
+    }
+    if (example.view === 'compare') state.compareIds = defaultCompareIds(state.rows.filter(available));
+    renderLegend();
+    showView(example.view || 'chart');
   }
-};
+  selectionNotice = t(recipe.descZh,recipe.descEn);
+  updateSummary();
+}
 
 function currentGuideProfileKey() {
   if (activeKey === 'media') return `media:${state?.mediaTrack || 'image'}`;
@@ -12977,6 +12146,7 @@ function activateGuideProfileTarget(profileKey) {
 
 function setGuideOpen(open, tabName = null, {restoreFocus = true} = {}) {
   if (tabName && ['picker', 'current', 'orgs', 'glossary'].includes(tabName)) guideTab = tabName;
+  if (open && !guideOpen && guideTab === 'picker' && state) Object.assign(pickerChoice, pickerForChart(state, pickerChoice));
   guideOpen = !!open;
   const backdrop = $('#guideBackdrop');
   if (!backdrop) return;
@@ -13000,7 +12170,7 @@ function setGuideOpen(open, tabName = null, {restoreFocus = true} = {}) {
   }
 }
 
-function applyPickerContext(recResult, {targetRow = null, targetSlot = null, toCompare = false} = {}) {
+function applyPickerContext(recResult, {targetRow = null, toCompare = false} = {}) {
   const {useCase, license, picks} = recResult;
   setGuideOpen(false, null, {restoreFocus: false});
   runNavAction(() => {
@@ -13015,42 +12185,27 @@ function applyPickerContext(recResult, {targetRow = null, targetSlot = null, toC
     state.frontierOnly = false;
     state.extraFilter = '';
     state.minScore = 0;
-    state.maxCost = 0;
+    state.maxCost = recResult.cap;
     state.historyMode = false;
     state.license = license.id;
-    if (typeof recResult.billing?.alpha === 'number' && Number.isFinite(recResult.billing.alpha)) {
-      state.valueWeight = Number(recResult.billing.alpha.toFixed(1));
-    }
-    if (useCase.scenarioId && useCase.scenarioId !== 'default' && !['coding-agents', 'media'].includes(useCase.tab)) {
-      const preset = SCENARIO_PRESETS.find(p => p.id === useCase.scenarioId);
-      state.scenarioId = preset ? preset.id : 'default';
-      state.scenarioWeights = preset?.weights ? {...preset.weights} : null;
-      state.yLens = '';
-      reprojectRows(state);
-    } else {
-      state.scenarioId = 'default';
-      state.scenarioWeights = null;
-      let targetLens = useCase.yLens || '';
-      if (useCase.id === 'design') {
-        if (toCompare) targetLens = '';
-        else if (targetRow) {
-          if (targetSlot === 'saving' && targetRow.humanScores?.pureVisual != null) targetLens = 'pureVisual';
-          else if (targetRow.humanScores?.webdev != null) targetLens = 'webdev';
-          else if (targetRow.humanScores?.pureVisual != null) targetLens = 'pureVisual';
-        }
-      }
-      applyYLens(state, targetLens);
-    }
+    state.costProfile = 'benchmark';
+    state.selected = null;
+    state.radarPinnedId = null;
+    applyYLens(state, useCase.yLens);
+    if (recResult.directOnly && state.rows.some(r=>r.axisEvidence?.matchKind === 'family')) state.extraFilter = 'src:direct';
+    syncMetricViewport(state, 'cost');
+    renderStatus();
+    syncControls();
     if (toCompare && picks.length) {
       const ids = picks.map(p => p.row.id).filter(id => state.rows.some(r => r.id === id));
       if (ids.length) {
         state.compareIds = ids;
-        if (!['coding-agents', 'media'].includes(activeKey)) lastModelCompareIds = [...ids];
+        if (!['coding-agents', 'decisions', 'media'].includes(activeKey)) lastModelCompareIds = [...ids];
       }
       renderLegend();
       showView('compare');
       selectionNotice = t(
-        `已按「${useCase.zh}」将推荐的 ${ids.length} 款模型送入剖析对比（点左上 ‹ 返回可随时退回）`,
+        `已加入 ${ids.length} 款「${useCase.zh}」候选`,
         `Loaded ${ids.length} recommended ${useCase.en} models into Compare view`
       );
       updateSummary();
@@ -13066,7 +12221,7 @@ function applyPickerContext(recResult, {targetRow = null, targetSlot = null, toC
     } else {
       showView('chart');
       selectionNotice = t(
-        `已切换至「${useCase.zh}」前沿散点视野（左上角为最优区间）`,
+        `已切换至「${useCase.zh}」散点图`,
         `Opened ${useCase.en} scatter frontier (upper-left is best)`
       );
       updateSummary();
@@ -13075,141 +12230,9 @@ function applyPickerContext(recResult, {targetRow = null, targetSlot = null, toC
 }
 
 function renderPickerTab(frag) {
-  const steps = html('section', null, 'picker-steps');
-
-  // Step 1: Use Case
-  const s1 = html('div', null, 'picker-step');
-  const s1Lbl = html('div', null, 'picker-step-label');
-  s1Lbl.append(
-    document.createTextNode(t('1. 你主要拿模型做什么？', '1. What is your primary use case?')),
-    html('span', t('写代码区分「编程智能体」与「纯 API」', 'Separates Coding Agents from raw Code APIs'))
-  );
-  const s1Chips = html('div', null, 'picker-chips');
-  for (const uc of RECOMMEND_USE_CASES) {
-    const b = html('button', t(uc.zh, uc.en), 'picker-chip');
-    b.type = 'button';
-    b.setAttribute('aria-pressed', String(pickerChoice.useCase === uc.id));
-    b.addEventListener('click', () => {
-      pickerChoice.useCase = uc.id;
-      renderGuideDialog();
-    });
-    s1Chips.append(b);
-  }
-  s1.append(s1Lbl, s1Chips);
-
-  // Step 2 & Step 3 side-by-side
-  const row23 = html('div', null, 'picker-step-row');
-  const s2 = html('div', null, 'picker-step');
-  s2.append(html('div', t('2. 付费与使用方式？', '2. How will you pay / use it?'), 'picker-step-label'));
-  const s2Chips = html('div', null, 'picker-chips');
-  for (const bill of RECOMMEND_BILLING) {
-    const b = html('button', t(bill.zh, bill.en), 'picker-chip');
-    b.type = 'button';
-    b.setAttribute('aria-pressed', String(pickerChoice.billing === bill.id));
-    b.addEventListener('click', () => {
-      pickerChoice.billing = bill.id;
-      renderGuideDialog();
-    });
-    s2Chips.append(b);
-  }
-  s2.append(s2Chips);
-
-  const s3 = html('div', null, 'picker-step');
-  s3.append(html('div', t('3. 开源 / 部署要求？', '3. Open-weights preference?'), 'picker-step-label'));
-  const s3Chips = html('div', null, 'picker-chips');
-  for (const lic of RECOMMEND_LICENSES) {
-    const b = html('button', t(lic.zh, lic.en), 'picker-chip');
-    b.type = 'button';
-    b.setAttribute('aria-pressed', String(pickerChoice.license === lic.id));
-    b.addEventListener('click', () => {
-      pickerChoice.license = lic.id;
-      renderGuideDialog();
-    });
-    s3Chips.append(b);
-  }
-  s3.append(s3Chips);
-  row23.append(s2, s3);
-  steps.append(s1, row23);
-  frag.append(steps);
-
-  const divRows = orgBoards.length
-    ? computeOrgDivergence(orgBoards, orgRankIndex, new Map((snapshot?.models || []).map(m => [m.id, m]))).rows
-    : [];
-  const rec = recommendModels(snapshot, pickerChoice, {orgRankIndex, divergenceRows: divRows});
-  const secHead = html('div', null, 'guide-sec-head');
-  secHead.append(
-    html('h3', t(`从 ${rec.totalPool} 款实测中挑出 ${rec.picks.length} 类不同取向参照`, `${rec.picks.length} Contrasting References from ${rec.totalPool} Entries`)),
-    html('span', t(rec.useCase.descZh, rec.useCase.descEn))
-  );
-  frag.append(secHead);
-
-  if (!rec.picks.length) {
-    const empty = html('div', null, 'guide-hero');
-    empty.append(html('p', t('当前开源筛选下暂无该场景收录模型，建议将第 3 步切回「不限」。', 'No models match this exact filter — try setting Step 3 back to Any.')));
-    frag.append(empty);
-    return;
-  }
-
-  const grid = html('div', null, 'picker-results');
-  const unitTxt = t(rec.useCase.unitZh, rec.useCase.unitEn);
-  for (const pick of rec.picks) {
-    const card = html('article', null, `picker-card is-${pick.slot}`);
-    const top = html('div', null, 'picker-card-top');
-    top.append(
-      html('span', t(pick.badgeZh, pick.badgeEn), 'picker-role'),
-      html('span', pick.row.isOpenWeights ? t('开源', 'Open') : t('闭源', 'Closed'), 'org-tag-pill')
-    );
-    const modelLine = html('div', null, 'picker-model');
-    const dot = html('i', null, 'creator-dot');
-    dot.style.background = color(pick.row.creator?.color);
-    dot.setAttribute('aria-hidden', 'true');
-    const nm = html('strong', pick.row.shortName || pick.row.name);
-    nm.title = pick.row.name;
-    modelLine.append(dot, nm);
-
-    const meta = html('div', `${pick.row.creator?.name || 'Other'}${pick.isFrontier ? ' · ' + t('帕累托前沿', 'Pareto') : ''}`, 'picker-meta');
-
-    const metrics = html('div', null, 'picker-metrics');
-    const mScore = html('div');
-    mScore.append(html('span', t(pick.scoreLabelZh || '场景得分', pick.scoreLabelEn || 'Score')), html('b', format(pick.score, 1)));
-    const mCost = html('div');
-    mCost.append(html('span', t(`单${unitTxt}成本`, `Cost/${unitTxt}`)), html('b', money(pick.row.cost)));
-    metrics.append(mScore, mCost);
-
-    const signals = html('div', null, 'picker-signals');
-    for (const pr of (pick.proofs || [])) {
-      signals.append(html('span', `✓ ${t(pr.zh, pr.en)}`, 'picker-sig is-proof'));
-    }
-    for (const cv of (pick.caveats || [])) {
-      signals.append(html('span', `△ ${t(cv.zh, cv.en)}`, 'picker-sig is-warn'));
-    }
-
-    const reason = html('p', t(pick.reason.zh, pick.reason.en), 'picker-reason');
-
-    const acts = html('div', null, 'picker-card-acts');
-    const locBtn = html('button', t('图中定位 →', 'Locate →'), 'org-mini-btn');
-    locBtn.type = 'button';
-    locBtn.addEventListener('click', () => applyPickerContext(rec, {targetRow: pick.row, targetSlot: pick.slot}));
-    acts.append(locBtn);
-
-    if (signals.childNodes.length) {
-      card.append(top, modelLine, meta, metrics, signals, reason, acts);
-    } else {
-      card.append(top, modelLine, meta, metrics, reason, acts);
-    }
-    grid.append(card);
-  }
-  frag.append(grid);
-
-  const footBar = html('div', null, 'picker-footer-bar');
-  footBar.append(
-    html('span', t('跑分与体感可能存在落差：建议送入剖析对比核验分项，或结合争议分歧榜做决定', 'Scores & real feel can diverge: compare breakdowns side-by-side or inspect the Org Divergence board'), 'picker-footer-note')
-  );
-  const footActs = html('div', null, 'picker-footer-acts');
-  if (orgBoards.length && ['models', 'human-arena'].includes(rec.useCase.tab)) {
-    const divBtn = html('button', t('去争议分歧榜核验', 'Check Divergence'), 'org-mini-btn');
-    divBtn.type = 'button';
-    divBtn.addEventListener('click', () => {
+  renderShortlist(frag, snapshot, pickerChoice, {
+    t, html, color, money, apply: applyPickerContext,
+    divergence: !orgBoards.length ? null : () => {
       setGuideOpen(false, null, {restoreFocus: false});
       runNavAction(() => {
         chooseChart('orgs', {changeHash: false});
@@ -13217,42 +12240,23 @@ function renderPickerTab(frag) {
         orgDivFilter = 'all';
         syncUrlHash();
         renderOrgLeaderboards();
-        selectionNotice = t(
-          '已切至「争议分歧榜」：核验各模型在自动化硬考与真人盲测间的真实口碑差异（点左上 ‹ 返回可退回）',
-          'Opened Org Divergence board: inspect automated-eval vs. human-vote gaps (click ‹ Back to return)'
-        );
         updateSummary();
       });
-    });
-    footActs.append(divBtn);
-  }
-  const scatterBtn = html('button', t('看场景前沿散点', 'View Frontier'), 'org-mini-btn');
-  scatterBtn.type = 'button';
-  scatterBtn.addEventListener('click', () => applyPickerContext(rec, {toCompare: false}));
-  const cmpBtn = html('button', t(`一键剖析对比这 ${rec.picks.length} 款 →`, `Compare all ${rec.picks.length} picks →`), 'guide-try-btn');
-  cmpBtn.type = 'button';
-  cmpBtn.addEventListener('click', () => applyPickerContext(rec, {toCompare: true}));
-  footActs.append(scatterBtn, cmpBtn);
-  footBar.append(footActs);
-  frag.append(footBar);
-
-  frag.append(html('p', t(
-    '说明：以上候选严格基于公开 API 基准与跨机构盲测实时筛选，不代表“唯一标准答案”。各厂商月度订阅的包含范围、动态限流与 IDE 交互手感会随产品迭代变化，建议优先在 2–3 款候选中用自己的真实任务小规模实测。',
-    'Note: Picks are computed live from public API telemetry and cross-org blind benchmarks — not an absolute verdict. Monthly plan inclusions, rate limits, and IDE feel evolve continuously; always trial 2–3 finalists on your own tasks.'
-  ), 'picker-disclaimer'));
+    }
+  });
 }
 
 function renderGuideDialog() {
   $('#guideDialogTitle').textContent = guideTab === 'picker'
-    ? t('3 步缩小候选范围（多流派对照）', '3-Step Shortlist Builder (Multi-Archetype)')
-    : t('读懂榜单与隐藏洞察', 'Benchmark Guide & Hidden Insights');
+    ? t('按任务选模型', 'Choose by task')
+    : t('如何读榜', 'Reading the benchmarks');
   $('#guideDialogSub').textContent = guideTab === 'picker'
-    ? t('榜单跑分≠全部体验：这里只帮你快速缩小到 3 类不同取向候选，并摊开跨榜证据与高价/缺盲测风险', 'Benchmarks aren’t the whole story: narrow down to 3 contrasting archetypes with proof badges & caveats upfront')
-    : t('了解各测评机构侧重、避开常见误区，一键实操发现数据背后的规律', 'Understand what each agency tests, avoid common traps, and explore hidden data patterns in one click');
-  $('#gtabPicker').textContent = t('3 步缩小候选', '3-Step Shortlist');
-  $('#gtabCurrent').textContent = t('各榜导览与玩法', 'Tab Guides & Insights');
-  $('#gtabOrgs').textContent = t('测评机构特点', 'Eval Agencies');
-  $('#gtabGlossary').textContent = t('看图与指标速查', 'Chart & Metrics');
+    ? t('在预算内选择能接受的分差，查看达到要求的最低价格。', 'Set a budget and score allowance to find the lowest qualifying price.')
+    : t('查看评测方法、指标含义和使用示例。', 'Explore methods, metrics and examples.');
+  $('#gtabPicker').textContent = t('选型参考', 'Shortlist');
+  $('#gtabCurrent').textContent = t('各榜导览', 'Charts');
+  $('#gtabOrgs').textContent = t('评测来源', 'Sources');
+  $('#gtabGlossary').textContent = t('指标速查', 'Glossary');
   $('#guideFootHint').textContent = t(
     '快捷键：按 ? 打开导览 · Alt+←/→ 返回/前进 · Ctrl+K 全局速查 · [ ] 巡航前沿',
     'Shortcuts: ? guide · Alt+←/→ back/forward · Ctrl+K jump · [ ] frontier'
@@ -13279,8 +12283,8 @@ function renderGuideDialog() {
     const switcher = html('div', null, 'guide-profile-switch');
     const bar = html('div', null, 'guide-profile-bar');
     bar.append(html('span', t(
-      '可自由切换预览其他榜单的避坑与隐藏玩法（仅刷新此处列表，不改动外部大图）',
-      'Preview any tab’s traps & hidden recipes here — browsing won’t change your chart outside'
+      '选择榜单预览示例。打开示例时会重置该榜的筛选条件。',
+      'Preview a board. Opening an example resets its filters.'
     )));
     if (isOtherTab) {
       const backBtn = html('button', t('回到当前榜 ↺', 'Back to active ↺'), 'guide-profile-back');
@@ -13299,6 +12303,7 @@ function renderGuideDialog() {
       const meta = GUIDE_TAB_META[key];
       const chip = html('button', null, 'picker-chip');
       chip.type = 'button';
+      chip.dataset.profile = key;
       chip.setAttribute('aria-pressed', String(key === previewKey));
       if (key === liveKey) {
         const dot = html('i', null, 'guide-live-dot');
@@ -13329,16 +12334,16 @@ function renderGuideDialog() {
       heroTags
     );
     const trap = html('div', null, 'guide-hero-trap');
-    trap.append(html('b', t('新手避坑：', 'Watch out: ')), document.createTextNode(t(prof.trapZh, prof.trapEn)));
+    trap.append(html('b', t('注意  ', 'Note  ')), document.createTextNode(t(prof.trapZh, prof.trapEn)));
     hero.append(heroHead, html('p', t(prof.descZh, prof.descEn)), trap);
     frag.append(hero);
 
     const secHead = html('div', null, 'guide-sec-head');
     secHead.append(
-      html('h3', t('数据背后可以挖掘的隐藏信息', 'Hidden Insights You Can Uncover Here')),
+      html('h3', t('用当前数据试一试', 'Explore examples')),
       html('span', isOtherTab
-        ? t('点击将自动切至该榜并一键套用（可随时点 ‹ 返回退回）', 'Click switches to this tab & applies live (‹ Back restores your view)')
-        : t('点击按钮立即在当前页面实操', 'Click any recipe to apply it live'))
+        ? t('打开示例会切换榜单，可点返回还原。', 'Examples switch charts. Back restores this view.')
+        : t('示例会自动设置筛选条件。', 'Each example sets the relevant filters.'))
     );
     frag.append(secHead);
 
@@ -13347,17 +12352,12 @@ function renderGuideDialog() {
       const row = html('div', null, 'guide-recipe-item');
       const copy = html('div', null, 'guide-recipe-copy');
       copy.append(html('strong', t(rec.titleZh, rec.titleEn)), html('span', t(rec.descZh, rec.descEn)));
-      const btn = html('button', isOtherTab ? t('切榜体验 →', 'Switch & Try →') : t('立即体验 →', 'Try now →'), 'guide-try-btn');
+      const btn = html('button', isOtherTab ? t('切换榜单 →', 'Switch chart →') : t('打开示例 →', 'Try example →'), 'guide-try-btn');
       btn.type = 'button';
+      btn.dataset.example = rec.id;
       btn.addEventListener('click', () => {
         setGuideOpen(false, null, {restoreFocus: false});
-        const runner = GUIDE_RECIPE_RUNNERS[rec.id];
-        if (runner) {
-          runNavAction(() => {
-            activateGuideProfileTarget(previewKey);
-            runner();
-          });
-        }
+        runNavAction(() => runGuideExample(previewKey, rec));
       });
       row.append(copy, btn);
       list.append(row);
@@ -13366,8 +12366,8 @@ function renderGuideDialog() {
   } else if (guideTab === 'orgs') {
     const secHead = html('div', null, 'guide-sec-head');
     secHead.append(
-      html('h3', t('本站收录的权威测评机构与各自特点', 'Evaluation Agencies & Their Strengths / Blind Spots')),
-      html('span', t('没有万能单榜，交叉对照才能看清真实实力', 'No single board tells the full story — cross-check agencies'))
+      html('h3', t('数据来源和适用范围', 'Sources and scope')),
+      html('span', t('对照时请留意任务、模型档位和价格单位。', 'Check task, model effort and pricing unit before comparing.'))
     );
     frag.append(secHead);
 
@@ -13391,15 +12391,15 @@ function renderGuideDialog() {
       {
         orgZh: 'Artificial Analysis',
         orgEn: 'Artificial Analysis',
-        titleZh: '多模态三赛道双盲竞技场（图像 / 视频 / 语音）',
+        titleZh: '图像、视频和语音',
         titleEn: 'Multimodal Blind Arenas (Image / Video / Speech)',
         tagZh: '三赛道隔离',
         tagEn: '3 Isolated Tracks',
-        whatZh: '真人双盲看图、看 5 秒短片、听播音投票，按单张 $/张、单段 $/5秒、每千字 $/千字独立计价',
-        whatEn: 'Blind human voting across Image ($/img), Video ($/5s), and Speech TTS ($/1k chars) on separate tracks',
+        whatZh: '六类任务按各自的 Elo 百分位排名，费用折算为每张图、每 5 秒视频或每千字符。',
+        whatEn: 'Six Elo percentiles, each within one task. Prices are per image, five seconds of video or 1,000 characters.',
         strengthZh: '严格按计价单位与任务类型隔离，各自独立计算帕累托前沿，语音还带实测耗时与首包延迟',
         strengthEn: 'Strictly isolated per unit and modality with independent Pareto frontiers plus measured TTS latency',
-        caveatZh: '反映单次生成盲测质量与公开 API 均价，不包含实际创作中的多次抽卡重绘成本',
+        caveatZh: '反映单次生成盲测质量与公开 API 均价，多次重试会增加成本',
         caveatEn: 'Captures per-generation blind quality & API cost, excluding iterative re-roll counts',
         mediaJump: true
       }
@@ -13423,8 +12423,8 @@ function renderGuideDialog() {
             orgDetailSort = {boardId: ag.board.id, colKey: null, dir: 'desc'};
             chooseChart('orgs');
             selectionNotice = t(
-              `已直达 ${ag.orgZh} · ${ag.titleZh} 官方原榜精析`,
-              `Opened ${ag.orgEn} · ${ag.titleEn} official board`
+              `已直达 ${ag.orgZh} · ${ag.titleZh} 榜单详情`,
+              `Opened ${ag.orgEn} · ${ag.titleEn} board`
             );
             updateSummary();
           });
@@ -13458,7 +12458,7 @@ function renderGuideDialog() {
       for (const [cls, kZh, kEn, vZh, vEn] of [
         ['', '测什么', 'Measures', ag.whatZh, ag.whatEn],
         ['', '核心优势', 'Strength', ag.strengthZh, ag.strengthEn],
-        ['is-caveat', '局限盲区', 'Caveat', ag.caveatZh, ag.caveatEn]
+        ['is-caveat', '使用限制', 'Caveat', ag.caveatZh, ag.caveatEn]
       ]) {
         const f = html('div', null, `guide-org-fact${cls ? ' ' + cls : ''}`);
         f.append(html('b', t(kZh, kEn)), html('span', t(vZh, vEn)));
@@ -13472,7 +12472,7 @@ function renderGuideDialog() {
     const secHead = html('div', null, 'guide-sec-head');
     secHead.append(
       html('h3', t('看懂散点图与核心分析指标', 'How to Read the Chart & Core Metrics')),
-      html('span', t('一分钟掌握所有分析概念', 'Every core concept in plain language'))
+      html('span', t('分数、排名和用量的计算方式', 'Scores, ranks and usage'))
     );
     frag.append(secHead);
 
@@ -13492,14 +12492,6 @@ $('#navBackBtn')?.addEventListener('click', navBack);
 $('#navForwardBtn')?.addEventListener('click', navForward);
 $('#pickerBtn')?.addEventListener('click', () => setGuideOpen(!(guideOpen && guideTab === 'picker'), 'picker'));
 $('#guideBtn')?.addEventListener('click', () => setGuideOpen(!(guideOpen && guideTab !== 'picker'), 'current'));
-$('#onboardingPickerBtn')?.addEventListener('click', () => setGuideOpen(true, 'picker'));
-$('#onboardingGuideBtn')?.addEventListener('click', () => setGuideOpen(true, 'current'));
-$('#onboardingDismissBtn')?.addEventListener('click', () => {
-  onboardingDismissed = true;
-  try { localStorage.setItem(ONBOARDING_KEY, '1'); } catch {}
-  syncOnboardingStrip();
-  scheduleDraw();
-});
 $('#guideCloseBtn')?.addEventListener('click', () => setGuideOpen(false));
 $('#guideBackdrop')?.addEventListener('pointerdown', event => {
   if (event.target === $('#guideBackdrop')) setGuideOpen(false);

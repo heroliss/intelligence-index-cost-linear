@@ -1,3 +1,4 @@
+const {MEDIA_TASKS, projectMedia} = require('../modules/media.mjs');
 const { cleanMediaShortName } = require('./media.cjs');
 
 function diffGroupKey(cur, tab) {
@@ -5,7 +6,7 @@ function diffGroupKey(cur, tab) {
     const raw = cur.modelName || cur.family?.slug?.split(':')[1] || cur.id;
     return String(raw).replace(/\s*\([^)]*\)\s*$/, '').trim().toLowerCase() || cur.id;
   }
-  if (tab === 'models' || tab === 'cyber') {
+  if (tab === 'models' || tab === 'cyber' || tab === 'decisions') {
     return cur.family?.slug || cur.id;
   }
   return cur.id;
@@ -15,7 +16,7 @@ function buildSnapshotDiff(output, previous, dateStr = new Date().toISOString().
   const events = [];
   const rowMeta = cur => ({
     ...(cur.creator?.name && cur.creator.name !== 'Other' ? { creator: cur.creator.name } : {}),
-    ...(cur.mediaKind ? { mediaKind: cur.mediaKind } : {})
+    ...(cur.mediaKind ? { mediaKind: cur.mediaKind, mediaTask: cur.mediaTask } : {})
   });
   const compareSuite = (nextArr, prevArr, tab) => {
     if (!Array.isArray(nextArr) || !Array.isArray(prevArr) || !prevArr.length) return;
@@ -24,7 +25,9 @@ function buildSnapshotDiff(output, previous, dateStr = new Date().toISOString().
     const suitePriceEvents = [];
     const suiteScoreEvents = [];
     for (const cur of nextArr) {
+      if (cur.isUnavailable) continue;
       const old = prevMap.get(cur.id);
+      if (old?.isUnavailable) continue;
       const dispName = cleanMediaShortName(cur.shortName || cur.name, cur.name, cur.creator?.name || '');
       const groupKey = diffGroupKey(cur, tab);
       if (!old) {
@@ -38,13 +41,13 @@ function buildSnapshotDiff(output, previous, dateStr = new Date().toISOString().
           name: dispName,
           ...rowMeta(cur),
           score: Number(cur.intelligenceIndex.toFixed(1)),
-          cost: Number(cur.cost.toFixed(4))
+          cost: cur.cost
         });
         continue;
       }
       if (old.cost > 0) {
         const relCost = (cur.cost - old.cost) / old.cost;
-        if (Math.abs(relCost) >= 0.03 && Math.abs(cur.cost - old.cost) >= 0.0005) {
+        if (Math.abs(relCost) >= 0.03 && (tab === 'media' || tab === 'decisions' || Math.abs(cur.cost - old.cost) >= 0.0005)) {
           suitePriceEvents.push({
             _groupKey: groupKey,
             _score: cur.intelligenceIndex,
@@ -54,8 +57,8 @@ function buildSnapshotDiff(output, previous, dateStr = new Date().toISOString().
             id: cur.id,
             name: dispName,
             ...rowMeta(cur),
-            oldCost: Number(old.cost.toFixed(4)),
-            cost: Number(cur.cost.toFixed(4)),
+            oldCost: old.cost,
+            cost: cur.cost,
             pct: Math.round(relCost * 100)
           });
         }
@@ -118,17 +121,34 @@ function buildSnapshotDiff(output, previous, dateStr = new Date().toISOString().
   const changed = new Set();
   for (const [tab, key, version] of [
     ['models', 'models', 'modelIndexVersion'],
+    ['decisions', 'decisionModels', 'decisionVersion'],
     ['coding-agents', 'codingAgents', 'codingAgentIndexVersion'],
     ['cyber', 'cyberModels', 'cyberVersion'],
     ['media', 'mediaModels', 'mediaVersion']
   ]) {
-    if (previous?.[version] !== output[version]) changed.add(tab);
-    else compareSuite(output[key], previous?.[key], tab);
+    if (previous?.[version] !== output[version]) {
+      changed.add(tab);
+      continue;
+    }
+    if (tab !== 'media') {
+      compareSuite(output[key], previous?.[key], tab);
+      continue;
+    }
+    // A new default task (e.g. text-to-image instead of editing) does not
+    // change a product's price. Compare by model AND task AND release.
+    for (const {id} of MEDIA_TASKS) {
+      const project = rows => (rows || []).map(row => projectMedia(row, id)).filter(Boolean);
+      const next = project(output[key]), prior = project(previous?.[key]);
+      const releases = rows => [...new Set(rows.map(row => row.mediaStats?.[id]?.version || ''))].sort();
+      if (!prior.length || !next.length || JSON.stringify(releases(prior)) !== JSON.stringify(releases(next))) {
+        changed.add('media/' + id);
+      } else compareSuite(next, prior, tab);
+    }
   }
 
   const eventPriority = ev => {
     const kindW = ev.kind === 'new' ? 300 : ev.kind === 'price-drop' ? 220 : ev.kind === 'price-up' ? 160 : 80;
-    const tabW = ev.tab === 'models' ? 90 : ev.tab === 'coding-agents' ? 70 : ev.tab === 'cyber' ? 55 : 20;
+    const tabW = ev.tab === 'models' ? 90 : ev.tab === 'coding-agents' ? 70 : ev.tab === 'decisions' ? 65 : ev.tab === 'cyber' ? 55 : 20;
     return kindW + tabW + Math.min(60, ev.score || 0);
   };
   events.sort((a, b) => eventPriority(b) - eventPriority(a));
@@ -136,9 +156,10 @@ function buildSnapshotDiff(output, previous, dateStr = new Date().toISOString().
   const priorEvents = Array.isArray(previous?.diffEvents) ? previous.diffEvents : [];
   const deduped = [];
   const seen = new Set();
-  for (const ev of [...events, ...priorEvents.filter(e => !changed.has(e?.tab))]) {
+  for (const ev of [...events, ...priorEvents.filter(e => !changed.has(e?.tab) &&
+      (e?.tab !== 'media' || (e.mediaTask && !changed.has('media/' + e.mediaTask))))]) {
     if (!ev?.id || !ev?.kind) continue;
-    const key = `${ev.date}:${ev.tab}:${ev.id}:${ev.kind}`;
+    const key = `${ev.date}:${ev.tab}:${ev.mediaTask || ''}:${ev.id}:${ev.kind}`;
     if (seen.has(key)) continue;
     seen.add(key);
     deduped.push(ev);
@@ -201,9 +222,9 @@ function simplifyChangelog(items, rawModels = null) {
         const prevScore = typeof kept.meta?.score === 'number' && Number.isFinite(kept.meta.score) ? kept.meta.score : -Infinity;
         const curScore = typeof entry.meta?.score === 'number' && Number.isFinite(entry.meta.score) ? entry.meta.score : -Infinity;
         if (curScore > prevScore) {
-          deduped[slot] = { ...entry, meta: { ...(entry.meta || {}), variantCount: nextCount } };
+          deduped[slot] = { ...entry, meta: { ...entry.meta, variantCount: nextCount } };
         } else {
-          kept.meta = { ...(kept.meta || {}), variantCount: nextCount };
+          kept.meta = { ...kept.meta, variantCount: nextCount };
         }
         continue;
       }

@@ -27,6 +27,8 @@ function parseExternalIdentity(rawName, knownFamilies) {
     if (hit) { effort = hit; break; }
   }
   let base = canonArenaSlug(rawName);
+  // Parentheses may designate a separate release, not an effort level.
+  if (/\(full\)/i.test(rawName) && !base.endsWith('-full')) base += '-full';
   const checkpoint = rawName.match(/\((?:202\d)?(\d{4})\)/)?.[1];
   if (checkpoint && !base.endsWith('-' + checkpoint)) base += '-' + checkpoint;
   if (!effort && !knownFamilies.has(base) && !knownFamilies.has(stripDateStamp(base))) {
@@ -160,6 +162,9 @@ function buildModelArenaIndex(models) {
     if (/\bpreview\b/i.test(rawName) !== /\bpreview\b/i.test(text)) return null;
     const modelDate = text.match(/\b(?:202\d)?(\d{4})\b/)?.[1];
     if (explicitDate && modelDate && explicitDate !== modelDate) return null;
+    const year = rawName.match(/\b(20\d\d)\d{4}\b/)?.[1];
+    if (year && model.releaseDate && modelDate && model.releaseDate.slice(5).replace('-', '') === modelDate
+        && model.releaseDate.slice(0, 4) !== year) return null;
     return model;
   }
 
@@ -167,8 +172,10 @@ function buildModelArenaIndex(models) {
     const model = resolve(rawName);
     if (!model) return null;
     const { effort } = parseExternalIdentity(rawName, knownFamilies);
-    const ambiguous = (!effort && !!model.effort?.slug) || (effort && !model.effort?.slug)
-      || /(?:-preview|[- ](?:nvfp4|fp8|fp4|int4|int8|bf16|awq))\b/i.test(rawName);
+    const publishedCheckpoint = /\b(?:20\d\d)?\d{4}\b/.test([model.name,model.slug].join(' '));
+    const namedCheckpoint = /\b(?:20\d\d)?\d{4}\b/.test(rawName);
+    const ambiguous = publishedCheckpoint !== namedCheckpoint || (!effort && !!model.effort?.slug) || (effort && !model.effort?.slug)
+      || /\b(?:preview|nvfp4|fp8|fp4|int4|int8|bf16|awq|harness|router|latest)\b/i.test(rawName);
     return { model, kind: ambiguous ? 'family' : 'direct' };
   }
   return { resolve, match, knownFamilies, primaryByFamily };
