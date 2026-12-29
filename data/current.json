@@ -4,12 +4,27 @@
   "sourceUrl": "https://artificialanalysis.ai/",
   "manifestPath": "/data/b2ca3023f67eb50f.txt",
   "hostsManifestPath": "/data/324ed05c14a0dc8b.txt",
-  "updatedAt": "2026-12-29T00:17:24.461Z",
+  "updatedAt": "2026-12-29T02:17:34.484Z",
   "updateIntervalHours": 2,
   "sourceHealth": {
     "cached": []
   },
   "changelog": [
+    {
+      "date": "2026-12-28",
+      "type": "modelAdded",
+      "title": "Kimi K3.2 Flash (Xhigh)",
+      "url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+      "meta": {
+        "modelId": "b36a1ebd-b5f3-439c-acd6-1384171db8ed",
+        "creator": "Kimi",
+        "score": 40.68,
+        "hasPricing": true,
+        "isOpenWeights": false,
+        "releaseDate": "2026-12-21",
+        "variantCount": 4
+      }
+    },
     {
       "date": "2026-12-28",
       "type": "modelAdded",
@@ -21,7 +36,8 @@
         "score": 35.37,
         "hasPricing": true,
         "isOpenWeights": true,
-        "releaseDate": "2026-12-14"
+        "releaseDate": "2026-12-14",
+        "variantCount": 2
       }
     },
     {
@@ -122,27 +138,26 @@
         "hasPricing": true,
         "isOpenWeights": false,
         "releaseDate": "2026-12-21",
-        "variantCount": 4
+        "variantCount": 3
       }
     },
     {
       "date": "2026-12-21",
       "type": "modelAdded",
-      "title": "Claude Sonnet 5.6 (Max, Default Fallback)",
+      "title": "Claude Sonnet 5.6 (Xhigh, Default Fallback)",
       "url": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
       "meta": {
-        "modelId": "33fa44c1-6be4-4eb6-9543-bca3a6f6a132",
+        "modelId": "48835014-e7ce-46c1-b892-c0c32a1cb157",
         "creator": "Anthropic",
-        "score": 59.31,
+        "score": 57.4,
         "hasPricing": true,
         "isOpenWeights": false,
-        "releaseDate": "2026-12-21",
-        "variantCount": 5
+        "releaseDate": "2026-12-21"
       }
     }
   ],
   "modelIndexVersion": "5.1.1",
-  "modelCount": 109,
+  "modelCount": 114,
   "models": [
     {
       "id": "bf9708d8-933d-44f6-affa-b696a7a650c9",
@@ -171,7 +186,7 @@
       },
       "intelligenceIndex": 8.92492523894711,
       "cost": 0.00483402428209745,
-      "timeSec": 30.8,
+      "timeSec": 30.07,
       "costBreakdown": {
         "input": 0.00307,
         "nonCacheInput": 0.00001,
@@ -263,7 +278,7 @@
       },
       "intelligenceIndex": 16.2768997184439,
       "cost": 0.052368066757022366,
-      "timeSec": 197.84,
+      "timeSec": 194.29,
       "costBreakdown": {
         "input": 0.04051,
         "nonCacheInput": 0.00001,
@@ -355,7 +370,7 @@
       },
       "intelligenceIndex": 33.7883294287895,
       "cost": 0.06599346195657242,
-      "timeSec": 294.9,
+      "timeSec": 295.91,
       "costBreakdown": {
         "input": 0.03648,
         "nonCacheInput": 0.00001,
@@ -448,7 +463,7 @@
       },
       "intelligenceIndex": 22.2505986690725,
       "cost": 0.06746067351712043,
-      "timeSec": 395.26,
+      "timeSec": 390.81,
       "costBreakdown": {
         "input": 0.0542,
         "nonCacheInput": 0.00001,
@@ -509,17 +524,17 @@
         {
           "host": "DeepInfra",
           "cost": 0.04371,
-          "timeSec": 317
+          "timeSec": 350.4
         },
         {
           "host": "Fireworks",
           "cost": 0.04966,
-          "timeSec": 355.4
+          "timeSec": 353.3
         },
         {
           "host": "Tencent",
           "cost": 0.06746,
-          "timeSec": 395.3
+          "timeSec": 390.8
         }
       ],
       "tokenRates": {
@@ -556,7 +571,7 @@
       },
       "intelligenceIndex": 25.0242179884643,
       "cost": 0.07827097824045087,
-      "timeSec": 86.78,
+      "timeSec": 85.2,
       "costBreakdown": {
         "input": 0.05039,
         "nonCacheInput": 0.00008,
@@ -648,7 +663,7 @@
       },
       "intelligenceIndex": 35.7025840551655,
       "cost": 0.0799973250734626,
-      "timeSec": 367.08,
+      "timeSec": 363.58,
       "costBreakdown": {
         "input": 0.04378,
         "nonCacheInput": 0.00001,
@@ -739,7 +754,7 @@
       },
       "intelligenceIndex": 37.3731626783421,
       "cost": 0.09319105074058048,
-      "timeSec": 396.15,
+      "timeSec": 393.53,
       "costBreakdown": {
         "input": 0.05305,
         "nonCacheInput": 0.00001,
@@ -851,7 +866,7 @@
       },
       "intelligenceIndex": 18.7714935364878,
       "cost": 0.10592468312255197,
-      "timeSec": 328.94,
+      "timeSec": 324.25,
       "costBreakdown": {
         "input": 0.08513,
         "nonCacheInput": 0.00001,
@@ -938,7 +953,7 @@
       },
       "intelligenceIndex": 8.99641589286335,
       "cost": 0.15768393902615832,
-      "timeSec": 128.36,
+      "timeSec": 125.95,
       "costBreakdown": {
         "input": 0.1497,
         "nonCacheInput": 0.00001,
@@ -999,12 +1014,12 @@
         {
           "host": "OpenAI",
           "cost": 0.15768,
-          "timeSec": 128.4
+          "timeSec": 126
         },
         {
           "host": "Microsoft Azure",
           "cost": 0.17063,
-          "timeSec": 120.3
+          "timeSec": 116.7
         }
       ],
       "tokenRates": {
@@ -1042,7 +1057,7 @@
       },
       "intelligenceIndex": 20.5705904258077,
       "cost": 0.16002329633276635,
-      "timeSec": 404.22,
+      "timeSec": 403.58,
       "costBreakdown": {
         "input": 0.13279,
         "nonCacheInput": 0.00001,
@@ -1136,7 +1151,7 @@
       },
       "intelligenceIndex": 6.06190459558912,
       "cost": 0.17317531281806164,
-      "timeSec": 261.87,
+      "timeSec": 267.31,
       "costBreakdown": {
         "input": 0.13408,
         "nonCacheInput": 0.00003,
@@ -1203,12 +1218,12 @@
         {
           "host": "DeepInfra",
           "cost": 0.15646,
-          "timeSec": 226.8
+          "timeSec": 235
         },
         {
           "host": "Together AI",
           "cost": 0.19179,
-          "timeSec": 309.8
+          "timeSec": 309.9
         }
       ]
     },
@@ -1241,7 +1256,7 @@
       },
       "intelligenceIndex": 20.878648602724,
       "cost": 0.17675220605663802,
-      "timeSec": 55.8,
+      "timeSec": 54.47,
       "costBreakdown": {
         "input": 0.09547,
         "nonCacheInput": 0.00013,
@@ -1332,7 +1347,7 @@
       },
       "intelligenceIndex": 17.1695616775473,
       "cost": 0.18442353256215013,
-      "timeSec": 179.82,
+      "timeSec": 177.69,
       "costBreakdown": {
         "input": 0.13407,
         "nonCacheInput": 0.00001,
@@ -1424,7 +1439,7 @@
       },
       "intelligenceIndex": 33.6983098706993,
       "cost": 0.20366863960818793,
-      "timeSec": 199.31,
+      "timeSec": 196.45,
       "costBreakdown": {
         "input": 0.13506,
         "nonCacheInput": 0.00008,
@@ -1516,7 +1531,7 @@
       },
       "intelligenceIndex": 35.9125644548588,
       "cost": 0.22011754333939446,
-      "timeSec": 111.4,
+      "timeSec": 107.64,
       "costBreakdown": {
         "input": 0.1392,
         "nonCacheInput": 0.00017,
@@ -1617,7 +1632,7 @@
       },
       "intelligenceIndex": 23.9683373004586,
       "cost": 0.24059131378639553,
-      "timeSec": 2977.26,
+      "timeSec": 2968.13,
       "costBreakdown": {
         "input": 0.1404,
         "nonCacheInput": 0,
@@ -1684,22 +1699,22 @@
         {
           "host": "Alibaba Cloud",
           "cost": 0.24059,
-          "timeSec": 2977.3
+          "timeSec": 2968.1
         },
         {
           "host": "CoreWeave",
           "cost": 0.56758,
-          "timeSec": 1188.8
+          "timeSec": 1107.8
         },
         {
           "host": "DeepInfra",
           "cost": 0.82641,
-          "timeSec": 1020
+          "timeSec": 996.3
         },
         {
           "host": "Bitdeer AI",
           "cost": 1.37585,
-          "timeSec": 814.4
+          "timeSec": 807.8
         }
       ],
       "tokenRates": {
@@ -1749,7 +1764,7 @@
       },
       "intelligenceIndex": 14.0167244654815,
       "cost": 0.24968201524606176,
-      "timeSec": 1262.53,
+      "timeSec": 1253.8,
       "costBreakdown": {
         "input": 0.21334,
         "nonCacheInput": 0,
@@ -1810,22 +1825,22 @@
         {
           "host": "Alibaba Cloud",
           "cost": 0.24968,
-          "timeSec": 1262.5
+          "timeSec": 1253.8
         },
         {
           "host": "DeepInfra",
           "cost": 1.50944,
-          "timeSec": 413.8
+          "timeSec": 396.8
         },
         {
           "host": "CoreWeave",
           "cost": 1.60621,
-          "timeSec": 494.4
+          "timeSec": 461.8
         },
         {
           "host": "Bitdeer AI",
           "cost": 1.99289,
-          "timeSec": 320
+          "timeSec": 318.6
         }
       ],
       "tokenRates": {
@@ -1864,7 +1879,7 @@
       },
       "intelligenceIndex": 25.1091515509855,
       "cost": 0.26505727248704053,
-      "timeSec": 71.49,
+      "timeSec": 69.47,
       "costBreakdown": {
         "input": 0.16069,
         "nonCacheInput": 0.00013,
@@ -1950,7 +1965,7 @@
       },
       "intelligenceIndex": 28.2594403273815,
       "cost": 0.2693965964200591,
-      "timeSec": 172.43,
+      "timeSec": 169.53,
       "costBreakdown": {
         "input": 0.20972,
         "nonCacheInput": 0.00008,
@@ -2042,7 +2057,7 @@
       },
       "intelligenceIndex": 24.3862418614957,
       "cost": 0.27399220513206035,
-      "timeSec": 662.21,
+      "timeSec": 650.18,
       "costBreakdown": {
         "input": 0.22614,
         "nonCacheInput": 0.00001,
@@ -2109,17 +2124,17 @@
         {
           "host": "OpenAI (Flex)",
           "cost": 0.137,
-          "timeSec": 1252.6
+          "timeSec": 1218.3
         },
         {
           "host": "OpenAI",
           "cost": 0.27399,
-          "timeSec": 662.2
+          "timeSec": 650.2
         },
         {
           "host": "Microsoft Azure",
           "cost": 0.29237,
-          "timeSec": 644.4
+          "timeSec": 629.6
         }
       ],
       "tokenRates": {
@@ -2172,7 +2187,7 @@
       },
       "intelligenceIndex": 37.9312786790921,
       "cost": 0.31206547309018495,
-      "timeSec": 305.53,
+      "timeSec": 301.43,
       "costBreakdown": {
         "input": 0.20968,
         "nonCacheInput": 0.00008,
@@ -2263,7 +2278,7 @@
       },
       "intelligenceIndex": 27.4768553366941,
       "cost": 0.322446895771375,
-      "timeSec": 1907.87,
+      "timeSec": 1838.48,
       "costBreakdown": {
         "input": 0.19574,
         "nonCacheInput": 0.00003,
@@ -2330,17 +2345,17 @@
         {
           "host": "DeepInfra",
           "cost": 0.2949,
-          "timeSec": 1122.2
+          "timeSec": 1046.2
         },
         {
           "host": "Xiaomi",
           "cost": 0.32245,
-          "timeSec": 1907.9
+          "timeSec": 1838.5
         },
         {
           "host": "PrimaLabs",
           "cost": 1.2828,
-          "timeSec": 510
+          "timeSec": 479
         }
       ],
       "tokenRates": {
@@ -2363,6 +2378,98 @@
         "dataAnalysis": 72.3,
         "research": 84.8,
         "design": 73.5
+      }
+    },
+    {
+      "id": "02b01c84-c06e-4906-b3c7-648445538cad",
+      "slug": "kimi-k3-2-flash-low",
+      "name": "Kimi K3.2 Flash (Low)",
+      "shortName": "Kimi K3.2 Flash (low)",
+      "creator": {
+        "name": "Kimi",
+        "color": "#047AFE"
+      },
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "deprecated": false,
+      "releaseDate": "2026-12-21",
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "kimi-k3-2-flash",
+        "name": "Kimi K3.2 Flash"
+      },
+      "effort": {
+        "slug": "low",
+        "label": "low",
+        "level": 20
+      },
+      "intelligenceIndex": 27.8695220225942,
+      "cost": 0.3475682468567911,
+      "timeSec": 440.06,
+      "costBreakdown": {
+        "input": 0.26866,
+        "nonCacheInput": 0.00003,
+        "cacheRead": 0.05478,
+        "cacheWrite": 0.21385,
+        "reasoning": 0.0403,
+        "answer": 0.03861
+      },
+      "outTokens": {
+        "reasoning": 33582,
+        "answer": 32172,
+        "total": 65755
+      },
+      "subscores": {
+        "frontierCode": 9.61,
+        "terminalBench": 35.86,
+        "hleDiamond": 12.6,
+        "critptAgentic": null,
+        "science": 23.33,
+        "physics": 2.45,
+        "omniscience": 32.53,
+        "hallucination": 75.69,
+        "mlcr": null,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 38.4,
+        "frontierCode": 9.61,
+        "terminal4": 35.86,
+        "critptAgent": null,
+        "automation": 65.72,
+        "hleDiamond": 12.6,
+        "science": 23.33,
+        "physics": 2.45,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "expertElo": {
+        "gdpval": null,
+        "briefcase": 1588.4,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 37.73,
+        "strategy": 49.62,
+        "legal": 35.05,
+        "healthcare": null,
+        "engineering": 28.55,
+        "economics": 36.54
+      },
+      "tokenRates": {
+        "input": 0.3,
+        "output": 1.2,
+        "context": 1048576,
+        "read": 0.006,
+        "write": 0.6
       }
     },
     {
@@ -2391,7 +2498,7 @@
       },
       "intelligenceIndex": 15.3987763518086,
       "cost": 0.38340981178838296,
-      "timeSec": 107.53,
+      "timeSec": 103.65,
       "costBreakdown": {
         "input": 0.34141,
         "nonCacheInput": 0.00002,
@@ -2458,22 +2565,22 @@
         {
           "host": "CoreWeave (NVFP4)",
           "cost": 0.37822,
-          "timeSec": 85.5
+          "timeSec": 82.1
         },
         {
           "host": "Baseten (NVFP4)",
           "cost": 0.39052,
-          "timeSec": 98.9
+          "timeSec": 94.7
         },
         {
           "host": "DigitalOcean",
           "cost": 0.3958,
-          "timeSec": 213.9
+          "timeSec": 210.5
         },
         {
           "host": "Nebius (NVFP4)",
           "cost": 0.44952,
-          "timeSec": 117.8
+          "timeSec": 114.5
         }
       ],
       "tokenRates": {
@@ -2512,7 +2619,7 @@
       },
       "intelligenceIndex": 38.6282534911332,
       "cost": 0.4077149403594932,
-      "timeSec": 75.24,
+      "timeSec": 73.04,
       "costBreakdown": {
         "input": 0.2508,
         "nonCacheInput": 0.00067,
@@ -2606,7 +2713,7 @@
       },
       "intelligenceIndex": 22.0302924315659,
       "cost": 0.41049526265382497,
-      "timeSec": 87.52,
+      "timeSec": 87.1,
       "costBreakdown": {
         "input": 0.2908,
         "nonCacheInput": 0.00012,
@@ -2697,7 +2804,7 @@
       },
       "intelligenceIndex": 41.0686596540158,
       "cost": 0.459187080196894,
-      "timeSec": 431.06,
+      "timeSec": 430.75,
       "costBreakdown": {
         "input": 0.3081,
         "nonCacheInput": 0.00008,
@@ -2789,7 +2896,7 @@
       },
       "intelligenceIndex": 22.1049688065803,
       "cost": 0.46256959898253514,
-      "timeSec": 319.53,
+      "timeSec": 319.56,
       "costBreakdown": {
         "input": 0.34586,
         "nonCacheInput": 0.00001,
@@ -2881,7 +2988,7 @@
       },
       "intelligenceIndex": 47.8942122420326,
       "cost": 0.47363610343910506,
-      "timeSec": 223.36,
+      "timeSec": 215.59,
       "costBreakdown": {
         "input": 0.30553,
         "nonCacheInput": 0.00017,
@@ -2979,7 +3086,7 @@
       },
       "intelligenceIndex": 45.9235210984581,
       "cost": 0.5561813470750244,
-      "timeSec": 157.75,
+      "timeSec": 156.66,
       "costBreakdown": {
         "input": 0.30998,
         "nonCacheInput": 0.00019,
@@ -3073,7 +3180,7 @@
       },
       "intelligenceIndex": 33.5236430325685,
       "cost": 0.5667236506824219,
-      "timeSec": 478.69,
+      "timeSec": 471.42,
       "costBreakdown": {
         "input": 0.52589,
         "nonCacheInput": 0.00001,
@@ -3153,6 +3260,98 @@
       }
     },
     {
+      "id": "7a3ce728-c809-4c53-a207-720d0a24c114",
+      "slug": "kimi-k3-2-flash-medium",
+      "name": "Kimi K3.2 Flash (Medium)",
+      "shortName": "Kimi K3.2 Flash (medium)",
+      "creator": {
+        "name": "Kimi",
+        "color": "#047AFE"
+      },
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "deprecated": false,
+      "releaseDate": "2026-12-21",
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "kimi-k3-2-flash",
+        "name": "Kimi K3.2 Flash"
+      },
+      "effort": {
+        "slug": "medium",
+        "label": "medium",
+        "level": 30
+      },
+      "intelligenceIndex": 33.1057371338584,
+      "cost": 0.5850405442979496,
+      "timeSec": 739.77,
+      "costBreakdown": {
+        "input": 0.46157,
+        "nonCacheInput": 0.00003,
+        "cacheRead": 0.09732,
+        "cacheWrite": 0.36423,
+        "reasoning": 0.06509,
+        "answer": 0.05838
+      },
+      "outTokens": {
+        "reasoning": 54242,
+        "answer": 48646,
+        "total": 102889
+      },
+      "subscores": {
+        "frontierCode": 18.9,
+        "terminalBench": 46.97,
+        "hleDiamond": 17.5,
+        "critptAgentic": null,
+        "science": 25.71,
+        "physics": 6.09,
+        "omniscience": 33,
+        "hallucination": 71,
+        "mlcr": null,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 43.8,
+        "frontierCode": 18.9,
+        "terminal4": 46.97,
+        "critptAgent": null,
+        "automation": 71.83,
+        "hleDiamond": 17.5,
+        "science": 25.71,
+        "physics": 6.09,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "expertElo": {
+        "gdpval": null,
+        "briefcase": 1676.7,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 42.13,
+        "strategy": 53.43,
+        "legal": 38.29,
+        "healthcare": null,
+        "engineering": 33.75,
+        "economics": 40.79
+      },
+      "tokenRates": {
+        "input": 0.3,
+        "output": 1.2,
+        "context": 1048576,
+        "read": 0.006,
+        "write": 0.6
+      }
+    },
+    {
       "id": "bbc2ffea-cf6b-43be-8c41-1769347e234d",
       "slug": "claude-sonnet-5-5-low",
       "name": "Claude Sonnet 5.5 (Low, Default Fallback)",
@@ -3179,7 +3378,7 @@
       },
       "intelligenceIndex": 23.0915454560917,
       "cost": 0.6284054090739423,
-      "timeSec": 198.32,
+      "timeSec": 197.85,
       "costBreakdown": {
         "input": 0.35699,
         "nonCacheInput": 0.00019,
@@ -3240,22 +3439,22 @@
         {
           "host": "Microsoft Azure",
           "cost": 0.58676,
-          "timeSec": 198.7
+          "timeSec": 199.1
         },
         {
           "host": "Amazon Bedrock",
           "cost": 0.58822,
-          "timeSec": 197.1
+          "timeSec": 197.4
         },
         {
           "host": "Anthropic",
           "cost": 0.62841,
-          "timeSec": 198.3
+          "timeSec": 197.8
         },
         {
           "host": "Google",
           "cost": 1.51066,
-          "timeSec": 190
+          "timeSec": 189
         }
       ]
     },
@@ -3286,7 +3485,7 @@
       },
       "intelligenceIndex": 51.0594778465979,
       "cost": 0.6483269773873895,
-      "timeSec": 311.79,
+      "timeSec": 303.48,
       "costBreakdown": {
         "input": 0.40974,
         "nonCacheInput": 0.00017,
@@ -3386,7 +3585,7 @@
       },
       "intelligenceIndex": 31.3714567426907,
       "cost": 0.692685554173682,
-      "timeSec": 588.55,
+      "timeSec": 583,
       "costBreakdown": {
         "input": 0.50238,
         "nonCacheInput": 0.00002,
@@ -3453,17 +3652,17 @@
         {
           "host": "DeepInfra",
           "cost": 0.22365,
-          "timeSec": 782.5
+          "timeSec": 766.7
         },
         {
           "host": "DigitalOcean",
           "cost": 0.25949,
-          "timeSec": 548.1
+          "timeSec": 545.8
         },
         {
           "host": "SiliconFlow",
           "cost": 0.26368,
-          "timeSec": 3035.3
+          "timeSec": 2985.6
         },
         {
           "host": "Bitdeer AI",
@@ -3473,22 +3672,22 @@
         {
           "host": "GMI",
           "cost": 0.30341,
-          "timeSec": 216.6
+          "timeSec": 227.5
         },
         {
           "host": "Wafer",
           "cost": 0.34594,
-          "timeSec": 766.9
+          "timeSec": 745.1
         },
         {
           "host": "PrimaLabs",
           "cost": 0.40372,
-          "timeSec": 944.5
+          "timeSec": 861.3
         },
         {
           "host": "CoreWeave",
           "cost": 0.48169,
-          "timeSec": 566.9
+          "timeSec": 563.5
         }
       ],
       "livebench": {
@@ -3536,7 +3735,7 @@
       },
       "intelligenceIndex": 12.5096467208245,
       "cost": 0.7025239523397507,
-      "timeSec": 321.71,
+      "timeSec": 317.29,
       "costBreakdown": {
         "input": 0.64522,
         "nonCacheInput": 0.00001,
@@ -3603,32 +3802,32 @@
         {
           "host": "PrimaLabs (NVFP4)",
           "cost": 0.29642,
-          "timeSec": 321.7
+          "timeSec": 317.3
         },
         {
           "host": "CoreWeave (NVFP4)",
           "cost": 0.32285,
-          "timeSec": 201.6
+          "timeSec": 198.2
         },
         {
           "host": "Baseten",
           "cost": 0.51975,
-          "timeSec": 226.7
+          "timeSec": 223.4
         },
         {
           "host": "DeepInfra",
           "cost": 0.63073,
-          "timeSec": 275.7
+          "timeSec": 268
         },
         {
           "host": "Crusoe",
           "cost": 0.89974,
-          "timeSec": 396.4
+          "timeSec": 386
         },
         {
           "host": "Bitdeer AI",
           "cost": 0.90498,
-          "timeSec": 405.3
+          "timeSec": 401.1
         },
         {
           "host": "Together AI (NVFP4)",
@@ -3638,7 +3837,7 @@
         {
           "host": "DigitalOcean",
           "cost": 1.62381,
-          "timeSec": 829.7
+          "timeSec": 828.6
         }
       ],
       "tokenRates": {
@@ -3687,7 +3886,7 @@
       },
       "intelligenceIndex": 19.0080106895478,
       "cost": 0.7198458871027982,
-      "timeSec": 1955.2,
+      "timeSec": 1841.05,
       "costBreakdown": {
         "input": 0.60911,
         "nonCacheInput": 0.00001,
@@ -3754,12 +3953,12 @@
         {
           "host": "DeepInfra",
           "cost": 0.60366,
-          "timeSec": 791.4
+          "timeSec": 776.2
         },
         {
           "host": "Thinking Machines",
           "cost": 0.71985,
-          "timeSec": 1955.2
+          "timeSec": 1841
         }
       ],
       "tokenRates": {
@@ -3782,6 +3981,142 @@
         "dataAnalysis": 71.6,
         "research": 71.8,
         "design": 73.8
+      }
+    },
+    {
+      "id": "24b0b301-21de-4a84-804a-00634d169703",
+      "slug": "deepseek-v4-1-flash-non-reasoning",
+      "name": "DeepSeek V4.1 Flash 1214 (Non-reasoning)",
+      "shortName": "DeepSeek V4.1 Flash 1214 (non-reasoning)",
+      "creator": {
+        "name": "DeepSeek",
+        "color": "#2243e6"
+      },
+      "isReasoning": false,
+      "isOpenWeights": true,
+      "deprecated": false,
+      "releaseDate": "2026-12-14",
+      "openLicense": "permissive",
+      "parametersB": 552,
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "deepseek-v4-1-flash",
+        "name": "DeepSeek V4.1 Flash 1214"
+      },
+      "intelligenceIndex": 25.3196878258885,
+      "cost": 0.7215580454735404,
+      "timeSec": 543.73,
+      "costBreakdown": {
+        "input": 0.58892,
+        "nonCacheInput": 0.00002,
+        "cacheRead": 0.25542,
+        "cacheWrite": 0.33348,
+        "reasoning": 0,
+        "answer": 0.13264
+      },
+      "outTokens": {
+        "reasoning": 0,
+        "answer": 110532,
+        "total": 110532
+      },
+      "subscores": {
+        "frontierCode": 15.44,
+        "terminalBench": 28.79,
+        "hleDiamond": 6.7,
+        "critptAgentic": 9,
+        "science": 17.62,
+        "physics": 0.55,
+        "omniscience": 26.03,
+        "hallucination": 41.91,
+        "mlcr": null,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 18.4,
+        "frontierCode": 15.44,
+        "terminal4": 28.79,
+        "critptAgent": 9,
+        "automation": 52.13,
+        "hleDiamond": 6.7,
+        "science": 17.62,
+        "physics": 0.55,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "expertElo": {
+        "gdpval": null,
+        "briefcase": 1528.9,
+        "aa3d": null,
+        "code2video": null
+      },
+      "personality": {
+        "slop": 60.1,
+        "warmth": 44.8,
+        "imagination": 50.6,
+        "expressiveness": 42.8
+      },
+      "domainScores": {
+        "finance": 39.95,
+        "strategy": 40.68,
+        "legal": 33.19,
+        "healthcare": null,
+        "engineering": 28.27,
+        "economics": 34.52
+      },
+      "providers": [
+        {
+          "host": "SiliconFlow",
+          "cost": 0.11503,
+          "timeSec": 1124
+        },
+        {
+          "host": "Bitdeer AI",
+          "cost": 0.16436,
+          "timeSec": 294.1
+        },
+        {
+          "host": "DeepInfra",
+          "cost": 0.18316,
+          "timeSec": 627.1
+        },
+        {
+          "host": "DigitalOcean",
+          "cost": 0.22931,
+          "timeSec": 838.9
+        },
+        {
+          "host": "CoreWeave",
+          "cost": 0.28385,
+          "timeSec": 383.5
+        },
+        {
+          "host": "Fireworks",
+          "cost": 0.30974,
+          "timeSec": 542
+        },
+        {
+          "host": "Wafer",
+          "cost": 0.36661,
+          "timeSec": 567.1
+        },
+        {
+          "host": "Baseten",
+          "cost": 0.38452,
+          "timeSec": 560.7
+        }
+      ],
+      "tokenRates": {
+        "input": 0.3,
+        "output": 1.2,
+        "context": 1000000,
+        "read": 0.006
       }
     },
     {
@@ -3811,7 +4146,7 @@
       },
       "intelligenceIndex": 51.7941421673906,
       "cost": 0.7326194437725491,
-      "timeSec": 357.19,
+      "timeSec": 348.68,
       "costBreakdown": {
         "input": 0.45386,
         "nonCacheInput": 0.00017,
@@ -3909,7 +4244,7 @@
       },
       "intelligenceIndex": 49.0657375386896,
       "cost": 0.7409643101756117,
-      "timeSec": 205.95,
+      "timeSec": 204.85,
       "costBreakdown": {
         "input": 0.42037,
         "nonCacheInput": 0.00019,
@@ -4098,7 +4433,7 @@
       },
       "intelligenceIndex": 28.9112183936716,
       "cost": 0.7853616962612058,
-      "timeSec": 673.5,
+      "timeSec": 672.45,
       "costBreakdown": {
         "input": 0.63573,
         "nonCacheInput": 0.00001,
@@ -4169,6 +4504,98 @@
       }
     },
     {
+      "id": "8bcfc967-af28-48bc-b5a7-1ac3cc693d6e",
+      "slug": "kimi-k3-2-flash-high",
+      "name": "Kimi K3.2 Flash (High)",
+      "shortName": "Kimi K3.2 Flash (high)",
+      "creator": {
+        "name": "Kimi",
+        "color": "#047AFE"
+      },
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "deprecated": false,
+      "releaseDate": "2026-12-21",
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "kimi-k3-2-flash",
+        "name": "Kimi K3.2 Flash"
+      },
+      "effort": {
+        "slug": "high",
+        "label": "high",
+        "level": 40
+      },
+      "intelligenceIndex": 39.4676788231214,
+      "cost": 0.7998951434622843,
+      "timeSec": 874.62,
+      "costBreakdown": {
+        "input": 0.6328,
+        "nonCacheInput": 0.00003,
+        "cacheRead": 0.13525,
+        "cacheWrite": 0.49752,
+        "reasoning": 0.09026,
+        "answer": 0.07683
+      },
+      "outTokens": {
+        "reasoning": 75218,
+        "answer": 64028,
+        "total": 139246
+      },
+      "subscores": {
+        "frontierCode": 25.01,
+        "terminalBench": 54.55,
+        "hleDiamond": 27.5,
+        "critptAgentic": null,
+        "science": 38.57,
+        "physics": 7.57,
+        "omniscience": 34.9,
+        "hallucination": 59.7,
+        "mlcr": null,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 50.4,
+        "frontierCode": 25.01,
+        "terminal4": 54.55,
+        "critptAgent": null,
+        "automation": 74.8,
+        "hleDiamond": 27.5,
+        "science": 38.57,
+        "physics": 7.57,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "expertElo": {
+        "gdpval": null,
+        "briefcase": 1727.1,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 46.46,
+        "strategy": 55.43,
+        "legal": 43.31,
+        "healthcare": null,
+        "engineering": 40.91,
+        "economics": 45.87
+      },
+      "tokenRates": {
+        "input": 0.3,
+        "output": 1.2,
+        "context": 1048576,
+        "read": 0.006,
+        "write": 0.6
+      }
+    },
+    {
       "id": "20829974-af06-497e-9f42-77fb958d43b9",
       "slug": "claude-haiku-5-5-high",
       "name": "Claude Haiku 5.5 (High)",
@@ -4195,7 +4622,7 @@
       },
       "intelligenceIndex": 26.2634377735964,
       "cost": 0.8364541133045714,
-      "timeSec": 482.22,
+      "timeSec": 481.19,
       "costBreakdown": {
         "input": 0.63423,
         "nonCacheInput": 0.00001,
@@ -4289,7 +4716,7 @@
       },
       "intelligenceIndex": 39.9245351842949,
       "cost": 0.9090321491124984,
-      "timeSec": 200.67,
+      "timeSec": 199.76,
       "costBreakdown": {
         "input": 0.57696,
         "nonCacheInput": 0.00013,
@@ -4380,7 +4807,7 @@
       },
       "intelligenceIndex": 37.5222702669219,
       "cost": 0.9187870275905776,
-      "timeSec": 2012.62,
+      "timeSec": 1992.97,
       "costBreakdown": {
         "input": 0.78029,
         "nonCacheInput": 0.00001,
@@ -4477,7 +4904,7 @@
       },
       "intelligenceIndex": 27.8701246680907,
       "cost": 0.9412243220212245,
-      "timeSec": 284.91,
+      "timeSec": 283.72,
       "costBreakdown": {
         "input": 0.55248,
         "nonCacheInput": 0.00019,
@@ -4570,7 +4997,7 @@
       },
       "intelligenceIndex": 36.3880762802963,
       "cost": 0.9497006705232149,
-      "timeSec": 241.99,
+      "timeSec": 240.28,
       "costBreakdown": {
         "input": 0.60703,
         "nonCacheInput": 0.00111,
@@ -4635,6 +5062,98 @@
       }
     },
     {
+      "id": "b36a1ebd-b5f3-439c-acd6-1384171db8ed",
+      "slug": "kimi-k3-2-flash-xhigh",
+      "name": "Kimi K3.2 Flash (Xhigh)",
+      "shortName": "Kimi K3.2 Flash (xhigh)",
+      "creator": {
+        "name": "Kimi",
+        "color": "#047AFE"
+      },
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "deprecated": false,
+      "releaseDate": "2026-12-21",
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "kimi-k3-2-flash",
+        "name": "Kimi K3.2 Flash"
+      },
+      "effort": {
+        "slug": "xhigh",
+        "label": "xhigh",
+        "level": 50
+      },
+      "intelligenceIndex": 40.6808312612742,
+      "cost": 0.963994163635046,
+      "timeSec": 1218.28,
+      "costBreakdown": {
+        "input": 0.74845,
+        "nonCacheInput": 0.00003,
+        "cacheRead": 0.15657,
+        "cacheWrite": 0.59186,
+        "reasoning": 0.12063,
+        "answer": 0.09491
+      },
+      "outTokens": {
+        "reasoning": 100529,
+        "answer": 79089,
+        "total": 179618
+      },
+      "subscores": {
+        "frontierCode": 29.3,
+        "terminalBench": 52.53,
+        "hleDiamond": 34,
+        "critptAgentic": null,
+        "science": 33.33,
+        "physics": 13.89,
+        "omniscience": 35.9,
+        "hallucination": 55.69,
+        "mlcr": null,
+        "mmmuPro": null,
+        "ifbench": null
+      },
+      "frontierScores": {
+        "gdpPdf": 49.4,
+        "frontierCode": 29.3,
+        "terminal4": 52.53,
+        "critptAgent": null,
+        "automation": 76.4,
+        "hleDiamond": 34,
+        "science": 33.33,
+        "physics": 13.89,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "expertElo": {
+        "gdpval": null,
+        "briefcase": 1719.9,
+        "aa3d": null,
+        "code2video": null
+      },
+      "domainScores": {
+        "finance": 49.24,
+        "strategy": 56.15,
+        "legal": 44.29,
+        "healthcare": null,
+        "engineering": 42.96,
+        "economics": 48.41
+      },
+      "tokenRates": {
+        "input": 0.3,
+        "output": 1.2,
+        "context": 1048576,
+        "read": 0.006,
+        "write": 0.6
+      }
+    },
+    {
       "id": "44cb7922-27b5-4333-b054-108e6178a519",
       "slug": "mistral-5-0-flash",
       "name": "Mistral 5 Flash (Max)",
@@ -4663,7 +5182,7 @@
       },
       "intelligenceIndex": 36.7367742815907,
       "cost": 0.9659074401496406,
-      "timeSec": 837.04,
+      "timeSec": 835.62,
       "costBreakdown": {
         "input": 0.88509,
         "nonCacheInput": 0.00002,
@@ -4777,7 +5296,7 @@
       },
       "intelligenceIndex": 38.7964784032115,
       "cost": 1.0164353217586686,
-      "timeSec": 216.62,
+      "timeSec": 216.66,
       "costBreakdown": {
         "input": 0.63221,
         "nonCacheInput": 0.00027,
@@ -4869,7 +5388,7 @@
       },
       "intelligenceIndex": 47.0572821758839,
       "cost": 1.0770336416677129,
-      "timeSec": 910.36,
+      "timeSec": 893.7,
       "costBreakdown": {
         "input": 0.74543,
         "nonCacheInput": 0.00008,
@@ -4980,7 +5499,7 @@
       },
       "intelligenceIndex": 22.7560738813961,
       "cost": 1.0947637891702389,
-      "timeSec": 772.46,
+      "timeSec": 732.28,
       "costBreakdown": {
         "input": 1.00383,
         "nonCacheInput": 0,
@@ -5079,7 +5598,7 @@
       },
       "intelligenceIndex": 37.4344274081691,
       "cost": 1.1384999229271155,
-      "timeSec": 1275.46,
+      "timeSec": 1223.49,
       "costBreakdown": {
         "input": 0.80397,
         "nonCacheInput": 0.00002,
@@ -5176,7 +5695,7 @@
       },
       "intelligenceIndex": 53.8089402758824,
       "cost": 1.142096342383229,
-      "timeSec": 567.25,
+      "timeSec": 549.56,
       "costBreakdown": {
         "input": 0.68831,
         "nonCacheInput": 0.00017,
@@ -5243,17 +5762,17 @@
         {
           "host": "OpenAI",
           "cost": 1.1421,
-          "timeSec": 567.2
+          "timeSec": 549.6
         },
         {
           "host": "OpenAI (Fast)",
           "cost": 2.24988,
-          "timeSec": 405.8
+          "timeSec": 410.8
         },
         {
           "host": "OpenAI (Ultrafast)",
           "cost": 3.41638,
-          "timeSec": 285.7
+          "timeSec": 285
         }
       ],
       "tokenRates": {
@@ -5306,7 +5825,7 @@
       },
       "intelligenceIndex": 31.7665146569328,
       "cost": 1.1643154296254485,
-      "timeSec": 222.73,
+      "timeSec": 222.08,
       "costBreakdown": {
         "input": 0.68832,
         "nonCacheInput": 0.00038,
@@ -5367,7 +5886,7 @@
         {
           "host": "Anthropic",
           "cost": 1.16432,
-          "timeSec": 222.7
+          "timeSec": 222.1
         },
         {
           "host": "Amazon Bedrock",
@@ -5382,7 +5901,7 @@
         {
           "host": "Google",
           "cost": 3.06347,
-          "timeSec": 231.2
+          "timeSec": 230.5
         }
       ]
     },
@@ -5415,7 +5934,7 @@
       },
       "intelligenceIndex": 39.5650351114304,
       "cost": 1.1724037547535622,
-      "timeSec": 1363.14,
+      "timeSec": 1362.01,
       "costBreakdown": {
         "input": 0.8215,
         "nonCacheInput": 0.00002,
@@ -5482,42 +6001,42 @@
         {
           "host": "SiliconFlow",
           "cost": 0.209,
-          "timeSec": 1623.7
+          "timeSec": 1534.1
         },
         {
           "host": "DeepInfra",
           "cost": 0.31976,
-          "timeSec": 1713.7
+          "timeSec": 1645.5
         },
         {
           "host": "Bitdeer AI",
           "cost": 0.39342,
-          "timeSec": 753.1
+          "timeSec": 740
         },
         {
           "host": "Makora",
           "cost": 0.39768,
-          "timeSec": 2297.4
+          "timeSec": 2259.4
         },
         {
           "host": "Parasail",
           "cost": 0.44944,
-          "timeSec": 1300.6
+          "timeSec": 1235.1
         },
         {
           "host": "CoreWeave",
           "cost": 0.45502,
-          "timeSec": 1130.1
+          "timeSec": 1134.3
         },
         {
           "host": "Fireworks",
           "cost": 0.49069,
-          "timeSec": 1246.1
+          "timeSec": 1221
         },
         {
           "host": "DigitalOcean",
           "cost": 0.49768,
-          "timeSec": 1036.1
+          "timeSec": 1050.3
         }
       ],
       "tokenRates": {
@@ -5571,7 +6090,7 @@
       },
       "intelligenceIndex": 32.2165328078716,
       "cost": 1.1883478037488475,
-      "timeSec": 941.87,
+      "timeSec": 929.63,
       "costBreakdown": {
         "input": 0.9741,
         "nonCacheInput": 0.00006,
@@ -5669,7 +6188,7 @@
       },
       "intelligenceIndex": 37.8277340231236,
       "cost": 1.1946641904733912,
-      "timeSec": 1698.41,
+      "timeSec": 1741.82,
       "costBreakdown": {
         "input": 0.78343,
         "nonCacheInput": 0.00009,
@@ -5762,7 +6281,7 @@
       },
       "intelligenceIndex": 53.6787721354343,
       "cost": 1.2046366794000396,
-      "timeSec": 178.62,
+      "timeSec": 170.47,
       "costBreakdown": {
         "input": 0.81084,
         "nonCacheInput": 0.00067,
@@ -5856,7 +6375,7 @@
       },
       "intelligenceIndex": 25.8963797387377,
       "cost": 1.25523963888213,
-      "timeSec": 2214.73,
+      "timeSec": 2172.18,
       "costBreakdown": {
         "input": 1.18843,
         "nonCacheInput": 0.00001,
@@ -5923,42 +6442,42 @@
         {
           "host": "GMI",
           "cost": 0.42066,
-          "timeSec": 229
+          "timeSec": 226.5
         },
         {
           "host": "Bitdeer AI",
           "cost": 0.55384,
-          "timeSec": 618.1
+          "timeSec": 549.8
         },
         {
           "host": "CoreWeave",
           "cost": 0.57346,
-          "timeSec": 450.8
+          "timeSec": 436.9
         },
         {
           "host": "Wafer",
           "cost": 0.74956,
-          "timeSec": 881.2
+          "timeSec": 869.1
         },
         {
           "host": "Fireworks",
           "cost": 0.80242,
-          "timeSec": 1062.5
+          "timeSec": 1047.7
         },
         {
           "host": "Databricks",
           "cost": 0.80846,
-          "timeSec": 1130.8
+          "timeSec": 1108.5
         },
         {
           "host": "LithosAI (FP4)",
           "cost": 0.81706,
-          "timeSec": 132.4
+          "timeSec": 126.1
         },
         {
           "host": "DigitalOcean",
           "cost": 0.85202,
-          "timeSec": 738.2
+          "timeSec": 728.4
         }
       ],
       "tokenRates": {
@@ -6010,7 +6529,7 @@
       },
       "intelligenceIndex": 31.206458614232,
       "cost": 1.3288692979632148,
-      "timeSec": 683.26,
+      "timeSec": 682.93,
       "costBreakdown": {
         "input": 1.00512,
         "nonCacheInput": 0.00001,
@@ -6104,7 +6623,7 @@
       },
       "intelligenceIndex": 27.8827352044188,
       "cost": 1.3905993682421482,
-      "timeSec": 1612.38,
+      "timeSec": 1597.74,
       "costBreakdown": {
         "input": 1.18806,
         "nonCacheInput": 0.00002,
@@ -6171,32 +6690,32 @@
         {
           "host": "DeepInfra",
           "cost": 1.35599,
-          "timeSec": 839.8
+          "timeSec": 775.6
         },
         {
           "host": "DigitalOcean",
           "cost": 1.38147,
-          "timeSec": 538.9
+          "timeSec": 547.5
         },
         {
           "host": "Thinking Machines",
           "cost": 1.3906,
-          "timeSec": 1612.4
+          "timeSec": 1597.7
         },
         {
           "host": "Together AI",
           "cost": 1.54488,
-          "timeSec": 561.2
+          "timeSec": 575.1
         },
         {
           "host": "Fireworks",
           "cost": 2.01358,
-          "timeSec": 1586.7
+          "timeSec": 1412.1
         },
         {
           "host": "Nebius",
           "cost": 2.33757,
-          "timeSec": 1424
+          "timeSec": 1350.8
         }
       ],
       "tokenRates": {
@@ -6248,7 +6767,7 @@
       },
       "intelligenceIndex": 54.2498241094267,
       "cost": 1.4245657091622699,
-      "timeSec": 358.87,
+      "timeSec": 356.91,
       "costBreakdown": {
         "input": 0.85724,
         "nonCacheInput": 0.00019,
@@ -6340,7 +6859,7 @@
       },
       "intelligenceIndex": 58.7071304407288,
       "cost": 1.4431539012653907,
-      "timeSec": 268.42,
+      "timeSec": 266.74,
       "costBreakdown": {
         "input": 0.81966,
         "nonCacheInput": 0.00039,
@@ -6432,7 +6951,7 @@
       },
       "intelligenceIndex": 58.9123694324357,
       "cost": 1.6224370061720166,
-      "timeSec": 292.08,
+      "timeSec": 291.52,
       "costBreakdown": {
         "input": 0.92595,
         "nonCacheInput": 0.00039,
@@ -6624,7 +7143,7 @@
       },
       "intelligenceIndex": 24.4039183130241,
       "cost": 1.7885600364519694,
-      "timeSec": 919.53,
+      "timeSec": 905.96,
       "costBreakdown": {
         "input": 1.57731,
         "nonCacheInput": 0.00005,
@@ -6738,7 +7257,7 @@
       },
       "intelligenceIndex": 43.3937687997794,
       "cost": 1.7981760513305751,
-      "timeSec": 2334.91,
+      "timeSec": 2446.31,
       "costBreakdown": {
         "input": 1.2344,
         "nonCacheInput": 0.0001,
@@ -6805,12 +7324,12 @@
         {
           "host": "MiniMax",
           "cost": 1.79818,
-          "timeSec": 2334.9
+          "timeSec": 2446.3
         },
         {
           "host": "Modal",
           "cost": 2.06612,
-          "timeSec": 1352.1
+          "timeSec": 1352.8
         }
       ],
       "tokenRates": {
@@ -6858,7 +7377,7 @@
       },
       "intelligenceIndex": 36.5511156943619,
       "cost": 1.897017643364982,
-      "timeSec": 380.1,
+      "timeSec": 382.69,
       "costBreakdown": {
         "input": 1.72748,
         "nonCacheInput": 0.00006,
@@ -6955,7 +7474,7 @@
       },
       "intelligenceIndex": 37.6668881691849,
       "cost": 1.9795951107128391,
-      "timeSec": 531.66,
+      "timeSec": 531.76,
       "costBreakdown": {
         "input": 1.24883,
         "nonCacheInput": 0.00019,
@@ -7034,7 +7553,7 @@
       },
       "intelligenceIndex": 35.0742516666963,
       "cost": 2.1539456936012806,
-      "timeSec": 604.04,
+      "timeSec": 604.2,
       "costBreakdown": {
         "input": 1.56788,
         "nonCacheInput": 0.00005,
@@ -7101,17 +7620,17 @@
         {
           "host": "PrimaLabs",
           "cost": 1.76588,
-          "timeSec": 967.1
+          "timeSec": 936.1
         },
         {
           "host": "Wafer",
           "cost": 1.83624,
-          "timeSec": 1090.5
+          "timeSec": 1057
         },
         {
           "host": "Amazon Bedrock",
           "cost": 2.15395,
-          "timeSec": 604
+          "timeSec": 604.2
         }
       ],
       "tokenRates": {
@@ -7166,7 +7685,7 @@
       },
       "intelligenceIndex": 47.2728301231341,
       "cost": 2.1888273418462068,
-      "timeSec": 528.45,
+      "timeSec": 532.16,
       "costBreakdown": {
         "input": 1.45892,
         "nonCacheInput": 0.00688,
@@ -7257,7 +7776,7 @@
       },
       "intelligenceIndex": 61.2017898455013,
       "cost": 2.198452817470491,
-      "timeSec": 385.37,
+      "timeSec": 383.96,
       "costBreakdown": {
         "input": 1.28952,
         "nonCacheInput": 0.00038,
@@ -7351,7 +7870,7 @@
       },
       "intelligenceIndex": 50.0758202059422,
       "cost": 2.251174174930164,
-      "timeSec": 450.42,
+      "timeSec": 440.22,
       "costBreakdown": {
         "input": 1.52851,
         "nonCacheInput": 0.00215,
@@ -7442,7 +7961,7 @@
       },
       "intelligenceIndex": 34.1524263353636,
       "cost": 2.2750983224542622,
-      "timeSec": 1101.31,
+      "timeSec": 1100.89,
       "costBreakdown": {
         "input": 1.69152,
         "nonCacheInput": 0.00001,
@@ -7556,7 +8075,7 @@
       },
       "intelligenceIndex": 39.4395314368925,
       "cost": 2.38276618713273,
-      "timeSec": 1428.5,
+      "timeSec": 1406.48,
       "costBreakdown": {
         "input": 1.84557,
         "nonCacheInput": 0.00012,
@@ -7670,7 +8189,7 @@
       },
       "intelligenceIndex": 57.6399601431962,
       "cost": 2.3933678368937565,
-      "timeSec": 304.17,
+      "timeSec": 297.39,
       "costBreakdown": {
         "input": 1.71083,
         "nonCacheInput": 0.00067,
@@ -7765,7 +8284,7 @@
       },
       "intelligenceIndex": 30.9563487396769,
       "cost": 2.7711890591280612,
-      "timeSec": 385.35,
+      "timeSec": 378.03,
       "costBreakdown": {
         "input": 2.68173,
         "nonCacheInput": 0.00002,
@@ -7877,7 +8396,7 @@
       },
       "intelligenceIndex": 57.3980468690018,
       "cost": 2.8417085663521866,
-      "timeSec": 629.16,
+      "timeSec": 630.18,
       "costBreakdown": {
         "input": 1.83826,
         "nonCacheInput": 0.00019,
@@ -7969,7 +8488,7 @@
       },
       "intelligenceIndex": 44.7075793419515,
       "cost": 2.911699442759619,
-      "timeSec": 502.51,
+      "timeSec": 502.61,
       "costBreakdown": {
         "input": 1.83766,
         "nonCacheInput": 0.00038,
@@ -8056,7 +8575,7 @@
       },
       "intelligenceIndex": 58.9294033955331,
       "cost": 3.3755261975051627,
-      "timeSec": 470.21,
+      "timeSec": 449.7,
       "costBreakdown": {
         "input": 2.41774,
         "nonCacheInput": 0.00067,
@@ -8148,7 +8667,7 @@
       },
       "intelligenceIndex": 62.0567375476528,
       "cost": 3.4765093825899216,
-      "timeSec": 584.95,
+      "timeSec": 585.63,
       "costBreakdown": {
         "input": 2.0932,
         "nonCacheInput": 0.00038,
@@ -8242,7 +8761,7 @@
       },
       "intelligenceIndex": 50.5078511325897,
       "cost": 3.5805442952239996,
-      "timeSec": 469.96,
+      "timeSec": 460.31,
       "costBreakdown": {
         "input": 2.72508,
         "nonCacheInput": 0.00153,
@@ -8334,7 +8853,7 @@
       },
       "intelligenceIndex": 50.6421645700685,
       "cost": 3.740068716829696,
-      "timeSec": 434.34,
+      "timeSec": 435.98,
       "costBreakdown": {
         "input": 1.91926,
         "nonCacheInput": 0.00075,
@@ -8428,7 +8947,7 @@
       },
       "intelligenceIndex": 50.8867628376171,
       "cost": 3.740931247150362,
-      "timeSec": 944.89,
+      "timeSec": 954.78,
       "costBreakdown": {
         "input": 2.44937,
         "nonCacheInput": 0.03747,
@@ -8542,7 +9061,7 @@
       },
       "intelligenceIndex": 55.3116012239496,
       "cost": 3.798397103544624,
-      "timeSec": 753.26,
+      "timeSec": 767.46,
       "costBreakdown": {
         "input": 2.55304,
         "nonCacheInput": 0.04048,
@@ -8654,7 +9173,7 @@
       },
       "intelligenceIndex": 47.6419973115874,
       "cost": 4.166621663755001,
-      "timeSec": 644.45,
+      "timeSec": 646.42,
       "costBreakdown": {
         "input": 2.69539,
         "nonCacheInput": 0.00038,
@@ -8741,7 +9260,7 @@
       },
       "intelligenceIndex": 56.8318463351923,
       "cost": 4.3636853556481725,
-      "timeSec": 848.94,
+      "timeSec": 852.38,
       "costBreakdown": {
         "input": 2.82647,
         "nonCacheInput": 0.00959,
@@ -8833,7 +9352,7 @@
       },
       "intelligenceIndex": 27.884776826714,
       "cost": 4.37789523687117,
-      "timeSec": 760.62,
+      "timeSec": 737.83,
       "costBreakdown": {
         "input": 4.05183,
         "nonCacheInput": 0.00075,
@@ -8926,7 +9445,7 @@
       },
       "intelligenceIndex": 43.1575362954712,
       "cost": 4.552916161504331,
-      "timeSec": 2301.19,
+      "timeSec": 2287.62,
       "costBreakdown": {
         "input": 3.75466,
         "nonCacheInput": 0.00021,
@@ -8993,42 +9512,42 @@
         {
           "host": "Inco (Fast)",
           "cost": 2.52947,
-          "timeSec": 598.5
+          "timeSec": 582
         },
         {
           "host": "PrimaLabs",
           "cost": 2.81524,
-          "timeSec": 541.8
+          "timeSec": 545.3
         },
         {
           "host": "Wafer",
           "cost": 3.89335,
-          "timeSec": 784.8
+          "timeSec": 747.9
         },
         {
           "host": "Fireworks",
           "cost": 3.91661,
-          "timeSec": 853.9
+          "timeSec": 830.8
         },
         {
           "host": "Modal",
           "cost": 3.91955,
-          "timeSec": 525
+          "timeSec": 490
         },
         {
           "host": "Systalyze",
           "cost": 3.92005,
-          "timeSec": 209.1
+          "timeSec": 208.5
         },
         {
           "host": "Inco",
           "cost": 3.92911,
-          "timeSec": 1375.2
+          "timeSec": 1334.9
         },
         {
           "host": "Verda",
           "cost": 3.95569,
-          "timeSec": 1068.4
+          "timeSec": 1079.7
         }
       ],
       "tokenRates": {
@@ -9080,7 +9599,7 @@
       },
       "intelligenceIndex": 53.638650087941,
       "cost": 4.574961487742199,
-      "timeSec": 521.38,
+      "timeSec": 511.97,
       "costBreakdown": {
         "input": 2.39975,
         "nonCacheInput": 0.00075,
@@ -9172,7 +9691,7 @@
       },
       "intelligenceIndex": 46.3952173084171,
       "cost": 4.941123474378326,
-      "timeSec": 1063.99,
+      "timeSec": 1063.58,
       "costBreakdown": {
         "input": 3.42605,
         "nonCacheInput": 0.00019,
@@ -9259,7 +9778,7 @@
       },
       "intelligenceIndex": 36.7372685996199,
       "cost": 5.636612955189533,
-      "timeSec": 356.7,
+      "timeSec": 355.14,
       "costBreakdown": {
         "input": 3.91785,
         "nonCacheInput": 0.0003,
@@ -9348,7 +9867,7 @@
       },
       "intelligenceIndex": 29.5380824027701,
       "cost": 6.254458152486466,
-      "timeSec": 2426.22,
+      "timeSec": 2409.47,
       "costBreakdown": {
         "input": 6.01427,
         "nonCacheInput": 0.00002,
@@ -9439,7 +9958,7 @@
       },
       "intelligenceIndex": 53.5729037882185,
       "cost": 7.398021526556972,
-      "timeSec": 1130.44,
+      "timeSec": 1134.8,
       "costBreakdown": {
         "input": 4.88323,
         "nonCacheInput": 0.00038,
@@ -9526,7 +10045,7 @@
       },
       "intelligenceIndex": 53.4660820958358,
       "cost": 7.446190836291928,
-      "timeSec": 1468.2,
+      "timeSec": 1481.92,
       "costBreakdown": {
         "input": 5.15477,
         "nonCacheInput": 0.011,
@@ -9618,7 +10137,7 @@
       },
       "intelligenceIndex": 59.3083817933741,
       "cost": 7.961836977947741,
-      "timeSec": 1322.75,
+      "timeSec": 1322.79,
       "costBreakdown": {
         "input": 5.72996,
         "nonCacheInput": 0.00018,
@@ -9733,7 +10252,7 @@
       },
       "intelligenceIndex": 50.2886005279265,
       "cost": 8.050356256834489,
-      "timeSec": 1251.7,
+      "timeSec": 1244.71,
       "costBreakdown": {
         "input": 6.20484,
         "nonCacheInput": 0.01091,
@@ -9827,7 +10346,7 @@
       },
       "intelligenceIndex": 40.3102676643246,
       "cost": 8.31856955625944,
-      "timeSec": 471.62,
+      "timeSec": 460.11,
       "costBreakdown": {
         "input": 5.98493,
         "nonCacheInput": 0.0003,
@@ -9942,7 +10461,7 @@
       },
       "intelligenceIndex": 26.548212711893,
       "cost": 8.417224186098247,
-      "timeSec": 551.78,
+      "timeSec": 492.88,
       "costBreakdown": {
         "input": 8.20633,
         "nonCacheInput": 0.00011,
@@ -10035,7 +10554,7 @@
       },
       "intelligenceIndex": 61.4582919833131,
       "cost": 8.705127900525158,
-      "timeSec": 988.2,
+      "timeSec": 945.25,
       "costBreakdown": {
         "input": 6.52187,
         "nonCacheInput": 0.00067,
@@ -10150,7 +10669,7 @@
       },
       "intelligenceIndex": 55.3158529821156,
       "cost": 8.746133994511503,
-      "timeSec": 1830.11,
+      "timeSec": 1810.53,
       "costBreakdown": {
         "input": 6.07298,
         "nonCacheInput": 0.02806,
@@ -10266,7 +10785,7 @@
       },
       "intelligenceIndex": 37.1729820912623,
       "cost": 9.249239360563449,
-      "timeSec": 852.33,
+      "timeSec": 804.22,
       "costBreakdown": {
         "input": 8.86689,
         "nonCacheInput": 0.00011,
@@ -10333,42 +10852,42 @@
         {
           "host": "Multiverse Computing",
           "cost": 3.85994,
-          "timeSec": 459.2
+          "timeSec": 468.5
         },
         {
           "host": "GMI",
           "cost": 4.58426,
-          "timeSec": 1282.3
+          "timeSec": 1288
         },
         {
           "host": "Mistral",
           "cost": 4.67581,
-          "timeSec": 956.9
+          "timeSec": 952.5
         },
         {
           "host": "Baseten",
           "cost": 4.78644,
-          "timeSec": 882.2
+          "timeSec": 881.5
         },
         {
           "host": "DeepInfra",
           "cost": 5.48615,
-          "timeSec": 643.9
+          "timeSec": 679.8
         },
         {
           "host": "Wafer",
           "cost": 5.48994,
-          "timeSec": 721.8
+          "timeSec": 716.2
         },
         {
           "host": "FriendliAI",
           "cost": 5.49392,
-          "timeSec": 446.9
+          "timeSec": 438.9
         },
         {
           "host": "Crusoe",
           "cost": 6.37936,
-          "timeSec": 762.6
+          "timeSec": 749
         }
       ],
       "tokenRates": {
@@ -10422,7 +10941,7 @@
       },
       "intelligenceIndex": 59.3904493611637,
       "cost": 10.809636799319719,
-      "timeSec": 1363.64,
+      "timeSec": 1406.44,
       "costBreakdown": {
         "input": 8.43959,
         "nonCacheInput": 0.04703,
@@ -10535,7 +11054,7 @@
       },
       "intelligenceIndex": 58.0533971742478,
       "cost": 11.003059116911079,
-      "timeSec": 1133.03,
+      "timeSec": 1131.1,
       "costBreakdown": {
         "input": 6.16361,
         "nonCacheInput": 0.00075,
@@ -10627,7 +11146,7 @@
       },
       "intelligenceIndex": 65.2297308162856,
       "cost": 11.535681983331163,
-      "timeSec": 1631.65,
+      "timeSec": 1626.35,
       "costBreakdown": {
         "input": 7.51809,
         "nonCacheInput": 0.00038,
@@ -10740,7 +11259,7 @@
       },
       "intelligenceIndex": 55.1326026904028,
       "cost": 12.222114525505985,
-      "timeSec": 1726.49,
+      "timeSec": 1723.06,
       "costBreakdown": {
         "input": 8.15752,
         "nonCacheInput": 0.00038,
@@ -10807,22 +11326,22 @@
         {
           "host": "Anthropic",
           "cost": 12.22211,
-          "timeSec": 1726.5
+          "timeSec": 1723.1
         },
         {
           "host": "Amazon Bedrock",
           "cost": 12.22211,
-          "timeSec": 1798.4
+          "timeSec": 1800.3
         },
         {
           "host": "Microsoft Azure",
           "cost": 13.93715,
-          "timeSec": 1699
+          "timeSec": 1705.1
         },
         {
           "host": "Google",
           "cost": 14.37978,
-          "timeSec": 1748.3
+          "timeSec": 1773.2
         }
       ],
       "livebench": {
@@ -10868,7 +11387,7 @@
       },
       "intelligenceIndex": 52.2018477095094,
       "cost": 12.243871259266061,
-      "timeSec": 2258.32,
+      "timeSec": 2274.39,
       "costBreakdown": {
         "input": 8.75342,
         "nonCacheInput": 0.00018,
@@ -10935,22 +11454,22 @@
         {
           "host": "Amazon Bedrock",
           "cost": 10.89458,
-          "timeSec": 2380.8
+          "timeSec": 2389.5
         },
         {
           "host": "Microsoft Azure",
           "cost": 10.89568,
-          "timeSec": 2315.8
+          "timeSec": 2318.5
         },
         {
           "host": "Anthropic",
           "cost": 12.24387,
-          "timeSec": 2258.3
+          "timeSec": 2274.4
         },
         {
           "host": "Google",
           "cost": 17.66324,
-          "timeSec": 2217
+          "timeSec": 2219
         }
       ],
       "livebench": {
@@ -10996,7 +11515,7 @@
       },
       "intelligenceIndex": 33.6937905364694,
       "cost": 13.132143712540891,
-      "timeSec": 1618.84,
+      "timeSec": 1567.88,
       "costBreakdown": {
         "input": 12.32626,
         "nonCacheInput": 0.00077,
@@ -11087,7 +11606,7 @@
       },
       "intelligenceIndex": 34.3925547933829,
       "cost": 16.07420288410139,
-      "timeSec": 1947.81,
+      "timeSec": 1883.56,
       "costBreakdown": {
         "input": 15.08441,
         "nonCacheInput": 0.0006,
@@ -11199,7 +11718,7 @@
       },
       "intelligenceIndex": 59.0355135616159,
       "cost": 18.222788377117062,
-      "timeSec": 1853.35,
+      "timeSec": 1844.3,
       "costBreakdown": {
         "input": 10.33793,
         "nonCacheInput": 0.00075,
@@ -11293,7 +11812,7 @@
       },
       "intelligenceIndex": 60.7478498983591,
       "cost": 30.52837459339674,
-      "timeSec": 1785.14,
+      "timeSec": 1744.41,
       "costBreakdown": {
         "input": 26.22183,
         "nonCacheInput": 0.22483,
@@ -11385,7 +11904,7 @@
       },
       "intelligenceIndex": 61.8857992847575,
       "cost": 32.67072707296444,
-      "timeSec": 3081.58,
+      "timeSec": 3068.91,
       "costBreakdown": {
         "input": 19.38241,
         "nonCacheInput": 0.00074,
@@ -11452,22 +11971,22 @@
         {
           "host": "Anthropic (Fast)",
           "cost": 29.96017,
-          "timeSec": 1080.9
+          "timeSec": 1082.3
         },
         {
           "host": "Microsoft Azure",
           "cost": 30.57679,
-          "timeSec": 3102.6
+          "timeSec": 3101.1
         },
         {
           "host": "Anthropic",
           "cost": 32.67073,
-          "timeSec": 3081.6
+          "timeSec": 3068.9
         },
         {
           "host": "Microsoft Azure (Fast)",
           "cost": 59.62633,
-          "timeSec": 1073.1
+          "timeSec": 1076.3
         }
       ],
       "tokenRates": {
@@ -11533,7 +12052,7 @@
     }
   ],
   "tokenPriceSource": "https://artificialanalysis.ai/leaderboards/models",
-  "tokenPriceCount": 96,
+  "tokenPriceCount": 101,
   "decisionSource": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index",
   "decisionVersion": "2.1",
   "decisionCount": 40,
@@ -13563,7 +14082,7 @@
   "preferenceVersion": "2.0",
   "frontierVersion": "2.0",
   "frontierMethodologyUrl": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
-  "frontierModelCount": 109,
+  "frontierModelCount": 114,
   "frontierModels": [
     {
       "id": "bf9708d8-933d-44f6-affa-b696a7a650c9",
@@ -13591,7 +14110,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 30.8,
+      "timeSec": 30.07,
       "frontierIndex": 5.74,
       "intelligenceIndex": 5.74,
       "aaIndex": 8.92,
@@ -13612,8 +14131,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 108,
-      "frontierRank": 108,
+      "aaRank": 113,
+      "frontierRank": 113,
       "rankDelta": 0
     },
     {
@@ -13642,7 +14161,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 197.84,
+      "timeSec": 194.29,
       "frontierIndex": 12.75,
       "intelligenceIndex": 12.75,
       "aaIndex": 16.28,
@@ -13663,8 +14182,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 103,
-      "frontierRank": 102,
+      "aaRank": 108,
+      "frontierRank": 107,
       "rankDelta": 1
     },
     {
@@ -13693,7 +14212,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 294.9,
+      "timeSec": 295.91,
       "frontierIndex": 30.35,
       "intelligenceIndex": 30.35,
       "aaIndex": 33.79,
@@ -13714,8 +14233,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 69,
-      "frontierRank": 66,
+      "aaRank": 71,
+      "frontierRank": 68,
       "rankDelta": 3
     },
     {
@@ -13746,7 +14265,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 395.26,
+      "timeSec": 390.81,
       "frontierIndex": 19.24,
       "intelligenceIndex": 19.24,
       "aaIndex": 22.25,
@@ -13767,9 +14286,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 95,
-      "frontierRank": 91,
-      "rankDelta": 4
+      "aaRank": 100,
+      "frontierRank": 95,
+      "rankDelta": 5
     },
     {
       "id": "c955b262-a17f-4f1a-b097-6860b866295b",
@@ -13797,7 +14316,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 86.78,
+      "timeSec": 85.2,
       "frontierIndex": 21.7,
       "intelligenceIndex": 21.7,
       "aaIndex": 25.02,
@@ -13818,9 +14337,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 89,
-      "frontierRank": 80,
-      "rankDelta": 9
+      "aaRank": 94,
+      "frontierRank": 83,
+      "rankDelta": 11
     },
     {
       "id": "eeca496e-b9fa-4290-b47c-2ab23e1bfd87",
@@ -13848,7 +14367,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 367.08,
+      "timeSec": 363.58,
       "frontierIndex": 32.44,
       "intelligenceIndex": 32.44,
       "aaIndex": 35.7,
@@ -13869,8 +14388,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 64,
-      "frontierRank": 57,
+      "aaRank": 66,
+      "frontierRank": 59,
       "rankDelta": 7
     },
     {
@@ -13899,7 +14418,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 396.15,
+      "timeSec": 393.53,
       "frontierIndex": 32.98,
       "intelligenceIndex": 32.98,
       "aaIndex": 37.37,
@@ -13920,8 +14439,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 57,
-      "frontierRank": 53,
+      "aaRank": 59,
+      "frontierRank": 55,
       "rankDelta": 4,
       "livebench": {
         "overall": 66.29,
@@ -13965,7 +14484,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 328.94,
+      "timeSec": 324.25,
       "frontierIndex": 15,
       "intelligenceIndex": 15,
       "aaIndex": 18.77,
@@ -13986,9 +14505,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 101,
-      "frontierRank": 98,
-      "rankDelta": 3
+      "aaRank": 106,
+      "frontierRank": 102,
+      "rankDelta": 4
     },
     {
       "id": "63cb48ea-0b0c-4e07-8ded-6d28dec4fa28",
@@ -14011,7 +14530,7 @@
         "slug": "gpt-6-luna",
         "name": "GPT-6 Luna"
       },
-      "timeSec": 128.36,
+      "timeSec": 125.95,
       "frontierIndex": 3.93,
       "intelligenceIndex": 3.93,
       "aaIndex": 9,
@@ -14032,8 +14551,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 107,
-      "frontierRank": 109,
+      "aaRank": 112,
+      "frontierRank": 114,
       "rankDelta": -2
     },
     {
@@ -14062,7 +14581,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 404.22,
+      "timeSec": 403.58,
       "frontierIndex": 17.87,
       "intelligenceIndex": 17.87,
       "aaIndex": 20.57,
@@ -14083,9 +14602,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 99,
-      "frontierRank": 94,
-      "rankDelta": 5
+      "aaRank": 104,
+      "frontierRank": 98,
+      "rankDelta": 6
     },
     {
       "id": "583f98fb-c4b8-4df3-8d40-60ac0ed69882",
@@ -14115,7 +14634,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 261.87,
+      "timeSec": 267.31,
       "frontierIndex": 7.2,
       "intelligenceIndex": 7.2,
       "aaIndex": 6.06,
@@ -14136,8 +14655,8 @@
         "analystAgent": 20,
         "healthPro": null
       },
-      "aaRank": 109,
-      "frontierRank": 105,
+      "aaRank": 114,
+      "frontierRank": 110,
       "rankDelta": 4
     },
     {
@@ -14168,7 +14687,7 @@
         "label": "minimal",
         "level": 10
       },
-      "timeSec": 55.8,
+      "timeSec": 54.47,
       "frontierIndex": 16.93,
       "intelligenceIndex": 16.93,
       "aaIndex": 20.88,
@@ -14189,9 +14708,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 98,
-      "frontierRank": 95,
-      "rankDelta": 3
+      "aaRank": 103,
+      "frontierRank": 99,
+      "rankDelta": 4
     },
     {
       "id": "42908ae3-d3bd-4934-be19-fbff93d3fde8",
@@ -14219,7 +14738,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 179.82,
+      "timeSec": 177.69,
       "frontierIndex": 11.11,
       "intelligenceIndex": 11.11,
       "aaIndex": 17.17,
@@ -14240,8 +14759,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 102,
-      "frontierRank": 103,
+      "aaRank": 107,
+      "frontierRank": 108,
       "rankDelta": -1
     },
     {
@@ -14270,7 +14789,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 199.31,
+      "timeSec": 196.45,
       "frontierIndex": 30.43,
       "intelligenceIndex": 30.43,
       "aaIndex": 33.7,
@@ -14291,8 +14810,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 70,
-      "frontierRank": 65,
+      "aaRank": 72,
+      "frontierRank": 67,
       "rankDelta": 5
     },
     {
@@ -14321,7 +14840,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 111.4,
+      "timeSec": 107.64,
       "frontierIndex": 33.31,
       "intelligenceIndex": 33.31,
       "aaIndex": 35.91,
@@ -14342,8 +14861,8 @@
         "analystAgent": 38.75,
         "healthPro": 62.27
       },
-      "aaRank": 63,
-      "frontierRank": 52,
+      "aaRank": 65,
+      "frontierRank": 54,
       "rankDelta": 11
     },
     {
@@ -14375,7 +14894,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 2977.26,
+      "timeSec": 2968.13,
       "frontierIndex": 16.25,
       "intelligenceIndex": 16.25,
       "aaIndex": 23.97,
@@ -14396,9 +14915,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 92,
-      "frontierRank": 97,
-      "rankDelta": -5,
+      "aaRank": 97,
+      "frontierRank": 101,
+      "rankDelta": -4,
       "livebench": {
         "overall": 57.36,
         "rank": 33,
@@ -14439,7 +14958,7 @@
         "slug": "qwen4-35b-a3b",
         "name": "Qwen4 35B A3B"
       },
-      "timeSec": 1262.53,
+      "timeSec": 1253.8,
       "frontierIndex": 5.76,
       "intelligenceIndex": 5.76,
       "aaIndex": 14.02,
@@ -14460,8 +14979,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 105,
-      "frontierRank": 107,
+      "aaRank": 110,
+      "frontierRank": 112,
       "rankDelta": -2
     },
     {
@@ -14492,7 +15011,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 71.49,
+      "timeSec": 69.47,
       "frontierIndex": 20.84,
       "intelligenceIndex": 20.84,
       "aaIndex": 25.11,
@@ -14513,9 +15032,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 88,
-      "frontierRank": 85,
-      "rankDelta": 3
+      "aaRank": 93,
+      "frontierRank": 89,
+      "rankDelta": 4
     },
     {
       "id": "0d3c777f-6817-42d7-9bb9-223314bc5a57",
@@ -14538,7 +15057,7 @@
         "slug": "gpt-6-1-terra",
         "name": "GPT-6.1 Terra"
       },
-      "timeSec": 172.43,
+      "timeSec": 169.53,
       "frontierIndex": 24.08,
       "intelligenceIndex": 24.08,
       "aaIndex": 28.26,
@@ -14559,8 +15078,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 80,
-      "frontierRank": 77,
+      "aaRank": 83,
+      "frontierRank": 80,
       "rankDelta": 3
     },
     {
@@ -14589,7 +15108,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 662.21,
+      "timeSec": 650.18,
       "frontierIndex": 21.59,
       "intelligenceIndex": 21.59,
       "aaIndex": 24.39,
@@ -14610,9 +15129,9 @@
         "analystAgent": 43.75,
         "healthPro": 61.89
       },
-      "aaRank": 91,
-      "frontierRank": 81,
-      "rankDelta": 10,
+      "aaRank": 96,
+      "frontierRank": 85,
+      "rankDelta": 11,
       "livebench": {
         "overall": 58.3,
         "rank": 32,
@@ -14655,7 +15174,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 305.53,
+      "timeSec": 301.43,
       "frontierIndex": 34.51,
       "intelligenceIndex": 34.51,
       "aaIndex": 37.93,
@@ -14676,8 +15195,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 52,
-      "frontierRank": 49,
+      "aaRank": 54,
+      "frontierRank": 51,
       "rankDelta": 3
     },
     {
@@ -14705,7 +15224,7 @@
         "slug": "mimo-v2-6-pro",
         "name": "MiMo-V2.6-Pro"
       },
-      "timeSec": 1907.87,
+      "timeSec": 1838.48,
       "frontierIndex": 21.13,
       "intelligenceIndex": 21.13,
       "aaIndex": 27.48,
@@ -14726,8 +15245,8 @@
         "analystAgent": 37.5,
         "healthPro": null
       },
-      "aaRank": 84,
-      "frontierRank": 83,
+      "aaRank": 88,
+      "frontierRank": 87,
       "rankDelta": 1,
       "livebench": {
         "overall": 62.23,
@@ -14744,6 +15263,57 @@
         "research": 84.8,
         "design": 73.5
       }
+    },
+    {
+      "id": "02b01c84-c06e-4906-b3c7-648445538cad",
+      "slug": "kimi-k3-2-flash-low",
+      "name": "Kimi K3.2 Flash (Low)",
+      "shortName": "Kimi K3.2 Flash (low)",
+      "cost": 0.3475682468567911,
+      "creator": {
+        "name": "Kimi",
+        "color": "#047AFE"
+      },
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "deprecated": false,
+      "releaseDate": "2026-12-21",
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "kimi-k3-2-flash",
+        "name": "Kimi K3.2 Flash"
+      },
+      "effort": {
+        "slug": "low",
+        "label": "low",
+        "level": 20
+      },
+      "timeSec": 440.06,
+      "frontierIndex": 21.66,
+      "intelligenceIndex": 21.66,
+      "aaIndex": 27.87,
+      "coreCount": 6,
+      "frontierScores": {
+        "gdpPdf": 38.4,
+        "frontierCode": 9.61,
+        "terminal4": 35.86,
+        "critptAgent": null,
+        "automation": 65.72,
+        "hleDiamond": 12.6,
+        "science": 23.33,
+        "physics": 2.45,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "aaRank": 86,
+      "frontierRank": 84,
+      "rankDelta": 2
     },
     {
       "id": "69468cce-7b5c-414a-b498-41df4c34df85",
@@ -14770,7 +15340,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 107.53,
+      "timeSec": 103.65,
       "frontierIndex": 10.18,
       "intelligenceIndex": 10.18,
       "aaIndex": 15.4,
@@ -14791,8 +15361,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 104,
-      "frontierRank": 104,
+      "aaRank": 109,
+      "frontierRank": 109,
       "rankDelta": 0
     },
     {
@@ -14823,7 +15393,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 75.24,
+      "timeSec": 73.04,
       "frontierIndex": 37.4,
       "intelligenceIndex": 37.4,
       "aaIndex": 38.63,
@@ -14844,9 +15414,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 51,
+      "aaRank": 53,
       "frontierRank": 46,
-      "rankDelta": 5
+      "rankDelta": 7
     },
     {
       "id": "88c68c50-03c1-458a-9292-bd398c27adc5",
@@ -14876,7 +15446,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 87.52,
+      "timeSec": 87.1,
       "frontierIndex": 18.51,
       "intelligenceIndex": 18.51,
       "aaIndex": 22.03,
@@ -14897,9 +15467,9 @@
         "analystAgent": null,
         "healthPro": 50.12
       },
-      "aaRank": 97,
-      "frontierRank": 92,
-      "rankDelta": 5
+      "aaRank": 102,
+      "frontierRank": 96,
+      "rankDelta": 6
     },
     {
       "id": "e8d443ba-8aca-4830-a186-ae869bb9c6fe",
@@ -14927,7 +15497,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 431.06,
+      "timeSec": 430.75,
       "frontierIndex": 37.75,
       "intelligenceIndex": 37.75,
       "aaIndex": 41.07,
@@ -14978,7 +15548,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 319.53,
+      "timeSec": 319.56,
       "frontierIndex": 14.94,
       "intelligenceIndex": 14.94,
       "aaIndex": 22.1,
@@ -14999,9 +15569,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 96,
-      "frontierRank": 99,
-      "rankDelta": -3
+      "aaRank": 101,
+      "frontierRank": 103,
+      "rankDelta": -2
     },
     {
       "id": "82b37079-56d9-4451-8a1a-22b0a921f4f8",
@@ -15029,7 +15599,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 223.36,
+      "timeSec": 215.59,
       "frontierIndex": 44.34,
       "intelligenceIndex": 44.34,
       "aaIndex": 47.89,
@@ -15080,7 +15650,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 157.75,
+      "timeSec": 156.66,
       "frontierIndex": 40.46,
       "intelligenceIndex": 40.46,
       "aaIndex": 45.92,
@@ -15133,7 +15703,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 478.69,
+      "timeSec": 471.42,
       "frontierIndex": 28.04,
       "intelligenceIndex": 28.04,
       "aaIndex": 33.52,
@@ -15154,8 +15724,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 72,
-      "frontierRank": 71,
+      "aaRank": 74,
+      "frontierRank": 73,
       "rankDelta": 1,
       "livebench": {
         "overall": 64.55,
@@ -15172,6 +15742,57 @@
         "research": 68.4,
         "design": 76.4
       }
+    },
+    {
+      "id": "7a3ce728-c809-4c53-a207-720d0a24c114",
+      "slug": "kimi-k3-2-flash-medium",
+      "name": "Kimi K3.2 Flash (Medium)",
+      "shortName": "Kimi K3.2 Flash (medium)",
+      "cost": 0.5850405442979496,
+      "creator": {
+        "name": "Kimi",
+        "color": "#047AFE"
+      },
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "deprecated": false,
+      "releaseDate": "2026-12-21",
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "kimi-k3-2-flash",
+        "name": "Kimi K3.2 Flash"
+      },
+      "effort": {
+        "slug": "medium",
+        "label": "medium",
+        "level": 30
+      },
+      "timeSec": 739.77,
+      "frontierIndex": 27.53,
+      "intelligenceIndex": 27.53,
+      "aaIndex": 33.11,
+      "coreCount": 6,
+      "frontierScores": {
+        "gdpPdf": 43.8,
+        "frontierCode": 18.9,
+        "terminal4": 46.97,
+        "critptAgent": null,
+        "automation": 71.83,
+        "hleDiamond": 17.5,
+        "science": 25.71,
+        "physics": 6.09,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "aaRank": 75,
+      "frontierRank": 74,
+      "rankDelta": 1
     },
     {
       "id": "bbc2ffea-cf6b-43be-8c41-1769347e234d",
@@ -15199,7 +15820,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 198.32,
+      "timeSec": 197.85,
       "frontierIndex": 16.33,
       "intelligenceIndex": 16.33,
       "aaIndex": 23.09,
@@ -15220,9 +15841,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 93,
-      "frontierRank": 96,
-      "rankDelta": -3
+      "aaRank": 98,
+      "frontierRank": 100,
+      "rankDelta": -2
     },
     {
       "id": "cd85e412-c43f-4535-bf8e-5ba113d97ca3",
@@ -15250,7 +15871,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 311.79,
+      "timeSec": 303.48,
       "frontierIndex": 48.25,
       "intelligenceIndex": 48.25,
       "aaIndex": 51.06,
@@ -15303,7 +15924,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 588.55,
+      "timeSec": 583,
       "frontierIndex": 24.41,
       "intelligenceIndex": 24.41,
       "aaIndex": 31.37,
@@ -15324,8 +15945,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 75,
-      "frontierRank": 76,
+      "aaRank": 78,
+      "frontierRank": 79,
       "rankDelta": -1,
       "livebench": {
         "overall": 67.61,
@@ -15371,7 +15992,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 321.71,
+      "timeSec": 317.29,
       "frontierIndex": 6.86,
       "intelligenceIndex": 6.86,
       "aaIndex": 12.51,
@@ -15392,8 +16013,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 106,
-      "frontierRank": 106,
+      "aaRank": 111,
+      "frontierRank": 111,
       "rankDelta": 0,
       "livebench": {
         "overall": 43.67,
@@ -15434,7 +16055,7 @@
         "slug": "inkling-2-mini",
         "name": "Inkling 2 Mini"
       },
-      "timeSec": 1955.2,
+      "timeSec": 1841.05,
       "frontierIndex": 14.51,
       "intelligenceIndex": 14.51,
       "aaIndex": 19.01,
@@ -15455,9 +16076,9 @@
         "analystAgent": 46.25,
         "healthPro": null
       },
-      "aaRank": 100,
-      "frontierRank": 100,
-      "rankDelta": 0,
+      "aaRank": 105,
+      "frontierRank": 104,
+      "rankDelta": 1,
       "livebench": {
         "overall": 52.9,
         "rank": 35,
@@ -15473,6 +16094,54 @@
         "research": 71.8,
         "design": 73.8
       }
+    },
+    {
+      "id": "24b0b301-21de-4a84-804a-00634d169703",
+      "slug": "deepseek-v4-1-flash-non-reasoning",
+      "name": "DeepSeek V4.1 Flash 1214 (Non-reasoning)",
+      "shortName": "DeepSeek V4.1 Flash 1214 (non-reasoning)",
+      "cost": 0.7215580454735404,
+      "creator": {
+        "name": "DeepSeek",
+        "color": "#2243e6"
+      },
+      "isReasoning": false,
+      "isOpenWeights": true,
+      "deprecated": false,
+      "releaseDate": "2026-12-14",
+      "openLicense": "permissive",
+      "parametersB": 552,
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "deepseek-v4-1-flash",
+        "name": "DeepSeek V4.1 Flash 1214"
+      },
+      "timeSec": 543.73,
+      "frontierIndex": 14.08,
+      "intelligenceIndex": 14.08,
+      "aaIndex": 25.32,
+      "coreCount": 6,
+      "frontierScores": {
+        "gdpPdf": 18.4,
+        "frontierCode": 15.44,
+        "terminal4": 28.79,
+        "critptAgent": 9,
+        "automation": 52.13,
+        "hleDiamond": 6.7,
+        "science": 17.62,
+        "physics": 0.55,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "aaRank": 92,
+      "frontierRank": 106,
+      "rankDelta": -14
     },
     {
       "id": "27c326a6-ec9b-415f-a29e-b1f4927484dc",
@@ -15500,7 +16169,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 357.19,
+      "timeSec": 348.68,
       "frontierIndex": 49.39,
       "intelligenceIndex": 49.39,
       "aaIndex": 51.79,
@@ -15551,7 +16220,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 205.95,
+      "timeSec": 204.85,
       "frontierIndex": 43.6,
       "intelligenceIndex": 43.6,
       "aaIndex": 49.07,
@@ -15624,8 +16293,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 65,
-      "frontierRank": 68,
+      "aaRank": 67,
+      "frontierRank": 70,
       "rankDelta": -3
     },
     {
@@ -15653,7 +16322,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 673.5,
+      "timeSec": 672.45,
       "frontierIndex": 20.06,
       "intelligenceIndex": 20.06,
       "aaIndex": 28.91,
@@ -15674,9 +16343,60 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 79,
-      "frontierRank": 88,
-      "rankDelta": -9
+      "aaRank": 82,
+      "frontierRank": 92,
+      "rankDelta": -10
+    },
+    {
+      "id": "8bcfc967-af28-48bc-b5a7-1ac3cc693d6e",
+      "slug": "kimi-k3-2-flash-high",
+      "name": "Kimi K3.2 Flash (High)",
+      "shortName": "Kimi K3.2 Flash (high)",
+      "cost": 0.7998951434622843,
+      "creator": {
+        "name": "Kimi",
+        "color": "#047AFE"
+      },
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "deprecated": false,
+      "releaseDate": "2026-12-21",
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "kimi-k3-2-flash",
+        "name": "Kimi K3.2 Flash"
+      },
+      "effort": {
+        "slug": "high",
+        "label": "high",
+        "level": 40
+      },
+      "timeSec": 874.62,
+      "frontierIndex": 35.19,
+      "intelligenceIndex": 35.19,
+      "aaIndex": 39.47,
+      "coreCount": 6,
+      "frontierScores": {
+        "gdpPdf": 50.4,
+        "frontierCode": 25.01,
+        "terminal4": 54.55,
+        "critptAgent": null,
+        "automation": 74.8,
+        "hleDiamond": 27.5,
+        "science": 38.57,
+        "physics": 7.57,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "aaRank": 50,
+      "frontierRank": 50,
+      "rankDelta": 0
     },
     {
       "id": "20829974-af06-497e-9f42-77fb958d43b9",
@@ -15704,7 +16424,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 482.22,
+      "timeSec": 481.19,
       "frontierIndex": 20.53,
       "intelligenceIndex": 20.53,
       "aaIndex": 26.26,
@@ -15725,8 +16445,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 86,
-      "frontierRank": 87,
+      "aaRank": 90,
+      "frontierRank": 91,
       "rankDelta": -1
     },
     {
@@ -15757,7 +16477,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 200.67,
+      "timeSec": 199.76,
       "frontierIndex": 34.42,
       "intelligenceIndex": 34.42,
       "aaIndex": 39.92,
@@ -15778,9 +16498,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 47,
-      "frontierRank": 50,
-      "rankDelta": -3
+      "aaRank": 48,
+      "frontierRank": 52,
+      "rankDelta": -4
     },
     {
       "id": "73d020ae-d00f-4285-b185-d163d464b33c",
@@ -15808,7 +16528,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2012.62,
+      "timeSec": 1992.97,
       "frontierIndex": 31.3,
       "intelligenceIndex": 31.3,
       "aaIndex": 37.52,
@@ -15829,8 +16549,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 55,
-      "frontierRank": 62,
+      "aaRank": 57,
+      "frontierRank": 64,
       "rankDelta": -7
     },
     {
@@ -15859,7 +16579,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 284.91,
+      "timeSec": 283.72,
       "frontierIndex": 20.62,
       "intelligenceIndex": 20.62,
       "aaIndex": 27.87,
@@ -15880,9 +16600,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 83,
-      "frontierRank": 86,
-      "rankDelta": -3
+      "aaRank": 86,
+      "frontierRank": 90,
+      "rankDelta": -4
     },
     {
       "id": "f0537484-af30-4a8a-bf34-368c552e5cfd",
@@ -15912,7 +16632,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 241.99,
+      "timeSec": 240.28,
       "frontierIndex": 32.95,
       "intelligenceIndex": 32.95,
       "aaIndex": 36.39,
@@ -15933,9 +16653,60 @@
         "analystAgent": null,
         "healthPro": 56.47
       },
-      "aaRank": 62,
-      "frontierRank": 54,
+      "aaRank": 64,
+      "frontierRank": 56,
       "rankDelta": 8
+    },
+    {
+      "id": "b36a1ebd-b5f3-439c-acd6-1384171db8ed",
+      "slug": "kimi-k3-2-flash-xhigh",
+      "name": "Kimi K3.2 Flash (Xhigh)",
+      "shortName": "Kimi K3.2 Flash (xhigh)",
+      "cost": 0.963994163635046,
+      "creator": {
+        "name": "Kimi",
+        "color": "#047AFE"
+      },
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "deprecated": false,
+      "releaseDate": "2026-12-21",
+      "modalities": [
+        "image"
+      ],
+      "family": {
+        "slug": "kimi-k3-2-flash",
+        "name": "Kimi K3.2 Flash"
+      },
+      "effort": {
+        "slug": "xhigh",
+        "label": "xhigh",
+        "level": 50
+      },
+      "timeSec": 1218.28,
+      "frontierIndex": 36.98,
+      "intelligenceIndex": 36.98,
+      "aaIndex": 40.68,
+      "coreCount": 6,
+      "frontierScores": {
+        "gdpPdf": 49.4,
+        "frontierCode": 29.3,
+        "terminal4": 52.53,
+        "critptAgent": null,
+        "automation": 76.4,
+        "hleDiamond": 34,
+        "science": 33.33,
+        "physics": 13.89,
+        "mlcr": null,
+        "itBenchSre": null,
+        "critptClosed": null,
+        "harveyLaw": null,
+        "analystAgent": null,
+        "healthPro": null
+      },
+      "aaRank": 46,
+      "frontierRank": 47,
+      "rankDelta": -1
     },
     {
       "id": "44cb7922-27b5-4333-b054-108e6178a519",
@@ -15965,7 +16736,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 837.04,
+      "timeSec": 835.62,
       "frontierIndex": 31.96,
       "intelligenceIndex": 31.96,
       "aaIndex": 36.74,
@@ -15986,8 +16757,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 59,
-      "frontierRank": 58,
+      "aaRank": 61,
+      "frontierRank": 60,
       "rankDelta": 1,
       "livebench": {
         "overall": 69.97,
@@ -16033,7 +16804,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 216.62,
+      "timeSec": 216.66,
       "frontierIndex": 36.04,
       "intelligenceIndex": 36.04,
       "aaIndex": 38.8,
@@ -16054,9 +16825,9 @@
         "analystAgent": null,
         "healthPro": 60.92
       },
-      "aaRank": 50,
-      "frontierRank": 48,
-      "rankDelta": 2
+      "aaRank": 52,
+      "frontierRank": 49,
+      "rankDelta": 3
     },
     {
       "id": "b0c462cf-f2d0-4126-9434-28db9502219f",
@@ -16084,7 +16855,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 910.36,
+      "timeSec": 893.7,
       "frontierIndex": 43.95,
       "intelligenceIndex": 43.95,
       "aaIndex": 47.06,
@@ -16148,7 +16919,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 772.46,
+      "timeSec": 732.28,
       "frontierIndex": 14.23,
       "intelligenceIndex": 14.23,
       "aaIndex": 22.76,
@@ -16169,9 +16940,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 94,
-      "frontierRank": 101,
-      "rankDelta": -7
+      "aaRank": 99,
+      "frontierRank": 105,
+      "rankDelta": -6
     },
     {
       "id": "e7a54873-24ad-4b27-b49e-b8f3c6a4d7b0",
@@ -16201,7 +16972,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1275.46,
+      "timeSec": 1223.49,
       "frontierIndex": 30.69,
       "intelligenceIndex": 30.69,
       "aaIndex": 37.43,
@@ -16222,8 +16993,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 56,
-      "frontierRank": 64,
+      "aaRank": 58,
+      "frontierRank": 66,
       "rankDelta": -8
     },
     {
@@ -16252,7 +17023,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 567.25,
+      "timeSec": 549.56,
       "frontierIndex": 51.44,
       "intelligenceIndex": 51.44,
       "aaIndex": 53.81,
@@ -16318,7 +17089,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 222.73,
+      "timeSec": 222.08,
       "frontierIndex": 28.25,
       "intelligenceIndex": 28.25,
       "aaIndex": 31.77,
@@ -16339,9 +17110,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 74,
-      "frontierRank": 69,
-      "rankDelta": 5
+      "aaRank": 77,
+      "frontierRank": 71,
+      "rankDelta": 6
     },
     {
       "id": "80ecf181-9035-4955-b4b1-5fe885ebeb1d",
@@ -16371,7 +17142,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1363.14,
+      "timeSec": 1362.01,
       "frontierIndex": 34.04,
       "intelligenceIndex": 34.04,
       "aaIndex": 39.57,
@@ -16392,9 +17163,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 48,
-      "frontierRank": 51,
-      "rankDelta": -3,
+      "aaRank": 49,
+      "frontierRank": 53,
+      "rankDelta": -4,
       "livebench": {
         "overall": 70.24,
         "rank": 13,
@@ -16439,7 +17210,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 941.87,
+      "timeSec": 929.63,
       "frontierIndex": 28.99,
       "intelligenceIndex": 28.99,
       "aaIndex": 32.22,
@@ -16460,9 +17231,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 73,
-      "frontierRank": 67,
-      "rankDelta": 6
+      "aaRank": 76,
+      "frontierRank": 69,
+      "rankDelta": 7
     },
     {
       "id": "f0e05550-97c8-4e5f-ba99-9bc4ac45f77b",
@@ -16491,7 +17262,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 1698.41,
+      "timeSec": 1741.82,
       "frontierIndex": 31.7,
       "intelligenceIndex": 31.7,
       "aaIndex": 37.83,
@@ -16512,8 +17283,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 53,
-      "frontierRank": 61,
+      "aaRank": 55,
+      "frontierRank": 63,
       "rankDelta": -8
     },
     {
@@ -16544,7 +17315,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 178.62,
+      "timeSec": 170.47,
       "frontierIndex": 50.81,
       "intelligenceIndex": 50.81,
       "aaIndex": 53.68,
@@ -16597,7 +17368,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2214.73,
+      "timeSec": 2172.18,
       "frontierIndex": 19.29,
       "intelligenceIndex": 19.29,
       "aaIndex": 25.9,
@@ -16618,8 +17389,8 @@
         "analystAgent": 25,
         "healthPro": null
       },
-      "aaRank": 87,
-      "frontierRank": 90,
+      "aaRank": 91,
+      "frontierRank": 94,
       "rankDelta": -3,
       "livebench": {
         "overall": 59.42,
@@ -16663,7 +17434,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 683.26,
+      "timeSec": 682.93,
       "frontierIndex": 25.57,
       "intelligenceIndex": 25.57,
       "aaIndex": 31.21,
@@ -16684,8 +17455,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 76,
-      "frontierRank": 75,
+      "aaRank": 79,
+      "frontierRank": 78,
       "rankDelta": 1
     },
     {
@@ -16716,7 +17487,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1612.38,
+      "timeSec": 1597.74,
       "frontierIndex": 21.94,
       "intelligenceIndex": 21.94,
       "aaIndex": 27.88,
@@ -16737,8 +17508,8 @@
         "analystAgent": 51.25,
         "healthPro": null
       },
-      "aaRank": 81,
-      "frontierRank": 79,
+      "aaRank": 84,
+      "frontierRank": 82,
       "rankDelta": 2,
       "livebench": {
         "overall": 61.34,
@@ -16782,7 +17553,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 358.87,
+      "timeSec": 356.91,
       "frontierIndex": 48,
       "intelligenceIndex": 48,
       "aaIndex": 54.25,
@@ -16833,7 +17604,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 268.42,
+      "timeSec": 266.74,
       "frontierIndex": 53.65,
       "intelligenceIndex": 53.65,
       "aaIndex": 58.71,
@@ -16884,7 +17655,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 292.08,
+      "timeSec": 291.52,
       "frontierIndex": 53.78,
       "intelligenceIndex": 53.78,
       "aaIndex": 58.91,
@@ -16988,7 +17759,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 919.53,
+      "timeSec": 905.96,
       "frontierIndex": 18.13,
       "intelligenceIndex": 18.13,
       "aaIndex": 24.4,
@@ -17009,9 +17780,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 90,
-      "frontierRank": 93,
-      "rankDelta": -3,
+      "aaRank": 95,
+      "frontierRank": 97,
+      "rankDelta": -2,
       "livebench": {
         "overall": 57.01,
         "rank": 34,
@@ -17055,7 +17826,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2334.91,
+      "timeSec": 2446.31,
       "frontierIndex": 37.62,
       "intelligenceIndex": 37.62,
       "aaIndex": 43.39,
@@ -17117,7 +17888,7 @@
         "slug": "step-5",
         "name": "Step 5"
       },
-      "timeSec": 380.1,
+      "timeSec": 382.69,
       "frontierIndex": 30.96,
       "intelligenceIndex": 30.96,
       "aaIndex": 36.55,
@@ -17138,8 +17909,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 61,
-      "frontierRank": 63,
+      "aaRank": 63,
+      "frontierRank": 65,
       "rankDelta": -2
     },
     {
@@ -17168,7 +17939,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 531.66,
+      "timeSec": 531.76,
       "frontierIndex": 31.8,
       "intelligenceIndex": 31.8,
       "aaIndex": 37.67,
@@ -17189,8 +17960,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 54,
-      "frontierRank": 59,
+      "aaRank": 56,
+      "frontierRank": 61,
       "rankDelta": -5
     },
     {
@@ -17213,7 +17984,7 @@
         "slug": "amazon-ergo",
         "name": "Amazon Ergo"
       },
-      "timeSec": 604.04,
+      "timeSec": 604.2,
       "frontierIndex": 23.85,
       "intelligenceIndex": 23.85,
       "aaIndex": 35.07,
@@ -17234,9 +18005,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 66,
-      "frontierRank": 78,
-      "rankDelta": -12,
+      "aaRank": 68,
+      "frontierRank": 81,
+      "rankDelta": -13,
       "livebench": {
         "overall": 60.45,
         "rank": 30,
@@ -17281,7 +18052,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 528.45,
+      "timeSec": 532.16,
       "frontierIndex": 42.74,
       "intelligenceIndex": 42.74,
       "aaIndex": 47.27,
@@ -17332,7 +18103,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 385.37,
+      "timeSec": 383.96,
       "frontierIndex": 56.05,
       "intelligenceIndex": 56.05,
       "aaIndex": 61.2,
@@ -17385,7 +18156,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 450.42,
+      "timeSec": 440.22,
       "frontierIndex": 43.18,
       "intelligenceIndex": 43.18,
       "aaIndex": 50.08,
@@ -17436,7 +18207,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1101.31,
+      "timeSec": 1100.89,
       "frontierIndex": 28.25,
       "intelligenceIndex": 28.25,
       "aaIndex": 34.15,
@@ -17457,8 +18228,8 @@
         "analystAgent": 53.75,
         "healthPro": 58.36
       },
-      "aaRank": 68,
-      "frontierRank": 69,
+      "aaRank": 70,
+      "frontierRank": 71,
       "rankDelta": -1,
       "livebench": {
         "overall": 67.54,
@@ -17503,7 +18274,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1428.5,
+      "timeSec": 1406.48,
       "frontierIndex": 32.7,
       "intelligenceIndex": 32.7,
       "aaIndex": 39.44,
@@ -17524,8 +18295,8 @@
         "analystAgent": 46.25,
         "healthPro": null
       },
-      "aaRank": 49,
-      "frontierRank": 55,
+      "aaRank": 51,
+      "frontierRank": 57,
       "rankDelta": -6,
       "livebench": {
         "overall": 69.33,
@@ -17571,7 +18342,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 304.17,
+      "timeSec": 297.39,
       "frontierIndex": 54.81,
       "intelligenceIndex": 54.81,
       "aaIndex": 57.64,
@@ -17625,7 +18396,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 385.35,
+      "timeSec": 378.03,
       "frontierIndex": 27.36,
       "intelligenceIndex": 27.36,
       "aaIndex": 30.96,
@@ -17646,8 +18417,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 77,
-      "frontierRank": 72,
+      "aaRank": 80,
+      "frontierRank": 75,
       "rankDelta": 5,
       "livebench": {
         "overall": 61.18,
@@ -17691,7 +18462,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 629.16,
+      "timeSec": 630.18,
       "frontierIndex": 51.36,
       "intelligenceIndex": 51.36,
       "aaIndex": 57.4,
@@ -17742,7 +18513,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 502.51,
+      "timeSec": 502.61,
       "frontierIndex": 40.92,
       "intelligenceIndex": 40.92,
       "aaIndex": 44.71,
@@ -17795,7 +18566,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 470.21,
+      "timeSec": 449.7,
       "frontierIndex": 56.45,
       "intelligenceIndex": 56.45,
       "aaIndex": 58.93,
@@ -17846,7 +18617,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 584.95,
+      "timeSec": 585.63,
       "frontierIndex": 56.72,
       "intelligenceIndex": 56.72,
       "aaIndex": 62.06,
@@ -17899,7 +18670,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 469.96,
+      "timeSec": 460.31,
       "frontierIndex": 46.54,
       "intelligenceIndex": 46.54,
       "aaIndex": 50.51,
@@ -17950,7 +18721,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 434.34,
+      "timeSec": 435.98,
       "frontierIndex": 46.35,
       "intelligenceIndex": 46.35,
       "aaIndex": 50.64,
@@ -18003,7 +18774,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 944.89,
+      "timeSec": 954.78,
       "frontierIndex": 44.83,
       "intelligenceIndex": 44.83,
       "aaIndex": 50.89,
@@ -18071,7 +18842,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 753.26,
+      "timeSec": 767.46,
       "frontierIndex": 48.63,
       "intelligenceIndex": 48.63,
       "aaIndex": 55.31,
@@ -18137,7 +18908,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 644.45,
+      "timeSec": 646.42,
       "frontierIndex": 43.24,
       "intelligenceIndex": 43.24,
       "aaIndex": 47.64,
@@ -18190,7 +18961,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 848.94,
+      "timeSec": 852.38,
       "frontierIndex": 51.78,
       "intelligenceIndex": 51.78,
       "aaIndex": 56.83,
@@ -18241,7 +19012,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 760.62,
+      "timeSec": 737.83,
       "frontierIndex": 20.98,
       "intelligenceIndex": 20.98,
       "aaIndex": 27.88,
@@ -18262,9 +19033,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 81,
-      "frontierRank": 84,
-      "rankDelta": -3
+      "aaRank": 84,
+      "frontierRank": 88,
+      "rankDelta": -4
     },
     {
       "id": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
@@ -18294,7 +19065,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2301.19,
+      "timeSec": 2287.62,
       "frontierIndex": 38.72,
       "intelligenceIndex": 38.72,
       "aaIndex": 43.16,
@@ -18360,7 +19131,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 521.38,
+      "timeSec": 511.97,
       "frontierIndex": 49.85,
       "intelligenceIndex": 49.85,
       "aaIndex": 53.64,
@@ -18411,7 +19182,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1063.99,
+      "timeSec": 1063.58,
       "frontierIndex": 41.8,
       "intelligenceIndex": 41.8,
       "aaIndex": 46.4,
@@ -18464,7 +19235,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 356.7,
+      "timeSec": 355.14,
       "frontierIndex": 31.78,
       "intelligenceIndex": 31.78,
       "aaIndex": 36.74,
@@ -18485,8 +19256,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 59,
-      "frontierRank": 60,
+      "aaRank": 61,
+      "frontierRank": 62,
       "rankDelta": -1
     },
     {
@@ -18513,7 +19284,7 @@
         "slug": "ling-3-2-flash",
         "name": "Ling 3.2 Flash"
       },
-      "timeSec": 2426.22,
+      "timeSec": 2409.47,
       "frontierIndex": 21.43,
       "intelligenceIndex": 21.43,
       "aaIndex": 29.54,
@@ -18534,9 +19305,9 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 78,
-      "frontierRank": 82,
-      "rankDelta": -4
+      "aaRank": 81,
+      "frontierRank": 86,
+      "rankDelta": -5
     },
     {
       "id": "df5bf99d-d228-4715-b41b-19ca86118777",
@@ -18564,7 +19335,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1130.44,
+      "timeSec": 1134.8,
       "frontierIndex": 50.01,
       "intelligenceIndex": 50.01,
       "aaIndex": 53.57,
@@ -18617,7 +19388,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 1468.2,
+      "timeSec": 1481.92,
       "frontierIndex": 48.79,
       "intelligenceIndex": 48.79,
       "aaIndex": 53.47,
@@ -18668,7 +19439,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1322.75,
+      "timeSec": 1322.79,
       "frontierIndex": 52.4,
       "intelligenceIndex": 52.4,
       "aaIndex": 59.31,
@@ -18736,7 +19507,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 1251.7,
+      "timeSec": 1244.71,
       "frontierIndex": 47.09,
       "intelligenceIndex": 47.09,
       "aaIndex": 50.29,
@@ -18789,7 +19560,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 471.62,
+      "timeSec": 460.11,
       "frontierIndex": 36.33,
       "intelligenceIndex": 36.33,
       "aaIndex": 40.31,
@@ -18810,8 +19581,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 46,
-      "frontierRank": 47,
+      "aaRank": 47,
+      "frontierRank": 48,
       "rankDelta": -1,
       "livebench": {
         "overall": 67.77,
@@ -18858,7 +19629,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 551.78,
+      "timeSec": 492.88,
       "frontierIndex": 19.65,
       "intelligenceIndex": 19.65,
       "aaIndex": 26.55,
@@ -18879,8 +19650,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 85,
-      "frontierRank": 89,
+      "aaRank": 89,
+      "frontierRank": 93,
       "rankDelta": -4
     },
     {
@@ -18911,7 +19682,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 988.2,
+      "timeSec": 945.25,
       "frontierIndex": 59.45,
       "intelligenceIndex": 59.45,
       "aaIndex": 61.46,
@@ -18979,7 +19750,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1830.11,
+      "timeSec": 1810.53,
       "frontierIndex": 50.78,
       "intelligenceIndex": 50.78,
       "aaIndex": 55.32,
@@ -19048,7 +19819,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 852.33,
+      "timeSec": 804.22,
       "frontierIndex": 32.63,
       "intelligenceIndex": 32.63,
       "aaIndex": 37.17,
@@ -19069,8 +19840,8 @@
         "analystAgent": null,
         "healthPro": null
       },
-      "aaRank": 58,
-      "frontierRank": 56,
+      "aaRank": 60,
+      "frontierRank": 58,
       "rankDelta": 2,
       "livebench": {
         "overall": 66.09,
@@ -19116,7 +19887,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1363.64,
+      "timeSec": 1406.44,
       "frontierIndex": 53.83,
       "intelligenceIndex": 53.83,
       "aaIndex": 59.39,
@@ -19182,7 +19953,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1133.03,
+      "timeSec": 1131.1,
       "frontierIndex": 54.54,
       "intelligenceIndex": 54.54,
       "aaIndex": 58.05,
@@ -19233,7 +20004,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1631.65,
+      "timeSec": 1626.35,
       "frontierIndex": 59.35,
       "intelligenceIndex": 59.35,
       "aaIndex": 65.23,
@@ -19299,7 +20070,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1726.49,
+      "timeSec": 1723.06,
       "frontierIndex": 50.44,
       "intelligenceIndex": 50.44,
       "aaIndex": 55.13,
@@ -19365,7 +20136,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2258.32,
+      "timeSec": 2274.39,
       "frontierIndex": 47.55,
       "intelligenceIndex": 47.55,
       "aaIndex": 52.2,
@@ -19431,7 +20202,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1618.84,
+      "timeSec": 1567.88,
       "frontierIndex": 26.1,
       "intelligenceIndex": 26.1,
       "aaIndex": 33.69,
@@ -19452,9 +20223,9 @@
         "analystAgent": 55,
         "healthPro": null
       },
-      "aaRank": 71,
-      "frontierRank": 74,
-      "rankDelta": -3
+      "aaRank": 73,
+      "frontierRank": 77,
+      "rankDelta": -4
     },
     {
       "id": "59627802-1546-422c-9a65-65b61c022d36",
@@ -19482,7 +20253,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1947.81,
+      "timeSec": 1883.56,
       "frontierIndex": 26.25,
       "intelligenceIndex": 26.25,
       "aaIndex": 34.39,
@@ -19503,9 +20274,9 @@
         "analystAgent": 52.5,
         "healthPro": 55.78
       },
-      "aaRank": 67,
-      "frontierRank": 73,
-      "rankDelta": -6,
+      "aaRank": 69,
+      "frontierRank": 76,
+      "rankDelta": -7,
       "livebench": {
         "overall": 64.17,
         "rank": 25,
@@ -19548,7 +20319,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1853.35,
+      "timeSec": 1844.3,
       "frontierIndex": 55.81,
       "intelligenceIndex": 55.81,
       "aaIndex": 59.04,
@@ -19601,7 +20372,7 @@
         "label": "persistent",
         "level": 70
       },
-      "timeSec": 1785.14,
+      "timeSec": 1744.41,
       "frontierIndex": 58.93,
       "intelligenceIndex": 58.93,
       "aaIndex": 60.75,
@@ -19652,7 +20423,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 3081.58,
+      "timeSec": 3068.91,
       "frontierIndex": 58.27,
       "intelligenceIndex": 58.27,
       "aaIndex": 61.89,
@@ -19726,7 +20497,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 395.26,
+      "timeSec": 390.81,
       "humanIndex": 55.87,
       "intelligenceIndex": 55.87,
       "aaIndex": 22.25,
@@ -19737,9 +20508,9 @@
         "webdev": 62.75,
         "designWeb": 55.84,
         "designUi": 59.15,
-        "creativeCraft": 57.24,
-        "deliverable": 22.22,
-        "pureVisual": 56.84,
+        "creativeCraft": 57.03,
+        "deliverable": 21.24,
+        "pureVisual": 56.82,
         "spatialMotion": null,
         "antiSlop": null
       },
@@ -19747,7 +20518,7 @@
         "website": 55.84,
         "uicomponent": 59.15,
         "dataviz": null,
-        "gamedev": 57.24,
+        "gamedev": 57.03,
         "svg": null
       },
       "arenaRaw": {
@@ -19816,7 +20587,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 396.15,
+      "timeSec": 393.53,
       "humanIndex": 72.54,
       "intelligenceIndex": 72.54,
       "aaIndex": 37.37,
@@ -19827,9 +20598,9 @@
         "webdev": 79.8,
         "designWeb": 96.64,
         "designUi": null,
-        "creativeCraft": 88.69,
-        "deliverable": 55.56,
-        "pureVisual": 95.31,
+        "creativeCraft": 88.7,
+        "deliverable": 53.98,
+        "pureVisual": 95.32,
         "spatialMotion": 38.89,
         "antiSlop": 20.2
       },
@@ -19837,7 +20608,7 @@
         "website": 96.64,
         "uicomponent": null,
         "dataviz": null,
-        "gamedev": 88.69,
+        "gamedev": 88.7,
         "svg": null
       },
       "arenaRaw": {
@@ -19906,7 +20677,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 261.87,
+      "timeSec": 267.31,
       "humanIndex": 48.15,
       "intelligenceIndex": 48.15,
       "aaIndex": 6.06,
@@ -19996,7 +20767,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 2977.26,
+      "timeSec": 2968.13,
       "humanIndex": 57.3,
       "intelligenceIndex": 57.3,
       "aaIndex": 23.97,
@@ -20008,7 +20779,7 @@
         "designWeb": 61.85,
         "designUi": 67.39,
         "creativeCraft": 63.37,
-        "deliverable": 39.81,
+        "deliverable": 38.05,
         "pureVisual": 63.43,
         "spatialMotion": null,
         "antiSlop": 63.9
@@ -20035,7 +20806,7 @@
         "designUiWinRate": 50.9,
         "designUiBattles": 108,
         "designDatavizElo": null,
-        "designGameElo": 1198,
+        "designGameElo": 1199,
         "designSvgElo": null,
         "gdpvalElo": null,
         "briefcaseElo": 1489.2,
@@ -20086,7 +20857,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 662.21,
+      "timeSec": 650.18,
       "humanIndex": 69.93,
       "intelligenceIndex": 69.93,
       "aaIndex": 24.39,
@@ -20098,7 +20869,7 @@
         "designWeb": 70.83,
         "designUi": 65.56,
         "creativeCraft": 67.19,
-        "deliverable": 29.28,
+        "deliverable": 28.75,
         "pureVisual": 69.9,
         "spatialMotion": 41.16,
         "antiSlop": 84.1
@@ -20125,7 +20896,7 @@
         "designUiWinRate": 53.2,
         "designUiBattles": 1502,
         "designDatavizElo": 1203,
-        "designGameElo": 1197,
+        "designGameElo": 1198,
         "designSvgElo": 1289,
         "gdpvalElo": 1451.4,
         "briefcaseElo": 1334.2,
@@ -20176,7 +20947,7 @@
         "slug": "mimo-v2-6-pro",
         "name": "MiMo-V2.6-Pro"
       },
-      "timeSec": 1907.87,
+      "timeSec": 1838.48,
       "humanIndex": 73.82,
       "intelligenceIndex": 73.82,
       "aaIndex": 27.48,
@@ -20188,7 +20959,7 @@
         "designWeb": null,
         "designUi": null,
         "creativeCraft": null,
-        "deliverable": 54.12,
+        "deliverable": 53.14,
         "pureVisual": null,
         "spatialMotion": 63.64,
         "antiSlop": 29.8
@@ -20262,7 +21033,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 478.69,
+      "timeSec": 471.42,
       "humanIndex": 70.77,
       "intelligenceIndex": 70.77,
       "aaIndex": 33.52,
@@ -20274,7 +21045,7 @@
         "designWeb": 78.28,
         "designUi": null,
         "creativeCraft": 82.51,
-        "deliverable": 58.33,
+        "deliverable": 57.52,
         "pureVisual": 78.99,
         "spatialMotion": null,
         "antiSlop": null
@@ -20352,7 +21123,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 588.55,
+      "timeSec": 583,
       "humanIndex": 67.59,
       "intelligenceIndex": 67.59,
       "aaIndex": 31.37,
@@ -20364,7 +21135,7 @@
         "designWeb": 79.96,
         "designUi": 74.15,
         "creativeCraft": 71.17,
-        "deliverable": 67.9,
+        "deliverable": 67.09,
         "pureVisual": 76.36,
         "spatialMotion": null,
         "antiSlop": 46.8
@@ -20445,7 +21216,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 321.71,
+      "timeSec": 317.29,
       "humanIndex": 44.85,
       "intelligenceIndex": 44.85,
       "aaIndex": 12.51,
@@ -20457,7 +21228,7 @@
         "designWeb": 34.09,
         "designUi": 33.81,
         "creativeCraft": 25.88,
-        "deliverable": 5.76,
+        "deliverable": 5.66,
         "pureVisual": 32.82,
         "spatialMotion": null,
         "antiSlop": 27.7
@@ -20532,7 +21303,7 @@
         "slug": "inkling-2-mini",
         "name": "Inkling 2 Mini"
       },
-      "timeSec": 1955.2,
+      "timeSec": 1841.05,
       "humanIndex": 59.02,
       "intelligenceIndex": 59.02,
       "aaIndex": 19.01,
@@ -20544,7 +21315,7 @@
         "designWeb": 72.03,
         "designUi": 61.3,
         "creativeCraft": 69.06,
-        "deliverable": 18.22,
+        "deliverable": 17.87,
         "pureVisual": 68.87,
         "spatialMotion": 9.09,
         "antiSlop": 45.8
@@ -20565,7 +21336,7 @@
         "webdevVotes": 3626,
         "designWebElo": 1318,
         "designWebWinRate": 48.7,
-        "designWebBattles": 1975,
+        "designWebBattles": 1977,
         "designAvgCostUsd": 0.0317,
         "designUiElo": 1254,
         "designUiWinRate": 47,
@@ -20617,7 +21388,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 205.95,
+      "timeSec": 204.85,
       "humanIndex": 67.68,
       "intelligenceIndex": 67.68,
       "aaIndex": 49.07,
@@ -20629,7 +21400,7 @@
         "designWeb": null,
         "designUi": null,
         "creativeCraft": null,
-        "deliverable": 47.16,
+        "deliverable": 46.22,
         "pureVisual": null,
         "spatialMotion": null,
         "antiSlop": null
@@ -20700,25 +21471,25 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 673.5,
-      "humanIndex": 58.76,
-      "intelligenceIndex": 58.76,
+      "timeSec": 672.45,
+      "humanIndex": 58.95,
+      "intelligenceIndex": 58.95,
       "aaIndex": 28.91,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": 71.68,
-        "designWeb": 56.81,
+        "designWeb": 57.6,
         "designUi": null,
         "creativeCraft": 60.99,
-        "deliverable": 50.35,
-        "pureVisual": 57.51,
+        "deliverable": 49.57,
+        "pureVisual": 58.17,
         "spatialMotion": null,
         "antiSlop": 76.6
       },
       "designSub": {
-        "website": 56.81,
+        "website": 57.6,
         "uicomponent": null,
         "dataviz": null,
         "gamedev": 60.99,
@@ -20731,10 +21502,10 @@
         "docVotes": null,
         "webdevElo": 1617,
         "webdevVotes": 1345,
-        "designWebElo": 1282,
-        "designWebWinRate": 43.3,
-        "designWebBattles": 822,
-        "designAvgCostUsd": 0.0377,
+        "designWebElo": 1284,
+        "designWebWinRate": 43.5,
+        "designWebBattles": 827,
+        "designAvgCostUsd": 0.0378,
         "designUiElo": null,
         "designUiWinRate": null,
         "designUiBattles": null,
@@ -20789,7 +21560,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 482.22,
+      "timeSec": 481.19,
       "humanIndex": 62.68,
       "intelligenceIndex": 62.68,
       "aaIndex": 26.26,
@@ -20801,7 +21572,7 @@
         "designWeb": null,
         "designUi": null,
         "creativeCraft": null,
-        "deliverable": 32.12,
+        "deliverable": 31.42,
         "pureVisual": null,
         "spatialMotion": null,
         "antiSlop": null
@@ -20875,7 +21646,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 837.04,
+      "timeSec": 835.62,
       "humanIndex": 79.64,
       "intelligenceIndex": 79.64,
       "aaIndex": 36.74,
@@ -20887,7 +21658,7 @@
         "designWeb": 83.04,
         "designUi": null,
         "creativeCraft": 86.53,
-        "deliverable": 83.33,
+        "deliverable": 81.42,
         "pureVisual": 83.62,
         "spatialMotion": null,
         "antiSlop": 74.5
@@ -20963,7 +21734,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 910.36,
+      "timeSec": 893.7,
       "humanIndex": 84.48,
       "intelligenceIndex": 84.48,
       "aaIndex": 47.06,
@@ -20975,7 +21746,7 @@
         "designWeb": 78.04,
         "designUi": 59.39,
         "creativeCraft": 86.11,
-        "deliverable": 31.99,
+        "deliverable": 31.38,
         "pureVisual": 75.41,
         "spatialMotion": null,
         "antiSlop": 86.2
@@ -21054,7 +21825,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 567.25,
+      "timeSec": 549.56,
       "humanIndex": 88.42,
       "intelligenceIndex": 88.42,
       "aaIndex": 53.81,
@@ -21065,8 +21836,8 @@
         "webdev": 92.81,
         "designWeb": 91.82,
         "designUi": 78.11,
-        "creativeCraft": 91.56,
-        "deliverable": 52.63,
+        "creativeCraft": 91.57,
+        "deliverable": 52.11,
         "pureVisual": 88.72,
         "spatialMotion": 94.44,
         "antiSlop": 92.6
@@ -21076,7 +21847,7 @@
         "uicomponent": 78.11,
         "dataviz": null,
         "gamedev": 94.47,
-        "svg": 88.65
+        "svg": 88.67
       },
       "arenaRaw": {
         "chatElo": 1465.1,
@@ -21086,9 +21857,9 @@
         "webdevElo": 1755.6,
         "webdevVotes": 4559,
         "designWebElo": 1385,
-        "designWebWinRate": 55.7,
-        "designWebBattles": 2021,
-        "designAvgCostUsd": 0.1798,
+        "designWebWinRate": 55.6,
+        "designWebBattles": 2024,
+        "designAvgCostUsd": 0.1797,
         "designUiElo": 1339,
         "designUiWinRate": 58.5,
         "designUiBattles": 176,
@@ -21146,25 +21917,25 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1363.14,
-      "humanIndex": 71.15,
-      "intelligenceIndex": 71.15,
+      "timeSec": 1362.01,
+      "humanIndex": 71.19,
+      "intelligenceIndex": 71.19,
       "aaIndex": 39.57,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": 88.51,
-        "designWeb": 84.87,
+        "designWeb": 85.09,
         "designUi": 80.63,
         "creativeCraft": 76.8,
-        "deliverable": 75,
-        "pureVisual": 81.99,
+        "deliverable": 73.45,
+        "pureVisual": 82.1,
         "spatialMotion": null,
         "antiSlop": 61.7
       },
       "designSub": {
-        "website": 84.87,
+        "website": 85.09,
         "uicomponent": 80.68,
         "dataviz": 80.58,
         "gamedev": 85.14,
@@ -21177,10 +21948,10 @@
         "docVotes": null,
         "webdevElo": 1700.8,
         "webdevVotes": 5538,
-        "designWebElo": 1361,
-        "designWebWinRate": 57.2,
-        "designWebBattles": 1415,
-        "designAvgCostUsd": 0.0732,
+        "designWebElo": 1362,
+        "designWebWinRate": 57.1,
+        "designWebBattles": 1421,
+        "designAvgCostUsd": 0.0731,
         "designUiElo": 1291,
         "designUiWinRate": 52.1,
         "designUiBattles": 1091,
@@ -21239,28 +22010,28 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 941.87,
-      "humanIndex": 62.59,
-      "intelligenceIndex": 62.59,
+      "timeSec": 929.63,
+      "humanIndex": 62.64,
+      "intelligenceIndex": 62.64,
       "aaIndex": 32.22,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": 79.64,
-        "designWeb": 65,
+        "designWeb": 65.21,
         "designUi": 55.19,
-        "creativeCraft": 71.32,
-        "deliverable": 32.41,
-        "pureVisual": 62.35,
+        "creativeCraft": 71.53,
+        "deliverable": 30.97,
+        "pureVisual": 62.49,
         "spatialMotion": null,
         "antiSlop": 39.4
       },
       "designSub": {
-        "website": 65,
+        "website": 65.21,
         "uicomponent": 54.42,
         "dataviz": 55.95,
-        "gamedev": 71.32,
+        "gamedev": 71.53,
         "svg": null
       },
       "arenaRaw": {
@@ -21278,7 +22049,7 @@
         "designUiWinRate": 40.5,
         "designUiBattles": 222,
         "designDatavizElo": 1223,
-        "designGameElo": 1221,
+        "designGameElo": 1222,
         "designSvgElo": null,
         "gdpvalElo": null,
         "briefcaseElo": 1440.9,
@@ -21332,7 +22103,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2214.73,
+      "timeSec": 2172.18,
       "humanIndex": 72.22,
       "intelligenceIndex": 72.22,
       "aaIndex": 25.9,
@@ -21344,7 +22115,7 @@
         "designWeb": null,
         "designUi": null,
         "creativeCraft": null,
-        "deliverable": 45.11,
+        "deliverable": 44.38,
         "pureVisual": null,
         "spatialMotion": 18.18,
         "antiSlop": 56.4
@@ -21421,7 +22192,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1612.38,
+      "timeSec": 1597.74,
       "humanIndex": 62.1,
       "intelligenceIndex": 62.1,
       "aaIndex": 27.88,
@@ -21433,7 +22204,7 @@
         "designWeb": null,
         "designUi": null,
         "creativeCraft": null,
-        "deliverable": 50.8,
+        "deliverable": 49.73,
         "pureVisual": null,
         "spatialMotion": 33.84,
         "antiSlop": 47.9
@@ -21509,7 +22280,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 292.08,
+      "timeSec": 291.52,
       "humanIndex": 67.77,
       "intelligenceIndex": 67.77,
       "aaIndex": 58.91,
@@ -21521,7 +22292,7 @@
         "designWeb": null,
         "designUi": null,
         "creativeCraft": null,
-        "deliverable": 68.6,
+        "deliverable": 67.78,
         "pureVisual": null,
         "spatialMotion": null,
         "antiSlop": null
@@ -21605,7 +22376,7 @@
         "designWeb": null,
         "designUi": null,
         "creativeCraft": null,
-        "deliverable": 93.52,
+        "deliverable": 93.81,
         "pureVisual": null,
         "spatialMotion": null,
         "antiSlop": 66
@@ -21679,7 +22450,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 919.53,
+      "timeSec": 905.96,
       "humanIndex": 66.06,
       "intelligenceIndex": 66.06,
       "aaIndex": 24.4,
@@ -21691,7 +22462,7 @@
         "designWeb": 69.71,
         "designUi": 70.48,
         "creativeCraft": 61.38,
-        "deliverable": 25,
+        "deliverable": 23.89,
         "pureVisual": 68.24,
         "spatialMotion": 0,
         "antiSlop": 44.7
@@ -21773,7 +22544,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2334.91,
+      "timeSec": 2446.31,
       "humanIndex": 73.66,
       "intelligenceIndex": 73.66,
       "aaIndex": 43.39,
@@ -21785,7 +22556,7 @@
         "designWeb": null,
         "designUi": null,
         "creativeCraft": null,
-        "deliverable": 69.44,
+        "deliverable": 68.14,
         "pureVisual": null,
         "spatialMotion": null,
         "antiSlop": 64.9
@@ -21856,28 +22627,28 @@
         "slug": "step-5",
         "name": "Step 5"
       },
-      "timeSec": 380.1,
-      "humanIndex": 59.26,
-      "intelligenceIndex": 59.26,
+      "timeSec": 382.69,
+      "humanIndex": 59.21,
+      "intelligenceIndex": 59.21,
       "aaIndex": 36.55,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": null,
-        "designWeb": 80.2,
+        "designWeb": 79.99,
         "designUi": null,
-        "creativeCraft": 84.15,
-        "deliverable": 36.11,
-        "pureVisual": 80.86,
+        "creativeCraft": 84.16,
+        "deliverable": 34.51,
+        "pureVisual": 80.69,
         "spatialMotion": 36.36,
         "antiSlop": 57.5
       },
       "designSub": {
-        "website": 80.2,
+        "website": 79.99,
         "uicomponent": null,
         "dataviz": null,
-        "gamedev": 84.15,
+        "gamedev": 84.16,
         "svg": null
       },
       "arenaRaw": {
@@ -21887,15 +22658,15 @@
         "docVotes": null,
         "webdevElo": null,
         "webdevVotes": null,
-        "designWebElo": 1344,
-        "designWebWinRate": 53.3,
-        "designWebBattles": 1425,
-        "designAvgCostUsd": 0.1697,
+        "designWebElo": 1343,
+        "designWebWinRate": 53.2,
+        "designWebBattles": 1427,
+        "designAvgCostUsd": 0.1696,
         "designUiElo": null,
         "designUiWinRate": null,
         "designUiBattles": null,
         "designDatavizElo": null,
-        "designGameElo": 1292,
+        "designGameElo": 1291,
         "designSvgElo": null,
         "gdpvalElo": null,
         "briefcaseElo": 1472.8,
@@ -21940,7 +22711,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 531.66,
+      "timeSec": 531.76,
       "humanIndex": 61.82,
       "intelligenceIndex": 61.82,
       "aaIndex": 37.67,
@@ -21952,7 +22723,7 @@
         "designWeb": null,
         "designUi": null,
         "creativeCraft": null,
-        "deliverable": 57.66,
+        "deliverable": 56.95,
         "pureVisual": null,
         "spatialMotion": null,
         "antiSlop": null
@@ -22018,25 +22789,25 @@
         "slug": "amazon-ergo",
         "name": "Amazon Ergo"
       },
-      "timeSec": 604.04,
-      "humanIndex": 65.48,
-      "intelligenceIndex": 65.48,
+      "timeSec": 604.2,
+      "humanIndex": 65.52,
+      "intelligenceIndex": 65.52,
       "aaIndex": 35.07,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": 70.78,
-        "designWeb": 85.35,
+        "designWeb": 85.56,
         "designUi": 69.03,
         "creativeCraft": 81.78,
-        "deliverable": 73.15,
-        "pureVisual": 80.82,
+        "deliverable": 71.68,
+        "pureVisual": 80.95,
         "spatialMotion": 16.67,
         "antiSlop": 72.4
       },
       "designSub": {
-        "website": 85.35,
+        "website": 85.56,
         "uicomponent": 69.03,
         "dataviz": null,
         "gamedev": 81.78,
@@ -22049,9 +22820,9 @@
         "docVotes": null,
         "webdevElo": 1614.1,
         "webdevVotes": 2549,
-        "designWebElo": 1360,
+        "designWebElo": 1361,
         "designWebWinRate": 51.1,
-        "designWebBattles": 2649,
+        "designWebBattles": 2650,
         "designAvgCostUsd": 0.1245,
         "designUiElo": 1301,
         "designUiWinRate": 55.3,
@@ -22103,7 +22874,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 385.37,
+      "timeSec": 383.96,
       "humanIndex": 63.82,
       "intelligenceIndex": 63.82,
       "aaIndex": 61.2,
@@ -22115,7 +22886,7 @@
         "designWeb": null,
         "designUi": null,
         "creativeCraft": null,
-        "deliverable": 74.09,
+        "deliverable": 73.51,
         "pureVisual": null,
         "spatialMotion": null,
         "antiSlop": null
@@ -22187,7 +22958,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1101.31,
+      "timeSec": 1100.89,
       "humanIndex": 55.56,
       "intelligenceIndex": 55.56,
       "aaIndex": 34.15,
@@ -22199,7 +22970,7 @@
         "designWeb": 64.65,
         "designUi": 72.79,
         "creativeCraft": 73.52,
-        "deliverable": 54.9,
+        "deliverable": 54.13,
         "pureVisual": 68.54,
         "spatialMotion": 43.69,
         "antiSlop": 77.7
@@ -22209,7 +22980,7 @@
         "uicomponent": 69.5,
         "dataviz": 76.08,
         "gamedev": 83.93,
-        "svg": 63.1
+        "svg": 63.11
       },
       "arenaRaw": {
         "chatElo": null,
@@ -22278,7 +23049,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1428.5,
+      "timeSec": 1406.48,
       "humanIndex": 62.07,
       "intelligenceIndex": 62.07,
       "aaIndex": 39.44,
@@ -22290,7 +23061,7 @@
         "designWeb": null,
         "designUi": null,
         "creativeCraft": null,
-        "deliverable": 88.28,
+        "deliverable": 87.28,
         "pureVisual": null,
         "spatialMotion": null,
         "antiSlop": 71.3
@@ -22365,7 +23136,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 385.35,
+      "timeSec": 378.03,
       "humanIndex": 59.96,
       "intelligenceIndex": 59.96,
       "aaIndex": 30.96,
@@ -22376,8 +23147,8 @@
         "webdev": null,
         "designWeb": 84.87,
         "designUi": null,
-        "creativeCraft": 74.79,
-        "deliverable": 50.93,
+        "creativeCraft": 74.8,
+        "deliverable": 49.56,
         "pureVisual": 83.19,
         "spatialMotion": null,
         "antiSlop": 34.1
@@ -22386,7 +23157,7 @@
         "website": 84.87,
         "uicomponent": null,
         "dataviz": null,
-        "gamedev": 74.79,
+        "gamedev": 74.8,
         "svg": null
       },
       "arenaRaw": {
@@ -22397,8 +23168,8 @@
         "webdevElo": null,
         "webdevVotes": null,
         "designWebElo": 1363,
-        "designWebWinRate": 52.7,
-        "designWebBattles": 979,
+        "designWebWinRate": 52.6,
+        "designWebBattles": 981,
         "designAvgCostUsd": 0.0333,
         "designUiElo": null,
         "designUiWinRate": null,
@@ -22454,7 +23225,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 944.89,
+      "timeSec": 954.78,
       "humanIndex": 89.41,
       "intelligenceIndex": 89.41,
       "aaIndex": 50.89,
@@ -22466,7 +23237,7 @@
         "designWeb": 82.75,
         "designUi": 75.47,
         "creativeCraft": 86.43,
-        "deliverable": 52.78,
+        "deliverable": 51.33,
         "pureVisual": 81.87,
         "spatialMotion": 61.11,
         "antiSlop": 28.7
@@ -22476,7 +23247,7 @@
         "uicomponent": 81.12,
         "dataviz": 69.83,
         "gamedev": 86.65,
-        "svg": 86.2
+        "svg": 86.21
       },
       "arenaRaw": {
         "chatElo": 1495.5,
@@ -22487,8 +23258,8 @@
         "webdevVotes": 4712,
         "designWebElo": 1353,
         "designWebWinRate": 53.1,
-        "designWebBattles": 2984,
-        "designAvgCostUsd": 0.1554,
+        "designWebBattles": 2987,
+        "designAvgCostUsd": 0.1553,
         "designUiElo": 1319,
         "designUiWinRate": 53.6,
         "designUiBattles": 412,
@@ -22547,7 +23318,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 753.26,
+      "timeSec": 767.46,
       "humanIndex": 92.45,
       "intelligenceIndex": 92.45,
       "aaIndex": 55.31,
@@ -22559,7 +23330,7 @@
         "designWeb": 86.46,
         "designUi": null,
         "creativeCraft": 89.67,
-        "deliverable": 96.3,
+        "deliverable": 96.46,
         "pureVisual": 86.99,
         "spatialMotion": null,
         "antiSlop": 40.5
@@ -22635,7 +23406,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 644.45,
+      "timeSec": 646.42,
       "humanIndex": 69.19,
       "intelligenceIndex": 69.19,
       "aaIndex": 47.64,
@@ -22647,7 +23418,7 @@
         "designWeb": null,
         "designUi": null,
         "creativeCraft": null,
-        "deliverable": 75.75,
+        "deliverable": 74.77,
         "pureVisual": null,
         "spatialMotion": null,
         "antiSlop": null
@@ -22721,7 +23492,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2301.19,
+      "timeSec": 2287.62,
       "humanIndex": 88.7,
       "intelligenceIndex": 88.7,
       "aaIndex": 43.16,
@@ -22733,7 +23504,7 @@
         "designWeb": 90.14,
         "designUi": 83.57,
         "creativeCraft": 89.18,
-        "deliverable": 89.42,
+        "deliverable": 88.52,
         "pureVisual": 88.36,
         "spatialMotion": 50,
         "antiSlop": 69.2
@@ -22754,7 +23525,7 @@
         "webdevVotes": 8149,
         "designWebElo": 1377,
         "designWebWinRate": 56.6,
-        "designWebBattles": 5782,
+        "designWebBattles": 5784,
         "designAvgCostUsd": 0.4704,
         "designUiElo": 1345,
         "designUiWinRate": 59.1,
@@ -22812,7 +23583,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1063.99,
+      "timeSec": 1063.58,
       "humanIndex": 78.88,
       "intelligenceIndex": 78.88,
       "aaIndex": 46.4,
@@ -22824,7 +23595,7 @@
         "designWeb": null,
         "designUi": null,
         "creativeCraft": null,
-        "deliverable": 85.42,
+        "deliverable": 85.65,
         "pureVisual": null,
         "spatialMotion": null,
         "antiSlop": null
@@ -22896,28 +23667,28 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1322.75,
-      "humanIndex": 61.42,
-      "intelligenceIndex": 61.42,
+      "timeSec": 1322.79,
+      "humanIndex": 61.43,
+      "intelligenceIndex": 61.43,
       "aaIndex": 59.31,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": null,
-        "designWeb": 87.11,
+        "designWeb": 87.12,
         "designUi": null,
-        "creativeCraft": 92.9,
-        "deliverable": 90.66,
-        "pureVisual": 88.08,
+        "creativeCraft": 92.92,
+        "deliverable": 90.85,
+        "pureVisual": 88.09,
         "spatialMotion": 88.89,
         "antiSlop": 87.3
       },
       "designSub": {
-        "website": 87.11,
+        "website": 87.12,
         "uicomponent": null,
         "dataviz": null,
-        "gamedev": 92.9,
+        "gamedev": 92.92,
         "svg": null
       },
       "arenaRaw": {
@@ -22928,14 +23699,14 @@
         "webdevElo": null,
         "webdevVotes": null,
         "designWebElo": 1378,
-        "designWebWinRate": 55.2,
-        "designWebBattles": 848,
-        "designAvgCostUsd": 0.2181,
+        "designWebWinRate": 55.1,
+        "designWebBattles": 850,
+        "designAvgCostUsd": 0.2179,
         "designUiElo": null,
         "designUiWinRate": null,
         "designUiBattles": null,
         "designDatavizElo": null,
-        "designGameElo": 1422,
+        "designGameElo": 1423,
         "designSvgElo": null,
         "gdpvalElo": 1804.3,
         "briefcaseElo": 1731.5,
@@ -22985,7 +23756,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 471.62,
+      "timeSec": 460.11,
       "humanIndex": 90.56,
       "intelligenceIndex": 90.56,
       "aaIndex": 40.31,
@@ -22997,7 +23768,7 @@
         "designWeb": 98.33,
         "designUi": 81.41,
         "creativeCraft": 85.72,
-        "deliverable": 83.78,
+        "deliverable": 82.9,
         "pureVisual": 91.33,
         "spatialMotion": 27.27,
         "antiSlop": 33
@@ -23017,8 +23788,8 @@
         "webdevElo": 1644.1,
         "webdevVotes": 9007,
         "designWebElo": 1424,
-        "designWebWinRate": 63.1,
-        "designWebBattles": 6046,
+        "designWebWinRate": 63.2,
+        "designWebBattles": 6048,
         "designAvgCostUsd": 0.4171,
         "designUiElo": 1347,
         "designUiWinRate": 60.8,
@@ -23078,7 +23849,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 988.2,
+      "timeSec": 945.25,
       "humanIndex": 98.35,
       "intelligenceIndex": 98.35,
       "aaIndex": 61.46,
@@ -23089,8 +23860,8 @@
         "webdev": 97.85,
         "designWeb": 98.25,
         "designUi": null,
-        "creativeCraft": 96,
-        "deliverable": 94.44,
+        "creativeCraft": 96.01,
+        "deliverable": 94.69,
         "pureVisual": 97.88,
         "spatialMotion": 100,
         "antiSlop": 38.3
@@ -23099,7 +23870,7 @@
         "website": 98.25,
         "uicomponent": null,
         "dataviz": null,
-        "gamedev": 96,
+        "gamedev": 96.01,
         "svg": null
       },
       "arenaRaw": {
@@ -23117,7 +23888,7 @@
         "designUiWinRate": null,
         "designUiBattles": null,
         "designDatavizElo": null,
-        "designGameElo": 1622,
+        "designGameElo": 1620,
         "designSvgElo": null,
         "gdpvalElo": null,
         "briefcaseElo": 1747.9,
@@ -23165,7 +23936,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1830.11,
+      "timeSec": 1810.53,
       "humanIndex": 94.71,
       "intelligenceIndex": 94.71,
       "aaIndex": 55.32,
@@ -23177,7 +23948,7 @@
         "designWeb": 92.02,
         "designUi": 80.37,
         "creativeCraft": 92.12,
-        "deliverable": 71.66,
+        "deliverable": 71.09,
         "pureVisual": 89.06,
         "spatialMotion": 66.67,
         "antiSlop": 25.5
@@ -23259,28 +24030,28 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 852.33,
-      "humanIndex": 66.38,
-      "intelligenceIndex": 66.38,
+      "timeSec": 804.22,
+      "humanIndex": 66.31,
+      "intelligenceIndex": 66.31,
       "aaIndex": 37.17,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": 86,
-        "designWeb": 65.41,
+        "designWeb": 64.99,
         "designUi": 70.95,
-        "creativeCraft": 79.85,
-        "deliverable": 77.78,
-        "pureVisual": 68.6,
+        "creativeCraft": 80.07,
+        "deliverable": 76.11,
+        "pureVisual": 68.37,
         "spatialMotion": 33.33,
         "antiSlop": 58.5
       },
       "designSub": {
-        "website": 65.41,
+        "website": 64.99,
         "uicomponent": 70.95,
         "dataviz": null,
-        "gamedev": 79.85,
+        "gamedev": 80.07,
         "svg": null
       },
       "arenaRaw": {
@@ -23290,15 +24061,15 @@
         "docVotes": null,
         "webdevElo": 1691.7,
         "webdevVotes": 3872,
-        "designWebElo": 1305,
+        "designWebElo": 1304,
         "designWebWinRate": 47,
-        "designWebBattles": 2063,
-        "designAvgCostUsd": 0.1922,
+        "designWebBattles": 2066,
+        "designAvgCostUsd": 0.1924,
         "designUiElo": 1307,
         "designUiWinRate": 50.4,
         "designUiBattles": 129,
         "designDatavizElo": null,
-        "designGameElo": 1267,
+        "designGameElo": 1268,
         "designSvgElo": null,
         "gdpvalElo": null,
         "briefcaseElo": 1652.4,
@@ -23350,7 +24121,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1363.64,
+      "timeSec": 1406.44,
       "humanIndex": 94.49,
       "intelligenceIndex": 94.49,
       "aaIndex": 59.39,
@@ -23362,7 +24133,7 @@
         "designWeb": 91.57,
         "designUi": 80.82,
         "creativeCraft": 90.55,
-        "deliverable": 87.96,
+        "deliverable": 86.73,
         "pureVisual": 88.37,
         "spatialMotion": 77.78,
         "antiSlop": 24.5
@@ -23441,28 +24212,28 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1631.65,
-      "humanIndex": 61.26,
-      "intelligenceIndex": 61.26,
+      "timeSec": 1626.35,
+      "humanIndex": 61.27,
+      "intelligenceIndex": 61.27,
       "aaIndex": 65.23,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": null,
-        "designWeb": 86.31,
+        "designWeb": 86.34,
         "designUi": null,
-        "creativeCraft": 93.58,
-        "deliverable": 91.71,
-        "pureVisual": 87.52,
+        "creativeCraft": 93.62,
+        "deliverable": 91.78,
+        "pureVisual": 87.55,
         "spatialMotion": 83.33,
         "antiSlop": 80.9
       },
       "designSub": {
-        "website": 86.31,
+        "website": 86.34,
         "uicomponent": null,
         "dataviz": null,
-        "gamedev": 93.58,
+        "gamedev": 93.62,
         "svg": null
       },
       "arenaRaw": {
@@ -23472,10 +24243,10 @@
         "docVotes": null,
         "webdevElo": null,
         "webdevVotes": null,
-        "designWebElo": 1379,
-        "designWebWinRate": 55.5,
-        "designWebBattles": 623,
-        "designAvgCostUsd": 1.6372,
+        "designWebElo": 1380,
+        "designWebWinRate": 55.8,
+        "designWebBattles": 627,
+        "designAvgCostUsd": 1.6368,
         "designUiElo": null,
         "designUiWinRate": null,
         "designUiBattles": null,
@@ -23525,7 +24296,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1726.49,
+      "timeSec": 1723.06,
       "humanIndex": 77.2,
       "intelligenceIndex": 77.2,
       "aaIndex": 55.13,
@@ -23537,7 +24308,7 @@
         "designWeb": 93.65,
         "designUi": 91.72,
         "creativeCraft": 91.93,
-        "deliverable": 99.54,
+        "deliverable": 99.56,
         "pureVisual": 92.51,
         "spatialMotion": 77.78,
         "antiSlop": 68.1
@@ -23564,7 +24335,7 @@
         "designUiWinRate": 62.1,
         "designUiBattles": 562,
         "designDatavizElo": 1377,
-        "designGameElo": 1407,
+        "designGameElo": 1406,
         "designSvgElo": 1367,
         "gdpvalElo": 1866.3,
         "briefcaseElo": 1787.4,
@@ -23616,29 +24387,29 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2258.32,
-      "humanIndex": 61.37,
-      "intelligenceIndex": 61.37,
+      "timeSec": 2274.39,
+      "humanIndex": 61.34,
+      "intelligenceIndex": 61.34,
       "aaIndex": 52.2,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": null,
-        "designWeb": 87.1,
+        "designWeb": 86.88,
         "designUi": 88.37,
         "creativeCraft": 87.08,
         "deliverable": 97.41,
-        "pureVisual": 87.91,
+        "pureVisual": 87.8,
         "spatialMotion": 67.68,
         "antiSlop": 70.3
       },
       "designSub": {
-        "website": 87.1,
+        "website": 86.88,
         "uicomponent": 92.67,
         "dataviz": 84.06,
         "gamedev": 94.61,
-        "svg": 79.54
+        "svg": 79.55
       },
       "arenaRaw": {
         "chatElo": null,
@@ -23656,7 +24427,7 @@
         "designUiBattles": 761,
         "designDatavizElo": 1350,
         "designGameElo": 1397,
-        "designSvgElo": 1336,
+        "designSvgElo": 1337,
         "gdpvalElo": 1837.8,
         "briefcaseElo": 1804.2,
         "aa3dElo": 1109.8,
@@ -23706,7 +24477,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1947.81,
+      "timeSec": 1883.56,
       "humanIndex": 73.42,
       "intelligenceIndex": 73.42,
       "aaIndex": 34.39,
@@ -23718,7 +24489,7 @@
         "designWeb": 61.11,
         "designUi": 63.23,
         "creativeCraft": 74.19,
-        "deliverable": 74.11,
+        "deliverable": 73.35,
         "pureVisual": 65.23,
         "spatialMotion": 41.92,
         "antiSlop": 79.8
@@ -23797,7 +24568,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1853.35,
+      "timeSec": 1844.3,
       "humanIndex": 64.11,
       "intelligenceIndex": 64.11,
       "aaIndex": 59.04,
@@ -23809,7 +24580,7 @@
         "designWeb": null,
         "designUi": null,
         "creativeCraft": null,
-        "deliverable": 87.61,
+        "deliverable": 87.82,
         "pureVisual": null,
         "spatialMotion": null,
         "antiSlop": null
@@ -23881,7 +24652,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 3081.58,
+      "timeSec": 3068.91,
       "humanIndex": 82.48,
       "intelligenceIndex": 82.48,
       "aaIndex": 61.89,
@@ -23893,7 +24664,7 @@
         "designWeb": 96.96,
         "designUi": 86.34,
         "creativeCraft": 92.93,
-        "deliverable": 95.63,
+        "deliverable": 95.67,
         "pureVisual": 93.7,
         "spatialMotion": 72.22,
         "antiSlop": 82
@@ -34041,7 +34812,7 @@
           "avgCostUsd": 3.0319,
           "suites": {
             "website": 1439,
-            "gamedev": 1622
+            "gamedev": 1620
           },
           "name": "GPT-6.3 Astra (max)",
           "creator": "OpenAI",
@@ -34068,8 +34839,8 @@
           "rank": 3,
           "rawName": "muse-wonder-1.0",
           "score": 1424,
-          "winRate": 63.1,
-          "battles": 6046,
+          "winRate": 63.2,
+          "battles": 6048,
           "avgCostUsd": 0.4171,
           "suites": {
             "website": 1424,
@@ -34253,7 +35024,7 @@
             "website": 1387,
             "uicomponent": 1358,
             "dataviz": 1377,
-            "gamedev": 1407,
+            "gamedev": 1406,
             "svg": 1367
           },
           "name": "Claude Opus 5.5 (max)",
@@ -34266,9 +35037,9 @@
           "rank": 15,
           "rawName": "gpt-6.2-sol",
           "score": 1385,
-          "winRate": 55.7,
-          "battles": 2021,
-          "avgCostUsd": 0.1798,
+          "winRate": 55.6,
+          "battles": 2024,
+          "avgCostUsd": 0.1797,
           "suites": {
             "website": 1385,
             "uicomponent": 1339,
@@ -34340,12 +35111,12 @@
         {
           "rank": 19,
           "rawName": "claude-opus-5-6-max",
-          "score": 1379,
-          "winRate": 55.5,
-          "battles": 623,
-          "avgCostUsd": 1.6372,
+          "score": 1380,
+          "winRate": 55.8,
+          "battles": 627,
+          "avgCostUsd": 1.6368,
           "suites": {
-            "website": 1379,
+            "website": 1380,
             "gamedev": 1532
           },
           "name": "Claude Opus 5.6 (max)",
@@ -34358,12 +35129,12 @@
           "rank": 20,
           "rawName": "claude-sonnet-5-6",
           "score": 1378,
-          "winRate": 55.2,
-          "battles": 848,
-          "avgCostUsd": 0.2181,
+          "winRate": 55.1,
+          "battles": 850,
+          "avgCostUsd": 0.2179,
           "suites": {
             "website": 1378,
-            "gamedev": 1422
+            "gamedev": 1423
           },
           "name": "Claude Sonnet 5.6 (max)",
           "creator": "Anthropic",
@@ -34380,7 +35151,7 @@
           "avgCostUsd": 0.6618,
           "suites": {
             "website": 1378,
-            "gamedev": 1266
+            "gamedev": 1267
           },
           "name": "minimax-m4-highspeed"
         },
@@ -34389,7 +35160,7 @@
           "rawName": "kimi-k3.1-pro",
           "score": 1377,
           "winRate": 56.6,
-          "battles": 5782,
+          "battles": 5784,
           "avgCostUsd": 0.4704,
           "suites": {
             "website": 1377,
@@ -34424,8 +35195,8 @@
           "rawName": "gpt-5.6-sol-xhigh",
           "score": 1369,
           "winRate": 56.5,
-          "battles": 9041,
-          "avgCostUsd": 0.8276,
+          "battles": 9043,
+          "avgCostUsd": 0.8275,
           "suites": {
             "website": 1369,
             "uicomponent": 1319,
@@ -34488,8 +35259,8 @@
           "rank": 27,
           "rawName": "muse-glimmer-1.5",
           "score": 1363,
-          "winRate": 52.7,
-          "battles": 979,
+          "winRate": 52.6,
+          "battles": 981,
           "avgCostUsd": 0.0333,
           "suites": {
             "website": 1363,
@@ -34513,7 +35284,7 @@
             "uicomponent": 1367,
             "dataviz": 1350,
             "gamedev": 1397,
-            "svg": 1336
+            "svg": 1337
           },
           "name": "Claude Sonnet 5.5 (max)",
           "creator": "Anthropic",
@@ -34522,14 +35293,14 @@
           "cost": 12.243871259266061
         },
         {
-          "rank": 30,
+          "rank": 29,
           "rawName": "deepseek-v4-1-flash-1214",
-          "score": 1361,
-          "winRate": 57.2,
-          "battles": 1415,
-          "avgCostUsd": 0.0732,
+          "score": 1362,
+          "winRate": 57.1,
+          "battles": 1421,
+          "avgCostUsd": 0.0731,
           "suites": {
-            "website": 1361,
+            "website": 1362,
             "gamedev": 1303
           },
           "name": "DeepSeek V4.1 Flash 1214 (max)",
@@ -34540,6 +35311,24 @@
         },
         {
           "rank": 31,
+          "rawName": "ergo-1.0",
+          "score": 1361,
+          "winRate": 51.1,
+          "battles": 2650,
+          "avgCostUsd": 0.1245,
+          "suites": {
+            "website": 1361,
+            "uicomponent": 1301,
+            "gamedev": 1279
+          },
+          "name": "Amazon Ergo",
+          "creator": "Amazon",
+          "modelId": "d17d37b6-218d-4933-a82e-02a44da5d142",
+          "matchKind": "direct",
+          "cost": 2.1539456936012806
+        },
+        {
+          "rank": 32,
           "rawName": "gpt-6.1-sol",
           "score": 1360,
           "winRate": 52.3,
@@ -34549,28 +35338,10 @@
             "website": 1360,
             "uicomponent": 1336,
             "dataviz": 1271,
-            "gamedev": 1359,
+            "gamedev": 1358,
             "svg": 1408
           },
           "name": "gpt-6.1-sol"
-        },
-        {
-          "rank": 31,
-          "rawName": "ergo-1.0",
-          "score": 1360,
-          "winRate": 51.1,
-          "battles": 2649,
-          "avgCostUsd": 0.1245,
-          "suites": {
-            "website": 1360,
-            "uicomponent": 1301,
-            "gamedev": 1279
-          },
-          "name": "Amazon Ergo",
-          "creator": "Amazon",
-          "modelId": "d17d37b6-218d-4933-a82e-02a44da5d142",
-          "matchKind": "direct",
-          "cost": 2.1539456936012806
         },
         {
           "rank": 33,
@@ -34616,7 +35387,7 @@
             "website": 1357,
             "uicomponent": 1320,
             "dataviz": 1340,
-            "gamedev": 1318,
+            "gamedev": 1319,
             "svg": 1343
           },
           "name": "claude-fable-5-1"
@@ -34658,8 +35429,8 @@
           "rawName": "gemini-4-hydrogen",
           "score": 1353,
           "winRate": 53.1,
-          "battles": 2984,
-          "avgCostUsd": 0.1554,
+          "battles": 2987,
+          "avgCostUsd": 0.1553,
           "suites": {
             "website": 1353,
             "uicomponent": 1319,
@@ -34722,15 +35493,15 @@
           "name": "gemini-3.7-flash"
         },
         {
-          "rank": 41,
+          "rank": 42,
           "rawName": "step-5",
-          "score": 1344,
-          "winRate": 53.3,
-          "battles": 1425,
-          "avgCostUsd": 0.1697,
+          "score": 1343,
+          "winRate": 53.2,
+          "battles": 1427,
+          "avgCostUsd": 0.1696,
           "suites": {
-            "website": 1344,
-            "gamedev": 1292
+            "website": 1343,
+            "gamedev": 1291
           },
           "name": "Step 5",
           "creator": "StepFun",
@@ -34755,22 +35526,6 @@
         },
         {
           "rank": 43,
-          "rawName": "colorado",
-          "score": 1339,
-          "winRate": 51,
-          "battles": 7899,
-          "avgCostUsd": 0.051,
-          "suites": {
-            "website": 1339,
-            "uicomponent": 1338,
-            "dataviz": 1281,
-            "gamedev": 1262,
-            "svg": 1315
-          },
-          "name": "colorado"
-        },
-        {
-          "rank": 43,
           "rawName": "gemini-3.8-flash",
           "score": 1339,
           "winRate": 49.4,
@@ -34784,22 +35539,6 @@
             "svg": 1334
           },
           "name": "gemini-3.8-flash"
-        },
-        {
-          "rank": 43,
-          "rawName": "gpt-6-sol",
-          "score": 1339,
-          "winRate": 51.6,
-          "battles": 5816,
-          "avgCostUsd": 0.1455,
-          "suites": {
-            "website": 1339,
-            "uicomponent": 1277,
-            "dataviz": 1262,
-            "gamedev": 1268,
-            "svg": 1349
-          },
-          "name": "gpt-6-sol"
         },
         {
           "rank": 43,
@@ -34823,6 +35562,22 @@
         },
         {
           "rank": 43,
+          "rawName": "gpt-6-sol",
+          "score": 1339,
+          "winRate": 51.6,
+          "battles": 5819,
+          "avgCostUsd": 0.1455,
+          "suites": {
+            "website": 1339,
+            "uicomponent": 1277,
+            "dataviz": 1262,
+            "gamedev": 1268,
+            "svg": 1349
+          },
+          "name": "gpt-6-sol"
+        },
+        {
+          "rank": 43,
           "rawName": "mistral-5-nano",
           "score": 1339,
           "winRate": 50.5,
@@ -34837,6 +35592,22 @@
           "modelId": "50945556-858a-4154-83e5-8a9d0a211eae",
           "matchKind": "family",
           "cost": 0.5667236506824219
+        },
+        {
+          "rank": 43,
+          "rawName": "colorado",
+          "score": 1339,
+          "winRate": 51,
+          "battles": 7899,
+          "avgCostUsd": 0.051,
+          "suites": {
+            "website": 1339,
+            "uicomponent": 1338,
+            "dataviz": 1281,
+            "gamedev": 1263,
+            "svg": 1315
+          },
+          "name": "colorado"
         },
         {
           "rank": 49,
@@ -34942,7 +35713,7 @@
           "rawName": "grogu",
           "score": 1327,
           "winRate": 51.1,
-          "battles": 19078,
+          "battles": 19079,
           "avgCostUsd": 0.1169,
           "suites": {
             "website": 1327,
@@ -35066,7 +35837,7 @@
           "rawName": "inkling-2-mini",
           "score": 1318,
           "winRate": 48.7,
-          "battles": 1975,
+          "battles": 1977,
           "avgCostUsd": 0.0317,
           "suites": {
             "website": 1318,
@@ -35102,8 +35873,8 @@
           "rawName": "claude-sonnet-5",
           "score": 1316,
           "winRate": 52.3,
-          "battles": 15357,
-          "avgCostUsd": 0.2416,
+          "battles": 15359,
+          "avgCostUsd": 0.2417,
           "suites": {
             "website": 1316,
             "uicomponent": 1255,
@@ -35124,7 +35895,7 @@
             "website": 1316,
             "uicomponent": 1191,
             "dataviz": 1271,
-            "gamedev": 1202
+            "gamedev": 1203
           },
           "name": "deca-2.5-ultra-2"
         },
@@ -35139,7 +35910,7 @@
             "website": 1315,
             "uicomponent": 1282,
             "dataviz": 1203,
-            "gamedev": 1197,
+            "gamedev": 1198,
             "svg": 1289
           },
           "name": "GPT-6 Luna (max)",
@@ -35301,7 +36072,7 @@
           "rawName": "notebook",
           "score": 1306,
           "winRate": 47.3,
-          "battles": 16494,
+          "battles": 16496,
           "avgCostUsd": 0.0237,
           "suites": {
             "website": 1306,
@@ -35329,16 +36100,16 @@
           "name": "glm-5-turbo"
         },
         {
-          "rank": 78,
+          "rank": 79,
           "rawName": "glm-5.4",
-          "score": 1305,
+          "score": 1304,
           "winRate": 47,
-          "battles": 2063,
-          "avgCostUsd": 0.1922,
+          "battles": 2066,
+          "avgCostUsd": 0.1924,
           "suites": {
-            "website": 1305,
+            "website": 1304,
             "uicomponent": 1307,
-            "gamedev": 1267
+            "gamedev": 1268
           },
           "name": "GLM-5.4 (max)",
           "creator": "Z.ai",
@@ -35347,7 +36118,7 @@
           "cost": 9.249239360563449
         },
         {
-          "rank": 80,
+          "rank": 79,
           "rawName": "hy4",
           "score": 1304,
           "winRate": 47.6,
@@ -35357,7 +36128,7 @@
             "website": 1304,
             "uicomponent": 1209,
             "dataviz": 1223,
-            "gamedev": 1221
+            "gamedev": 1222
           },
           "name": "Tencent Hy4",
           "creator": "Tencent",
@@ -35376,7 +36147,7 @@
             "website": 1303,
             "uicomponent": 1241,
             "dataviz": 1212,
-            "gamedev": 1163,
+            "gamedev": 1164,
             "svg": 1214
           },
           "name": "kimi-k2.7-code"
@@ -35491,7 +36262,7 @@
           "suites": {
             "website": 1295,
             "uicomponent": 1291,
-            "gamedev": 1198
+            "gamedev": 1199
           },
           "name": "Qwen4 35B A3B (xhigh)",
           "creator": "Alibaba",
@@ -35593,7 +36364,7 @@
           "suites": {
             "website": 1285,
             "uicomponent": 1225,
-            "gamedev": 1205
+            "gamedev": 1206
           },
           "name": "hy4-direct"
         },
@@ -35609,12 +36380,29 @@
             "uicomponent": 1232,
             "dataviz": 1243,
             "gamedev": 1136,
-            "svg": 1197
+            "svg": 1198
           },
           "name": "beam-1.0"
         },
         {
           "rank": 96,
+          "rawName": "ernie-5-5-flash-preview",
+          "score": 1284,
+          "winRate": 43.5,
+          "battles": 827,
+          "avgCostUsd": 0.0378,
+          "suites": {
+            "website": 1284,
+            "gamedev": 1196
+          },
+          "name": "ERNIE 5.5 Flash Preview",
+          "creator": "Baidu",
+          "modelId": "0cb139e2-02de-4c49-b7b4-b174937a83fc",
+          "matchKind": "family",
+          "cost": 0.7853616962612058
+        },
+        {
+          "rank": 97,
           "rawName": "deepocto",
           "score": 1283,
           "winRate": 50.8,
@@ -35630,7 +36418,7 @@
           "name": "deepocto"
         },
         {
-          "rank": 96,
+          "rank": 97,
           "rawName": "qwen3.6-plus",
           "score": 1283,
           "winRate": 49.5,
@@ -35644,23 +36432,6 @@
             "svg": 1203
           },
           "name": "qwen3.6-plus"
-        },
-        {
-          "rank": 98,
-          "rawName": "ernie-5-5-flash-preview",
-          "score": 1282,
-          "winRate": 43.3,
-          "battles": 822,
-          "avgCostUsd": 0.0377,
-          "suites": {
-            "website": 1282,
-            "gamedev": 1196
-          },
-          "name": "ERNIE 5.5 Flash Preview",
-          "creator": "Baidu",
-          "modelId": "0cb139e2-02de-4c49-b7b4-b174937a83fc",
-          "matchKind": "family",
-          "cost": 0.7853616962612058
         },
         {
           "rank": 99,
@@ -35746,22 +36517,6 @@
         },
         {
           "rank": 104,
-          "rawName": "grok-4-20-beta-reasoning",
-          "score": 1269,
-          "winRate": 52.1,
-          "battles": 22309,
-          "avgCostUsd": 0.0911,
-          "suites": {
-            "website": 1269,
-            "uicomponent": 1179,
-            "dataviz": 1209,
-            "gamedev": 1135,
-            "svg": 1205
-          },
-          "name": "grok-4-20-beta-reasoning"
-        },
-        {
-          "rank": 104,
           "rawName": "glm-5v-turbo",
           "score": 1269,
           "winRate": 48.2,
@@ -35775,6 +36530,22 @@
             "svg": 1192
           },
           "name": "glm-5v-turbo"
+        },
+        {
+          "rank": 104,
+          "rawName": "grok-4-20-beta-reasoning",
+          "score": 1269,
+          "winRate": 52.1,
+          "battles": 22309,
+          "avgCostUsd": 0.0911,
+          "suites": {
+            "website": 1269,
+            "uicomponent": 1179,
+            "dataviz": 1209,
+            "gamedev": 1135,
+            "svg": 1205
+          },
+          "name": "grok-4-20-beta-reasoning"
         },
         {
           "rank": 106,
@@ -35827,7 +36598,7 @@
           "rawName": "hy3-direct",
           "score": 1265,
           "winRate": 45.1,
-          "battles": 20585,
+          "battles": 20587,
           "avgCostUsd": 0.0118,
           "suites": {
             "website": 1265,
@@ -35843,7 +36614,7 @@
           "rawName": "inkling",
           "score": 1261,
           "winRate": 43.8,
-          "battles": 11800,
+          "battles": 11806,
           "avgCostUsd": 0.0388,
           "suites": {
             "website": 1261,
@@ -36187,7 +36958,7 @@
             "website": 1227,
             "uicomponent": 1181,
             "dataviz": 1123,
-            "gamedev": 1056,
+            "gamedev": 1057,
             "svg": 1159
           },
           "name": "muse-glimmer-30b"
@@ -36203,7 +36974,7 @@
             "website": 1225,
             "uicomponent": 1124,
             "dataviz": 1165,
-            "gamedev": 1093,
+            "gamedev": 1094,
             "svg": 1169
           },
           "name": "gpt-5"
@@ -36219,7 +36990,7 @@
             "website": 1225,
             "uicomponent": 1155,
             "dataviz": 1174,
-            "gamedev": 1115,
+            "gamedev": 1116,
             "svg": 1171
           },
           "name": "mumble"
@@ -36267,7 +37038,7 @@
             "website": 1223,
             "uicomponent": 1169,
             "dataviz": 1148,
-            "gamedev": 1123,
+            "gamedev": 1124,
             "svg": 1180
           },
           "name": "rockhopper"
@@ -36299,7 +37070,7 @@
             "website": 1219,
             "uicomponent": 1146,
             "dataviz": 1187,
-            "gamedev": 1096,
+            "gamedev": 1097,
             "svg": 1172
           },
           "name": "gpt-5.1-medium"
@@ -36315,7 +37086,7 @@
             "website": 1218,
             "uicomponent": 1140,
             "dataviz": 1177,
-            "gamedev": 1135,
+            "gamedev": 1136,
             "svg": 1176
           },
           "name": "macaroni"
@@ -36362,7 +37133,7 @@
             "website": 1215,
             "uicomponent": 1127,
             "dataviz": 1149,
-            "gamedev": 1066,
+            "gamedev": 1067,
             "svg": 1073
           },
           "name": "deepseek-v3p2"
@@ -36378,7 +37149,7 @@
             "website": 1214,
             "uicomponent": 1126,
             "dataviz": 1152,
-            "gamedev": 1089,
+            "gamedev": 1090,
             "svg": 1149
           },
           "name": "glm-4.6"
@@ -36519,7 +37290,7 @@
             "website": 1205,
             "uicomponent": 1134,
             "dataviz": 1152,
-            "gamedev": 1104,
+            "gamedev": 1105,
             "svg": 1150
           },
           "name": "claude-opus-4-1-20250805"
@@ -36585,7 +37356,7 @@
             "website": 1202,
             "uicomponent": 1079,
             "dataviz": 1128,
-            "gamedev": 1019,
+            "gamedev": 1020,
             "svg": 1033
           },
           "name": "mistral-large-2512"
@@ -36676,7 +37447,7 @@
           "suites": {
             "website": 1186,
             "uicomponent": 1143,
-            "gamedev": 1064
+            "gamedev": 1065
           },
           "name": "v0-1.5-lg"
         },
@@ -36770,7 +37541,7 @@
             "website": 1180,
             "uicomponent": 1063,
             "dataviz": 1101,
-            "gamedev": 1018,
+            "gamedev": 1019,
             "svg": 970
           },
           "name": "aescoder-4b"
@@ -36780,7 +37551,7 @@
           "rawName": "trinity-large-thinking",
           "score": 1175,
           "winRate": 41.2,
-          "battles": 7701,
+          "battles": 7702,
           "avgCostUsd": null,
           "suites": {
             "website": 1175,
@@ -36942,7 +37713,7 @@
             "website": 1153,
             "uicomponent": 1049,
             "dataviz": 1088,
-            "gamedev": 1000,
+            "gamedev": 1001,
             "svg": 980
           },
           "name": "grok-4-fast-non-reasoning"
@@ -37002,7 +37773,7 @@
             "uicomponent": 1015,
             "dataviz": 1056,
             "gamedev": 1004,
-            "svg": 983
+            "svg": 984
           },
           "name": "grok-4-1-fast-non-reasoning"
         },
@@ -37201,13 +37972,13 @@
           "rawName": "grok-4-fast-reasoning",
           "score": 1095,
           "winRate": 36.4,
-          "battles": 26169,
+          "battles": 26170,
           "avgCostUsd": null,
           "suites": {
             "website": 1095,
             "uicomponent": 1007,
             "dataviz": 1030,
-            "gamedev": 958,
+            "gamedev": 959,
             "svg": 1017
           },
           "name": "grok-4-fast-reasoning"
@@ -40275,7 +41046,7 @@
         "gamedev": [
           [
             "aescoder-4b",
-            1018,
+            1019,
             4885,
             41.9,
             null
@@ -40297,7 +41068,7 @@
           [
             "beam-1.0",
             1136,
-            1832,
+            1834,
             36.8,
             0.0206
           ],
@@ -40324,7 +41095,7 @@
           ],
           [
             "claude-fable-5-1",
-            1318,
+            1319,
             1786,
             59.6,
             1.5892
@@ -40346,9 +41117,9 @@
           [
             "claude-haiku-5-5",
             1281,
-            4478,
+            4480,
             52.5,
-            0.027
+            0.0271
           ],
           [
             "claude-opus-4",
@@ -40359,7 +41130,7 @@
           ],
           [
             "claude-opus-4-1-20250805",
-            1104,
+            1105,
             5285,
             51.6,
             null
@@ -40402,23 +41173,23 @@
           [
             "claude-opus-5",
             1287,
-            3856,
+            3858,
             57.4,
-            0.8682
+            0.8684
           ],
           [
             "claude-opus-5-5",
-            1407,
-            3375,
-            65.2,
-            0.9053
+            1406,
+            3378,
+            65.1,
+            0.9067
           ],
           [
             "claude-opus-5-6-max",
             1532,
-            730,
-            75.8,
-            1.783
+            735,
+            75.7,
+            1.784
           ],
           [
             "claude-sonnet-4",
@@ -40465,16 +41236,16 @@
           [
             "claude-sonnet-5-5",
             1397,
-            3342,
+            3344,
             63.9,
-            0.6063
+            0.6064
           ],
           [
             "claude-sonnet-5-6",
-            1422,
-            884,
+            1423,
+            889,
             63.5,
-            0.3406
+            0.3396
           ],
           [
             "coconut",
@@ -40499,7 +41270,7 @@
           ],
           [
             "colorado",
-            1262,
+            1263,
             3226,
             52.6,
             0.0561
@@ -40520,7 +41291,7 @@
           ],
           [
             "deca-2.5-ultra-2",
-            1202,
+            1203,
             362,
             52.8,
             0.0701
@@ -40590,7 +41361,7 @@
           ],
           [
             "deepseek-v3p2",
-            1066,
+            1067,
             4325,
             45.9,
             null
@@ -40661,7 +41432,7 @@
           [
             "ergo-1.0",
             1279,
-            1293,
+            1296,
             50.7,
             0.152
           ],
@@ -40752,7 +41523,7 @@
           [
             "gemini-3.6-flash",
             1207,
-            6895,
+            6898,
             49.6,
             0.1109
           ],
@@ -40773,9 +41544,9 @@
           [
             "gemini-4-argon",
             1316,
-            5328,
+            5330,
             53,
-            0.2429
+            0.2428
           ],
           [
             "gemini-4-carbon",
@@ -40821,7 +41592,7 @@
           ],
           [
             "glm-4.6",
-            1089,
+            1090,
             1874,
             54.9,
             null
@@ -40863,15 +41634,15 @@
           ],
           [
             "glm-5.4",
-            1267,
-            1401,
+            1268,
+            1406,
             49.7,
             0.2236
           ],
           [
             "glm-5v-turbo",
             1155,
-            8634,
+            8639,
             48,
             0.0587
           ],
@@ -40905,7 +41676,7 @@
           ],
           [
             "gpt-5",
-            1093,
+            1094,
             4045,
             52.2,
             null
@@ -40961,7 +41732,7 @@
           ],
           [
             "gpt-5.1-medium",
-            1096,
+            1097,
             2373,
             54.1,
             null
@@ -41011,86 +41782,86 @@
           [
             "gpt-5.6-sol",
             1263,
-            6400,
+            6401,
             56.5,
             0.3607
           ],
           [
             "gpt-5.6-sol-xhigh",
             1319,
-            3434,
-            60.3,
-            0.8728
+            3439,
+            60.2,
+            0.8726
           ],
           [
             "gpt-5.6-terra",
             1171,
-            14463,
+            14466,
             47.4,
             0.0813
           ],
           [
             "gpt-6-astra",
             1421,
-            4876,
+            4879,
             69.7,
-            1.7313
+            1.731
           ],
           [
             "gpt-6-astra-max",
             1443,
-            2319,
-            70.2,
-            3.1072
+            2327,
+            70.1,
+            3.1055
           ],
           [
             "gpt-6-luna",
-            1197,
-            3134,
+            1198,
+            3140,
             44.8,
             0.0059
           ],
           [
             "gpt-6-sol",
             1268,
-            3717,
+            3720,
             52.7,
-            0.1306
+            0.1305
           ],
           [
             "gpt-6.1-sol",
-            1359,
-            5137,
-            58.7,
-            0.167
+            1358,
+            5143,
+            58.6,
+            0.1671
           ],
           [
             "gpt-6.1-terra",
             1286,
-            5116,
-            51.4,
+            5123,
+            51.5,
             0.0575
           ],
           [
             "gpt-6.2-astra",
             1463,
-            1921,
+            1925,
             72.3,
-            0.9953
+            0.995
           ],
           [
             "gpt-6.2-sol",
             1408,
-            1868,
+            1871,
             67,
-            0.2358
+            0.2357
           ],
           [
             "gpt-6.3-astra-max",
-            1622,
-            1150,
-            86.2,
-            3.284
+            1620,
+            1154,
+            86,
+            3.286
           ],
           [
             "gpt-o3",
@@ -41171,14 +41942,14 @@
           ],
           [
             "grok-4-fast-non-reasoning",
-            1000,
+            1001,
             4503,
             40,
             null
           ],
           [
             "grok-4-fast-reasoning",
-            958,
+            959,
             4547,
             34.8,
             null
@@ -41207,7 +41978,7 @@
           [
             "hampshire",
             1265,
-            9395,
+            9401,
             53.2,
             0.0234
           ],
@@ -41228,43 +41999,43 @@
           [
             "hy3-direct",
             1147,
-            4155,
+            4157,
             40.1,
             0.0144
           ],
           [
             "hy4",
-            1221,
-            1495,
-            46.2,
-            0.0506
+            1222,
+            1497,
+            46.3,
+            0.0507
           ],
           [
             "hy4-direct",
-            1205,
-            1012,
+            1206,
+            1015,
             41.5,
             0.0645
           ],
           [
             "hy4-flash",
             1163,
-            1745,
+            1748,
             39,
             0.0046
           ],
           [
             "hy4-flash-direct",
             1154,
-            1253,
-            36.1,
+            1255,
+            36,
             0.0076
           ],
           [
             "hy4.1-flash",
             1206,
-            625,
-            41,
+            628,
+            40.9,
             0.0084
           ],
           [
@@ -41277,16 +42048,16 @@
           [
             "inkling",
             1105,
-            4260,
+            4263,
             36.6,
             0.0425
           ],
           [
             "inkling-2-mini",
             1247,
-            1588,
+            1591,
             47,
-            0.0364
+            0.0365
           ],
           [
             "intellect-3",
@@ -41325,7 +42096,7 @@
           ],
           [
             "kimi-k2.7-code",
-            1163,
+            1164,
             4472,
             45.6,
             0.073
@@ -41333,15 +42104,15 @@
           [
             "kimi-k3",
             1312,
-            2685,
-            55.1,
-            0.7461
+            2687,
+            55,
+            0.7458
           ],
           [
             "kimi-k3.1-pro",
             1349,
-            3623,
-            60.4,
+            3626,
+            60.3,
             0.489
           ],
           [
@@ -41367,7 +42138,7 @@
           ],
           [
             "macaroni",
-            1135,
+            1136,
             3225,
             56.2,
             null
@@ -41438,16 +42209,16 @@
           [
             "minimax-m3",
             1146,
-            5598,
-            43.1,
+            5600,
+            43,
             0.014
           ],
           [
             "minimax-m4-highspeed",
-            1266,
-            1033,
-            47.8,
-            1.1059
+            1267,
+            1039,
+            47.9,
+            1.1058
           ],
           [
             "ministral-14b-2512",
@@ -41493,7 +42264,7 @@
           ],
           [
             "mistral-large-2512",
-            1019,
+            1020,
             3933,
             41.5,
             null
@@ -41542,7 +42313,7 @@
           ],
           [
             "mumble",
-            1115,
+            1116,
             4001,
             51.9,
             null
@@ -41550,21 +42321,21 @@
           [
             "muse-ember-1.1",
             1355,
-            1128,
+            1131,
             60.6,
             0.0292
           ],
           [
             "muse-glimmer-1.5",
             1257,
-            789,
-            47.7,
+            792,
+            47.6,
             0.0319
           ],
           [
             "muse-glimmer-30b",
-            1056,
-            1956,
+            1057,
+            1961,
             27.1,
             0.0102
           ],
@@ -41578,14 +42349,14 @@
           [
             "muse-spark-1.3",
             1283,
-            13095,
-            53.9,
+            13098,
+            54,
             0.1286
           ],
           [
             "muse-spark-1.3-max",
             1297,
-            9559,
+            9564,
             55.5,
             0.1954
           ],
@@ -41627,9 +42398,9 @@
           [
             "notebook",
             1228,
-            5843,
+            5851,
             47,
-            0.0295
+            0.0296
           ],
           [
             "ohio",
@@ -41718,8 +42489,8 @@
           [
             "qwen3.7-plus",
             1202,
-            4523,
-            47.2,
+            4530,
+            47.1,
             0.0432
           ],
           [
@@ -41731,7 +42502,7 @@
           ],
           [
             "qwen4-35b-a3b",
-            1198,
+            1199,
             1282,
             41.9,
             0.0091
@@ -41752,7 +42523,7 @@
           ],
           [
             "rockhopper",
-            1123,
+            1124,
             3670,
             52.8,
             null
@@ -41788,16 +42559,16 @@
           [
             "step-3.7-flash",
             1089,
-            5456,
+            5458,
             35.5,
             0.0244
           ],
           [
             "step-5",
-            1292,
-            1056,
-            52.2,
-            0.2196
+            1291,
+            1059,
+            52,
+            0.2198
           ],
           [
             "trinity-large-thinking",
@@ -41808,7 +42579,7 @@
           ],
           [
             "v0-1.5-lg",
-            1064,
+            1065,
             146,
             64.4,
             null
@@ -41823,9 +42594,9 @@
           [
             "washington",
             1355,
-            1729,
+            1735,
             58.1,
-            0.2951
+            0.2953
           ],
           [
             "yoda",
@@ -41873,9 +42644,9 @@
           ],
           [
             "beam-1.0",
-            1197,
-            624,
-            36.7,
+            1198,
+            625,
+            36.8,
             0.0079
           ],
           [
@@ -41916,9 +42687,9 @@
           [
             "claude-haiku-5-5",
             1263,
-            927,
-            45.4,
-            0.003
+            929,
+            45.3,
+            0.0029
           ],
           [
             "claude-opus-4",
@@ -42027,9 +42798,9 @@
           ],
           [
             "claude-sonnet-5-5",
-            1336,
-            971,
-            53,
+            1337,
+            974,
+            53.1,
             0.1076
           ],
           [
@@ -42119,8 +42890,8 @@
           [
             "deepseek-v4-1-flash-1017",
             1284,
-            954,
-            49.3,
+            955,
+            49.2,
             0.0197
           ],
           [
@@ -42217,9 +42988,9 @@
           [
             "gemini-4-hydrogen",
             1376,
-            597,
-            59.6,
-            0.0754
+            599,
+            59.4,
+            0.0755
           ],
           [
             "gemini-4-neon",
@@ -42399,16 +43170,16 @@
           [
             "gpt-5.6-terra",
             1258,
-            6392,
+            6395,
             50.8,
             0.0304
           ],
           [
             "gpt-6-astra",
             1466,
-            2251,
+            2252,
             66.5,
-            0.5471
+            0.5475
           ],
           [
             "gpt-6-astra-max",
@@ -42455,8 +43226,8 @@
           [
             "gpt-6.2-sol",
             1414,
-            624,
-            55.6,
+            627,
+            55.7,
             0.0578
           ],
           [
@@ -42482,7 +43253,7 @@
           ],
           [
             "grok-4-1-fast-non-reasoning",
-            983,
+            984,
             4487,
             31.4,
             null
@@ -60123,6 +60894,28 @@
   ],
   "diffEvents": [
     {
+      "date": "2026-12-29",
+      "releaseDate": "2026-12-21",
+      "kind": "new",
+      "tab": "models",
+      "id": "b36a1ebd-b5f3-439c-acd6-1384171db8ed",
+      "name": "Kimi K3.2 Flash (xhigh)",
+      "creator": "Kimi",
+      "score": 40.7,
+      "cost": 0.963994163635046
+    },
+    {
+      "date": "2026-12-29",
+      "releaseDate": "2026-12-14",
+      "kind": "new",
+      "tab": "models",
+      "id": "24b0b301-21de-4a84-804a-00634d169703",
+      "name": "DeepSeek V4.1 Flash 1214 (non-reasoning)",
+      "creator": "DeepSeek",
+      "score": 25.3,
+      "cost": 0.7215580454735404
+    },
+    {
       "date": "2026-12-28",
       "releaseDate": "2026-12-14",
       "kind": "new",
@@ -60319,17 +61112,6 @@
       "oldCost": 0.2236,
       "cost": 0.299,
       "pct": 34
-    },
-    {
-      "date": "2026-12-24",
-      "releaseDate": "2026-12-11",
-      "kind": "new",
-      "tab": "models",
-      "id": "3fcc54ac-145a-4c15-8d8b-59728c07c526",
-      "name": "GPT-6.3 Astra (persistent)",
-      "creator": "OpenAI",
-      "score": 60.7,
-      "cost": 30.5284
     }
   ]
 }
