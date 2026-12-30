@@ -4,7 +4,7 @@
   "sourceUrl": "https://artificialanalysis.ai/",
   "manifestPath": "/data/b2ca3023f67eb50f.txt",
   "hostsManifestPath": "/data/324ed05c14a0dc8b.txt",
-  "updatedAt": "2026-12-30T20:17:16.884Z",
+  "updatedAt": "2026-12-30T22:17:15.994Z",
   "updateIntervalHours": 2,
   "sourceHealth": {
     "cached": []
@@ -1823,6 +1823,18 @@
         "engineering": 28.55,
         "economics": 36.54
       },
+      "providers": [
+        {
+          "host": "Kimi",
+          "cost": 0.24064,
+          "timeSec": 443.8
+        },
+        {
+          "host": "Modal",
+          "cost": 0.32611,
+          "timeSec": 800.1
+        }
+      ],
       "tokenRates": {
         "input": 0.3,
         "output": 1.2,
@@ -3727,6 +3739,18 @@
         "engineering": 42.96,
         "economics": 48.41
       },
+      "providers": [
+        {
+          "host": "Modal",
+          "cost": 0.49194,
+          "timeSec": 2326.2
+        },
+        {
+          "host": "Kimi",
+          "cost": 0.66807,
+          "timeSec": 1154.7
+        }
+      ],
       "tokenRates": {
         "input": 0.3,
         "output": 1.2,
@@ -5655,6 +5679,18 @@
         "engineering": 47.33,
         "economics": 52.52
       },
+      "providers": [
+        {
+          "host": "Kimi",
+          "cost": 1.133,
+          "timeSec": 2011.6
+        },
+        {
+          "host": "Modal",
+          "cost": 1.40991,
+          "timeSec": 3624.4
+        }
+      ],
       "tokenRates": {
         "input": 0.3,
         "output": 1.2,
@@ -6800,6 +6836,11 @@
           "host": "DeepInfra",
           "cost": 1.35599,
           "timeSec": 781.7
+        },
+        {
+          "host": "CoreWeave (NVFP4)",
+          "cost": 1.36402,
+          "timeSec": 442.5
         },
         {
           "host": "DigitalOcean",
@@ -9723,7 +9764,7 @@
         "physics": 1.41,
         "omniscience": 34.03,
         "hallucination": 20.77,
-        "mlcr": null,
+        "mlcr": 26.67,
         "mmmuPro": null,
         "ifbench": null
       },
@@ -9736,7 +9777,7 @@
         "hleDiamond": 37.1,
         "science": 39.05,
         "physics": 1.41,
-        "mlcr": null,
+        "mlcr": 26.67,
         "itBenchSre": null,
         "critptClosed": null,
         "harveyLaw": null,
@@ -9745,18 +9786,41 @@
       },
       "expertElo": {
         "gdpval": null,
-        "briefcase": 1632.9,
+        "briefcase": 1632.5,
         "aa3d": null,
         "code2video": null
+      },
+      "personality": {
+        "slop": 85.6,
+        "warmth": 49.5,
+        "imagination": 47.4,
+        "expressiveness": 30.9
       },
       "domainScores": {
         "finance": 53.69,
         "strategy": 57.06,
         "legal": 45.04,
-        "healthcare": null,
+        "healthcare": 46.23,
         "engineering": 45.71,
         "economics": 50.3
       },
+      "providers": [
+        {
+          "host": "Novita",
+          "cost": 2.10232,
+          "timeSec": 963.1
+        },
+        {
+          "host": "DeepInfra",
+          "cost": 3.8453,
+          "timeSec": 1671.3
+        },
+        {
+          "host": "InclusionAI",
+          "cost": 4.58037,
+          "timeSec": 975.8
+        }
+      ],
       "tokenRates": {
         "input": 0.35,
         "output": 1.4,
@@ -19311,7 +19375,7 @@
         "hleDiamond": 37.1,
         "science": 39.05,
         "physics": 1.41,
-        "mlcr": null,
+        "mlcr": 26.67,
         "itBenchSre": null,
         "critptClosed": null,
         "harveyLaw": null,
@@ -20696,7 +20760,7 @@
         "webdevVotes": 4467,
         "designWebElo": 1274,
         "designWebWinRate": 43.2,
-        "designWebBattles": 2143,
+        "designWebBattles": 2146,
         "designAvgCostUsd": 0.0037,
         "designUiElo": 1232,
         "designUiWinRate": 44.7,
@@ -20762,16 +20826,16 @@
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": 79.69,
-        "designWeb": 96.67,
+        "designWeb": 96.68,
         "designUi": null,
         "creativeCraft": 89.06,
         "deliverable": 53.51,
-        "pureVisual": 95.4,
+        "pureVisual": 95.41,
         "spatialMotion": 38.89,
         "antiSlop": 19.8
       },
       "designSub": {
-        "website": 96.67,
+        "website": 96.68,
         "uicomponent": null,
         "dataviz": null,
         "gamedev": 89.06,
@@ -20786,13 +20850,13 @@
         "webdevVotes": 3944,
         "designWebElo": 1419,
         "designWebWinRate": 63,
-        "designWebBattles": 2309,
+        "designWebBattles": 2311,
         "designAvgCostUsd": 0.0149,
         "designUiElo": null,
         "designUiWinRate": null,
         "designUiBattles": null,
         "designDatavizElo": null,
-        "designGameElo": 1356,
+        "designGameElo": 1355,
         "designSvgElo": null,
         "gdpvalElo": null,
         "briefcaseElo": 1567.2,
@@ -20944,7 +21008,7 @@
         "webdev": 59.95,
         "designWeb": 61.4,
         "designUi": 67.39,
-        "creativeCraft": 62.93,
+        "creativeCraft": 62.94,
         "deliverable": 37.72,
         "pureVisual": 63.09,
         "spatialMotion": null,
@@ -20954,7 +21018,7 @@
         "website": 61.4,
         "uicomponent": 67.39,
         "dataviz": null,
-        "gamedev": 62.93,
+        "gamedev": 62.94,
         "svg": null
       },
       "arenaRaw": {
@@ -20966,7 +21030,7 @@
         "webdevVotes": 1051,
         "designWebElo": 1295,
         "designWebWinRate": 46.2,
-        "designWebBattles": 2044,
+        "designWebBattles": 2048,
         "designAvgCostUsd": 0.0053,
         "designUiElo": 1291,
         "designUiWinRate": 50.9,
@@ -21056,7 +21120,7 @@
         "webdevVotes": 37079,
         "designWebElo": 1315,
         "designWebWinRate": 48.6,
-        "designWebBattles": 5943,
+        "designWebBattles": 5945,
         "designAvgCostUsd": 0.0068,
         "designUiElo": 1282,
         "designUiWinRate": 53.2,
@@ -21383,24 +21447,24 @@
         "level": 40
       },
       "timeSec": 313.12,
-      "humanIndex": 44.74,
-      "intelligenceIndex": 44.74,
+      "humanIndex": 44.64,
+      "intelligenceIndex": 44.64,
       "aaIndex": 12.51,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": null,
-        "designWeb": 33.31,
+        "designWeb": 32.67,
         "designUi": 33.81,
         "creativeCraft": 26.07,
         "deliverable": 5.64,
-        "pureVisual": 32.47,
+        "pureVisual": 32.15,
         "spatialMotion": null,
         "antiSlop": 27.7
       },
       "designSub": {
-        "website": 33.31,
+        "website": 32.67,
         "uicomponent": 38.39,
         "dataviz": 29.23,
         "gamedev": 27.92,
@@ -21413,9 +21477,9 @@
         "docVotes": null,
         "webdevElo": null,
         "webdevVotes": null,
-        "designWebElo": 1205,
-        "designWebWinRate": 34,
-        "designWebBattles": 3460,
+        "designWebElo": 1204,
+        "designWebWinRate": 33.9,
+        "designWebBattles": 3463,
         "designAvgCostUsd": 0.0069,
         "designUiElo": 1131,
         "designUiWinRate": 31.7,
@@ -21470,24 +21534,24 @@
         "name": "Inkling 2 Mini"
       },
       "timeSec": 1948.92,
-      "humanIndex": 58.37,
-      "intelligenceIndex": 58.37,
+      "humanIndex": 58.4,
+      "intelligenceIndex": 58.4,
       "aaIndex": 19.01,
       "humanScores": {
         "chatVibe": 49.32,
         "rawChatVibe": 49.32,
         "docCraft": 1.55,
         "webdev": 60.09,
-        "designWeb": 71.76,
+        "designWeb": 71.97,
         "designUi": 61.3,
         "creativeCraft": 68.92,
         "deliverable": 17.8,
-        "pureVisual": 68.71,
+        "pureVisual": 68.82,
         "spatialMotion": 9.09,
         "antiSlop": 45.8
       },
       "designSub": {
-        "website": 71.76,
+        "website": 71.97,
         "uicomponent": 67.86,
         "dataviz": 54.74,
         "gamedev": 74.97,
@@ -21501,8 +21565,8 @@
         "webdevElo": 1561.3,
         "webdevVotes": 4164,
         "designWebElo": 1318,
-        "designWebWinRate": 48.6,
-        "designWebBattles": 2048,
+        "designWebWinRate": 48.5,
+        "designWebBattles": 2053,
         "designAvgCostUsd": 0.0317,
         "designUiElo": 1254,
         "designUiWinRate": 47,
@@ -21646,16 +21710,16 @@
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": 71.05,
-        "designWeb": 58.77,
+        "designWeb": 58.78,
         "designUi": null,
         "creativeCraft": 61.05,
         "deliverable": 49.43,
-        "pureVisual": 59.15,
+        "pureVisual": 59.16,
         "spatialMotion": null,
         "antiSlop": 77.1
       },
       "designSub": {
-        "website": 58.77,
+        "website": 58.78,
         "uicomponent": null,
         "dataviz": null,
         "gamedev": 61.05,
@@ -21670,8 +21734,8 @@
         "webdevVotes": 1336,
         "designWebElo": 1288,
         "designWebWinRate": 43.9,
-        "designWebBattles": 868,
-        "designAvgCostUsd": 0.0381,
+        "designWebBattles": 871,
+        "designAvgCostUsd": 0.0379,
         "designUiElo": null,
         "designUiWinRate": null,
         "designUiBattles": null,
@@ -21921,7 +21985,7 @@
         "website": 78.14,
         "uicomponent": 72.87,
         "dataviz": 45.91,
-        "gamedev": 85.63,
+        "gamedev": 85.64,
         "svg": 86.68
       },
       "arenaRaw": {
@@ -21992,8 +22056,8 @@
         "level": 60
       },
       "timeSec": 2011.62,
-      "humanIndex": 85.57,
-      "intelligenceIndex": 85.57,
+      "humanIndex": 85.51,
+      "intelligenceIndex": 85.51,
       "aaIndex": 43.65,
       "humanScores": {
         "chatVibe": 82.61,
@@ -22002,9 +22066,9 @@
         "webdev": 95.37,
         "designWeb": null,
         "designUi": null,
-        "creativeCraft": 79.71,
+        "creativeCraft": 79.53,
         "deliverable": 93.86,
-        "pureVisual": 79.71,
+        "pureVisual": 79.53,
         "spatialMotion": null,
         "antiSlop": 66
       },
@@ -22012,7 +22076,7 @@
         "website": null,
         "uicomponent": null,
         "dataviz": null,
-        "gamedev": 79.71,
+        "gamedev": 79.53,
         "svg": null
       },
       "arenaRaw": {
@@ -22030,7 +22094,7 @@
         "designUiWinRate": null,
         "designUiBattles": null,
         "designDatavizElo": null,
-        "designGameElo": 1281,
+        "designGameElo": 1280,
         "designSvgElo": null,
         "gdpvalElo": null,
         "briefcaseElo": 1746.6,
@@ -22079,24 +22143,24 @@
         "level": 60
       },
       "timeSec": 559.07,
-      "humanIndex": 88.4,
-      "intelligenceIndex": 88.4,
+      "humanIndex": 88.37,
+      "intelligenceIndex": 88.37,
       "aaIndex": 53.81,
       "humanScores": {
         "chatVibe": 84.72,
         "rawChatVibe": 84.72,
         "docCraft": null,
         "webdev": 92.92,
-        "designWeb": 91.92,
+        "designWeb": 91.72,
         "designUi": 78.11,
         "creativeCraft": 91.7,
         "deliverable": 52.27,
-        "pureVisual": 88.8,
+        "pureVisual": 88.69,
         "spatialMotion": 94.44,
         "antiSlop": 92.7
       },
       "designSub": {
-        "website": 91.92,
+        "website": 91.72,
         "uicomponent": 78.11,
         "dataviz": null,
         "gamedev": 94.6,
@@ -22109,10 +22173,10 @@
         "docVotes": null,
         "webdevElo": 1756,
         "webdevVotes": 4585,
-        "designWebElo": 1385,
+        "designWebElo": 1384,
         "designWebWinRate": 55.5,
-        "designWebBattles": 2101,
-        "designAvgCostUsd": 0.1811,
+        "designWebBattles": 2111,
+        "designAvgCostUsd": 0.1814,
         "designUiElo": 1339,
         "designUiWinRate": 58.5,
         "designUiBattles": 176,
@@ -22171,24 +22235,24 @@
         "level": 60
       },
       "timeSec": 1322.11,
-      "humanIndex": 71.15,
-      "intelligenceIndex": 71.15,
+      "humanIndex": 71.11,
+      "intelligenceIndex": 71.11,
       "aaIndex": 39.57,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": 87.9,
-        "designWeb": 86.02,
+        "designWeb": 85.81,
         "designUi": 80.63,
         "creativeCraft": 76.91,
         "deliverable": 72.81,
-        "pureVisual": 82.59,
+        "pureVisual": 82.48,
         "spatialMotion": null,
         "antiSlop": 62.5
       },
       "designSub": {
-        "website": 86.02,
+        "website": 85.81,
         "uicomponent": 80.68,
         "dataviz": 80.58,
         "gamedev": 85.36,
@@ -22805,19 +22869,19 @@
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": null,
-        "designWeb": 80.57,
+        "designWeb": 80.58,
         "designUi": null,
-        "creativeCraft": 84.49,
+        "creativeCraft": 84.5,
         "deliverable": 34.21,
-        "pureVisual": 81.22,
+        "pureVisual": 81.23,
         "spatialMotion": 36.36,
         "antiSlop": 57.5
       },
       "designSub": {
-        "website": 80.57,
+        "website": 80.58,
         "uicomponent": null,
         "dataviz": null,
-        "gamedev": 84.49,
+        "gamedev": 84.5,
         "svg": null
       },
       "arenaRaw": {
@@ -22828,14 +22892,14 @@
         "webdevElo": null,
         "webdevVotes": null,
         "designWebElo": 1345,
-        "designWebWinRate": 53.2,
-        "designWebBattles": 1503,
-        "designAvgCostUsd": 0.1706,
+        "designWebWinRate": 53.3,
+        "designWebBattles": 1505,
+        "designAvgCostUsd": 0.1705,
         "designUiElo": null,
         "designUiWinRate": null,
         "designUiBattles": null,
         "designDatavizElo": null,
-        "designGameElo": 1294,
+        "designGameElo": 1293,
         "designSvgElo": null,
         "gdpvalElo": null,
         "briefcaseElo": 1472.8,
@@ -22991,7 +23055,7 @@
         "webdevVotes": 3057,
         "designWebElo": 1362,
         "designWebWinRate": 51.2,
-        "designWebBattles": 2676,
+        "designWebBattles": 2678,
         "designAvgCostUsd": 0.1247,
         "designUiElo": 1301,
         "designUiWinRate": 55.3,
@@ -23128,8 +23192,8 @@
         "level": 60
       },
       "timeSec": 1115.1,
-      "humanIndex": 55.62,
-      "intelligenceIndex": 55.62,
+      "humanIndex": 55.63,
+      "intelligenceIndex": 55.63,
       "aaIndex": 34.15,
       "humanScores": {
         "chatVibe": null,
@@ -23138,9 +23202,9 @@
         "webdev": null,
         "designWeb": 65.01,
         "designUi": 72.79,
-        "creativeCraft": 73.59,
+        "creativeCraft": 73.7,
         "deliverable": 53.68,
-        "pureVisual": 68.73,
+        "pureVisual": 68.75,
         "spatialMotion": 43.69,
         "antiSlop": 78.2
       },
@@ -23148,7 +23212,7 @@
         "website": 65.01,
         "uicomponent": 69.5,
         "dataviz": 76.08,
-        "gamedev": 83.78,
+        "gamedev": 84,
         "svg": 63.4
       },
       "arenaRaw": {
@@ -23306,24 +23370,24 @@
         "level": 50
       },
       "timeSec": 376.52,
-      "humanIndex": 76.03,
-      "intelligenceIndex": 76.03,
+      "humanIndex": 76.09,
+      "intelligenceIndex": 76.09,
       "aaIndex": 30.96,
       "humanScores": {
         "chatVibe": 78.06,
         "rawChatVibe": 78.06,
         "docCraft": 19.53,
         "webdev": 65.67,
-        "designWeb": 85.42,
+        "designWeb": 85.64,
         "designUi": null,
         "creativeCraft": 75.05,
         "deliverable": 49.12,
-        "pureVisual": 83.69,
+        "pureVisual": 83.88,
         "spatialMotion": null,
         "antiSlop": 33.3
       },
       "designSub": {
-        "website": 85.42,
+        "website": 85.64,
         "uicomponent": null,
         "dataviz": null,
         "gamedev": 75.05,
@@ -23336,9 +23400,9 @@
         "docVotes": 3019,
         "webdevElo": 1589.1,
         "webdevVotes": 1934,
-        "designWebElo": 1364,
-        "designWebWinRate": 52.7,
-        "designWebBattles": 1159,
+        "designWebElo": 1365,
+        "designWebWinRate": 52.9,
+        "designWebBattles": 1167,
         "designAvgCostUsd": 0.0347,
         "designUiElo": null,
         "designUiWinRate": null,
@@ -23396,24 +23460,24 @@
         "level": 50
       },
       "timeSec": 948.33,
-      "humanIndex": 89.88,
-      "intelligenceIndex": 89.88,
+      "humanIndex": 89.91,
+      "intelligenceIndex": 89.91,
       "aaIndex": 50.89,
       "humanScores": {
         "chatVibe": 97.19,
         "rawChatVibe": 97.19,
         "docCraft": null,
         "webdev": 88.09,
-        "designWeb": 82.83,
+        "designWeb": 83.04,
         "designUi": 75.47,
         "creativeCraft": 86.47,
         "deliverable": 50.88,
-        "pureVisual": 81.92,
+        "pureVisual": 82.02,
         "spatialMotion": 61.11,
         "antiSlop": 28.1
       },
       "designSub": {
-        "website": 82.83,
+        "website": 83.04,
         "uicomponent": 81.12,
         "dataviz": 69.83,
         "gamedev": 86.72,
@@ -23426,9 +23490,9 @@
         "docVotes": null,
         "webdevElo": 1698,
         "webdevVotes": 5189,
-        "designWebElo": 1354,
+        "designWebElo": 1355,
         "designWebWinRate": 53.3,
-        "designWebBattles": 3024,
+        "designWebBattles": 3028,
         "designAvgCostUsd": 0.1557,
         "designUiElo": 1319,
         "designUiWinRate": 53.6,
@@ -23489,27 +23553,27 @@
         "level": 50
       },
       "timeSec": 782.75,
-      "humanIndex": 92.17,
-      "intelligenceIndex": 92.17,
+      "humanIndex": 92.21,
+      "intelligenceIndex": 92.21,
       "aaIndex": 55.31,
       "humanScores": {
         "chatVibe": 95.95,
         "rawChatVibe": 95.95,
         "docCraft": null,
         "webdev": 91.94,
-        "designWeb": 86.75,
+        "designWeb": 86.95,
         "designUi": null,
-        "creativeCraft": 90.34,
+        "creativeCraft": 90.13,
         "deliverable": 96.49,
-        "pureVisual": 87.35,
+        "pureVisual": 87.48,
         "spatialMotion": null,
         "antiSlop": 40.6
       },
       "designSub": {
-        "website": 86.75,
+        "website": 86.95,
         "uicomponent": null,
         "dataviz": null,
-        "gamedev": 90.34,
+        "gamedev": 90.13,
         "svg": null
       },
       "arenaRaw": {
@@ -23673,7 +23737,7 @@
         "webdev": 85.07,
         "designWeb": 90.61,
         "designUi": 83.57,
-        "creativeCraft": 89.21,
+        "creativeCraft": 89.22,
         "deliverable": 88.61,
         "pureVisual": 88.6,
         "spatialMotion": 50,
@@ -23684,7 +23748,7 @@
         "uicomponent": 87.36,
         "dataviz": 79.78,
         "gamedev": 90.38,
-        "svg": 88.04
+        "svg": 88.05
       },
       "arenaRaw": {
         "chatElo": 1481.1,
@@ -23695,14 +23759,14 @@
         "webdevVotes": 8588,
         "designWebElo": 1377,
         "designWebWinRate": 56.5,
-        "designWebBattles": 5836,
-        "designAvgCostUsd": 0.4722,
+        "designWebBattles": 5840,
+        "designAvgCostUsd": 0.4723,
         "designUiElo": 1345,
         "designUiWinRate": 59.1,
         "designUiBattles": 484,
         "designDatavizElo": 1305,
         "designGameElo": 1348,
-        "designSvgElo": 1368,
+        "designSvgElo": 1369,
         "gdpvalElo": 1856.8,
         "briefcaseElo": 1661.2,
         "aa3dElo": 1114.1,
@@ -23838,27 +23902,27 @@
         "level": 60
       },
       "timeSec": 1334.96,
-      "humanIndex": 61.7,
-      "intelligenceIndex": 61.7,
+      "humanIndex": 61.71,
+      "intelligenceIndex": 61.71,
       "aaIndex": 59.31,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": null,
-        "designWeb": 88.13,
+        "designWeb": 88.17,
         "designUi": null,
-        "creativeCraft": 93.42,
+        "creativeCraft": 93.44,
         "deliverable": 90.88,
-        "pureVisual": 89.01,
+        "pureVisual": 89.05,
         "spatialMotion": 88.89,
         "antiSlop": 87.5
       },
       "designSub": {
-        "website": 88.13,
+        "website": 88.17,
         "uicomponent": null,
         "dataviz": null,
-        "gamedev": 93.42,
+        "gamedev": 93.44,
         "svg": null
       },
       "arenaRaw": {
@@ -23870,13 +23934,13 @@
         "webdevVotes": null,
         "designWebElo": 1378,
         "designWebWinRate": 55,
-        "designWebBattles": 1058,
-        "designAvgCostUsd": 0.2211,
+        "designWebBattles": 1069,
+        "designAvgCostUsd": 0.2223,
         "designUiElo": null,
         "designUiWinRate": null,
         "designUiBattles": null,
         "designDatavizElo": null,
-        "designGameElo": 1424,
+        "designGameElo": 1425,
         "designSvgElo": null,
         "gdpvalElo": 1804.3,
         "briefcaseElo": 1731.6,
@@ -23895,8 +23959,8 @@
         ]
       },
       "aaRank": 6,
-      "humanRank": 39,
-      "rankDelta": -33
+      "humanRank": 38,
+      "rankDelta": -32
     },
     {
       "id": "ff2f3f3d-783f-4e27-8a39-47237501a313",
@@ -23959,7 +24023,7 @@
         "webdevVotes": 9564,
         "designWebElo": 1425,
         "designWebWinRate": 63.2,
-        "designWebBattles": 6077,
+        "designWebBattles": 6080,
         "designAvgCostUsd": 0.4175,
         "designUiElo": 1347,
         "designUiWinRate": 60.8,
@@ -24020,27 +24084,27 @@
         "level": 40
       },
       "timeSec": 1932.84,
-      "humanIndex": 94.61,
-      "intelligenceIndex": 94.61,
+      "humanIndex": 94.64,
+      "intelligenceIndex": 94.64,
       "aaIndex": 55.32,
       "humanScores": {
         "chatVibe": 99.45,
         "rawChatVibe": 99.45,
         "docCraft": null,
         "webdev": 93.69,
-        "designWeb": 92.07,
+        "designWeb": 92.28,
         "designUi": 80.37,
-        "creativeCraft": 92.08,
+        "creativeCraft": 92.09,
         "deliverable": 68.18,
-        "pureVisual": 89.08,
+        "pureVisual": 89.19,
         "spatialMotion": 66.67,
         "antiSlop": 26.1
       },
       "designSub": {
-        "website": 92.07,
+        "website": 92.28,
         "uicomponent": 85.57,
         "dataviz": 75.17,
-        "gamedev": 91.1,
+        "gamedev": 91.11,
         "svg": 93.07
       },
       "arenaRaw": {
@@ -24052,8 +24116,8 @@
         "webdevVotes": 6001,
         "designWebElo": 1384,
         "designWebWinRate": 56.2,
-        "designWebBattles": 2984,
-        "designAvgCostUsd": 0.3064,
+        "designWebBattles": 2989,
+        "designAvgCostUsd": 0.3062,
         "designUiElo": 1367,
         "designUiWinRate": 63.6,
         "designUiBattles": 280,
@@ -24114,24 +24178,24 @@
         "level": 60
       },
       "timeSec": 793.62,
-      "humanIndex": 66.48,
-      "intelligenceIndex": 66.48,
+      "humanIndex": 66.4,
+      "intelligenceIndex": 66.4,
       "aaIndex": 37.17,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": 86.33,
-        "designWeb": 65.57,
+        "designWeb": 65.16,
         "designUi": 70.95,
         "creativeCraft": 78.96,
         "deliverable": 77.19,
-        "pureVisual": 68.59,
+        "pureVisual": 68.33,
         "spatialMotion": 33.33,
         "antiSlop": 59.4
       },
       "designSub": {
-        "website": 65.57,
+        "website": 65.16,
         "uicomponent": 70.95,
         "dataviz": null,
         "gamedev": 78.96,
@@ -24144,9 +24208,9 @@
         "docVotes": null,
         "webdevElo": 1693.3,
         "webdevVotes": 4406,
-        "designWebElo": 1306,
+        "designWebElo": 1305,
         "designWebWinRate": 47,
-        "designWebBattles": 2135,
+        "designWebBattles": 2136,
         "designAvgCostUsd": 0.1921,
         "designUiElo": 1307,
         "designUiWinRate": 50.4,
@@ -24238,7 +24302,7 @@
         "designWebElo": 1441,
         "designWebWinRate": 61,
         "designWebBattles": 2809,
-        "designAvgCostUsd": 3.0343,
+        "designAvgCostUsd": 3.0344,
         "designUiElo": null,
         "designUiWinRate": null,
         "designUiBattles": null,
@@ -24292,8 +24356,8 @@
         "level": 50
       },
       "timeSec": 1508.17,
-      "humanIndex": 94.33,
-      "intelligenceIndex": 94.33,
+      "humanIndex": 94.35,
+      "intelligenceIndex": 94.35,
       "aaIndex": 59.39,
       "humanScores": {
         "chatVibe": 99.03,
@@ -24302,9 +24366,9 @@
         "webdev": 94.19,
         "designWeb": 91.4,
         "designUi": 80.82,
-        "creativeCraft": 90.2,
+        "creativeCraft": 90.46,
         "deliverable": 86.84,
-        "pureVisual": 88.21,
+        "pureVisual": 88.26,
         "spatialMotion": 77.78,
         "antiSlop": 24
       },
@@ -24312,8 +24376,8 @@
         "website": 91.4,
         "uicomponent": 83.08,
         "dataviz": 78.56,
-        "gamedev": 92.42,
-        "svg": 87.99
+        "gamedev": 92.64,
+        "svg": 88.28
       },
       "arenaRaw": {
         "chatElo": 1518.5,
@@ -24324,14 +24388,14 @@
         "webdevVotes": 5624,
         "designWebElo": 1382,
         "designWebWinRate": 55.4,
-        "designWebBattles": 3428,
-        "designAvgCostUsd": 0.391,
+        "designWebBattles": 3433,
+        "designAvgCostUsd": 0.3912,
         "designUiElo": 1352,
         "designUiWinRate": 60.8,
         "designUiBattles": 255,
         "designDatavizElo": 1337,
-        "designGameElo": 1373,
-        "designSvgElo": 1389,
+        "designGameElo": 1374,
+        "designSvgElo": 1390,
         "gdpvalElo": null,
         "briefcaseElo": 1690.9,
         "aa3dElo": 1219.1,
@@ -24383,24 +24447,24 @@
         "level": 60
       },
       "timeSec": 1630.65,
-      "humanIndex": 75.21,
-      "intelligenceIndex": 75.21,
+      "humanIndex": 75.07,
+      "intelligenceIndex": 75.07,
       "aaIndex": 65.23,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": 96.9,
-        "designWeb": 85.71,
+        "designWeb": 85.18,
         "designUi": null,
         "creativeCraft": 94.09,
         "deliverable": 91.79,
-        "pureVisual": 87.11,
+        "pureVisual": 86.67,
         "spatialMotion": 83.33,
         "antiSlop": 81.3
       },
       "designSub": {
-        "website": 85.71,
+        "website": 85.18,
         "uicomponent": null,
         "dataviz": null,
         "gamedev": 94.09,
@@ -24413,10 +24477,10 @@
         "docVotes": null,
         "webdevElo": 1913.8,
         "webdevVotes": 1844,
-        "designWebElo": 1369,
-        "designWebWinRate": 53.8,
-        "designWebBattles": 833,
-        "designAvgCostUsd": 1.6306,
+        "designWebElo": 1367,
+        "designWebWinRate": 53.6,
+        "designWebBattles": 843,
+        "designAvgCostUsd": 1.6266,
         "designUiElo": null,
         "designUiWinRate": null,
         "designUiBattles": null,
@@ -24500,8 +24564,8 @@
         "webdevVotes": 7148,
         "designWebElo": 1388,
         "designWebWinRate": 56.2,
-        "designWebBattles": 6553,
-        "designAvgCostUsd": 0.6456,
+        "designWebBattles": 6558,
+        "designAvgCostUsd": 0.6472,
         "designUiElo": 1358,
         "designUiWinRate": 62.1,
         "designUiBattles": 562,
@@ -24559,8 +24623,8 @@
         "level": 60
       },
       "timeSec": 2186.92,
-      "humanIndex": 61.34,
-      "intelligenceIndex": 61.34,
+      "humanIndex": 61.35,
+      "intelligenceIndex": 61.35,
       "aaIndex": 52.2,
       "humanScores": {
         "chatVibe": null,
@@ -24569,9 +24633,9 @@
         "webdev": null,
         "designWeb": 86.94,
         "designUi": 88.37,
-        "creativeCraft": 86.96,
+        "creativeCraft": 87.11,
         "deliverable": 98.28,
-        "pureVisual": 87.8,
+        "pureVisual": 87.83,
         "spatialMotion": 67.68,
         "antiSlop": 70.9
       },
@@ -24580,7 +24644,7 @@
         "uicomponent": 92.67,
         "dataviz": 84.06,
         "gamedev": 94.65,
-        "svg": 79.27
+        "svg": 79.57
       },
       "arenaRaw": {
         "chatElo": null,
@@ -24598,7 +24662,7 @@
         "designUiBattles": 761,
         "designDatavizElo": 1350,
         "designGameElo": 1397,
-        "designSvgElo": 1334,
+        "designSvgElo": 1335,
         "gdpvalElo": 1848.2,
         "briefcaseElo": 1804.1,
         "aa3dElo": 1109.8,
@@ -35087,7 +35151,7 @@
           "score": 1441,
           "winRate": 61,
           "battles": 2809,
-          "avgCostUsd": 3.0343,
+          "avgCostUsd": 3.0344,
           "suites": {
             "website": 1441,
             "gamedev": 1617
@@ -35118,7 +35182,7 @@
           "rawName": "muse-wonder-1.0",
           "score": 1425,
           "winRate": 63.2,
-          "battles": 6077,
+          "battles": 6080,
           "avgCostUsd": 0.4175,
           "suites": {
             "website": 1425,
@@ -35138,11 +35202,11 @@
           "rawName": "muse-ember-1.1",
           "score": 1419,
           "winRate": 63,
-          "battles": 2309,
+          "battles": 2311,
           "avgCostUsd": 0.0149,
           "suites": {
             "website": 1419,
-            "gamedev": 1356
+            "gamedev": 1355
           },
           "name": "Muse Ember 1.1 (max)",
           "creator": "Meta",
@@ -35174,7 +35238,7 @@
           "rawName": "muse-spark-1.3",
           "score": 1407,
           "winRate": 59.1,
-          "battles": 26643,
+          "battles": 26645,
           "avgCostUsd": 0.1446,
           "suites": {
             "website": 1407,
@@ -35205,8 +35269,8 @@
           "rank": 8,
           "rawName": "arbela",
           "score": 1399,
-          "winRate": 55.1,
-          "battles": 3719,
+          "winRate": 55.2,
+          "battles": 3721,
           "avgCostUsd": 0.3195,
           "suites": {
             "website": 1399,
@@ -35220,8 +35284,8 @@
           "rawName": "kimi-k3",
           "score": 1395,
           "winRate": 59.3,
-          "battles": 7333,
-          "avgCostUsd": 0.6198,
+          "battles": 7336,
+          "avgCostUsd": 0.6195,
           "suites": {
             "website": 1395,
             "uicomponent": 1332,
@@ -35230,6 +35294,22 @@
             "svg": 1348
           },
           "name": "kimi-k3"
+        },
+        {
+          "rank": 10,
+          "rawName": "gpt-6-astra-max",
+          "score": 1393,
+          "winRate": 57.5,
+          "battles": 4860,
+          "avgCostUsd": 2.8315,
+          "suites": {
+            "website": 1393,
+            "uicomponent": 1360,
+            "dataviz": 1332,
+            "gamedev": 1443,
+            "svg": 1439
+          },
+          "name": "gpt-6-astra-max"
         },
         {
           "rank": 10,
@@ -35247,27 +35327,11 @@
           "name": "idaho"
         },
         {
-          "rank": 10,
-          "rawName": "gpt-6-astra-max",
-          "score": 1393,
-          "winRate": 57.5,
-          "battles": 4858,
-          "avgCostUsd": 2.8311,
-          "suites": {
-            "website": 1393,
-            "uicomponent": 1360,
-            "dataviz": 1332,
-            "gamedev": 1443,
-            "svg": 1439
-          },
-          "name": "gpt-6-astra-max"
-        },
-        {
           "rank": 12,
           "rawName": "gpt-6-astra",
           "score": 1390,
           "winRate": 58.5,
-          "battles": 7315,
+          "battles": 7317,
           "avgCostUsd": 1.673,
           "suites": {
             "website": 1390,
@@ -35296,8 +35360,8 @@
           "rawName": "claude-opus-5-5",
           "score": 1388,
           "winRate": 56.2,
-          "battles": 6553,
-          "avgCostUsd": 0.6456,
+          "battles": 6558,
+          "avgCostUsd": 0.6472,
           "suites": {
             "website": 1388,
             "uicomponent": 1358,
@@ -35313,30 +35377,11 @@
         },
         {
           "rank": 15,
-          "rawName": "gpt-6.2-sol",
-          "score": 1385,
-          "winRate": 55.5,
-          "battles": 2101,
-          "avgCostUsd": 0.1811,
-          "suites": {
-            "website": 1385,
-            "uicomponent": 1339,
-            "gamedev": 1408,
-            "svg": 1415
-          },
-          "name": "GPT-6.2 Sol (max)",
-          "creator": "OpenAI",
-          "modelId": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
-          "matchKind": "family",
-          "cost": 1.142096342383229
-        },
-        {
-          "rank": 16,
           "rawName": "gemini-4-carbon",
           "score": 1384,
           "winRate": 56.2,
-          "battles": 2984,
-          "avgCostUsd": 0.3064,
+          "battles": 2989,
+          "avgCostUsd": 0.3062,
           "suites": {
             "website": 1384,
             "uicomponent": 1367,
@@ -35351,17 +35396,36 @@
           "cost": 8.746133994511503
         },
         {
+          "rank": 15,
+          "rawName": "gpt-6.2-sol",
+          "score": 1384,
+          "winRate": 55.5,
+          "battles": 2111,
+          "avgCostUsd": 0.1814,
+          "suites": {
+            "website": 1384,
+            "uicomponent": 1339,
+            "gamedev": 1408,
+            "svg": 1415
+          },
+          "name": "GPT-6.2 Sol (max)",
+          "creator": "OpenAI",
+          "modelId": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
+          "matchKind": "family",
+          "cost": 1.142096342383229
+        },
+        {
           "rank": 17,
           "rawName": "gpt-6.2-astra",
           "score": 1383,
           "winRate": 55,
-          "battles": 3185,
+          "battles": 3187,
           "avgCostUsd": 0.8401,
           "suites": {
             "website": 1383,
             "uicomponent": 1324,
             "dataviz": 1267,
-            "gamedev": 1463,
+            "gamedev": 1462,
             "svg": 1484
           },
           "name": "gpt-6.2-astra"
@@ -35371,14 +35435,14 @@
           "rawName": "gemini-4-neon",
           "score": 1382,
           "winRate": 55.4,
-          "battles": 3428,
-          "avgCostUsd": 0.391,
+          "battles": 3433,
+          "avgCostUsd": 0.3912,
           "suites": {
             "website": 1382,
             "uicomponent": 1352,
             "dataviz": 1337,
-            "gamedev": 1373,
-            "svg": 1389
+            "gamedev": 1374,
+            "svg": 1390
           },
           "name": "Gemini 4 Neon (xhigh)",
           "creator": "Google",
@@ -35390,9 +35454,9 @@
           "rank": 19,
           "rawName": "minimax-m4-highspeed",
           "score": 1380,
-          "winRate": 57.3,
-          "battles": 1537,
-          "avgCostUsd": 0.6642,
+          "winRate": 57.2,
+          "battles": 1543,
+          "avgCostUsd": 0.6638,
           "suites": {
             "website": 1380,
             "gamedev": 1268
@@ -35404,11 +35468,11 @@
           "rawName": "claude-sonnet-5-6",
           "score": 1378,
           "winRate": 55,
-          "battles": 1058,
-          "avgCostUsd": 0.2211,
+          "battles": 1069,
+          "avgCostUsd": 0.2223,
           "suites": {
             "website": 1378,
-            "gamedev": 1424
+            "gamedev": 1425
           },
           "name": "Claude Sonnet 5.6 (max)",
           "creator": "Anthropic",
@@ -35421,14 +35485,14 @@
           "rawName": "kimi-k3.1-pro",
           "score": 1377,
           "winRate": 56.5,
-          "battles": 5836,
-          "avgCostUsd": 0.4722,
+          "battles": 5840,
+          "avgCostUsd": 0.4723,
           "suites": {
             "website": 1377,
             "uicomponent": 1345,
             "dataviz": 1305,
             "gamedev": 1348,
-            "svg": 1368
+            "svg": 1369
           },
           "name": "Kimi K3.1 Pro (max)",
           "creator": "Kimi",
@@ -35439,33 +35503,17 @@
         {
           "rank": 22,
           "rawName": "washington",
-          "score": 1374,
-          "winRate": 53.2,
-          "battles": 1975,
-          "avgCostUsd": 0.2649,
+          "score": 1373,
+          "winRate": 53.1,
+          "battles": 1986,
+          "avgCostUsd": 0.2641,
           "suites": {
-            "website": 1374,
+            "website": 1373,
             "uicomponent": 1362,
             "gamedev": 1354,
             "svg": 1355
           },
           "name": "washington"
-        },
-        {
-          "rank": 23,
-          "rawName": "gemini-4-argon",
-          "score": 1369,
-          "winRate": 55.1,
-          "battles": 10929,
-          "avgCostUsd": 0.2476,
-          "suites": {
-            "website": 1369,
-            "uicomponent": 1319,
-            "dataviz": 1318,
-            "gamedev": 1316,
-            "svg": 1390
-          },
-          "name": "gemini-4-argon"
         },
         {
           "rank": 23,
@@ -35485,23 +35533,22 @@
         },
         {
           "rank": 23,
-          "rawName": "claude-opus-5-6-max",
+          "rawName": "gemini-4-argon",
           "score": 1369,
-          "winRate": 53.8,
-          "battles": 833,
-          "avgCostUsd": 1.6306,
+          "winRate": 55.1,
+          "battles": 10936,
+          "avgCostUsd": 0.2476,
           "suites": {
             "website": 1369,
-            "gamedev": 1530
+            "uicomponent": 1319,
+            "dataviz": 1318,
+            "gamedev": 1316,
+            "svg": 1390
           },
-          "name": "Claude Opus 5.6 (max)",
-          "creator": "Anthropic",
-          "modelId": "a2357475-4e83-47bf-91a7-bf69f9c24c90",
-          "matchKind": "direct",
-          "cost": 11.535681983331163
+          "name": "gemini-4-argon"
         },
         {
-          "rank": 26,
+          "rank": 25,
           "rawName": "gemini-helium",
           "score": 1367,
           "winRate": 53.7,
@@ -35518,14 +35565,31 @@
           "cost": 3.798397103544624
         },
         {
+          "rank": 25,
+          "rawName": "claude-opus-5-6-max",
+          "score": 1367,
+          "winRate": 53.6,
+          "battles": 843,
+          "avgCostUsd": 1.6266,
+          "suites": {
+            "website": 1367,
+            "gamedev": 1530
+          },
+          "name": "Claude Opus 5.6 (max)",
+          "creator": "Anthropic",
+          "modelId": "a2357475-4e83-47bf-91a7-bf69f9c24c90",
+          "matchKind": "direct",
+          "cost": 11.535681983331163
+        },
+        {
           "rank": 27,
           "rawName": "muse-glimmer-1.5",
-          "score": 1364,
-          "winRate": 52.7,
-          "battles": 1159,
+          "score": 1365,
+          "winRate": 52.9,
+          "battles": 1167,
           "avgCostUsd": 0.0347,
           "suites": {
-            "website": 1364,
+            "website": 1365,
             "gamedev": 1259
           },
           "name": "Muse Glimmer 1.5 (xhigh)",
@@ -35535,7 +35599,7 @@
           "cost": 2.7711890591280612
         },
         {
-          "rank": 27,
+          "rank": 28,
           "rawName": "deepseek-v4-1-flash-1214",
           "score": 1364,
           "winRate": 57.3,
@@ -35550,6 +35614,26 @@
           "modelId": "80ecf181-9035-4955-b4b1-5fe885ebeb1d",
           "matchKind": "family",
           "cost": 1.1724037547535622
+        },
+        {
+          "rank": 29,
+          "rawName": "claude-sonnet-5-5",
+          "score": 1363,
+          "winRate": 52.7,
+          "battles": 5553,
+          "avgCostUsd": 0.375,
+          "suites": {
+            "website": 1363,
+            "uicomponent": 1367,
+            "dataviz": 1350,
+            "gamedev": 1397,
+            "svg": 1335
+          },
+          "name": "Claude Sonnet 5.5 (max)",
+          "creator": "Anthropic",
+          "modelId": "b171d979-5ec1-45de-b8b9-db1ee65e77ec",
+          "matchKind": "family",
+          "cost": 12.243871259266061
         },
         {
           "rank": 29,
@@ -35568,31 +35652,11 @@
           "name": "hampshire"
         },
         {
-          "rank": 29,
-          "rawName": "claude-sonnet-5-5",
-          "score": 1363,
-          "winRate": 52.7,
-          "battles": 5553,
-          "avgCostUsd": 0.375,
-          "suites": {
-            "website": 1363,
-            "uicomponent": 1367,
-            "dataviz": 1350,
-            "gamedev": 1397,
-            "svg": 1334
-          },
-          "name": "Claude Sonnet 5.5 (max)",
-          "creator": "Anthropic",
-          "modelId": "b171d979-5ec1-45de-b8b9-db1ee65e77ec",
-          "matchKind": "family",
-          "cost": 12.243871259266061
-        },
-        {
           "rank": 31,
           "rawName": "ergo-1.0",
           "score": 1362,
           "winRate": 51.2,
-          "battles": 2676,
+          "battles": 2678,
           "avgCostUsd": 0.1247,
           "suites": {
             "website": 1362,
@@ -35610,7 +35674,7 @@
           "rawName": "gpt-6.1-sol",
           "score": 1361,
           "winRate": 52.3,
-          "battles": 6576,
+          "battles": 6579,
           "avgCostUsd": 0.1606,
           "suites": {
             "website": 1361,
@@ -35691,26 +35755,26 @@
           "rawName": "claude-opus-5",
           "score": 1355,
           "winRate": 55.6,
-          "battles": 12804,
+          "battles": 12806,
           "avgCostUsd": 0.7397,
           "suites": {
             "website": 1355,
             "uicomponent": 1325,
             "dataviz": 1320,
             "gamedev": 1287,
-            "svg": 1356
+            "svg": 1357
           },
           "name": "claude-opus-5"
         },
         {
-          "rank": 38,
+          "rank": 37,
           "rawName": "gemini-4-hydrogen",
-          "score": 1354,
+          "score": 1355,
           "winRate": 53.3,
-          "battles": 3024,
+          "battles": 3028,
           "avgCostUsd": 0.1557,
           "suites": {
-            "website": 1354,
+            "website": 1355,
             "uicomponent": 1319,
             "dataviz": 1282,
             "gamedev": 1296,
@@ -35727,7 +35791,7 @@
           "rawName": "gpt-5.6-sol",
           "score": 1353,
           "winRate": 55.8,
-          "battles": 16509,
+          "battles": 16514,
           "avgCostUsd": 0.4782,
           "suites": {
             "website": 1353,
@@ -35758,12 +35822,12 @@
           "rank": 41,
           "rawName": "step-5",
           "score": 1345,
-          "winRate": 53.2,
-          "battles": 1503,
-          "avgCostUsd": 0.1706,
+          "winRate": 53.3,
+          "battles": 1505,
+          "avgCostUsd": 0.1705,
           "suites": {
             "website": 1345,
-            "gamedev": 1294
+            "gamedev": 1293
           },
           "name": "Step 5",
           "creator": "StepFun",
@@ -35828,7 +35892,7 @@
           "rawName": "gemini-3.6-flash",
           "score": 1339,
           "winRate": 53.3,
-          "battles": 22742,
+          "battles": 22744,
           "avgCostUsd": 0.1243,
           "suites": {
             "website": 1339,
@@ -35840,35 +35904,35 @@
         },
         {
           "rank": 44,
+          "rawName": "gemini-3.8-flash",
+          "score": 1339,
+          "winRate": 49.4,
+          "battles": 27117,
+          "avgCostUsd": 0.0833,
+          "suites": {
+            "website": 1339,
+            "uicomponent": 1293,
+            "dataviz": 1266,
+            "gamedev": 1249,
+            "svg": 1334
+          },
+          "name": "gemini-3.8-flash"
+        },
+        {
+          "rank": 44,
           "rawName": "gpt-6-sol",
           "score": 1339,
-          "winRate": 51.6,
-          "battles": 5887,
+          "winRate": 51.5,
+          "battles": 5889,
           "avgCostUsd": 0.1456,
           "suites": {
             "website": 1339,
             "uicomponent": 1277,
             "dataviz": 1262,
             "gamedev": 1268,
-            "svg": 1349
+            "svg": 1348
           },
           "name": "gpt-6-sol"
-        },
-        {
-          "rank": 44,
-          "rawName": "colorado",
-          "score": 1339,
-          "winRate": 51,
-          "battles": 7899,
-          "avgCostUsd": 0.051,
-          "suites": {
-            "website": 1339,
-            "uicomponent": 1338,
-            "dataviz": 1281,
-            "gamedev": 1262,
-            "svg": 1315
-          },
-          "name": "colorado"
         },
         {
           "rank": 44,
@@ -35889,19 +35953,19 @@
         },
         {
           "rank": 44,
-          "rawName": "gemini-3.8-flash",
+          "rawName": "colorado",
           "score": 1339,
-          "winRate": 49.4,
-          "battles": 27117,
-          "avgCostUsd": 0.0833,
+          "winRate": 51,
+          "battles": 7899,
+          "avgCostUsd": 0.051,
           "suites": {
             "website": 1339,
-            "uicomponent": 1293,
-            "dataviz": 1266,
-            "gamedev": 1249,
-            "svg": 1334
+            "uicomponent": 1338,
+            "dataviz": 1281,
+            "gamedev": 1262,
+            "svg": 1315
           },
-          "name": "gemini-3.8-flash"
+          "name": "colorado"
         },
         {
           "rank": 50,
@@ -36022,8 +36086,8 @@
           "rank": 57,
           "rawName": "snowhare",
           "score": 1326,
-          "winRate": 49.8,
-          "battles": 3652,
+          "winRate": 49.9,
+          "battles": 3653,
           "avgCostUsd": 0.0283,
           "suites": {
             "website": 1326,
@@ -36067,19 +36131,6 @@
         },
         {
           "rank": 60,
-          "rawName": "hy4.1-flash",
-          "score": 1321,
-          "winRate": 47,
-          "battles": 590,
-          "avgCostUsd": 0.0078,
-          "suites": {
-            "website": 1321,
-            "gamedev": 1202
-          },
-          "name": "hy4.1-flash"
-        },
-        {
-          "rank": 61,
           "rawName": "yoda",
           "score": 1320,
           "winRate": 51.6,
@@ -36095,11 +36146,11 @@
           "name": "yoda"
         },
         {
-          "rank": 62,
+          "rank": 61,
           "rawName": "qwen3.8-max-preview",
           "score": 1319,
           "winRate": 50.5,
-          "battles": 7282,
+          "battles": 7284,
           "avgCostUsd": 0.2019,
           "suites": {
             "website": 1319,
@@ -36110,11 +36161,38 @@
           "name": "qwen3.8-max-preview"
         },
         {
-          "rank": 63,
+          "rank": 62,
+          "rawName": "deca-2.6-ultra",
+          "score": 1318,
+          "winRate": 49.7,
+          "battles": 1211,
+          "avgCostUsd": 0.1546,
+          "suites": {
+            "website": 1318,
+            "uicomponent": 1240,
+            "gamedev": 1201
+          },
+          "name": "deca-2.6-ultra"
+        },
+        {
+          "rank": 62,
+          "rawName": "hy4.1-flash",
+          "score": 1318,
+          "winRate": 46.5,
+          "battles": 604,
+          "avgCostUsd": 0.0078,
+          "suites": {
+            "website": 1318,
+            "gamedev": 1202
+          },
+          "name": "hy4.1-flash"
+        },
+        {
+          "rank": 62,
           "rawName": "inkling-2-mini",
           "score": 1318,
-          "winRate": 48.6,
-          "battles": 2048,
+          "winRate": 48.5,
+          "battles": 2053,
           "avgCostUsd": 0.0317,
           "suites": {
             "website": 1318,
@@ -36128,20 +36206,6 @@
           "modelId": "da3ba2f4-f4f1-43b6-95dc-8e9fa2a48402",
           "matchKind": "direct",
           "cost": 0.7198458871027982
-        },
-        {
-          "rank": 63,
-          "rawName": "deca-2.6-ultra",
-          "score": 1318,
-          "winRate": 49.7,
-          "battles": 1211,
-          "avgCostUsd": 0.1546,
-          "suites": {
-            "website": 1318,
-            "uicomponent": 1240,
-            "gamedev": 1201
-          },
-          "name": "deca-2.6-ultra"
         },
         {
           "rank": 65,
@@ -36164,7 +36228,7 @@
           "rawName": "claude-sonnet-5",
           "score": 1316,
           "winRate": 52.3,
-          "battles": 15392,
+          "battles": 15394,
           "avgCostUsd": 0.242,
           "suites": {
             "website": 1316,
@@ -36195,7 +36259,7 @@
           "rawName": "gpt-6-luna",
           "score": 1315,
           "winRate": 48.6,
-          "battles": 5943,
+          "battles": 5945,
           "avgCostUsd": 0.0068,
           "suites": {
             "website": 1315,
@@ -36251,8 +36315,8 @@
           "rawName": "qwen3.7-plus",
           "score": 1313,
           "winRate": 50.3,
-          "battles": 11635,
-          "avgCostUsd": 0.0565,
+          "battles": 11639,
+          "avgCostUsd": 0.0564,
           "suites": {
             "website": 1313,
             "uicomponent": 1242,
@@ -36327,14 +36391,14 @@
           "name": "mimo-v2.5"
         },
         {
-          "rank": 76,
+          "rank": 75,
           "rawName": "gemini-3.5-flash",
-          "score": 1308,
+          "score": 1309,
           "winRate": 53.8,
           "battles": 22745,
           "avgCostUsd": 0.167,
           "suites": {
-            "website": 1308,
+            "website": 1309,
             "uicomponent": 1256,
             "dataviz": 1231,
             "gamedev": 1204,
@@ -36343,7 +36407,7 @@
           "name": "gemini-3.5-flash"
         },
         {
-          "rank": 76,
+          "rank": 77,
           "rawName": "gpt-5.6-terra",
           "score": 1308,
           "winRate": 51.5,
@@ -36363,7 +36427,7 @@
           "rawName": "notebook",
           "score": 1306,
           "winRate": 47.3,
-          "battles": 16525,
+          "battles": 16530,
           "avgCostUsd": 0.0238,
           "suites": {
             "website": 1306,
@@ -36375,25 +36439,7 @@
           "name": "notebook"
         },
         {
-          "rank": 78,
-          "rawName": "glm-5.4",
-          "score": 1306,
-          "winRate": 47,
-          "battles": 2135,
-          "avgCostUsd": 0.1921,
-          "suites": {
-            "website": 1306,
-            "uicomponent": 1307,
-            "gamedev": 1265
-          },
-          "name": "GLM-5.4 (max)",
-          "creator": "Z.ai",
-          "modelId": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
-          "matchKind": "family",
-          "cost": 9.249239360563449
-        },
-        {
-          "rank": 80,
+          "rank": 79,
           "rawName": "glm-5-turbo",
           "score": 1305,
           "winRate": 52.8,
@@ -36407,6 +36453,24 @@
             "svg": 1243
           },
           "name": "glm-5-turbo"
+        },
+        {
+          "rank": 79,
+          "rawName": "glm-5.4",
+          "score": 1305,
+          "winRate": 47,
+          "battles": 2136,
+          "avgCostUsd": 0.1921,
+          "suites": {
+            "website": 1305,
+            "uicomponent": 1307,
+            "gamedev": 1265
+          },
+          "name": "GLM-5.4 (max)",
+          "creator": "Z.ai",
+          "modelId": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
+          "matchKind": "family",
+          "cost": 9.249239360563449
         },
         {
           "rank": 81,
@@ -36500,7 +36564,7 @@
           "rawName": "gpt-5.5",
           "score": 1298,
           "winRate": 51.7,
-          "battles": 22523,
+          "battles": 22525,
           "avgCostUsd": 0.4519,
           "suites": {
             "website": 1298,
@@ -36516,7 +36580,7 @@
           "rawName": "minimax-m3",
           "score": 1296,
           "winRate": 51.1,
-          "battles": 18491,
+          "battles": 18494,
           "avgCostUsd": 0.0162,
           "suites": {
             "website": 1296,
@@ -36532,7 +36596,7 @@
           "rawName": "gpt-5.6-luna",
           "score": 1295,
           "winRate": 48.7,
-          "battles": 14655,
+          "battles": 14658,
           "avgCostUsd": 0.009,
           "suites": {
             "website": 1295,
@@ -36548,7 +36612,7 @@
           "rawName": "qwen4-35b-a3b",
           "score": 1295,
           "winRate": 46.2,
-          "battles": 2044,
+          "battles": 2048,
           "avgCostUsd": 0.0053,
           "suites": {
             "website": 1295,
@@ -36650,8 +36714,8 @@
           "rawName": "ernie-5-5-flash-preview",
           "score": 1288,
           "winRate": 43.9,
-          "battles": 868,
-          "avgCostUsd": 0.0381,
+          "battles": 871,
+          "avgCostUsd": 0.0379,
           "suites": {
             "website": 1288,
             "gamedev": 1197
@@ -36661,6 +36725,20 @@
           "modelId": "0cb139e2-02de-4c49-b7b4-b174937a83fc",
           "matchKind": "family",
           "cost": 0.7853616962612058
+        },
+        {
+          "rank": 96,
+          "rawName": "hy4-direct",
+          "score": 1285,
+          "winRate": 44.4,
+          "battles": 1993,
+          "avgCostUsd": 0.0603,
+          "suites": {
+            "website": 1285,
+            "uicomponent": 1225,
+            "gamedev": 1205
+          },
+          "name": "hy4-direct"
         },
         {
           "rank": 96,
@@ -36677,20 +36755,6 @@
             "svg": 1197
           },
           "name": "beam-1.0"
-        },
-        {
-          "rank": 96,
-          "rawName": "hy4-direct",
-          "score": 1285,
-          "winRate": 44.4,
-          "battles": 1993,
-          "avgCostUsd": 0.0603,
-          "suites": {
-            "website": 1285,
-            "uicomponent": 1225,
-            "gamedev": 1205
-          },
-          "name": "hy4-direct"
         },
         {
           "rank": 98,
@@ -36777,7 +36841,7 @@
           "rawName": "hy4-flash",
           "score": 1274,
           "winRate": 43.2,
-          "battles": 2143,
+          "battles": 2146,
           "avgCostUsd": 0.0037,
           "suites": {
             "website": 1274,
@@ -36808,6 +36872,22 @@
         },
         {
           "rank": 105,
+          "rawName": "glm-5v-turbo",
+          "score": 1270,
+          "winRate": 48.2,
+          "battles": 30940,
+          "avgCostUsd": 0.0742,
+          "suites": {
+            "website": 1270,
+            "uicomponent": 1189,
+            "dataviz": 1192,
+            "gamedev": 1154,
+            "svg": 1192
+          },
+          "name": "glm-5v-turbo"
+        },
+        {
+          "rank": 105,
           "rawName": "grok-4-20-beta-reasoning",
           "score": 1270,
           "winRate": 52.1,
@@ -36823,30 +36903,14 @@
           "name": "grok-4-20-beta-reasoning"
         },
         {
-          "rank": 105,
-          "rawName": "glm-5v-turbo",
-          "score": 1270,
-          "winRate": 48.2,
-          "battles": 30938,
-          "avgCostUsd": 0.0742,
-          "suites": {
-            "website": 1270,
-            "uicomponent": 1189,
-            "dataviz": 1192,
-            "gamedev": 1154,
-            "svg": 1192
-          },
-          "name": "glm-5v-turbo"
-        },
-        {
           "rank": 107,
           "rawName": "hy4-flash-direct",
-          "score": 1268,
-          "winRate": 41.5,
-          "battles": 1214,
+          "score": 1269,
+          "winRate": 41.6,
+          "battles": 1216,
           "avgCostUsd": 0.0066,
           "suites": {
-            "website": 1268,
+            "website": 1269,
             "uicomponent": 1210,
             "gamedev": 1158
           },
@@ -36855,12 +36919,12 @@
         {
           "rank": 108,
           "rawName": "nex-n2-pro",
-          "score": 1267,
+          "score": 1268,
           "winRate": 46.8,
           "battles": 6745,
           "avgCostUsd": 0.1111,
           "suites": {
-            "website": 1267,
+            "website": 1268,
             "uicomponent": 1199,
             "dataviz": 1221,
             "gamedev": 1168,
@@ -36880,7 +36944,7 @@
             "uicomponent": 1185,
             "dataviz": 1157,
             "gamedev": 1148,
-            "svg": 1241
+            "svg": 1240
           },
           "name": "hy3-direct"
         },
@@ -37117,7 +37181,7 @@
           "rawName": "grok-4.3",
           "score": 1233,
           "winRate": 43.1,
-          "battles": 26386,
+          "battles": 26391,
           "avgCostUsd": 0.0168,
           "suites": {
             "website": 1233,
@@ -37133,12 +37197,12 @@
           "rawName": "deca-2.6-mini",
           "score": 1233,
           "winRate": 37.9,
-          "battles": 1666,
+          "battles": 1667,
           "avgCostUsd": 0.0137,
           "suites": {
             "website": 1233,
             "uicomponent": 1159,
-            "gamedev": 1103
+            "gamedev": 1102
           },
           "name": "deca-2.6-mini"
         },
@@ -37415,22 +37479,6 @@
         },
         {
           "rank": 144,
-          "rawName": "glm-4.6",
-          "score": 1215,
-          "winRate": 54.3,
-          "battles": 12795,
-          "avgCostUsd": null,
-          "suites": {
-            "website": 1215,
-            "uicomponent": 1126,
-            "dataviz": 1152,
-            "gamedev": 1089,
-            "svg": 1149
-          },
-          "name": "glm-4.6"
-        },
-        {
-          "rank": 144,
           "rawName": "deepseek-v3p2",
           "score": 1215,
           "winRate": 50.1,
@@ -37444,6 +37492,22 @@
             "svg": 1072
           },
           "name": "deepseek-v3p2"
+        },
+        {
+          "rank": 144,
+          "rawName": "glm-4.6",
+          "score": 1215,
+          "winRate": 54.3,
+          "battles": 12795,
+          "avgCostUsd": null,
+          "suites": {
+            "website": 1215,
+            "uicomponent": 1126,
+            "dataviz": 1152,
+            "gamedev": 1089,
+            "svg": 1149
+          },
+          "name": "glm-4.6"
         },
         {
           "rank": 146,
@@ -37617,14 +37681,14 @@
           "name": "flint"
         },
         {
-          "rank": 154,
+          "rank": 157,
           "rawName": "nemotron-3.5-super-vl",
-          "score": 1205,
-          "winRate": 34,
-          "battles": 3460,
+          "score": 1204,
+          "winRate": 33.9,
+          "battles": 3463,
           "avgCostUsd": 0.0069,
           "suites": {
-            "website": 1205,
+            "website": 1204,
             "uicomponent": 1131,
             "dataviz": 1100,
             "gamedev": 1041,
@@ -38141,6 +38205,19 @@
         },
         {
           "rank": 191,
+          "rawName": "ministral-14b-2512",
+          "score": 1121,
+          "winRate": 44.7,
+          "battles": 1972,
+          "avgCostUsd": null,
+          "suites": {
+            "website": 1121,
+            "gamedev": 975
+          },
+          "name": "ministral-14b-2512"
+        },
+        {
+          "rank": 191,
           "rawName": "gemini-3.1-flash-lite-preview",
           "score": 1121,
           "winRate": 36.4,
@@ -38154,19 +38231,6 @@
             "svg": 1093
           },
           "name": "gemini-3.1-flash-lite-preview"
-        },
-        {
-          "rank": 191,
-          "rawName": "ministral-14b-2512",
-          "score": 1121,
-          "winRate": 44.7,
-          "battles": 1972,
-          "avgCostUsd": null,
-          "suites": {
-            "website": 1121,
-            "gamedev": 975
-          },
-          "name": "ministral-14b-2512"
         },
         {
           "rank": 193,
@@ -38291,12 +38355,12 @@
         {
           "rank": 201,
           "rawName": "kimi-k2-0711-preview",
-          "score": 1088,
+          "score": 1089,
           "winRate": 52.8,
           "battles": 974,
           "avgCostUsd": null,
           "suites": {
-            "website": 1088,
+            "website": 1089,
             "uicomponent": 1008,
             "gamedev": 909
           },
@@ -41394,9 +41458,9 @@
           [
             "claude-fable-5-2",
             1481,
-            1453,
+            1454,
             75.2,
-            5.1011
+            5.1003
           ],
           [
             "claude-haiku-4-5",
@@ -41471,16 +41535,16 @@
           [
             "claude-opus-5-5",
             1406,
-            3404,
+            3407,
             65.2,
-            0.9127
+            0.913
           ],
           [
             "claude-opus-5-6-max",
             1530,
-            807,
-            75.8,
-            1.7833
+            808,
+            75.9,
+            1.7832
           ],
           [
             "claude-sonnet-4",
@@ -41533,10 +41597,10 @@
           ],
           [
             "claude-sonnet-5-6",
-            1424,
-            1002,
-            64.3,
-            0.3507
+            1425,
+            1005,
+            64.4,
+            0.351
           ],
           [
             "coconut",
@@ -41589,7 +41653,7 @@
           ],
           [
             "deca-2.6-mini",
-            1103,
+            1102,
             709,
             30.6,
             0.0121
@@ -41723,9 +41787,9 @@
           [
             "ergo-1.0",
             1277,
-            1352,
-            50.4,
-            0.1523
+            1354,
+            50.3,
+            0.1524
           ],
           [
             "ernie-5-5-flash-preview",
@@ -41842,23 +41906,23 @@
           [
             "gemini-4-carbon",
             1366,
-            1569,
-            63,
-            0.3579
+            1572,
+            62.9,
+            0.3578
           ],
           [
             "gemini-4-hydrogen",
             1296,
-            3129,
-            50.7,
+            3130,
+            50.6,
             0.1898
           ],
           [
             "gemini-4-neon",
-            1373,
-            2147,
-            64.2,
-            0.5002
+            1374,
+            2151,
+            64.3,
+            0.5001
           ],
           [
             "gemini-helium",
@@ -41919,7 +41983,7 @@
           [
             "glm-5.2",
             1207,
-            8367,
+            8368,
             48.5,
             0.1329
           ],
@@ -41933,7 +41997,7 @@
           [
             "glm-5v-turbo",
             1154,
-            8662,
+            8664,
             47.9,
             0.0588
           ],
@@ -42087,16 +42151,16 @@
           [
             "gpt-5.6-terra",
             1171,
-            14501,
+            14502,
             47.4,
             0.0813
           ],
           [
             "gpt-6-astra",
             1420,
-            4951,
+            4954,
             69.6,
-            1.7379
+            1.7383
           ],
           [
             "gpt-6-astra-max",
@@ -42115,35 +42179,35 @@
           [
             "gpt-6-sol",
             1268,
-            3774,
-            52.6,
+            3777,
+            52.7,
             0.1308
           ],
           [
             "gpt-6.1-sol",
             1359,
-            5200,
-            58.8,
-            0.168
+            5204,
+            58.7,
+            0.1681
           ],
           [
             "gpt-6.1-terra",
             1286,
-            5179,
+            5181,
             51.5,
             0.0574
           ],
           [
             "gpt-6.2-astra",
-            1463,
-            1989,
+            1462,
+            1991,
             72.3,
-            0.9953
+            0.995
           ],
           [
             "gpt-6.2-sol",
             1408,
-            1973,
+            1976,
             67,
             0.2367
           ],
@@ -42178,8 +42242,8 @@
           [
             "grogu",
             1232,
-            8922,
-            52.1,
+            8923,
+            52.2,
             0.1379
           ],
           [
@@ -42304,14 +42368,14 @@
           [
             "hy4-direct",
             1205,
-            1062,
-            41.3,
-            0.0643
+            1064,
+            41.5,
+            0.0644
           ],
           [
             "hy4-flash",
             1163,
-            1789,
+            1791,
             38.9,
             0.0047
           ],
@@ -42325,7 +42389,7 @@
           [
             "hy4.1-flash",
             1202,
-            691,
+            694,
             40.4,
             0.0085
           ],
@@ -42408,10 +42472,10 @@
           ],
           [
             "kimi-k3.2-flash",
-            1281,
-            617,
-            49,
-            0.1156
+            1280,
+            618,
+            48.9,
+            0.1157
           ],
           [
             "llama-3.1-nemotron-ultra-253b",
@@ -42514,9 +42578,9 @@
           [
             "minimax-m4-highspeed",
             1268,
-            1075,
-            48,
-            1.1077
+            1077,
+            48.1,
+            1.1079
           ],
           [
             "ministral-14b-2512",
@@ -42618,9 +42682,9 @@
           ],
           [
             "muse-ember-1.1",
-            1356,
-            1176,
-            60.6,
+            1355,
+            1178,
+            60.5,
             0.0294
           ],
           [
@@ -42633,7 +42697,7 @@
           [
             "muse-glimmer-30b",
             1055,
-            2022,
+            2024,
             26.8,
             0.0103
           ],
@@ -42654,7 +42718,7 @@
           [
             "muse-spark-1.3-max",
             1297,
-            9614,
+            9618,
             55.5,
             0.1954
           ],
@@ -42801,8 +42865,8 @@
           [
             "qwen4-35b-a3b",
             1198,
-            1338,
-            41.8,
+            1340,
+            41.7,
             0.0091
           ],
           [
@@ -42863,9 +42927,9 @@
           ],
           [
             "step-5",
-            1294,
-            1168,
-            52.4,
+            1293,
+            1170,
+            52.3,
             0.2224
           ],
           [
@@ -43040,15 +43104,15 @@
           ],
           [
             "claude-opus-5",
-            1356,
-            2157,
+            1357,
+            2160,
             58.3,
-            0.2281
+            0.2279
           ],
           [
             "claude-opus-5-5",
             1365,
-            1801,
+            1803,
             51.9,
             0.0917
           ],
@@ -43090,16 +43154,16 @@
           [
             "claude-sonnet-5",
             1235,
-            3101,
+            3104,
             48.5,
-            0.0819
+            0.0825
           ],
           [
             "claude-sonnet-5-5",
-            1334,
-            980,
-            52.8,
-            0.1071
+            1335,
+            982,
+            52.9,
+            0.1087
           ],
           [
             "coconut",
@@ -43272,9 +43336,9 @@
           [
             "gemini-4-argon",
             1390,
-            1356,
-            57.2,
-            0.1139
+            1359,
+            57.3,
+            0.1138
           ],
           [
             "gemini-4-carbon",
@@ -43292,9 +43356,9 @@
           ],
           [
             "gemini-4-neon",
-            1389,
-            773,
-            53,
+            1390,
+            774,
+            53.1,
             0.1829
           ],
           [
@@ -43495,17 +43559,17 @@
           ],
           [
             "gpt-6-sol",
-            1349,
-            1425,
+            1348,
+            1428,
             55.3,
-            0.0355
+            0.0356
           ],
           [
             "gpt-6.1-sol",
             1406,
-            1295,
-            57.6,
-            0.0353
+            1297,
+            57.5,
+            0.0352
           ],
           [
             "gpt-6.1-terra",
@@ -43614,8 +43678,8 @@
           ],
           [
             "hy3-direct",
-            1241,
-            1464,
+            1240,
+            1466,
             43.7,
             0.0105
           ],
@@ -43643,9 +43707,9 @@
           [
             "inlet",
             1534,
-            1178,
+            1181,
             63.8,
-            0.8052
+            0.8051
           ],
           [
             "intellect-3",
@@ -43678,16 +43742,16 @@
           [
             "kimi-k3",
             1348,
-            1393,
-            58.9,
-            0.2736
+            1395,
+            59,
+            0.2728
           ],
           [
             "kimi-k3.1-pro",
-            1368,
-            1065,
+            1369,
+            1068,
             60.2,
-            0.1568
+            0.157
           ],
           [
             "macaroni",
@@ -50096,7 +50160,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 14,
-          "votes": 4790,
+          "votes": 4879,
           "range": [
             53,
             59
@@ -50108,7 +50172,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 981.35,
-        "imgEditElo": 1004.31
+        "imgEditElo": 1003.82
       },
       "releaseDate": "2025-12-21",
       "cost": 0.005,
@@ -50445,8 +50509,8 @@
           "last": 53,
           "count": 63,
           "version": "AA-Image-Editing v2.1",
-          "ci": 13.999999999999886,
-          "votes": 4795,
+          "ci": 14.000000000000114,
+          "votes": 4885,
           "range": [
             53,
             58
@@ -50458,7 +50522,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 999.5,
-        "imgEditElo": 1011.57
+        "imgEditElo": 1010.91
       },
       "releaseDate": "2025-12-21",
       "cost": 0.008,
@@ -50544,9 +50608,9 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 12,
-          "votes": 7099,
+          "votes": 7216,
           "range": [
-            39,
+            38,
             45
           ]
         }
@@ -50556,7 +50620,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1037.42,
-        "imgEditElo": 1063.57
+        "imgEditElo": 1063.68
       },
       "releaseDate": "2026-10-15",
       "cost": 0.009,
@@ -50720,10 +50784,10 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 15,
-          "votes": 3390,
+          "votes": 3482,
           "range": [
             10,
-            16
+            17
           ]
         }
       },
@@ -50732,7 +50796,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1185.73,
-        "imgEditElo": 1162.27
+        "imgEditElo": 1160.67
       },
       "releaseDate": "2026-12-16",
       "cost": 0.01,
@@ -50777,8 +50841,8 @@
           "last": 20,
           "count": 63,
           "version": "AA-Image-Editing v2.1",
-          "ci": 11,
-          "votes": 15567,
+          "ci": 10,
+          "votes": 15654,
           "range": [
             19,
             25
@@ -50790,7 +50854,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1126.66,
-        "imgEditElo": 1131.97
+        "imgEditElo": 1132.39
       },
       "releaseDate": "2026-07-07",
       "cost": 0.01,
@@ -50945,7 +51009,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 12,
-          "votes": 7425,
+          "votes": 7535,
           "range": [
             60,
             62
@@ -50956,7 +51020,7 @@
         "kind": "image",
         "unitZh": "每张图",
         "unitEn": "/ image",
-        "imgEditElo": 979.82
+        "imgEditElo": 979.65
       },
       "releaseDate": "2025-11-28",
       "cost": 0.01,
@@ -51057,7 +51121,7 @@
       "isOpenWeights": false,
       "mediaScores": {
         "t2i": 82.76,
-        "imgEdit": 87.1
+        "imgEdit": 88.71
       },
       "mediaCosts": {
         "t2i": 0.01024,
@@ -51077,15 +51141,15 @@
           ]
         },
         "imgEdit": {
-          "rank": 9,
-          "last": 9,
+          "rank": 8,
+          "last": 8,
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 12,
-          "votes": 7378,
+          "votes": 7469,
           "range": [
             7,
-            10
+            9
           ]
         }
       },
@@ -51094,7 +51158,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1162.51,
-        "imgEditElo": 1180.22
+        "imgEditElo": 1180.61
       },
       "releaseDate": "2026-11-17",
       "cost": 0.01024,
@@ -51303,9 +51367,9 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 12,
-          "votes": 6016,
+          "votes": 6104,
           "range": [
-            3,
+            4,
             7
           ]
         }
@@ -51315,7 +51379,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1189.54,
-        "imgEditElo": 1196.56
+        "imgEditElo": 1195.9
       },
       "releaseDate": "2026-12-29",
       "cost": 0.012,
@@ -51361,7 +51425,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 0,
-          "votes": 11095,
+          "votes": 11210,
           "range": [
             54,
             59
@@ -51577,7 +51641,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 14,
-          "votes": 5772,
+          "votes": 5878,
           "range": [
             63,
             63
@@ -51589,7 +51653,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 835.46,
-        "imgEditElo": 934.9
+        "imgEditElo": 934.82
       },
       "releaseDate": "2026-01-15",
       "cost": 0.014,
@@ -51757,7 +51821,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 12,
-          "votes": 7075,
+          "votes": 7179,
           "range": [
             10,
             15
@@ -51769,7 +51833,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1185.44,
-        "imgEditElo": 1163.49
+        "imgEditElo": 1162.81
       },
       "releaseDate": "2026-12-03",
       "cost": 0.015,
@@ -52380,10 +52444,10 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 9301,
+          "votes": 9404,
           "range": [
             53,
-            57
+            58
           ]
         }
       },
@@ -52392,7 +52456,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 928.52,
-        "imgEditElo": 1008.85
+        "imgEditElo": 1008.14
       },
       "releaseDate": "2026-01-15",
       "cost": 0.015,
@@ -52438,7 +52502,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 12,
-          "votes": 7215,
+          "votes": 7326,
           "range": [
             40,
             46
@@ -52450,7 +52514,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1025.23,
-        "imgEditElo": 1060.25
+        "imgEditElo": 1059.95
       },
       "releaseDate": "2026-10-09",
       "cost": 0.016,
@@ -52857,7 +52921,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 12947,
+          "votes": 13034,
           "range": [
             14,
             19
@@ -52869,7 +52933,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1124.37,
-        "imgEditElo": 1147.52
+        "imgEditElo": 1147.2
       },
       "releaseDate": "2026-09-04",
       "cost": 0.019456,
@@ -52955,7 +53019,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 15524,
+          "votes": 15617,
           "range": [
             30,
             34
@@ -52967,7 +53031,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1038.69,
-        "imgEditElo": 1095.83
+        "imgEditElo": 1095.84
       },
       "releaseDate": "2026-06-02",
       "cost": 0.019968,
@@ -53013,7 +53077,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 12,
-          "votes": 6604,
+          "votes": 6707,
           "range": [
             11,
             18
@@ -53025,7 +53089,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1134.1,
-        "imgEditElo": 1154.3
+        "imgEditElo": 1153.37
       },
       "releaseDate": "2026-11-09",
       "cost": 0.02,
@@ -53110,7 +53174,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 8256,
+          "votes": 8357,
           "range": [
             36,
             41
@@ -53122,7 +53186,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1022.64,
-        "imgEditElo": 1073.74
+        "imgEditElo": 1073.86
       },
       "releaseDate": "2026-01-28",
       "cost": 0.02,
@@ -53368,7 +53432,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 13,
-          "votes": 4775,
+          "votes": 4870,
           "range": [
             19,
             27
@@ -53380,7 +53444,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1064.25,
-        "imgEditElo": 1130.97
+        "imgEditElo": 1130.66
       },
       "releaseDate": "2026-11-10",
       "cost": 0.02179,
@@ -53480,7 +53544,7 @@
       "isOpenWeights": false,
       "mediaScores": {
         "t2i": 12.64,
-        "imgEdit": 48.39
+        "imgEdit": 45.16
       },
       "mediaCosts": {
         "t2i": 0.024,
@@ -53500,12 +53564,12 @@
           ]
         },
         "imgEdit": {
-          "rank": 33,
-          "last": 33,
+          "rank": 35,
+          "last": 35,
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 8637,
+          "votes": 8721,
           "range": [
             31,
             36
@@ -53517,7 +53581,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 971.09,
-        "imgEditElo": 1089.06
+        "imgEditElo": 1088.44
       },
       "releaseDate": "2026-09-22",
       "cost": 0.024,
@@ -53660,7 +53724,7 @@
       "isOpenWeights": false,
       "mediaScores": {
         "t2i": 26.44,
-        "imgEdit": 20.97
+        "imgEdit": 22.58
       },
       "mediaCosts": {
         "t2i": 0.026,
@@ -53680,12 +53744,12 @@
           ]
         },
         "imgEdit": {
-          "rank": 50,
-          "last": 50,
+          "rank": 49,
+          "last": 49,
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 9750,
+          "votes": 9850,
           "range": [
             47,
             52
@@ -53697,7 +53761,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 990.03,
-        "imgEditElo": 1040.86
+        "imgEditElo": 1041.13
       },
       "releaseDate": "2026-04-03",
       "cost": 0.026,
@@ -53743,7 +53807,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 12,
-          "votes": 7283,
+          "votes": 7375,
           "range": [
             9,
             13
@@ -53755,7 +53819,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1182.96,
-        "imgEditElo": 1167.19
+        "imgEditElo": 1166.53
       },
       "releaseDate": "2026-12-03",
       "cost": 0.03,
@@ -53844,7 +53908,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 10299,
+          "votes": 10396,
           "range": [
             37,
             42
@@ -53856,7 +53920,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1077.79,
-        "imgEditElo": 1070.38
+        "imgEditElo": 1070.24
       },
       "releaseDate": "2026-07-21",
       "cost": 0.03,
@@ -53877,7 +53941,7 @@
       "isOpenWeights": false,
       "mediaScores": {
         "t2i": 54.02,
-        "imgEdit": 22.58
+        "imgEdit": 20.97
       },
       "mediaCosts": {
         "t2i": 0.03,
@@ -53897,12 +53961,12 @@
           ]
         },
         "imgEdit": {
-          "rank": 49,
-          "last": 49,
+          "rank": 50,
+          "last": 50,
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 8463,
+          "votes": 8569,
           "range": [
             47,
             52
@@ -53914,7 +53978,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1025.82,
-        "imgEditElo": 1042.07
+        "imgEditElo": 1040.67
       },
       "releaseDate": "2025-12-17",
       "cost": 0.03,
@@ -54169,7 +54233,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 13,
-          "votes": 6396,
+          "votes": 6493,
           "range": [
             53,
             59
@@ -54181,7 +54245,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1001.81,
-        "imgEditElo": 1006.7
+        "imgEditElo": 1006.88
       },
       "releaseDate": "2025-11-25",
       "cost": 0.03,
@@ -54322,7 +54386,7 @@
       "isOpenWeights": true,
       "mediaScores": {
         "t2i": 58.62,
-        "imgEdit": 45.16
+        "imgEdit": 46.77
       },
       "mediaCosts": {
         "t2i": 0.032,
@@ -54342,12 +54406,12 @@
           ]
         },
         "imgEdit": {
-          "rank": 35,
-          "last": 35,
+          "rank": 34,
+          "last": 34,
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 12,
-          "votes": 7207,
+          "votes": 7312,
           "range": [
             31,
             36
@@ -54359,7 +54423,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1035.89,
-        "imgEditElo": 1088.22
+        "imgEditElo": 1088.46
       },
       "releaseDate": "2026-10-20",
       "cost": 0.032,
@@ -54448,7 +54512,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 13,
-          "votes": 5815,
+          "votes": 5921,
           "range": [
             5,
             9
@@ -54460,7 +54524,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1213.55,
-        "imgEditElo": 1189.32
+        "imgEditElo": 1190.09
       },
       "releaseDate": "2026-12-08",
       "cost": 0.0336,
@@ -54506,9 +54570,9 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 9050,
+          "votes": 9139,
           "range": [
-            13,
+            12,
             18
           ]
         }
@@ -54518,7 +54582,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1169.44,
-        "imgEditElo": 1150.9
+        "imgEditElo": 1151.49
       },
       "releaseDate": "2026-10-06",
       "cost": 0.0336,
@@ -54564,7 +54628,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 10246,
+          "votes": 10345,
           "range": [
             42,
             48
@@ -54576,7 +54640,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1107.92,
-        "imgEditElo": 1054.49
+        "imgEditElo": 1054.8
       },
       "releaseDate": "2026-06-30",
       "cost": 0.0336,
@@ -54661,8 +54725,8 @@
           "last": 1,
           "count": 63,
           "version": "AA-Image-Editing v2.1",
-          "ci": 13,
-          "votes": 6874,
+          "ci": 12,
+          "votes": 6977,
           "range": [
             1,
             3
@@ -54674,7 +54738,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1205.95,
-        "imgEditElo": 1219.88
+        "imgEditElo": 1219.21
       },
       "releaseDate": "2026-11-17",
       "cost": 0.034816,
@@ -54763,7 +54827,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 8629,
+          "votes": 8738,
           "range": [
             41,
             47
@@ -54775,7 +54839,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1015.66,
-        "imgEditElo": 1058.43
+        "imgEditElo": 1058.06
       },
       "releaseDate": "2026-02-13",
       "cost": 0.035,
@@ -54821,7 +54885,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 14,
-          "votes": 5006,
+          "votes": 5114,
           "range": [
             60,
             62
@@ -54833,7 +54897,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 989.29,
-        "imgEditElo": 969.98
+        "imgEditElo": 970.3
       },
       "releaseDate": "2026-03-03",
       "cost": 0.035,
@@ -54879,7 +54943,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 13,
-          "votes": 4711,
+          "votes": 4825,
           "range": [
             19,
             27
@@ -54891,7 +54955,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1067.52,
-        "imgEditElo": 1131.69
+        "imgEditElo": 1131.41
       },
       "releaseDate": "2026-11-10",
       "cost": 0.03529,
@@ -54937,7 +55001,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 7555,
+          "votes": 7646,
           "range": [
             37,
             43
@@ -54949,7 +55013,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1057.15,
-        "imgEditElo": 1069.22
+        "imgEditElo": 1068.93
       },
       "releaseDate": "2026-10-09",
       "cost": 0.035333,
@@ -54995,10 +55059,10 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 18900,
+          "votes": 18994,
           "range": [
-            12,
-            17
+            11,
+            18
           ]
         }
       },
@@ -55007,7 +55071,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1168.77,
-        "imgEditElo": 1154.62
+        "imgEditElo": 1154.17
       },
       "releaseDate": "2026-08-10",
       "cost": 0.038912,
@@ -55092,7 +55156,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 12,
-          "votes": 7410,
+          "votes": 7497,
           "range": [
             59,
             62
@@ -55104,7 +55168,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 987.15,
-        "imgEditElo": 982.26
+        "imgEditElo": 982.56
       },
       "releaseDate": "2025-08-26",
       "cost": 0.039,
@@ -55190,7 +55254,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 15734,
+          "votes": 15806,
           "range": [
             31,
             36
@@ -55202,7 +55266,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1092.82,
-        "imgEditElo": 1090.52
+        "imgEditElo": 1090.45
       },
       "releaseDate": "2026-07-21",
       "cost": 0.04,
@@ -55287,8 +55351,8 @@
           "last": 51,
           "count": 63,
           "version": "AA-Image-Editing v2.1",
-          "ci": 12,
-          "votes": 7613,
+          "ci": 11,
+          "votes": 7726,
           "range": [
             48,
             52
@@ -55300,7 +55364,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1030.41,
-        "imgEditElo": 1038.08
+        "imgEditElo": 1037.57
       },
       "releaseDate": "2025-12-05",
       "cost": 0.04,
@@ -55550,7 +55614,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 11546,
+          "votes": 11642,
           "range": [
             46,
             51
@@ -55562,7 +55626,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 997.17,
-        "imgEditElo": 1045.11
+        "imgEditElo": 1045.48
       },
       "releaseDate": "2026-05-05",
       "cost": 0.042,
@@ -55768,7 +55832,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 12,
-          "votes": 7105,
+          "votes": 7210,
           "range": [
             22,
             29
@@ -55780,7 +55844,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1115.32,
-        "imgEditElo": 1121.25
+        "imgEditElo": 1121.1
       },
       "releaseDate": "2026-10-01",
       "cost": 0.048,
@@ -55826,7 +55890,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 15695,
+          "votes": 15779,
           "range": [
             20,
             28
@@ -55838,7 +55902,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1118.8,
-        "imgEditElo": 1126.24
+        "imgEditElo": 1125.87
       },
       "releaseDate": "2026-06-02",
       "cost": 0.048128,
@@ -56244,7 +56308,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 10987,
+          "votes": 11074,
           "range": [
             24,
             29
@@ -56256,7 +56320,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1166,
-        "imgEditElo": 1117.94
+        "imgEditElo": 1118.93
       },
       "releaseDate": "2026-08-07",
       "cost": 0.06,
@@ -56425,9 +56489,9 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 14,
-          "votes": 4887,
+          "votes": 4987,
           "range": [
-            55,
+            54,
             60
           ]
         }
@@ -56437,7 +56501,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1024.42,
-        "imgEditElo": 996.2
+        "imgEditElo": 997.5
       },
       "releaseDate": "2025-11-25",
       "cost": 0.06,
@@ -56541,7 +56605,7 @@
       "isOpenWeights": false,
       "mediaScores": {
         "t2i": 87.36,
-        "imgEdit": 88.71
+        "imgEdit": 87.1
       },
       "mediaCosts": {
         "t2i": 0.063,
@@ -56561,14 +56625,14 @@
           ]
         },
         "imgEdit": {
-          "rank": 8,
-          "last": 8,
+          "rank": 9,
+          "last": 9,
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 12,
-          "votes": 7196,
+          "votes": 7301,
           "range": [
-            6,
+            7,
             10
           ]
         }
@@ -56578,7 +56642,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1178.36,
-        "imgEditElo": 1181.04
+        "imgEditElo": 1180.26
       },
       "releaseDate": "2026-11-17",
       "cost": 0.063,
@@ -56624,7 +56688,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 18861,
+          "votes": 18968,
           "range": [
             20,
             27
@@ -56636,7 +56700,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1146.14,
-        "imgEditElo": 1128.07
+        "imgEditElo": 1127.77
       },
       "releaseDate": "2026-02-26",
       "cost": 0.067,
@@ -56668,7 +56732,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 12,
-          "votes": 7416,
+          "votes": 7516,
           "range": [
             21,
             29
@@ -56679,7 +56743,7 @@
         "kind": "image",
         "unitZh": "每张图",
         "unitEn": "/ image",
-        "imgEditElo": 1122.86
+        "imgEditElo": 1123.07
       },
       "releaseDate": "2026-10-15",
       "cost": 0.07,
@@ -56725,7 +56789,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 9192,
+          "votes": 9275,
           "range": [
             54,
             59
@@ -56737,7 +56801,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1019.8,
-        "imgEditElo": 1001.46
+        "imgEditElo": 1000.81
       },
       "releaseDate": "2025-12-16",
       "cost": 0.07,
@@ -56783,9 +56847,9 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 13,
-          "votes": 5033,
+          "votes": 5145,
           "range": [
-            40,
+            41,
             48
           ]
         }
@@ -56795,7 +56859,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1033.13,
-        "imgEditElo": 1056.61
+        "imgEditElo": 1055.63
       },
       "releaseDate": "2026-04-22",
       "cost": 0.075,
@@ -56826,8 +56890,8 @@
           "last": 30,
           "count": 63,
           "version": "AA-Image-Editing v2.1",
-          "ci": 12,
-          "votes": 7559,
+          "ci": 11,
+          "votes": 7666,
           "range": [
             29,
             31
@@ -56838,7 +56902,7 @@
         "kind": "image",
         "unitZh": "每张图",
         "unitEn": "/ image",
-        "imgEditElo": 1105.88
+        "imgEditElo": 1104.52
       },
       "releaseDate": "2026-11-10",
       "cost": 0.075,
@@ -56884,7 +56948,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 8567,
+          "votes": 8681,
           "range": [
             44,
             50
@@ -56896,7 +56960,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 983.99,
-        "imgEditElo": 1049.31
+        "imgEditElo": 1048.98
       },
       "releaseDate": "2026-04-03",
       "cost": 0.075,
@@ -57143,7 +57207,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 15572,
+          "votes": 15672,
           "range": [
             17,
             22
@@ -57155,7 +57219,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1104.89,
-        "imgEditElo": 1138.79
+        "imgEditElo": 1139.09
       },
       "releaseDate": "2026-07-08",
       "cost": 0.09,
@@ -57187,7 +57251,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 12,
-          "votes": 7595,
+          "votes": 7687,
           "range": [
             10,
             17
@@ -57198,7 +57262,7 @@
         "kind": "image",
         "unitZh": "每张图",
         "unitEn": "/ image",
-        "imgEditElo": 1157.93
+        "imgEditElo": 1157.9
       },
       "releaseDate": "2026-10-15",
       "cost": 0.1,
@@ -57487,7 +57551,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 12,
-          "votes": 5518,
+          "votes": 5616,
           "range": [
             38,
             46
@@ -57499,7 +57563,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1017.72,
-        "imgEditElo": 1063.12
+        "imgEditElo": 1062.92
       },
       "releaseDate": "2026-09-30",
       "cost": 0.1,
@@ -57560,7 +57624,7 @@
       "isOpenWeights": false,
       "mediaScores": {
         "t2i": 21.84,
-        "imgEdit": 46.77
+        "imgEdit": 48.39
       },
       "mediaCosts": {
         "t2i": 0.1,
@@ -57580,15 +57644,15 @@
           ]
         },
         "imgEdit": {
-          "rank": 34,
-          "last": 34,
+          "rank": 33,
+          "last": 33,
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 13,
-          "votes": 5514,
+          "votes": 5620,
           "range": [
             31,
-            37
+            36
           ]
         }
       },
@@ -57597,7 +57661,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 984.66,
-        "imgEditElo": 1088.75
+        "imgEditElo": 1088.81
       },
       "releaseDate": "2026-11-19",
       "cost": 0.1,
@@ -57683,7 +57747,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 8666,
+          "votes": 8767,
           "range": [
             35,
             40
@@ -57695,7 +57759,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1025.56,
-        "imgEditElo": 1075.85
+        "imgEditElo": 1075.35
       },
       "releaseDate": "2026-05-05",
       "cost": 0.102,
@@ -57741,7 +57805,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 17892,
+          "votes": 17981,
           "range": [
             21,
             28
@@ -57753,7 +57817,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1116.2,
-        "imgEditElo": 1124.27
+        "imgEditElo": 1124.78
       },
       "releaseDate": "2026-07-23",
       "cost": 0.108544,
@@ -57839,7 +57903,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 17720,
+          "votes": 17805,
           "range": [
             26,
             30
@@ -57851,7 +57915,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1117.91,
-        "imgEditElo": 1114.33
+        "imgEditElo": 1113.57
       },
       "releaseDate": "2025-11-20",
       "cost": 0.134,
@@ -58292,7 +58356,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 12,
-          "votes": 8000,
+          "votes": 8093,
           "range": [
             1,
             4
@@ -58304,7 +58368,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1265.42,
-        "imgEditElo": 1213.6
+        "imgEditElo": 1214.5
       },
       "releaseDate": "2026-11-04",
       "cost": 0.21072,
@@ -58325,7 +58389,7 @@
       "isOpenWeights": false,
       "mediaScores": {
         "t2i": 98.85,
-        "imgEdit": 96.77
+        "imgEdit": 95.16
       },
       "mediaCosts": {
         "t2i": 0.21072,
@@ -58345,12 +58409,12 @@
           ]
         },
         "imgEdit": {
-          "rank": 3,
-          "last": 3,
+          "rank": 4,
+          "last": 4,
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 12,
-          "votes": 8304,
+          "votes": 8402,
           "range": [
             2,
             5
@@ -58362,7 +58426,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1228.86,
-        "imgEditElo": 1207.31
+        "imgEditElo": 1207.15
       },
       "releaseDate": "2026-11-04",
       "cost": 0.21072,
@@ -58383,7 +58447,7 @@
       "isOpenWeights": false,
       "mediaScores": {
         "t2i": 97.7,
-        "imgEdit": 95.16
+        "imgEdit": 96.77
       },
       "mediaCosts": {
         "t2i": 0.21072,
@@ -58403,12 +58467,12 @@
           ]
         },
         "imgEdit": {
-          "rank": 4,
-          "last": 4,
+          "rank": 3,
+          "last": 3,
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 10,
-          "votes": 20443,
+          "votes": 20533,
           "range": [
             2,
             5
@@ -58420,7 +58484,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1228.61,
-        "imgEditElo": 1206.11
+        "imgEditElo": 1207.27
       },
       "releaseDate": "2026-09-08",
       "cost": 0.21072,
@@ -58466,7 +58530,7 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 10,
-          "votes": 21312,
+          "votes": 21409,
           "range": [
             5,
             8
@@ -58478,7 +58542,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1214.12,
-        "imgEditElo": 1190.37
+        "imgEditElo": 1190.8
       },
       "releaseDate": "2026-09-08",
       "cost": 0.21072,
@@ -58524,9 +58588,9 @@
           "count": 63,
           "version": "AA-Image-Editing v2.1",
           "ci": 11,
-          "votes": 16702,
+          "votes": 16794,
           "range": [
-            14,
+            13,
             19
           ]
         }
@@ -58536,7 +58600,7 @@
         "unitZh": "每张图",
         "unitEn": "/ image",
         "t2iElo": 1199.5,
-        "imgEditElo": 1147.97
+        "imgEditElo": 1149.57
       },
       "releaseDate": "2026-04-21",
       "cost": 0.211,
@@ -61397,6 +61461,19 @@
       "delta": -4.5
     },
     {
+      "date": "2026-12-30",
+      "kind": "score",
+      "tab": "media",
+      "id": "img:ac3abb25-ef1d-43be-967e-9cd48d9d786a",
+      "name": "HunyuanImage 3.5 (Preview)",
+      "creator": "Tencent",
+      "mediaKind": "image",
+      "mediaTask": "imgEdit",
+      "oldScore": 48.4,
+      "score": 45.2,
+      "delta": -3.2
+    },
+    {
       "date": "2026-12-29",
       "releaseDate": "2026-12-25",
       "kind": "new",
@@ -61508,17 +61585,6 @@
       "oldCost": 3.2092,
       "cost": 1.7832,
       "pct": -44
-    },
-    {
-      "date": "2026-12-28",
-      "kind": "price-drop",
-      "tab": "cyber",
-      "id": "ea5019ae-b0b7-49a5-80b3-0e584807af0f",
-      "name": "Mistral Large 4 (high)",
-      "creator": "Mistral",
-      "oldCost": 1.2078,
-      "cost": 0.8082,
-      "pct": -33
     }
   ]
 }
