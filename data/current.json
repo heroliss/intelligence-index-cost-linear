@@ -4,10 +4,21 @@
   "sourceUrl": "https://artificialanalysis.ai/",
   "manifestPath": "/data/b2ca3023f67eb50f.txt",
   "hostsManifestPath": "/data/324ed05c14a0dc8b.txt",
-  "updatedAt": "2026-12-30T02:17:18.020Z",
+  "updatedAt": "2026-12-30T04:18:37.013Z",
   "updateIntervalHours": 2,
   "sourceHealth": {
-    "cached": []
+    "cached": [
+      "arenaAgent",
+      "arenaChat",
+      "arenaDoc",
+      "arenaWebdev"
+    ],
+    "retainedAt": {
+      "arenaAgent": "2026-12-30T02:17:18.020Z",
+      "arenaChat": "2026-12-30T02:17:18.020Z",
+      "arenaDoc": "2026-12-30T02:17:18.020Z",
+      "arenaWebdev": "2026-12-30T02:17:18.020Z"
+    }
   },
   "changelog": [
     {
@@ -186,7 +197,7 @@
       },
       "intelligenceIndex": 8.92492523894711,
       "cost": 0.00483402428209745,
-      "timeSec": 28.69,
+      "timeSec": 28.59,
       "costBreakdown": {
         "input": 0.00307,
         "nonCacheInput": 0.00001,
@@ -278,7 +289,7 @@
       },
       "intelligenceIndex": 16.2768997184439,
       "cost": 0.052368066757022366,
-      "timeSec": 192.82,
+      "timeSec": 191.12,
       "costBreakdown": {
         "input": 0.04051,
         "nonCacheInput": 0.00001,
@@ -370,7 +381,7 @@
       },
       "intelligenceIndex": 33.7883294287895,
       "cost": 0.06599346195657242,
-      "timeSec": 287.91,
+      "timeSec": 287.53,
       "costBreakdown": {
         "input": 0.03648,
         "nonCacheInput": 0.00001,
@@ -463,7 +474,7 @@
       },
       "intelligenceIndex": 22.2505986690725,
       "cost": 0.06746067351712043,
-      "timeSec": 377.41,
+      "timeSec": 377.14,
       "costBreakdown": {
         "input": 0.0542,
         "nonCacheInput": 0.00001,
@@ -524,17 +535,17 @@
         {
           "host": "DeepInfra",
           "cost": 0.04371,
-          "timeSec": 347
+          "timeSec": 347.8
         },
         {
           "host": "Fireworks",
           "cost": 0.04966,
-          "timeSec": 359
+          "timeSec": 347.6
         },
         {
           "host": "Tencent",
           "cost": 0.06746,
-          "timeSec": 377.4
+          "timeSec": 377.1
         }
       ],
       "tokenRates": {
@@ -571,7 +582,7 @@
       },
       "intelligenceIndex": 25.0242179884643,
       "cost": 0.07827097824045087,
-      "timeSec": 85.46,
+      "timeSec": 84.49,
       "costBreakdown": {
         "input": 0.05039,
         "nonCacheInput": 0.00008,
@@ -663,7 +674,7 @@
       },
       "intelligenceIndex": 35.7025840551655,
       "cost": 0.0799973250734626,
-      "timeSec": 364.5,
+      "timeSec": 362.06,
       "costBreakdown": {
         "input": 0.04378,
         "nonCacheInput": 0.00001,
@@ -754,7 +765,7 @@
       },
       "intelligenceIndex": 37.3731626783421,
       "cost": 0.09319105074058048,
-      "timeSec": 401.52,
+      "timeSec": 403.35,
       "costBreakdown": {
         "input": 0.05305,
         "nonCacheInput": 0.00001,
@@ -866,7 +877,7 @@
       },
       "intelligenceIndex": 18.7714935364878,
       "cost": 0.10592468312255197,
-      "timeSec": 311.2,
+      "timeSec": 310.88,
       "costBreakdown": {
         "input": 0.08513,
         "nonCacheInput": 0.00001,
@@ -953,7 +964,7 @@
       },
       "intelligenceIndex": 8.99641589286335,
       "cost": 0.15768393902615832,
-      "timeSec": 122.63,
+      "timeSec": 122.64,
       "costBreakdown": {
         "input": 0.1497,
         "nonCacheInput": 0.00001,
@@ -1019,7 +1030,7 @@
         {
           "host": "Microsoft Azure",
           "cost": 0.17063,
-          "timeSec": 127.7
+          "timeSec": 129.1
         }
       ],
       "tokenRates": {
@@ -1057,7 +1068,7 @@
       },
       "intelligenceIndex": 20.5705904258077,
       "cost": 0.16002329633276635,
-      "timeSec": 397.11,
+      "timeSec": 391.74,
       "costBreakdown": {
         "input": 0.13279,
         "nonCacheInput": 0.00001,
@@ -1256,7 +1267,7 @@
       },
       "intelligenceIndex": 20.878648602724,
       "cost": 0.17675220605663802,
-      "timeSec": 55.33,
+      "timeSec": 57.49,
       "costBreakdown": {
         "input": 0.09547,
         "nonCacheInput": 0.00013,
@@ -1347,7 +1358,7 @@
       },
       "intelligenceIndex": 17.1695616775473,
       "cost": 0.18442353256215013,
-      "timeSec": 176.13,
+      "timeSec": 176.58,
       "costBreakdown": {
         "input": 0.13407,
         "nonCacheInput": 0.00001,
@@ -1439,7 +1450,7 @@
       },
       "intelligenceIndex": 33.6983098706993,
       "cost": 0.20366863960818793,
-      "timeSec": 200.6,
+      "timeSec": 200.03,
       "costBreakdown": {
         "input": 0.13506,
         "nonCacheInput": 0.00008,
@@ -1531,7 +1542,7 @@
       },
       "intelligenceIndex": 35.9125644548588,
       "cost": 0.22011754333939446,
-      "timeSec": 107.6,
+      "timeSec": 107.87,
       "costBreakdown": {
         "input": 0.1392,
         "nonCacheInput": 0.00017,
@@ -1632,7 +1643,7 @@
       },
       "intelligenceIndex": 23.9683373004586,
       "cost": 0.24059131378639553,
-      "timeSec": 2912.82,
+      "timeSec": 2915.99,
       "costBreakdown": {
         "input": 0.1404,
         "nonCacheInput": 0,
@@ -1699,22 +1710,22 @@
         {
           "host": "Alibaba Cloud",
           "cost": 0.24059,
-          "timeSec": 2912.8
+          "timeSec": 2916
         },
         {
           "host": "CoreWeave",
           "cost": 0.56758,
-          "timeSec": 1073.5
+          "timeSec": 1100.2
         },
         {
           "host": "DeepInfra",
           "cost": 0.82641,
-          "timeSec": 932.6
+          "timeSec": 939.2
         },
         {
           "host": "Bitdeer AI",
           "cost": 1.37585,
-          "timeSec": 792.3
+          "timeSec": 795.6
         }
       ],
       "tokenRates": {
@@ -1764,7 +1775,7 @@
       },
       "intelligenceIndex": 14.0167244654815,
       "cost": 0.24968201524606176,
-      "timeSec": 1194.53,
+      "timeSec": 1192.38,
       "costBreakdown": {
         "input": 0.21334,
         "nonCacheInput": 0,
@@ -1825,22 +1836,22 @@
         {
           "host": "Alibaba Cloud",
           "cost": 0.24968,
-          "timeSec": 1194.5
+          "timeSec": 1192.4
         },
         {
           "host": "DeepInfra",
           "cost": 1.50944,
-          "timeSec": 416.5
+          "timeSec": 423.1
         },
         {
           "host": "CoreWeave",
           "cost": 1.60621,
-          "timeSec": 425.9
+          "timeSec": 437.4
         },
         {
           "host": "Bitdeer AI",
           "cost": 1.99289,
-          "timeSec": 306
+          "timeSec": 310.1
         }
       ],
       "tokenRates": {
@@ -1879,7 +1890,7 @@
       },
       "intelligenceIndex": 25.1091515509855,
       "cost": 0.26505727248704053,
-      "timeSec": 70,
+      "timeSec": 72.77,
       "costBreakdown": {
         "input": 0.16069,
         "nonCacheInput": 0.00013,
@@ -1965,7 +1976,7 @@
       },
       "intelligenceIndex": 28.2594403273815,
       "cost": 0.2693965964200591,
-      "timeSec": 171.99,
+      "timeSec": 172.51,
       "costBreakdown": {
         "input": 0.20972,
         "nonCacheInput": 0.00008,
@@ -2057,7 +2068,7 @@
       },
       "intelligenceIndex": 24.3862418614957,
       "cost": 0.27399220513206035,
-      "timeSec": 636.49,
+      "timeSec": 634.52,
       "costBreakdown": {
         "input": 0.22614,
         "nonCacheInput": 0.00001,
@@ -2124,17 +2135,17 @@
         {
           "host": "OpenAI (Flex)",
           "cost": 0.137,
-          "timeSec": 1272.4
+          "timeSec": 1249.6
         },
         {
           "host": "OpenAI",
           "cost": 0.27399,
-          "timeSec": 636.5
+          "timeSec": 634.5
         },
         {
           "host": "Microsoft Azure",
           "cost": 0.29237,
-          "timeSec": 680.3
+          "timeSec": 689.7
         }
       ],
       "tokenRates": {
@@ -2187,7 +2198,7 @@
       },
       "intelligenceIndex": 37.9312786790921,
       "cost": 0.31206547309018495,
-      "timeSec": 303.25,
+      "timeSec": 301.03,
       "costBreakdown": {
         "input": 0.20968,
         "nonCacheInput": 0.00008,
@@ -2278,7 +2289,7 @@
       },
       "intelligenceIndex": 27.4768553366941,
       "cost": 0.322446895771375,
-      "timeSec": 648.02,
+      "timeSec": 651.02,
       "costBreakdown": {
         "input": 0.19574,
         "nonCacheInput": 0.00003,
@@ -2345,12 +2356,12 @@
         {
           "host": "DeepInfra",
           "cost": 0.2949,
-          "timeSec": 1150.8
+          "timeSec": 1140.9
         },
         {
           "host": "PrimaLabs",
           "cost": 1.2828,
-          "timeSec": 451
+          "timeSec": 455.5
         }
       ],
       "tokenRates": {
@@ -2402,7 +2413,7 @@
       },
       "intelligenceIndex": 27.8695220225942,
       "cost": 0.3475682468567911,
-      "timeSec": 458.97,
+      "timeSec": 449.36,
       "costBreakdown": {
         "input": 0.26866,
         "nonCacheInput": 0.00003,
@@ -2493,7 +2504,7 @@
       },
       "intelligenceIndex": 15.3987763518086,
       "cost": 0.38340981178838296,
-      "timeSec": 99.26,
+      "timeSec": 98.76,
       "costBreakdown": {
         "input": 0.34141,
         "nonCacheInput": 0.00002,
@@ -2560,22 +2571,22 @@
         {
           "host": "CoreWeave (NVFP4)",
           "cost": 0.37822,
-          "timeSec": 80.9
+          "timeSec": 80.5
         },
         {
           "host": "Baseten (NVFP4)",
           "cost": 0.39052,
-          "timeSec": 90.7
+          "timeSec": 89.9
         },
         {
           "host": "DigitalOcean",
           "cost": 0.3958,
-          "timeSec": 196.6
+          "timeSec": 196
         },
         {
           "host": "Nebius (NVFP4)",
           "cost": 0.44952,
-          "timeSec": 109.6
+          "timeSec": 109.5
         }
       ],
       "tokenRates": {
@@ -2614,7 +2625,7 @@
       },
       "intelligenceIndex": 38.6282534911332,
       "cost": 0.4077149403594932,
-      "timeSec": 72.25,
+      "timeSec": 73.26,
       "costBreakdown": {
         "input": 0.2508,
         "nonCacheInput": 0.00067,
@@ -2708,7 +2719,7 @@
       },
       "intelligenceIndex": 22.0302924315659,
       "cost": 0.41049526265382497,
-      "timeSec": 88.22,
+      "timeSec": 90.55,
       "costBreakdown": {
         "input": 0.2908,
         "nonCacheInput": 0.00012,
@@ -2799,7 +2810,7 @@
       },
       "intelligenceIndex": 41.0686596540158,
       "cost": 0.459187080196894,
-      "timeSec": 435.71,
+      "timeSec": 437.35,
       "costBreakdown": {
         "input": 0.3081,
         "nonCacheInput": 0.00008,
@@ -2891,7 +2902,7 @@
       },
       "intelligenceIndex": 22.1049688065803,
       "cost": 0.46256959898253514,
-      "timeSec": 315.29,
+      "timeSec": 316.37,
       "costBreakdown": {
         "input": 0.34586,
         "nonCacheInput": 0.00001,
@@ -2983,7 +2994,7 @@
       },
       "intelligenceIndex": 47.8942122420326,
       "cost": 0.47363610343910506,
-      "timeSec": 216.45,
+      "timeSec": 216.68,
       "costBreakdown": {
         "input": 0.30553,
         "nonCacheInput": 0.00017,
@@ -3081,7 +3092,7 @@
       },
       "intelligenceIndex": 45.9235210984581,
       "cost": 0.5561813470750244,
-      "timeSec": 158.39,
+      "timeSec": 159.25,
       "costBreakdown": {
         "input": 0.30998,
         "nonCacheInput": 0.00019,
@@ -3175,7 +3186,7 @@
       },
       "intelligenceIndex": 33.5236430325685,
       "cost": 0.5667236506824219,
-      "timeSec": 481.2,
+      "timeSec": 481.04,
       "costBreakdown": {
         "input": 0.52589,
         "nonCacheInput": 0.00001,
@@ -3281,7 +3292,7 @@
       },
       "intelligenceIndex": 33.1057371338584,
       "cost": 0.5850405442979496,
-      "timeSec": 745.83,
+      "timeSec": 743.23,
       "costBreakdown": {
         "input": 0.46157,
         "nonCacheInput": 0.00003,
@@ -3480,7 +3491,7 @@
       },
       "intelligenceIndex": 51.0594778465979,
       "cost": 0.6483269773873895,
-      "timeSec": 305.15,
+      "timeSec": 305.77,
       "costBreakdown": {
         "input": 0.40974,
         "nonCacheInput": 0.00017,
@@ -3730,7 +3741,7 @@
       },
       "intelligenceIndex": 12.5096467208245,
       "cost": 0.7025239523397507,
-      "timeSec": 311.15,
+      "timeSec": 311.64,
       "costBreakdown": {
         "input": 0.64522,
         "nonCacheInput": 0.00001,
@@ -3797,42 +3808,42 @@
         {
           "host": "PrimaLabs (NVFP4)",
           "cost": 0.29642,
-          "timeSec": 341.7
+          "timeSec": 345
         },
         {
           "host": "CoreWeave (NVFP4)",
           "cost": 0.32285,
-          "timeSec": 196.4
+          "timeSec": 195.5
         },
         {
           "host": "Baseten",
           "cost": 0.51975,
-          "timeSec": 219.6
+          "timeSec": 219.7
         },
         {
           "host": "DeepInfra",
           "cost": 0.63073,
-          "timeSec": 265.8
+          "timeSec": 264.7
         },
         {
           "host": "Crusoe",
           "cost": 0.89974,
-          "timeSec": 382.4
+          "timeSec": 394.1
         },
         {
           "host": "Bitdeer AI",
           "cost": 0.90498,
-          "timeSec": 399.8
+          "timeSec": 400.3
         },
         {
           "host": "Together AI (NVFP4)",
           "cost": 0.98993,
-          "timeSec": 293.8
+          "timeSec": 294.8
         },
         {
           "host": "DigitalOcean",
           "cost": 1.62381,
-          "timeSec": 802.7
+          "timeSec": 802.4
         }
       ],
       "tokenRates": {
@@ -3881,7 +3892,7 @@
       },
       "intelligenceIndex": 19.0080106895478,
       "cost": 0.7198458871027982,
-      "timeSec": 1934.62,
+      "timeSec": 1897.99,
       "costBreakdown": {
         "input": 0.60911,
         "nonCacheInput": 0.00001,
@@ -3948,12 +3959,12 @@
         {
           "host": "DeepInfra",
           "cost": 0.60366,
-          "timeSec": 728
+          "timeSec": 721.8
         },
         {
           "host": "Thinking Machines",
           "cost": 0.71985,
-          "timeSec": 1934.6
+          "timeSec": 1898
         }
       ],
       "tokenRates": {
@@ -4002,7 +4013,7 @@
       },
       "intelligenceIndex": 25.3196878258885,
       "cost": 0.7215580454735404,
-      "timeSec": 481.53,
+      "timeSec": 481.75,
       "costBreakdown": {
         "input": 0.58892,
         "nonCacheInput": 0.00002,
@@ -4069,42 +4080,42 @@
         {
           "host": "SiliconFlow",
           "cost": 0.11503,
-          "timeSec": 910.1
+          "timeSec": 921.1
         },
         {
           "host": "Bitdeer AI",
           "cost": 0.16436,
-          "timeSec": 284.7
+          "timeSec": 281.3
         },
         {
           "host": "DeepInfra",
           "cost": 0.18316,
-          "timeSec": 593.6
+          "timeSec": 593.4
         },
         {
           "host": "DigitalOcean",
           "cost": 0.22931,
-          "timeSec": 637.6
+          "timeSec": 588.1
         },
         {
           "host": "CoreWeave",
           "cost": 0.28385,
-          "timeSec": 366.6
+          "timeSec": 369.1
         },
         {
           "host": "Fireworks",
           "cost": 0.30974,
-          "timeSec": 444.8
+          "timeSec": 440.6
         },
         {
           "host": "Wafer",
           "cost": 0.36661,
-          "timeSec": 657.9
+          "timeSec": 666
         },
         {
           "host": "Baseten",
           "cost": 0.38452,
-          "timeSec": 474.5
+          "timeSec": 460.7
         }
       ],
       "tokenRates": {
@@ -4141,7 +4152,7 @@
       },
       "intelligenceIndex": 51.7941421673906,
       "cost": 0.7326194437725491,
-      "timeSec": 351.79,
+      "timeSec": 352.16,
       "costBreakdown": {
         "input": 0.45386,
         "nonCacheInput": 0.00017,
@@ -4239,7 +4250,7 @@
       },
       "intelligenceIndex": 49.0657375386896,
       "cost": 0.7409643101756117,
-      "timeSec": 205.48,
+      "timeSec": 205.79,
       "costBreakdown": {
         "input": 0.42037,
         "nonCacheInput": 0.00019,
@@ -4333,7 +4344,7 @@
       },
       "intelligenceIndex": 35.3711080448534,
       "cost": 0.7710724697705109,
-      "timeSec": 751.36,
+      "timeSec": 724.66,
       "costBreakdown": {
         "input": 0.54506,
         "nonCacheInput": 0.00002,
@@ -4429,7 +4440,7 @@
       },
       "intelligenceIndex": 28.9112183936716,
       "cost": 0.7853616962612058,
-      "timeSec": 648.37,
+      "timeSec": 650.12,
       "costBreakdown": {
         "input": 0.63573,
         "nonCacheInput": 0.00001,
@@ -4526,7 +4537,7 @@
       },
       "intelligenceIndex": 39.4676788231214,
       "cost": 0.7998951434622843,
-      "timeSec": 910.42,
+      "timeSec": 924.12,
       "costBreakdown": {
         "input": 0.6328,
         "nonCacheInput": 0.00003,
@@ -4618,7 +4629,7 @@
       },
       "intelligenceIndex": 26.2634377735964,
       "cost": 0.8364541133045714,
-      "timeSec": 473.86,
+      "timeSec": 473.59,
       "costBreakdown": {
         "input": 0.63423,
         "nonCacheInput": 0.00001,
@@ -4712,7 +4723,7 @@
       },
       "intelligenceIndex": 39.9245351842949,
       "cost": 0.9090321491124984,
-      "timeSec": 203.31,
+      "timeSec": 212.66,
       "costBreakdown": {
         "input": 0.57696,
         "nonCacheInput": 0.00013,
@@ -4803,7 +4814,7 @@
       },
       "intelligenceIndex": 37.5222702669219,
       "cost": 0.9187870275905776,
-      "timeSec": 1945.6,
+      "timeSec": 1949.65,
       "costBreakdown": {
         "input": 0.78029,
         "nonCacheInput": 0.00001,
@@ -4993,7 +5004,7 @@
       },
       "intelligenceIndex": 36.3880762802963,
       "cost": 0.9497006705232149,
-      "timeSec": 240.38,
+      "timeSec": 246.31,
       "costBreakdown": {
         "input": 0.60703,
         "nonCacheInput": 0.00111,
@@ -5084,7 +5095,7 @@
       },
       "intelligenceIndex": 40.6808312612742,
       "cost": 0.963994163635046,
-      "timeSec": 1184.8,
+      "timeSec": 1178.46,
       "costBreakdown": {
         "input": 0.74845,
         "nonCacheInput": 0.00003,
@@ -5178,7 +5189,7 @@
       },
       "intelligenceIndex": 36.7367742815907,
       "cost": 0.9659074401496406,
-      "timeSec": 817.39,
+      "timeSec": 805.27,
       "costBreakdown": {
         "input": 0.88509,
         "nonCacheInput": 0.00002,
@@ -5292,7 +5303,7 @@
       },
       "intelligenceIndex": 38.7964784032115,
       "cost": 1.0164353217586686,
-      "timeSec": 217.66,
+      "timeSec": 225.87,
       "costBreakdown": {
         "input": 0.63221,
         "nonCacheInput": 0.00027,
@@ -5384,7 +5395,7 @@
       },
       "intelligenceIndex": 47.0572821758839,
       "cost": 1.0770336416677129,
-      "timeSec": 895.96,
+      "timeSec": 902.27,
       "costBreakdown": {
         "input": 0.74543,
         "nonCacheInput": 0.00008,
@@ -5495,7 +5506,7 @@
       },
       "intelligenceIndex": 22.7560738813961,
       "cost": 1.0947637891702389,
-      "timeSec": 808.03,
+      "timeSec": 841.36,
       "costBreakdown": {
         "input": 1.00383,
         "nonCacheInput": 0,
@@ -5594,7 +5605,7 @@
       },
       "intelligenceIndex": 37.4344274081691,
       "cost": 1.1384999229271155,
-      "timeSec": 1248.57,
+      "timeSec": 1240.33,
       "costBreakdown": {
         "input": 0.80397,
         "nonCacheInput": 0.00002,
@@ -5691,7 +5702,7 @@
       },
       "intelligenceIndex": 53.8089402758824,
       "cost": 1.142096342383229,
-      "timeSec": 552.67,
+      "timeSec": 553.24,
       "costBreakdown": {
         "input": 0.68831,
         "nonCacheInput": 0.00017,
@@ -5758,17 +5769,17 @@
         {
           "host": "OpenAI",
           "cost": 1.1421,
-          "timeSec": 552.7
+          "timeSec": 553.2
         },
         {
           "host": "OpenAI (Fast)",
           "cost": 2.24988,
-          "timeSec": 430.3
+          "timeSec": 438
         },
         {
           "host": "OpenAI (Ultrafast)",
           "cost": 3.41638,
-          "timeSec": 307.5
+          "timeSec": 308.2
         }
       ],
       "tokenRates": {
@@ -5930,7 +5941,7 @@
       },
       "intelligenceIndex": 39.5650351114304,
       "cost": 1.1724037547535622,
-      "timeSec": 1337.56,
+      "timeSec": 1318.43,
       "costBreakdown": {
         "input": 0.8215,
         "nonCacheInput": 0.00002,
@@ -5997,42 +6008,42 @@
         {
           "host": "SiliconFlow",
           "cost": 0.209,
-          "timeSec": 1556.7
+          "timeSec": 1584.7
         },
         {
           "host": "DeepInfra",
           "cost": 0.31976,
-          "timeSec": 1558.7
+          "timeSec": 1558.2
         },
         {
           "host": "Bitdeer AI",
           "cost": 0.39342,
-          "timeSec": 767.8
+          "timeSec": 768.6
         },
         {
           "host": "Makora",
           "cost": 0.39768,
-          "timeSec": 2183.7
+          "timeSec": 2171.9
         },
         {
           "host": "Parasail",
           "cost": 0.44944,
-          "timeSec": 1244.9
+          "timeSec": 1247.9
         },
         {
           "host": "CoreWeave",
           "cost": 0.45502,
-          "timeSec": 1010.7
+          "timeSec": 1005.6
         },
         {
           "host": "Fireworks",
           "cost": 0.49069,
-          "timeSec": 1128.6
+          "timeSec": 1126.1
         },
         {
           "host": "DigitalOcean",
           "cost": 0.49768,
-          "timeSec": 1021.5
+          "timeSec": 1029.3
         }
       ],
       "tokenRates": {
@@ -6086,7 +6097,7 @@
       },
       "intelligenceIndex": 32.2165328078716,
       "cost": 1.1883478037488475,
-      "timeSec": 922.79,
+      "timeSec": 918.39,
       "costBreakdown": {
         "input": 0.9741,
         "nonCacheInput": 0.00006,
@@ -6184,7 +6195,7 @@
       },
       "intelligenceIndex": 37.8277340231236,
       "cost": 1.1946641904733912,
-      "timeSec": 1758.21,
+      "timeSec": 1751.23,
       "costBreakdown": {
         "input": 0.78343,
         "nonCacheInput": 0.00009,
@@ -6277,7 +6288,7 @@
       },
       "intelligenceIndex": 53.6787721354343,
       "cost": 1.2046366794000396,
-      "timeSec": 169.09,
+      "timeSec": 169.82,
       "costBreakdown": {
         "input": 0.81084,
         "nonCacheInput": 0.00067,
@@ -6371,7 +6382,7 @@
       },
       "intelligenceIndex": 25.8963797387377,
       "cost": 1.25523963888213,
-      "timeSec": 2189.67,
+      "timeSec": 2186.79,
       "costBreakdown": {
         "input": 1.18843,
         "nonCacheInput": 0.00001,
@@ -6438,42 +6449,42 @@
         {
           "host": "GMI",
           "cost": 0.42066,
-          "timeSec": 220.1
+          "timeSec": 218.3
         },
         {
           "host": "Bitdeer AI",
           "cost": 0.55384,
-          "timeSec": 516.6
+          "timeSec": 521.6
         },
         {
           "host": "CoreWeave",
           "cost": 0.57346,
-          "timeSec": 440
+          "timeSec": 460.1
         },
         {
           "host": "Wafer",
           "cost": 0.74956,
-          "timeSec": 973.2
+          "timeSec": 973.5
         },
         {
           "host": "Fireworks",
           "cost": 0.80242,
-          "timeSec": 1033.2
+          "timeSec": 1015.8
         },
         {
           "host": "Databricks",
           "cost": 0.80846,
-          "timeSec": 1244.5
+          "timeSec": 1246
         },
         {
           "host": "LithosAI (FP4)",
           "cost": 0.81706,
-          "timeSec": 126.8
+          "timeSec": 126.9
         },
         {
           "host": "DigitalOcean",
           "cost": 0.85202,
-          "timeSec": 739.2
+          "timeSec": 739
         }
       ],
       "tokenRates": {
@@ -6525,7 +6536,7 @@
       },
       "intelligenceIndex": 31.206458614232,
       "cost": 1.3288692979632148,
-      "timeSec": 678,
+      "timeSec": 678.2,
       "costBreakdown": {
         "input": 1.00512,
         "nonCacheInput": 0.00001,
@@ -6619,7 +6630,7 @@
       },
       "intelligenceIndex": 27.8827352044188,
       "cost": 1.3905993682421482,
-      "timeSec": 1588.17,
+      "timeSec": 1577.01,
       "costBreakdown": {
         "input": 1.18806,
         "nonCacheInput": 0.00002,
@@ -6686,32 +6697,32 @@
         {
           "host": "DeepInfra",
           "cost": 1.35599,
-          "timeSec": 762.3
+          "timeSec": 766.4
         },
         {
           "host": "DigitalOcean",
           "cost": 1.38147,
-          "timeSec": 565.7
+          "timeSec": 554.8
         },
         {
           "host": "Thinking Machines",
           "cost": 1.3906,
-          "timeSec": 1588.2
+          "timeSec": 1577
         },
         {
           "host": "Together AI",
           "cost": 1.54488,
-          "timeSec": 579.3
+          "timeSec": 575.6
         },
         {
           "host": "Fireworks",
           "cost": 2.01358,
-          "timeSec": 1278.9
+          "timeSec": 1317.8
         },
         {
           "host": "Nebius",
           "cost": 2.33757,
-          "timeSec": 1340.4
+          "timeSec": 1343.3
         }
       ],
       "tokenRates": {
@@ -6763,7 +6774,7 @@
       },
       "intelligenceIndex": 54.2498241094267,
       "cost": 1.4245657091622699,
-      "timeSec": 358.7,
+      "timeSec": 359.56,
       "costBreakdown": {
         "input": 0.85724,
         "nonCacheInput": 0.00019,
@@ -6855,7 +6866,7 @@
       },
       "intelligenceIndex": 58.7071304407288,
       "cost": 1.4431539012653907,
-      "timeSec": 264.92,
+      "timeSec": 266.8,
       "costBreakdown": {
         "input": 0.81966,
         "nonCacheInput": 0.00039,
@@ -6947,7 +6958,7 @@
       },
       "intelligenceIndex": 58.9123694324357,
       "cost": 1.6224370061720166,
-      "timeSec": 288.6,
+      "timeSec": 290.43,
       "costBreakdown": {
         "input": 0.92595,
         "nonCacheInput": 0.00039,
@@ -7039,7 +7050,7 @@
       },
       "intelligenceIndex": 43.6525028354744,
       "cost": 1.6388613807429588,
-      "timeSec": 2101.37,
+      "timeSec": 2094.34,
       "costBreakdown": {
         "input": 1.28255,
         "nonCacheInput": 0.00003,
@@ -7139,7 +7150,7 @@
       },
       "intelligenceIndex": 24.4039183130241,
       "cost": 1.7885600364519694,
-      "timeSec": 918.81,
+      "timeSec": 921.07,
       "costBreakdown": {
         "input": 1.57731,
         "nonCacheInput": 0.00005,
@@ -7253,7 +7264,7 @@
       },
       "intelligenceIndex": 43.3937687997794,
       "cost": 1.7981760513305751,
-      "timeSec": 2346.76,
+      "timeSec": 2336.45,
       "costBreakdown": {
         "input": 1.2344,
         "nonCacheInput": 0.0001,
@@ -7320,12 +7331,12 @@
         {
           "host": "MiniMax",
           "cost": 1.79818,
-          "timeSec": 2346.8
+          "timeSec": 2336.4
         },
         {
           "host": "Modal",
           "cost": 2.06612,
-          "timeSec": 1437.1
+          "timeSec": 1437.4
         }
       ],
       "tokenRates": {
@@ -7373,7 +7384,7 @@
       },
       "intelligenceIndex": 36.5511156943619,
       "cost": 1.897017643364982,
-      "timeSec": 382.89,
+      "timeSec": 381.44,
       "costBreakdown": {
         "input": 1.72748,
         "nonCacheInput": 0.00006,
@@ -7549,7 +7560,7 @@
       },
       "intelligenceIndex": 35.0742516666963,
       "cost": 2.1539456936012806,
-      "timeSec": 597.75,
+      "timeSec": 596.06,
       "costBreakdown": {
         "input": 1.56788,
         "nonCacheInput": 0.00005,
@@ -7616,17 +7627,17 @@
         {
           "host": "PrimaLabs",
           "cost": 1.76588,
-          "timeSec": 913.2
+          "timeSec": 916.5
         },
         {
           "host": "Wafer",
           "cost": 1.83624,
-          "timeSec": 1053.3
+          "timeSec": 1051.4
         },
         {
           "host": "Amazon Bedrock",
           "cost": 2.15395,
-          "timeSec": 597.7
+          "timeSec": 596.1
         }
       ],
       "tokenRates": {
@@ -7681,7 +7692,7 @@
       },
       "intelligenceIndex": 47.2728301231341,
       "cost": 2.1888273418462068,
-      "timeSec": 500.92,
+      "timeSec": 517.84,
       "costBreakdown": {
         "input": 1.45892,
         "nonCacheInput": 0.00688,
@@ -7772,7 +7783,7 @@
       },
       "intelligenceIndex": 61.2017898455013,
       "cost": 2.198452817470491,
-      "timeSec": 379.64,
+      "timeSec": 380.36,
       "costBreakdown": {
         "input": 1.28952,
         "nonCacheInput": 0.00038,
@@ -7866,7 +7877,7 @@
       },
       "intelligenceIndex": 50.0758202059422,
       "cost": 2.251174174930164,
-      "timeSec": 439.64,
+      "timeSec": 459.24,
       "costBreakdown": {
         "input": 1.52851,
         "nonCacheInput": 0.00215,
@@ -7957,7 +7968,7 @@
       },
       "intelligenceIndex": 34.1524263353636,
       "cost": 2.2750983224542622,
-      "timeSec": 1112.15,
+      "timeSec": 1113.56,
       "costBreakdown": {
         "input": 1.69152,
         "nonCacheInput": 0.00001,
@@ -8071,7 +8082,7 @@
       },
       "intelligenceIndex": 39.4395314368925,
       "cost": 2.38276618713273,
-      "timeSec": 1377.41,
+      "timeSec": 1382.47,
       "costBreakdown": {
         "input": 1.84557,
         "nonCacheInput": 0.00012,
@@ -8185,7 +8196,7 @@
       },
       "intelligenceIndex": 57.6399601431962,
       "cost": 2.3933678368937565,
-      "timeSec": 299.61,
+      "timeSec": 303.18,
       "costBreakdown": {
         "input": 1.71083,
         "nonCacheInput": 0.00067,
@@ -8280,7 +8291,7 @@
       },
       "intelligenceIndex": 30.9563487396769,
       "cost": 2.7711890591280612,
-      "timeSec": 370.03,
+      "timeSec": 371.04,
       "costBreakdown": {
         "input": 2.68173,
         "nonCacheInput": 0.00002,
@@ -8392,7 +8403,7 @@
       },
       "intelligenceIndex": 57.3980468690018,
       "cost": 2.8417085663521866,
-      "timeSec": 626.16,
+      "timeSec": 625.91,
       "costBreakdown": {
         "input": 1.83826,
         "nonCacheInput": 0.00019,
@@ -8571,7 +8582,7 @@
       },
       "intelligenceIndex": 58.9294033955331,
       "cost": 3.3755261975051627,
-      "timeSec": 444.47,
+      "timeSec": 449.29,
       "costBreakdown": {
         "input": 2.41774,
         "nonCacheInput": 0.00067,
@@ -8663,7 +8674,7 @@
       },
       "intelligenceIndex": 62.0567375476528,
       "cost": 3.4765093825899216,
-      "timeSec": 576.41,
+      "timeSec": 579.74,
       "costBreakdown": {
         "input": 2.0932,
         "nonCacheInput": 0.00038,
@@ -8757,7 +8768,7 @@
       },
       "intelligenceIndex": 50.5078511325897,
       "cost": 3.5805442952239996,
-      "timeSec": 449.54,
+      "timeSec": 467.92,
       "costBreakdown": {
         "input": 2.72508,
         "nonCacheInput": 0.00153,
@@ -8849,7 +8860,7 @@
       },
       "intelligenceIndex": 50.6421645700685,
       "cost": 3.740068716829696,
-      "timeSec": 433.55,
+      "timeSec": 435.84,
       "costBreakdown": {
         "input": 1.91926,
         "nonCacheInput": 0.00075,
@@ -8943,7 +8954,7 @@
       },
       "intelligenceIndex": 50.8867628376171,
       "cost": 3.740931247150362,
-      "timeSec": 941.59,
+      "timeSec": 964.95,
       "costBreakdown": {
         "input": 2.44937,
         "nonCacheInput": 0.03747,
@@ -9057,7 +9068,7 @@
       },
       "intelligenceIndex": 55.3116012239496,
       "cost": 3.798397103544624,
-      "timeSec": 758.64,
+      "timeSec": 791.16,
       "costBreakdown": {
         "input": 2.55304,
         "nonCacheInput": 0.04048,
@@ -9256,7 +9267,7 @@
       },
       "intelligenceIndex": 56.8318463351923,
       "cost": 4.3636853556481725,
-      "timeSec": 856.19,
+      "timeSec": 896.29,
       "costBreakdown": {
         "input": 2.82647,
         "nonCacheInput": 0.00959,
@@ -9348,7 +9359,7 @@
       },
       "intelligenceIndex": 27.884776826714,
       "cost": 4.37789523687117,
-      "timeSec": 741.54,
+      "timeSec": 740.13,
       "costBreakdown": {
         "input": 4.05183,
         "nonCacheInput": 0.00075,
@@ -9441,7 +9452,7 @@
       },
       "intelligenceIndex": 43.1575362954712,
       "cost": 4.552916161504331,
-      "timeSec": 2248.32,
+      "timeSec": 2253.94,
       "costBreakdown": {
         "input": 3.75466,
         "nonCacheInput": 0.00021,
@@ -9508,42 +9519,42 @@
         {
           "host": "Inco (Fast)",
           "cost": 2.52947,
-          "timeSec": 579.7
+          "timeSec": 579.6
         },
         {
           "host": "PrimaLabs",
           "cost": 2.81524,
-          "timeSec": 475.3
+          "timeSec": 461.8
         },
         {
           "host": "Wafer",
           "cost": 3.89335,
-          "timeSec": 748.6
+          "timeSec": 767.3
         },
         {
           "host": "Fireworks",
           "cost": 3.91661,
-          "timeSec": 851.4
+          "timeSec": 861.2
         },
         {
           "host": "Modal",
           "cost": 3.91955,
-          "timeSec": 471.9
+          "timeSec": 474.7
         },
         {
           "host": "Systalyze",
           "cost": 3.92005,
-          "timeSec": 210
+          "timeSec": 209.1
         },
         {
           "host": "Inco",
           "cost": 3.92911,
-          "timeSec": 1312.5
+          "timeSec": 1335.2
         },
         {
           "host": "Verda",
           "cost": 3.95569,
-          "timeSec": 1088.5
+          "timeSec": 1086.5
         }
       ],
       "tokenRates": {
@@ -9595,7 +9606,7 @@
       },
       "intelligenceIndex": 53.638650087941,
       "cost": 4.574961487742199,
-      "timeSec": 514.07,
+      "timeSec": 514.76,
       "costBreakdown": {
         "input": 2.39975,
         "nonCacheInput": 0.00075,
@@ -9685,7 +9696,7 @@
       },
       "intelligenceIndex": 41.1036552121003,
       "cost": 4.580369046933697,
-      "timeSec": 950.15,
+      "timeSec": 952.06,
       "costBreakdown": {
         "input": 4.308,
         "nonCacheInput": 0.00003,
@@ -9864,7 +9875,7 @@
       },
       "intelligenceIndex": 36.7372685996199,
       "cost": 5.636612955189533,
-      "timeSec": 351.09,
+      "timeSec": 350.49,
       "costBreakdown": {
         "input": 3.91785,
         "nonCacheInput": 0.0003,
@@ -10131,7 +10142,7 @@
       },
       "intelligenceIndex": 53.4660820958358,
       "cost": 7.446190836291928,
-      "timeSec": 1476.66,
+      "timeSec": 1575.3,
       "costBreakdown": {
         "input": 5.15477,
         "nonCacheInput": 0.011,
@@ -10223,7 +10234,7 @@
       },
       "intelligenceIndex": 59.3083817933741,
       "cost": 7.961836977947741,
-      "timeSec": 1327.27,
+      "timeSec": 1332.26,
       "costBreakdown": {
         "input": 5.72996,
         "nonCacheInput": 0.00018,
@@ -10338,7 +10349,7 @@
       },
       "intelligenceIndex": 50.2886005279265,
       "cost": 8.050356256834489,
-      "timeSec": 1239.77,
+      "timeSec": 1306.62,
       "costBreakdown": {
         "input": 6.20484,
         "nonCacheInput": 0.01091,
@@ -10432,7 +10443,7 @@
       },
       "intelligenceIndex": 40.3102676643246,
       "cost": 8.31856955625944,
-      "timeSec": 451.02,
+      "timeSec": 452.92,
       "costBreakdown": {
         "input": 5.98493,
         "nonCacheInput": 0.0003,
@@ -10547,7 +10558,7 @@
       },
       "intelligenceIndex": 26.548212711893,
       "cost": 8.417224186098247,
-      "timeSec": 500.06,
+      "timeSec": 497.44,
       "costBreakdown": {
         "input": 8.20633,
         "nonCacheInput": 0.00011,
@@ -10640,7 +10651,7 @@
       },
       "intelligenceIndex": 61.4582919833131,
       "cost": 8.705127900525158,
-      "timeSec": 951.5,
+      "timeSec": 973.33,
       "costBreakdown": {
         "input": 6.52187,
         "nonCacheInput": 0.00067,
@@ -10755,7 +10766,7 @@
       },
       "intelligenceIndex": 55.3158529821156,
       "cost": 8.746133994511503,
-      "timeSec": 1892.85,
+      "timeSec": 2005.09,
       "costBreakdown": {
         "input": 6.07298,
         "nonCacheInput": 0.02806,
@@ -10871,7 +10882,7 @@
       },
       "intelligenceIndex": 37.1729820912623,
       "cost": 9.249239360563449,
-      "timeSec": 777.91,
+      "timeSec": 780.16,
       "costBreakdown": {
         "input": 8.86689,
         "nonCacheInput": 0.00011,
@@ -10916,15 +10927,15 @@
       },
       "expertElo": {
         "gdpval": null,
-        "briefcase": 1652.4,
+        "briefcase": 1651.5,
         "aa3d": 1045.7,
         "code2video": null
       },
       "personality": {
-        "slop": 41.5,
-        "warmth": 85.1,
-        "imagination": 79.8,
-        "expressiveness": 92.5
+        "slop": 40.6,
+        "warmth": 86.5,
+        "imagination": 80.2,
+        "expressiveness": 92.7
       },
       "domainScores": {
         "finance": 49.62,
@@ -10938,42 +10949,42 @@
         {
           "host": "Multiverse Computing",
           "cost": 3.85994,
-          "timeSec": 449.4
+          "timeSec": 457.7
         },
         {
           "host": "GMI",
           "cost": 4.58426,
-          "timeSec": 1136.7
+          "timeSec": 1121.3
         },
         {
           "host": "Mistral",
           "cost": 4.67581,
-          "timeSec": 915.4
+          "timeSec": 910.1
         },
         {
           "host": "Baseten",
           "cost": 4.78644,
-          "timeSec": 847.2
+          "timeSec": 844.8
         },
         {
           "host": "DeepInfra",
           "cost": 5.48615,
-          "timeSec": 686.7
+          "timeSec": 683.1
         },
         {
           "host": "Wafer",
           "cost": 5.48994,
-          "timeSec": 405.3
+          "timeSec": 403.4
         },
         {
           "host": "FriendliAI",
           "cost": 5.49392,
-          "timeSec": 409.8
+          "timeSec": 410.1
         },
         {
           "host": "Crusoe",
           "cost": 6.37936,
-          "timeSec": 733.5
+          "timeSec": 736.8
         }
       ],
       "tokenRates": {
@@ -11027,7 +11038,7 @@
       },
       "intelligenceIndex": 59.3904493611637,
       "cost": 10.809636799319719,
-      "timeSec": 1365.5,
+      "timeSec": 1444.17,
       "costBreakdown": {
         "input": 8.43959,
         "nonCacheInput": 0.04703,
@@ -11140,7 +11151,7 @@
       },
       "intelligenceIndex": 58.0533971742478,
       "cost": 11.003059116911079,
-      "timeSec": 1115.11,
+      "timeSec": 1123.75,
       "costBreakdown": {
         "input": 6.16361,
         "nonCacheInput": 0.00075,
@@ -11232,7 +11243,7 @@
       },
       "intelligenceIndex": 65.2297308162856,
       "cost": 11.535681983331163,
-      "timeSec": 1621.02,
+      "timeSec": 1630.18,
       "costBreakdown": {
         "input": 7.51809,
         "nonCacheInput": 0.00038,
@@ -11601,7 +11612,7 @@
       },
       "intelligenceIndex": 33.6937905364694,
       "cost": 13.132143712540891,
-      "timeSec": 1554.58,
+      "timeSec": 1534.24,
       "costBreakdown": {
         "input": 12.32626,
         "nonCacheInput": 0.00077,
@@ -11692,7 +11703,7 @@
       },
       "intelligenceIndex": 34.3925547933829,
       "cost": 16.07420288410139,
-      "timeSec": 1813.65,
+      "timeSec": 1813.68,
       "costBreakdown": {
         "input": 15.08441,
         "nonCacheInput": 0.0006,
@@ -11804,7 +11815,7 @@
       },
       "intelligenceIndex": 59.0355135616159,
       "cost": 18.222788377117062,
-      "timeSec": 1820.53,
+      "timeSec": 1823.35,
       "costBreakdown": {
         "input": 10.33793,
         "nonCacheInput": 0.00075,
@@ -11898,7 +11909,7 @@
       },
       "intelligenceIndex": 60.7478498983591,
       "cost": 30.52837459339674,
-      "timeSec": 1721.25,
+      "timeSec": 1739.91,
       "costBreakdown": {
         "input": 26.22183,
         "nonCacheInput": 0.22483,
@@ -11990,7 +12001,7 @@
       },
       "intelligenceIndex": 61.8857992847575,
       "cost": 32.67072707296444,
-      "timeSec": 3122.75,
+      "timeSec": 3118.49,
       "costBreakdown": {
         "input": 19.38241,
         "nonCacheInput": 0.00074,
@@ -12062,12 +12073,12 @@
         {
           "host": "Microsoft Azure",
           "cost": 30.57679,
-          "timeSec": 3099.5
+          "timeSec": 3099.9
         },
         {
           "host": "Anthropic",
           "cost": 32.67073,
-          "timeSec": 3122.8
+          "timeSec": 3118.5
         },
         {
           "host": "Microsoft Azure (Fast)",
@@ -14187,7 +14198,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 28.69,
+      "timeSec": 28.59,
       "frontierIndex": 5.74,
       "intelligenceIndex": 5.74,
       "aaIndex": 8.92,
@@ -14238,7 +14249,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 192.82,
+      "timeSec": 191.12,
       "frontierIndex": 12.75,
       "intelligenceIndex": 12.75,
       "aaIndex": 16.28,
@@ -14289,7 +14300,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 287.91,
+      "timeSec": 287.53,
       "frontierIndex": 30.35,
       "intelligenceIndex": 30.35,
       "aaIndex": 33.79,
@@ -14342,7 +14353,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 377.41,
+      "timeSec": 377.14,
       "frontierIndex": 19.24,
       "intelligenceIndex": 19.24,
       "aaIndex": 22.25,
@@ -14393,7 +14404,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 85.46,
+      "timeSec": 84.49,
       "frontierIndex": 21.7,
       "intelligenceIndex": 21.7,
       "aaIndex": 25.02,
@@ -14444,7 +14455,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 364.5,
+      "timeSec": 362.06,
       "frontierIndex": 32.44,
       "intelligenceIndex": 32.44,
       "aaIndex": 35.7,
@@ -14495,7 +14506,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 401.52,
+      "timeSec": 403.35,
       "frontierIndex": 32.98,
       "intelligenceIndex": 32.98,
       "aaIndex": 37.37,
@@ -14561,7 +14572,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 311.2,
+      "timeSec": 310.88,
       "frontierIndex": 15,
       "intelligenceIndex": 15,
       "aaIndex": 18.77,
@@ -14607,7 +14618,7 @@
         "slug": "gpt-6-luna",
         "name": "GPT-6 Luna"
       },
-      "timeSec": 122.63,
+      "timeSec": 122.64,
       "frontierIndex": 3.93,
       "intelligenceIndex": 3.93,
       "aaIndex": 9,
@@ -14658,7 +14669,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 397.11,
+      "timeSec": 391.74,
       "frontierIndex": 17.87,
       "intelligenceIndex": 17.87,
       "aaIndex": 20.57,
@@ -14764,7 +14775,7 @@
         "label": "minimal",
         "level": 10
       },
-      "timeSec": 55.33,
+      "timeSec": 57.49,
       "frontierIndex": 16.93,
       "intelligenceIndex": 16.93,
       "aaIndex": 20.88,
@@ -14815,7 +14826,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 176.13,
+      "timeSec": 176.58,
       "frontierIndex": 11.11,
       "intelligenceIndex": 11.11,
       "aaIndex": 17.17,
@@ -14866,7 +14877,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 200.6,
+      "timeSec": 200.03,
       "frontierIndex": 30.43,
       "intelligenceIndex": 30.43,
       "aaIndex": 33.7,
@@ -14917,7 +14928,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 107.6,
+      "timeSec": 107.87,
       "frontierIndex": 33.31,
       "intelligenceIndex": 33.31,
       "aaIndex": 35.91,
@@ -14971,7 +14982,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 2912.82,
+      "timeSec": 2915.99,
       "frontierIndex": 16.25,
       "intelligenceIndex": 16.25,
       "aaIndex": 23.97,
@@ -15035,7 +15046,7 @@
         "slug": "qwen4-35b-a3b",
         "name": "Qwen4 35B A3B"
       },
-      "timeSec": 1194.53,
+      "timeSec": 1192.38,
       "frontierIndex": 5.76,
       "intelligenceIndex": 5.76,
       "aaIndex": 14.02,
@@ -15088,7 +15099,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 70,
+      "timeSec": 72.77,
       "frontierIndex": 20.84,
       "intelligenceIndex": 20.84,
       "aaIndex": 25.11,
@@ -15134,7 +15145,7 @@
         "slug": "gpt-6-1-terra",
         "name": "GPT-6.1 Terra"
       },
-      "timeSec": 171.99,
+      "timeSec": 172.51,
       "frontierIndex": 24.08,
       "intelligenceIndex": 24.08,
       "aaIndex": 28.26,
@@ -15185,7 +15196,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 636.49,
+      "timeSec": 634.52,
       "frontierIndex": 21.59,
       "intelligenceIndex": 21.59,
       "aaIndex": 24.39,
@@ -15251,7 +15262,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 303.25,
+      "timeSec": 301.03,
       "frontierIndex": 34.51,
       "intelligenceIndex": 34.51,
       "aaIndex": 37.93,
@@ -15301,7 +15312,7 @@
         "slug": "mimo-v2-6-pro",
         "name": "MiMo-V2.6-Pro"
       },
-      "timeSec": 648.02,
+      "timeSec": 651.02,
       "frontierIndex": 21.13,
       "intelligenceIndex": 21.13,
       "aaIndex": 27.48,
@@ -15367,7 +15378,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 458.97,
+      "timeSec": 449.36,
       "frontierIndex": 21.66,
       "intelligenceIndex": 21.66,
       "aaIndex": 27.87,
@@ -15417,7 +15428,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 99.26,
+      "timeSec": 98.76,
       "frontierIndex": 10.18,
       "intelligenceIndex": 10.18,
       "aaIndex": 15.4,
@@ -15470,7 +15481,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 72.25,
+      "timeSec": 73.26,
       "frontierIndex": 37.4,
       "intelligenceIndex": 37.4,
       "aaIndex": 38.63,
@@ -15523,7 +15534,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 88.22,
+      "timeSec": 90.55,
       "frontierIndex": 18.51,
       "intelligenceIndex": 18.51,
       "aaIndex": 22.03,
@@ -15574,7 +15585,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 435.71,
+      "timeSec": 437.35,
       "frontierIndex": 37.75,
       "intelligenceIndex": 37.75,
       "aaIndex": 41.07,
@@ -15625,7 +15636,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 315.29,
+      "timeSec": 316.37,
       "frontierIndex": 14.94,
       "intelligenceIndex": 14.94,
       "aaIndex": 22.1,
@@ -15676,7 +15687,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 216.45,
+      "timeSec": 216.68,
       "frontierIndex": 44.34,
       "intelligenceIndex": 44.34,
       "aaIndex": 47.89,
@@ -15727,7 +15738,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 158.39,
+      "timeSec": 159.25,
       "frontierIndex": 40.46,
       "intelligenceIndex": 40.46,
       "aaIndex": 45.92,
@@ -15780,7 +15791,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 481.2,
+      "timeSec": 481.04,
       "frontierIndex": 28.04,
       "intelligenceIndex": 28.04,
       "aaIndex": 33.52,
@@ -15846,7 +15857,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 745.83,
+      "timeSec": 743.23,
       "frontierIndex": 27.53,
       "intelligenceIndex": 27.53,
       "aaIndex": 33.11,
@@ -15948,7 +15959,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 305.15,
+      "timeSec": 305.77,
       "frontierIndex": 48.25,
       "intelligenceIndex": 48.25,
       "aaIndex": 51.06,
@@ -16069,7 +16080,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 311.15,
+      "timeSec": 311.64,
       "frontierIndex": 6.86,
       "intelligenceIndex": 6.86,
       "aaIndex": 12.51,
@@ -16132,7 +16143,7 @@
         "slug": "inkling-2-mini",
         "name": "Inkling 2 Mini"
       },
-      "timeSec": 1934.62,
+      "timeSec": 1897.99,
       "frontierIndex": 14.51,
       "intelligenceIndex": 14.51,
       "aaIndex": 19.01,
@@ -16195,7 +16206,7 @@
         "slug": "deepseek-v4-1-flash",
         "name": "DeepSeek V4.1 Flash 1214"
       },
-      "timeSec": 481.53,
+      "timeSec": 481.75,
       "frontierIndex": 14.08,
       "intelligenceIndex": 14.08,
       "aaIndex": 25.32,
@@ -16246,7 +16257,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 351.79,
+      "timeSec": 352.16,
       "frontierIndex": 49.39,
       "intelligenceIndex": 49.39,
       "aaIndex": 51.79,
@@ -16297,7 +16308,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 205.48,
+      "timeSec": 205.79,
       "frontierIndex": 43.6,
       "intelligenceIndex": 43.6,
       "aaIndex": 49.07,
@@ -16350,7 +16361,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 751.36,
+      "timeSec": 724.66,
       "frontierIndex": 28.57,
       "intelligenceIndex": 28.57,
       "aaIndex": 35.37,
@@ -16400,7 +16411,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 648.37,
+      "timeSec": 650.12,
       "frontierIndex": 20.06,
       "intelligenceIndex": 20.06,
       "aaIndex": 28.91,
@@ -16451,7 +16462,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 910.42,
+      "timeSec": 924.12,
       "frontierIndex": 35.19,
       "intelligenceIndex": 35.19,
       "aaIndex": 39.47,
@@ -16502,7 +16513,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 473.86,
+      "timeSec": 473.59,
       "frontierIndex": 20.53,
       "intelligenceIndex": 20.53,
       "aaIndex": 26.26,
@@ -16555,7 +16566,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 203.31,
+      "timeSec": 212.66,
       "frontierIndex": 34.42,
       "intelligenceIndex": 34.42,
       "aaIndex": 39.92,
@@ -16606,7 +16617,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1945.6,
+      "timeSec": 1949.65,
       "frontierIndex": 31.3,
       "intelligenceIndex": 31.3,
       "aaIndex": 37.52,
@@ -16710,7 +16721,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 240.38,
+      "timeSec": 246.31,
       "frontierIndex": 32.95,
       "intelligenceIndex": 32.95,
       "aaIndex": 36.39,
@@ -16761,7 +16772,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1184.8,
+      "timeSec": 1178.46,
       "frontierIndex": 36.98,
       "intelligenceIndex": 36.98,
       "aaIndex": 40.68,
@@ -16814,7 +16825,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 817.39,
+      "timeSec": 805.27,
       "frontierIndex": 31.96,
       "intelligenceIndex": 31.96,
       "aaIndex": 36.74,
@@ -16882,7 +16893,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 217.66,
+      "timeSec": 225.87,
       "frontierIndex": 36.04,
       "intelligenceIndex": 36.04,
       "aaIndex": 38.8,
@@ -16933,7 +16944,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 895.96,
+      "timeSec": 902.27,
       "frontierIndex": 43.95,
       "intelligenceIndex": 43.95,
       "aaIndex": 47.06,
@@ -16997,7 +17008,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 808.03,
+      "timeSec": 841.36,
       "frontierIndex": 14.23,
       "intelligenceIndex": 14.23,
       "aaIndex": 22.76,
@@ -17050,7 +17061,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1248.57,
+      "timeSec": 1240.33,
       "frontierIndex": 30.69,
       "intelligenceIndex": 30.69,
       "aaIndex": 37.43,
@@ -17101,7 +17112,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 552.67,
+      "timeSec": 553.24,
       "frontierIndex": 51.44,
       "intelligenceIndex": 51.44,
       "aaIndex": 53.81,
@@ -17220,7 +17231,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1337.56,
+      "timeSec": 1318.43,
       "frontierIndex": 34.04,
       "intelligenceIndex": 34.04,
       "aaIndex": 39.57,
@@ -17288,7 +17299,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 922.79,
+      "timeSec": 918.39,
       "frontierIndex": 28.99,
       "intelligenceIndex": 28.99,
       "aaIndex": 32.22,
@@ -17340,7 +17351,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 1758.21,
+      "timeSec": 1751.23,
       "frontierIndex": 31.7,
       "intelligenceIndex": 31.7,
       "aaIndex": 37.83,
@@ -17393,7 +17404,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 169.09,
+      "timeSec": 169.82,
       "frontierIndex": 50.81,
       "intelligenceIndex": 50.81,
       "aaIndex": 53.68,
@@ -17446,7 +17457,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2189.67,
+      "timeSec": 2186.79,
       "frontierIndex": 19.29,
       "intelligenceIndex": 19.29,
       "aaIndex": 25.9,
@@ -17512,7 +17523,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 678,
+      "timeSec": 678.2,
       "frontierIndex": 25.57,
       "intelligenceIndex": 25.57,
       "aaIndex": 31.21,
@@ -17565,7 +17576,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1588.17,
+      "timeSec": 1577.01,
       "frontierIndex": 21.94,
       "intelligenceIndex": 21.94,
       "aaIndex": 27.88,
@@ -17631,7 +17642,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 358.7,
+      "timeSec": 359.56,
       "frontierIndex": 48,
       "intelligenceIndex": 48,
       "aaIndex": 54.25,
@@ -17682,7 +17693,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 264.92,
+      "timeSec": 266.8,
       "frontierIndex": 53.65,
       "intelligenceIndex": 53.65,
       "aaIndex": 58.71,
@@ -17733,7 +17744,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 288.6,
+      "timeSec": 290.43,
       "frontierIndex": 53.78,
       "intelligenceIndex": 53.78,
       "aaIndex": 58.91,
@@ -17784,7 +17795,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2101.37,
+      "timeSec": 2094.34,
       "frontierIndex": 39.19,
       "intelligenceIndex": 39.19,
       "aaIndex": 43.65,
@@ -17837,7 +17848,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 918.81,
+      "timeSec": 921.07,
       "frontierIndex": 18.13,
       "intelligenceIndex": 18.13,
       "aaIndex": 24.4,
@@ -17904,7 +17915,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2346.76,
+      "timeSec": 2336.45,
       "frontierIndex": 37.62,
       "intelligenceIndex": 37.62,
       "aaIndex": 43.39,
@@ -17966,7 +17977,7 @@
         "slug": "step-5",
         "name": "Step 5"
       },
-      "timeSec": 382.89,
+      "timeSec": 381.44,
       "frontierIndex": 30.96,
       "intelligenceIndex": 30.96,
       "aaIndex": 36.55,
@@ -18062,7 +18073,7 @@
         "slug": "amazon-ergo",
         "name": "Amazon Ergo"
       },
-      "timeSec": 597.75,
+      "timeSec": 596.06,
       "frontierIndex": 23.85,
       "intelligenceIndex": 23.85,
       "aaIndex": 35.07,
@@ -18130,7 +18141,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 500.92,
+      "timeSec": 517.84,
       "frontierIndex": 42.74,
       "intelligenceIndex": 42.74,
       "aaIndex": 47.27,
@@ -18181,7 +18192,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 379.64,
+      "timeSec": 380.36,
       "frontierIndex": 56.05,
       "intelligenceIndex": 56.05,
       "aaIndex": 61.2,
@@ -18234,7 +18245,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 439.64,
+      "timeSec": 459.24,
       "frontierIndex": 43.18,
       "intelligenceIndex": 43.18,
       "aaIndex": 50.08,
@@ -18285,7 +18296,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1112.15,
+      "timeSec": 1113.56,
       "frontierIndex": 28.25,
       "intelligenceIndex": 28.25,
       "aaIndex": 34.15,
@@ -18352,7 +18363,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1377.41,
+      "timeSec": 1382.47,
       "frontierIndex": 32.7,
       "intelligenceIndex": 32.7,
       "aaIndex": 39.44,
@@ -18420,7 +18431,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 299.61,
+      "timeSec": 303.18,
       "frontierIndex": 54.81,
       "intelligenceIndex": 54.81,
       "aaIndex": 57.64,
@@ -18474,7 +18485,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 370.03,
+      "timeSec": 371.04,
       "frontierIndex": 27.36,
       "intelligenceIndex": 27.36,
       "aaIndex": 30.96,
@@ -18540,7 +18551,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 626.16,
+      "timeSec": 625.91,
       "frontierIndex": 51.36,
       "intelligenceIndex": 51.36,
       "aaIndex": 57.4,
@@ -18644,7 +18655,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 444.47,
+      "timeSec": 449.29,
       "frontierIndex": 56.45,
       "intelligenceIndex": 56.45,
       "aaIndex": 58.93,
@@ -18695,7 +18706,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 576.41,
+      "timeSec": 579.74,
       "frontierIndex": 56.72,
       "intelligenceIndex": 56.72,
       "aaIndex": 62.06,
@@ -18748,7 +18759,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 449.54,
+      "timeSec": 467.92,
       "frontierIndex": 46.54,
       "intelligenceIndex": 46.54,
       "aaIndex": 50.51,
@@ -18799,7 +18810,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 433.55,
+      "timeSec": 435.84,
       "frontierIndex": 46.35,
       "intelligenceIndex": 46.35,
       "aaIndex": 50.64,
@@ -18852,7 +18863,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 941.59,
+      "timeSec": 964.95,
       "frontierIndex": 44.83,
       "intelligenceIndex": 44.83,
       "aaIndex": 50.89,
@@ -18920,7 +18931,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 758.64,
+      "timeSec": 791.16,
       "frontierIndex": 48.63,
       "intelligenceIndex": 48.63,
       "aaIndex": 55.31,
@@ -19039,7 +19050,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 856.19,
+      "timeSec": 896.29,
       "frontierIndex": 51.78,
       "intelligenceIndex": 51.78,
       "aaIndex": 56.83,
@@ -19090,7 +19101,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 741.54,
+      "timeSec": 740.13,
       "frontierIndex": 20.98,
       "intelligenceIndex": 20.98,
       "aaIndex": 27.88,
@@ -19143,7 +19154,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2248.32,
+      "timeSec": 2253.94,
       "frontierIndex": 38.72,
       "intelligenceIndex": 38.72,
       "aaIndex": 43.16,
@@ -19209,7 +19220,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 514.07,
+      "timeSec": 514.76,
       "frontierIndex": 49.85,
       "intelligenceIndex": 49.85,
       "aaIndex": 53.64,
@@ -19258,7 +19269,7 @@
         "slug": "ling-3-3-flash",
         "name": "Ling 3.3 Flash"
       },
-      "timeSec": 950.15,
+      "timeSec": 952.06,
       "frontierIndex": 34.46,
       "intelligenceIndex": 34.46,
       "aaIndex": 41.1,
@@ -19362,7 +19373,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 351.09,
+      "timeSec": 350.49,
       "frontierIndex": 31.78,
       "intelligenceIndex": 31.78,
       "aaIndex": 36.74,
@@ -19515,7 +19526,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 1476.66,
+      "timeSec": 1575.3,
       "frontierIndex": 48.79,
       "intelligenceIndex": 48.79,
       "aaIndex": 53.47,
@@ -19566,7 +19577,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1327.27,
+      "timeSec": 1332.26,
       "frontierIndex": 52.4,
       "intelligenceIndex": 52.4,
       "aaIndex": 59.31,
@@ -19634,7 +19645,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 1239.77,
+      "timeSec": 1306.62,
       "frontierIndex": 47.09,
       "intelligenceIndex": 47.09,
       "aaIndex": 50.29,
@@ -19687,7 +19698,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 451.02,
+      "timeSec": 452.92,
       "frontierIndex": 36.33,
       "intelligenceIndex": 36.33,
       "aaIndex": 40.31,
@@ -19756,7 +19767,7 @@
         "label": "low",
         "level": 20
       },
-      "timeSec": 500.06,
+      "timeSec": 497.44,
       "frontierIndex": 19.65,
       "intelligenceIndex": 19.65,
       "aaIndex": 26.55,
@@ -19809,7 +19820,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 951.5,
+      "timeSec": 973.33,
       "frontierIndex": 59.45,
       "intelligenceIndex": 59.45,
       "aaIndex": 61.46,
@@ -19877,7 +19888,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1892.85,
+      "timeSec": 2005.09,
       "frontierIndex": 50.78,
       "intelligenceIndex": 50.78,
       "aaIndex": 55.32,
@@ -19946,7 +19957,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 777.91,
+      "timeSec": 780.16,
       "frontierIndex": 32.63,
       "intelligenceIndex": 32.63,
       "aaIndex": 37.17,
@@ -20014,7 +20025,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1365.5,
+      "timeSec": 1444.17,
       "frontierIndex": 53.83,
       "intelligenceIndex": 53.83,
       "aaIndex": 59.39,
@@ -20080,7 +20091,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1115.11,
+      "timeSec": 1123.75,
       "frontierIndex": 54.54,
       "intelligenceIndex": 54.54,
       "aaIndex": 58.05,
@@ -20131,7 +20142,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1621.02,
+      "timeSec": 1630.18,
       "frontierIndex": 59.35,
       "intelligenceIndex": 59.35,
       "aaIndex": 65.23,
@@ -20329,7 +20340,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1554.58,
+      "timeSec": 1534.24,
       "frontierIndex": 26.1,
       "intelligenceIndex": 26.1,
       "aaIndex": 33.69,
@@ -20380,7 +20391,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1813.65,
+      "timeSec": 1813.68,
       "frontierIndex": 26.25,
       "intelligenceIndex": 26.25,
       "aaIndex": 34.39,
@@ -20446,7 +20457,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1820.53,
+      "timeSec": 1823.35,
       "frontierIndex": 55.81,
       "intelligenceIndex": 55.81,
       "aaIndex": 59.04,
@@ -20499,7 +20510,7 @@
         "label": "persistent",
         "level": 70
       },
-      "timeSec": 1721.25,
+      "timeSec": 1739.91,
       "frontierIndex": 58.93,
       "intelligenceIndex": 58.93,
       "aaIndex": 60.75,
@@ -20550,7 +20561,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 3122.75,
+      "timeSec": 3118.49,
       "frontierIndex": 58.27,
       "intelligenceIndex": 58.27,
       "aaIndex": 61.89,
@@ -20624,9 +20635,9 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 377.41,
-      "humanIndex": 56.53,
-      "intelligenceIndex": 56.53,
+      "timeSec": 377.14,
+      "humanIndex": 56.52,
+      "intelligenceIndex": 56.52,
       "aaIndex": 22.25,
       "humanScores": {
         "chatVibe": null,
@@ -20635,9 +20646,9 @@
         "webdev": 65.38,
         "designWeb": 55.19,
         "designUi": 59.15,
-        "creativeCraft": 57,
+        "creativeCraft": 56.58,
         "deliverable": 21.05,
-        "pureVisual": 56.41,
+        "pureVisual": 56.35,
         "spatialMotion": null,
         "antiSlop": null
       },
@@ -20645,7 +20656,7 @@
         "website": 55.19,
         "uicomponent": 59.15,
         "dataviz": null,
-        "gamedev": 57,
+        "gamedev": 56.58,
         "svg": null
       },
       "arenaRaw": {
@@ -20663,7 +20674,7 @@
         "designUiWinRate": 44.7,
         "designUiBattles": 197,
         "designDatavizElo": null,
-        "designGameElo": 1163,
+        "designGameElo": 1162,
         "designSvgElo": null,
         "gdpvalElo": null,
         "briefcaseElo": 1323.6,
@@ -20714,7 +20725,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 401.52,
+      "timeSec": 403.35,
       "humanIndex": 72.66,
       "intelligenceIndex": 72.66,
       "aaIndex": 37.37,
@@ -20725,9 +20736,9 @@
         "webdev": 80.12,
         "designWeb": 96.66,
         "designUi": null,
-        "creativeCraft": 89.23,
+        "creativeCraft": 89.02,
         "deliverable": 53.51,
-        "pureVisual": 95.42,
+        "pureVisual": 95.39,
         "spatialMotion": 38.89,
         "antiSlop": 19.8
       },
@@ -20735,7 +20746,7 @@
         "website": 96.66,
         "uicomponent": null,
         "dataviz": null,
-        "gamedev": 89.23,
+        "gamedev": 89.02,
         "svg": null
       },
       "arenaRaw": {
@@ -20753,7 +20764,7 @@
         "designUiWinRate": null,
         "designUiBattles": null,
         "designDatavizElo": null,
-        "designGameElo": 1358,
+        "designGameElo": 1357,
         "designSvgElo": null,
         "gdpvalElo": null,
         "briefcaseElo": 1567.2,
@@ -20894,9 +20905,9 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 2912.82,
-      "humanIndex": 57.1,
-      "intelligenceIndex": 57.1,
+      "timeSec": 2915.99,
+      "humanIndex": 57.09,
+      "intelligenceIndex": 57.09,
       "aaIndex": 23.97,
       "humanScores": {
         "chatVibe": null,
@@ -20905,9 +20916,9 @@
         "webdev": 60.26,
         "designWeb": 61.81,
         "designUi": 67.39,
-        "creativeCraft": 63.34,
+        "creativeCraft": 63.13,
         "deliverable": 37.72,
-        "pureVisual": 63.4,
+        "pureVisual": 63.37,
         "spatialMotion": null,
         "antiSlop": 63.9
       },
@@ -20915,7 +20926,7 @@
         "website": 61.81,
         "uicomponent": 67.39,
         "dataviz": null,
-        "gamedev": 63.34,
+        "gamedev": 63.13,
         "svg": null
       },
       "arenaRaw": {
@@ -20933,7 +20944,7 @@
         "designUiWinRate": 50.9,
         "designUiBattles": 108,
         "designDatavizElo": null,
-        "designGameElo": 1200,
+        "designGameElo": 1199,
         "designSvgElo": null,
         "gdpvalElo": null,
         "briefcaseElo": 1489.2,
@@ -20984,7 +20995,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 636.49,
+      "timeSec": 634.52,
       "humanIndex": 69.52,
       "intelligenceIndex": 69.52,
       "aaIndex": 24.39,
@@ -21074,7 +21085,7 @@
         "slug": "mimo-v2-6-pro",
         "name": "MiMo-V2.6-Pro"
       },
-      "timeSec": 648.02,
+      "timeSec": 651.02,
       "humanIndex": 73.82,
       "intelligenceIndex": 73.82,
       "aaIndex": 27.48,
@@ -21160,9 +21171,9 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 481.2,
-      "humanIndex": 70.94,
-      "intelligenceIndex": 70.94,
+      "timeSec": 481.04,
+      "humanIndex": 70.95,
+      "intelligenceIndex": 70.95,
       "aaIndex": 33.52,
       "humanScores": {
         "chatVibe": 65.8,
@@ -21171,9 +21182,9 @@
         "webdev": 68.99,
         "designWeb": 79.17,
         "designUi": null,
-        "creativeCraft": 82.56,
+        "creativeCraft": 82.76,
         "deliverable": 57.02,
-        "pureVisual": 79.73,
+        "pureVisual": 79.77,
         "spatialMotion": null,
         "antiSlop": null
       },
@@ -21181,7 +21192,7 @@
         "website": 79.17,
         "uicomponent": null,
         "dataviz": null,
-        "gamedev": 82.56,
+        "gamedev": 82.76,
         "svg": null
       },
       "arenaRaw": {
@@ -21283,7 +21294,7 @@
         "webdevVotes": 25560,
         "designWebElo": 1340,
         "designWebWinRate": 50.7,
-        "designWebBattles": 4987,
+        "designWebBattles": 4989,
         "designAvgCostUsd": 0.0377,
         "designUiElo": 1269,
         "designUiWinRate": 48.7,
@@ -21343,7 +21354,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 311.15,
+      "timeSec": 311.64,
       "humanIndex": 44.81,
       "intelligenceIndex": 44.81,
       "aaIndex": 12.51,
@@ -21375,15 +21386,15 @@
         "webdevElo": null,
         "webdevVotes": null,
         "designWebElo": 1205,
-        "designWebWinRate": 34,
-        "designWebBattles": 3447,
+        "designWebWinRate": 34.1,
+        "designWebBattles": 3450,
         "designAvgCostUsd": 0.0069,
         "designUiElo": 1131,
         "designUiWinRate": 31.7,
         "designUiBattles": 366,
         "designDatavizElo": 1100,
-        "designGameElo": 1040,
-        "designSvgElo": 1114,
+        "designGameElo": 1041,
+        "designSvgElo": 1115,
         "gdpvalElo": 1162.4,
         "briefcaseElo": 998.8,
         "aa3dElo": null,
@@ -21430,7 +21441,7 @@
         "slug": "inkling-2-mini",
         "name": "Inkling 2 Mini"
       },
-      "timeSec": 1934.62,
+      "timeSec": 1897.99,
       "humanIndex": 58.39,
       "intelligenceIndex": 58.39,
       "aaIndex": 19.01,
@@ -21462,8 +21473,8 @@
         "webdevElo": 1560.8,
         "webdevVotes": 4078,
         "designWebElo": 1317,
-        "designWebWinRate": 48.5,
-        "designWebBattles": 2013,
+        "designWebWinRate": 48.4,
+        "designWebBattles": 2015,
         "designAvgCostUsd": 0.0317,
         "designUiElo": 1254,
         "designUiWinRate": 47,
@@ -21515,7 +21526,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 205.48,
+      "timeSec": 205.79,
       "humanIndex": 67.87,
       "intelligenceIndex": 67.87,
       "aaIndex": 49.07,
@@ -21598,7 +21609,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 648.37,
+      "timeSec": 650.12,
       "humanIndex": 59.02,
       "intelligenceIndex": 59.02,
       "aaIndex": 28.91,
@@ -21687,7 +21698,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 473.86,
+      "timeSec": 473.59,
       "humanIndex": 62.47,
       "intelligenceIndex": 62.47,
       "aaIndex": 26.26,
@@ -21773,7 +21784,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 817.39,
+      "timeSec": 805.27,
       "humanIndex": 79.43,
       "intelligenceIndex": 79.43,
       "aaIndex": 36.74,
@@ -21861,9 +21872,9 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 895.96,
-      "humanIndex": 84.41,
-      "intelligenceIndex": 84.41,
+      "timeSec": 902.27,
+      "humanIndex": 84.4,
+      "intelligenceIndex": 84.4,
       "aaIndex": 47.06,
       "humanScores": {
         "chatVibe": 88.98,
@@ -21872,9 +21883,9 @@
         "webdev": 87.15,
         "designWeb": 78.35,
         "designUi": 59.39,
-        "creativeCraft": 86.14,
+        "creativeCraft": 86.03,
         "deliverable": 31.26,
-        "pureVisual": 75.57,
+        "pureVisual": 75.55,
         "spatialMotion": null,
         "antiSlop": 86.5
       },
@@ -21882,7 +21893,7 @@
         "website": 78.35,
         "uicomponent": 72.87,
         "dataviz": 45.91,
-        "gamedev": 85.63,
+        "gamedev": 85.41,
         "svg": 86.66
       },
       "arenaRaw": {
@@ -21894,13 +21905,13 @@
         "webdevVotes": 7520,
         "designWebElo": 1338,
         "designWebWinRate": 51.4,
-        "designWebBattles": 5041,
+        "designWebBattles": 5043,
         "designAvgCostUsd": 0.056,
         "designUiElo": 1274,
         "designUiWinRate": 50.4,
         "designUiBattles": 369,
         "designDatavizElo": 1183,
-        "designGameElo": 1286,
+        "designGameElo": 1285,
         "designSvgElo": 1359,
         "gdpvalElo": 1480.5,
         "briefcaseElo": 1397.3,
@@ -21952,7 +21963,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 552.67,
+      "timeSec": 553.24,
       "humanIndex": 88.55,
       "intelligenceIndex": 88.55,
       "aaIndex": 53.81,
@@ -21973,7 +21984,7 @@
         "website": 91.89,
         "uicomponent": 78.11,
         "dataviz": null,
-        "gamedev": 94.54,
+        "gamedev": 94.55,
         "svg": 88.75
       },
       "arenaRaw": {
@@ -21985,8 +21996,8 @@
         "webdevVotes": 4577,
         "designWebElo": 1385,
         "designWebWinRate": 55.6,
-        "designWebBattles": 2071,
-        "designAvgCostUsd": 0.1804,
+        "designWebBattles": 2073,
+        "designAvgCostUsd": 0.1806,
         "designUiElo": 1339,
         "designUiWinRate": 58.5,
         "designUiBattles": 176,
@@ -22044,7 +22055,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1337.56,
+      "timeSec": 1318.43,
       "humanIndex": 71.19,
       "intelligenceIndex": 71.19,
       "aaIndex": 39.57,
@@ -22137,7 +22148,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 922.79,
+      "timeSec": 918.39,
       "humanIndex": 62.42,
       "intelligenceIndex": 62.42,
       "aaIndex": 32.22,
@@ -22230,7 +22241,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2189.67,
+      "timeSec": 2186.79,
       "humanIndex": 72.06,
       "intelligenceIndex": 72.06,
       "aaIndex": 25.9,
@@ -22319,7 +22330,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1588.17,
+      "timeSec": 1577.01,
       "humanIndex": 62.12,
       "intelligenceIndex": 62.12,
       "aaIndex": 27.88,
@@ -22407,7 +22418,7 @@
         "label": "medium",
         "level": 30
       },
-      "timeSec": 288.6,
+      "timeSec": 290.43,
       "humanIndex": 68.14,
       "intelligenceIndex": 68.14,
       "aaIndex": 58.91,
@@ -22491,9 +22502,9 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2101.37,
-      "humanIndex": 85.65,
-      "intelligenceIndex": 85.65,
+      "timeSec": 2094.34,
+      "humanIndex": 85.68,
+      "intelligenceIndex": 85.68,
       "aaIndex": 43.65,
       "humanScores": {
         "chatVibe": 82.61,
@@ -22502,9 +22513,9 @@
         "webdev": 95.76,
         "designWeb": null,
         "designUi": null,
-        "creativeCraft": 79.6,
+        "creativeCraft": 79.68,
         "deliverable": 93.86,
-        "pureVisual": 79.6,
+        "pureVisual": 79.68,
         "spatialMotion": null,
         "antiSlop": 66
       },
@@ -22512,7 +22523,7 @@
         "website": null,
         "uicomponent": null,
         "dataviz": null,
-        "gamedev": 79.6,
+        "gamedev": 79.68,
         "svg": null
       },
       "arenaRaw": {
@@ -22580,9 +22591,9 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 918.81,
-      "humanIndex": 65.97,
-      "intelligenceIndex": 65.97,
+      "timeSec": 921.07,
+      "humanIndex": 65.96,
+      "intelligenceIndex": 65.96,
       "aaIndex": 24.4,
       "humanScores": {
         "chatVibe": 67.58,
@@ -22591,9 +22602,9 @@
         "webdev": 61.58,
         "designWeb": 69.63,
         "designUi": 70.48,
-        "creativeCraft": 61.41,
+        "creativeCraft": 61.27,
         "deliverable": 23.68,
-        "pureVisual": 68.2,
+        "pureVisual": 68.17,
         "spatialMotion": 0,
         "antiSlop": 44.8
       },
@@ -22602,7 +22613,7 @@
         "uicomponent": 70.08,
         "dataviz": 70.89,
         "gamedev": 55.97,
-        "svg": 66.85
+        "svg": 66.56
       },
       "arenaRaw": {
         "chatElo": 1424.2,
@@ -22674,7 +22685,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2346.76,
+      "timeSec": 2336.45,
       "humanIndex": 74.06,
       "intelligenceIndex": 74.06,
       "aaIndex": 43.39,
@@ -22757,7 +22768,7 @@
         "slug": "step-5",
         "name": "Step 5"
       },
-      "timeSec": 382.89,
+      "timeSec": 381.44,
       "humanIndex": 59.36,
       "intelligenceIndex": 59.36,
       "aaIndex": 36.55,
@@ -22919,7 +22930,7 @@
         "slug": "amazon-ergo",
         "name": "Amazon Ergo"
       },
-      "timeSec": 597.75,
+      "timeSec": 596.06,
       "humanIndex": 65.44,
       "intelligenceIndex": 65.44,
       "aaIndex": 35.07,
@@ -22951,14 +22962,14 @@
         "webdevElo": 1612.3,
         "webdevVotes": 2965,
         "designWebElo": 1361,
-        "designWebWinRate": 51.1,
-        "designWebBattles": 2663,
+        "designWebWinRate": 51.2,
+        "designWebBattles": 2665,
         "designAvgCostUsd": 0.1246,
         "designUiElo": 1301,
         "designUiWinRate": 55.3,
         "designUiBattles": 114,
         "designDatavizElo": null,
-        "designGameElo": 1278,
+        "designGameElo": 1279,
         "designSvgElo": null,
         "gdpvalElo": null,
         "briefcaseElo": 1627.4,
@@ -23004,7 +23015,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 379.64,
+      "timeSec": 380.36,
       "humanIndex": 64.15,
       "intelligenceIndex": 64.15,
       "aaIndex": 61.2,
@@ -23088,7 +23099,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1112.15,
+      "timeSec": 1113.56,
       "humanIndex": 55.59,
       "intelligenceIndex": 55.59,
       "aaIndex": 34.15,
@@ -23179,7 +23190,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1377.41,
+      "timeSec": 1382.47,
       "humanIndex": 62.13,
       "intelligenceIndex": 62.13,
       "aaIndex": 39.44,
@@ -23266,25 +23277,25 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 370.03,
-      "humanIndex": 76.26,
-      "intelligenceIndex": 76.26,
+      "timeSec": 371.04,
+      "humanIndex": 76.27,
+      "intelligenceIndex": 76.27,
       "aaIndex": 30.96,
       "humanScores": {
         "chatVibe": 78.06,
         "rawChatVibe": 78.06,
         "docCraft": 19.53,
         "webdev": 66.52,
-        "designWeb": 85.41,
+        "designWeb": 85.42,
         "designUi": null,
         "creativeCraft": 74.6,
         "deliverable": 49.12,
-        "pureVisual": 83.61,
+        "pureVisual": 83.62,
         "spatialMotion": null,
         "antiSlop": 33.3
       },
       "designSub": {
-        "website": 85.41,
+        "website": 85.42,
         "uicomponent": null,
         "dataviz": null,
         "gamedev": 74.6,
@@ -23299,7 +23310,7 @@
         "webdevVotes": 1847,
         "designWebElo": 1367,
         "designWebWinRate": 53.1,
-        "designWebBattles": 1078,
+        "designWebBattles": 1080,
         "designAvgCostUsd": 0.0342,
         "designUiElo": null,
         "designUiWinRate": null,
@@ -23356,7 +23367,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 941.59,
+      "timeSec": 964.95,
       "humanIndex": 90.02,
       "intelligenceIndex": 90.02,
       "aaIndex": 50.89,
@@ -23395,7 +23406,7 @@
         "designUiWinRate": 53.6,
         "designUiBattles": 412,
         "designDatavizElo": 1282,
-        "designGameElo": 1296,
+        "designGameElo": 1295,
         "designSvgElo": 1374,
         "gdpvalElo": null,
         "briefcaseElo": 1561.2,
@@ -23449,7 +23460,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 758.64,
+      "timeSec": 791.16,
       "humanIndex": 92.44,
       "intelligenceIndex": 92.44,
       "aaIndex": 55.31,
@@ -23458,16 +23469,16 @@
         "rawChatVibe": 95.95,
         "docCraft": null,
         "webdev": 92.45,
-        "designWeb": 87.28,
+        "designWeb": 87.29,
         "designUi": null,
         "creativeCraft": 90.05,
         "deliverable": 96.49,
-        "pureVisual": 87.74,
+        "pureVisual": 87.75,
         "spatialMotion": null,
         "antiSlop": 40.6
       },
       "designSub": {
-        "website": 87.28,
+        "website": 87.29,
         "uicomponent": null,
         "dataviz": null,
         "gamedev": 90.05,
@@ -23481,8 +23492,8 @@
         "webdevElo": 1754.5,
         "webdevVotes": 3092,
         "designWebElo": 1369,
-        "designWebWinRate": 54,
-        "designWebBattles": 1488,
+        "designWebWinRate": 53.9,
+        "designWebBattles": 1494,
         "designAvgCostUsd": 0.205,
         "designUiElo": null,
         "designUiWinRate": null,
@@ -23623,7 +23634,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 2248.32,
+      "timeSec": 2253.94,
       "humanIndex": 88.93,
       "intelligenceIndex": 88.93,
       "aaIndex": 43.16,
@@ -23656,8 +23667,8 @@
         "webdevVotes": 8486,
         "designWebElo": 1377,
         "designWebWinRate": 56.5,
-        "designWebBattles": 5819,
-        "designAvgCostUsd": 0.4713,
+        "designWebBattles": 5822,
+        "designAvgCostUsd": 0.4714,
         "designUiElo": 1345,
         "designUiWinRate": 59.1,
         "designUiBattles": 484,
@@ -23798,7 +23809,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1327.27,
+      "timeSec": 1332.26,
       "humanIndex": 61.74,
       "intelligenceIndex": 61.74,
       "aaIndex": 59.31,
@@ -23807,19 +23818,19 @@
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": null,
-        "designWeb": 88.28,
+        "designWeb": 88.3,
         "designUi": null,
-        "creativeCraft": 93.3,
+        "creativeCraft": 93.33,
         "deliverable": 90.88,
-        "pureVisual": 89.12,
+        "pureVisual": 89.14,
         "spatialMotion": 88.89,
         "antiSlop": 87.5
       },
       "designSub": {
-        "website": 88.28,
+        "website": 88.3,
         "uicomponent": null,
         "dataviz": null,
-        "gamedev": 93.3,
+        "gamedev": 93.33,
         "svg": null
       },
       "arenaRaw": {
@@ -23829,15 +23840,15 @@
         "docVotes": null,
         "webdevElo": null,
         "webdevVotes": null,
-        "designWebElo": 1379,
-        "designWebWinRate": 55.2,
-        "designWebBattles": 982,
-        "designAvgCostUsd": 0.2208,
+        "designWebElo": 1380,
+        "designWebWinRate": 55.3,
+        "designWebBattles": 989,
+        "designAvgCostUsd": 0.2203,
         "designUiElo": null,
         "designUiWinRate": null,
         "designUiBattles": null,
         "designDatavizElo": null,
-        "designGameElo": 1424,
+        "designGameElo": 1425,
         "designSvgElo": null,
         "gdpvalElo": 1804.3,
         "briefcaseElo": 1731.6,
@@ -23887,7 +23898,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 451.02,
+      "timeSec": 452.92,
       "humanIndex": 90.64,
       "intelligenceIndex": 90.64,
       "aaIndex": 40.31,
@@ -23919,9 +23930,9 @@
         "webdevElo": 1642.3,
         "webdevVotes": 9452,
         "designWebElo": 1424,
-        "designWebWinRate": 63.2,
-        "designWebBattles": 6062,
-        "designAvgCostUsd": 0.4172,
+        "designWebWinRate": 63.1,
+        "designWebBattles": 6068,
+        "designAvgCostUsd": 0.4173,
         "designUiElo": 1347,
         "designUiWinRate": 60.8,
         "designUiBattles": 459,
@@ -23980,7 +23991,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 951.5,
+      "timeSec": 973.33,
       "humanIndex": 98.38,
       "intelligenceIndex": 98.38,
       "aaIndex": 61.46,
@@ -24011,10 +24022,10 @@
         "docVotes": 533,
         "webdevElo": 1936.1,
         "webdevVotes": 2265,
-        "designWebElo": 1440,
+        "designWebElo": 1441,
         "designWebWinRate": 61,
-        "designWebBattles": 2785,
-        "designAvgCostUsd": 3.0326,
+        "designWebBattles": 2787,
+        "designAvgCostUsd": 3.0327,
         "designUiElo": null,
         "designUiWinRate": null,
         "designUiBattles": null,
@@ -24067,7 +24078,7 @@
         "label": "high",
         "level": 40
       },
-      "timeSec": 1892.85,
+      "timeSec": 2005.09,
       "humanIndex": 94.73,
       "intelligenceIndex": 94.73,
       "aaIndex": 55.32,
@@ -24161,7 +24172,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 777.91,
+      "timeSec": 780.16,
       "humanIndex": 66.53,
       "intelligenceIndex": 66.53,
       "aaIndex": 37.17,
@@ -24176,7 +24187,7 @@
         "deliverable": 77.19,
         "pureVisual": 67.75,
         "spatialMotion": 33.33,
-        "antiSlop": 58.5
+        "antiSlop": 59.4
       },
       "designSub": {
         "website": 64.32,
@@ -24203,10 +24214,10 @@
         "designGameElo": 1265,
         "designSvgElo": null,
         "gdpvalElo": null,
-        "briefcaseElo": 1652.4,
+        "briefcaseElo": 1651.5,
         "aa3dElo": 1045.7,
         "code2videoElo": null,
-        "slop": 41.5,
+        "slop": 40.6,
         "dimensionCount": 2,
         "coverage": 0.6,
         "designCoverage": 0.8,
@@ -24252,7 +24263,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1365.5,
+      "timeSec": 1444.17,
       "humanIndex": 94.51,
       "intelligenceIndex": 94.51,
       "aaIndex": 59.39,
@@ -24285,8 +24296,8 @@
         "webdevVotes": 5562,
         "designWebElo": 1382,
         "designWebWinRate": 55.4,
-        "designWebBattles": 3416,
-        "designAvgCostUsd": 0.3902,
+        "designWebBattles": 3417,
+        "designAvgCostUsd": 0.3904,
         "designUiElo": 1352,
         "designUiWinRate": 60.8,
         "designUiBattles": 255,
@@ -24343,25 +24354,25 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 1621.02,
-      "humanIndex": 61.11,
-      "intelligenceIndex": 61.11,
+      "timeSec": 1630.18,
+      "humanIndex": 61.12,
+      "intelligenceIndex": 61.12,
       "aaIndex": 65.23,
       "humanScores": {
         "chatVibe": null,
         "rawChatVibe": null,
         "docCraft": null,
         "webdev": null,
-        "designWeb": 85.65,
+        "designWeb": 85.68,
         "designUi": null,
         "creativeCraft": 93.98,
         "deliverable": 91.79,
-        "pureVisual": 87.04,
+        "pureVisual": 87.06,
         "spatialMotion": 83.33,
         "antiSlop": 81.3
       },
       "designSub": {
-        "website": 85.65,
+        "website": 85.68,
         "uicomponent": null,
         "dataviz": null,
         "gamedev": 93.98,
@@ -24374,10 +24385,10 @@
         "docVotes": null,
         "webdevElo": null,
         "webdevVotes": null,
-        "designWebElo": 1371,
-        "designWebWinRate": 54,
-        "designWebBattles": 745,
-        "designAvgCostUsd": 1.6353,
+        "designWebElo": 1372,
+        "designWebWinRate": 54.1,
+        "designWebBattles": 750,
+        "designAvgCostUsd": 1.635,
         "designUiElo": null,
         "designUiWinRate": null,
         "designUiBattles": null,
@@ -24460,8 +24471,8 @@
         "webdevVotes": 7073,
         "designWebElo": 1387,
         "designWebWinRate": 56.2,
-        "designWebBattles": 6533,
-        "designAvgCostUsd": 0.6432,
+        "designWebBattles": 6535,
+        "designAvgCostUsd": 0.6431,
         "designUiElo": 1358,
         "designUiWinRate": 62.1,
         "designUiBattles": 562,
@@ -24519,8 +24530,8 @@
         "level": 60
       },
       "timeSec": 2157.95,
-      "humanIndex": 61.37,
-      "intelligenceIndex": 61.37,
+      "humanIndex": 61.36,
+      "intelligenceIndex": 61.36,
       "aaIndex": 52.2,
       "humanScores": {
         "chatVibe": null,
@@ -24529,9 +24540,9 @@
         "webdev": null,
         "designWeb": 87.15,
         "designUi": 88.37,
-        "creativeCraft": 86.95,
+        "creativeCraft": 86.81,
         "deliverable": 98.28,
-        "pureVisual": 87.91,
+        "pureVisual": 87.88,
         "spatialMotion": 67.68,
         "antiSlop": 70.9
       },
@@ -24540,7 +24551,7 @@
         "uicomponent": 92.67,
         "dataviz": 84.06,
         "gamedev": 94.64,
-        "svg": 79.27
+        "svg": 78.98
       },
       "arenaRaw": {
         "chatElo": null,
@@ -24551,8 +24562,8 @@
         "webdevVotes": null,
         "designWebElo": 1363,
         "designWebWinRate": 52.7,
-        "designWebBattles": 5518,
-        "designAvgCostUsd": 0.3743,
+        "designWebBattles": 5521,
+        "designAvgCostUsd": 0.3742,
         "designUiElo": 1367,
         "designUiWinRate": 61.5,
         "designUiBattles": 761,
@@ -24608,7 +24619,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1813.65,
+      "timeSec": 1813.68,
       "humanIndex": 73.56,
       "intelligenceIndex": 73.56,
       "aaIndex": 34.39,
@@ -24699,7 +24710,7 @@
         "label": "xhigh",
         "level": 50
       },
-      "timeSec": 1820.53,
+      "timeSec": 1823.35,
       "humanIndex": 64.14,
       "intelligenceIndex": 64.14,
       "aaIndex": 59.04,
@@ -24783,7 +24794,7 @@
         "label": "max",
         "level": 60
       },
-      "timeSec": 3122.75,
+      "timeSec": 3118.49,
       "humanIndex": 82.4,
       "intelligenceIndex": 82.4,
       "aaIndex": 61.89,
@@ -35009,12 +35020,12 @@
         {
           "rank": 1,
           "rawName": "gpt-6.3-astra-max",
-          "score": 1440,
+          "score": 1441,
           "winRate": 61,
-          "battles": 2785,
-          "avgCostUsd": 3.0326,
+          "battles": 2787,
+          "avgCostUsd": 3.0327,
           "suites": {
-            "website": 1440,
+            "website": 1441,
             "gamedev": 1618
           },
           "name": "GPT-6.3 Astra (max)",
@@ -35042,9 +35053,9 @@
           "rank": 3,
           "rawName": "muse-wonder-1.0",
           "score": 1424,
-          "winRate": 63.2,
-          "battles": 6062,
-          "avgCostUsd": 0.4172,
+          "winRate": 63.1,
+          "battles": 6068,
+          "avgCostUsd": 0.4173,
           "suites": {
             "website": 1424,
             "uicomponent": 1347,
@@ -35067,7 +35078,7 @@
           "avgCostUsd": 0.0149,
           "suites": {
             "website": 1419,
-            "gamedev": 1358
+            "gamedev": 1357
           },
           "name": "Muse Ember 1.1 (max)",
           "creator": "Meta",
@@ -35144,9 +35155,9 @@
           "rank": 9,
           "rawName": "kimi-k3",
           "score": 1395,
-          "winRate": 59.4,
-          "battles": 7315,
-          "avgCostUsd": 0.6183,
+          "winRate": 59.3,
+          "battles": 7317,
+          "avgCostUsd": 0.6185,
           "suites": {
             "website": 1395,
             "uicomponent": 1332,
@@ -35155,6 +35166,21 @@
             "svg": 1348
           },
           "name": "kimi-k3"
+        },
+        {
+          "rank": 10,
+          "rawName": "idaho",
+          "score": 1393,
+          "winRate": 59.6,
+          "battles": 2436,
+          "avgCostUsd": 0.009,
+          "suites": {
+            "website": 1393,
+            "uicomponent": 1297,
+            "dataviz": 1313,
+            "gamedev": 1284
+          },
+          "name": "idaho"
         },
         {
           "rank": 10,
@@ -35173,19 +35199,17 @@
           "name": "gpt-6-astra-max"
         },
         {
-          "rank": 10,
-          "rawName": "idaho",
-          "score": 1393,
-          "winRate": 59.6,
-          "battles": 2436,
-          "avgCostUsd": 0.009,
+          "rank": 12,
+          "rawName": "california",
+          "score": 1389,
+          "winRate": 57.4,
+          "battles": 3133,
+          "avgCostUsd": 0.0828,
           "suites": {
-            "website": 1393,
-            "uicomponent": 1297,
-            "dataviz": 1313,
-            "gamedev": 1284
+            "website": 1389,
+            "gamedev": 1378
           },
-          "name": "idaho"
+          "name": "california"
         },
         {
           "rank": 12,
@@ -35204,25 +35228,12 @@
           "name": "gpt-6-astra"
         },
         {
-          "rank": 12,
-          "rawName": "california",
-          "score": 1389,
-          "winRate": 57.4,
-          "battles": 3133,
-          "avgCostUsd": 0.0828,
-          "suites": {
-            "website": 1389,
-            "gamedev": 1378
-          },
-          "name": "california"
-        },
-        {
           "rank": 14,
           "rawName": "claude-opus-5-5",
           "score": 1387,
           "winRate": 56.2,
-          "battles": 6533,
-          "avgCostUsd": 0.6432,
+          "battles": 6535,
+          "avgCostUsd": 0.6431,
           "suites": {
             "website": 1387,
             "uicomponent": 1358,
@@ -35241,8 +35252,8 @@
           "rawName": "gpt-6.2-sol",
           "score": 1385,
           "winRate": 55.6,
-          "battles": 2071,
-          "avgCostUsd": 0.1804,
+          "battles": 2073,
+          "avgCostUsd": 0.1806,
           "suites": {
             "website": 1385,
             "uicomponent": 1339,
@@ -35296,8 +35307,8 @@
           "rawName": "gemini-4-neon",
           "score": 1382,
           "winRate": 55.4,
-          "battles": 3416,
-          "avgCostUsd": 0.3902,
+          "battles": 3417,
+          "avgCostUsd": 0.3904,
           "suites": {
             "website": 1382,
             "uicomponent": 1352,
@@ -35314,13 +35325,13 @@
         {
           "rank": 19,
           "rawName": "claude-sonnet-5-6",
-          "score": 1379,
-          "winRate": 55.2,
-          "battles": 982,
-          "avgCostUsd": 0.2208,
+          "score": 1380,
+          "winRate": 55.3,
+          "battles": 989,
+          "avgCostUsd": 0.2203,
           "suites": {
-            "website": 1379,
-            "gamedev": 1424
+            "website": 1380,
+            "gamedev": 1425
           },
           "name": "Claude Sonnet 5.6 (max)",
           "creator": "Anthropic",
@@ -35331,12 +35342,12 @@
         {
           "rank": 20,
           "rawName": "minimax-m4-highspeed",
-          "score": 1378,
+          "score": 1379,
           "winRate": 57.2,
-          "battles": 1497,
-          "avgCostUsd": 0.6624,
+          "battles": 1507,
+          "avgCostUsd": 0.6629,
           "suites": {
-            "website": 1378,
+            "website": 1379,
             "gamedev": 1266
           },
           "name": "minimax-m4-highspeed"
@@ -35346,8 +35357,8 @@
           "rawName": "kimi-k3.1-pro",
           "score": 1377,
           "winRate": 56.5,
-          "battles": 5819,
-          "avgCostUsd": 0.4713,
+          "battles": 5822,
+          "avgCostUsd": 0.4714,
           "suites": {
             "website": 1377,
             "uicomponent": 1345,
@@ -35379,12 +35390,12 @@
         {
           "rank": 23,
           "rawName": "claude-opus-5-6-max",
-          "score": 1371,
-          "winRate": 54,
-          "battles": 745,
-          "avgCostUsd": 1.6353,
+          "score": 1372,
+          "winRate": 54.1,
+          "battles": 750,
+          "avgCostUsd": 1.635,
           "suites": {
-            "website": 1371,
+            "website": 1372,
             "gamedev": 1531
           },
           "name": "Claude Opus 5.6 (max)",
@@ -35413,8 +35424,8 @@
           "rank": 24,
           "rawName": "gemini-helium",
           "score": 1369,
-          "winRate": 54,
-          "battles": 1488,
+          "winRate": 53.9,
+          "battles": 1494,
           "avgCostUsd": 0.205,
           "suites": {
             "website": 1369,
@@ -35447,7 +35458,7 @@
           "rawName": "muse-glimmer-1.5",
           "score": 1367,
           "winRate": 53.1,
-          "battles": 1078,
+          "battles": 1080,
           "avgCostUsd": 0.0342,
           "suites": {
             "website": 1367,
@@ -35461,11 +35472,27 @@
         },
         {
           "rank": 28,
+          "rawName": "hampshire",
+          "score": 1363,
+          "winRate": 52.5,
+          "battles": 20703,
+          "avgCostUsd": 0.0356,
+          "suites": {
+            "website": 1363,
+            "uicomponent": 1326,
+            "dataviz": 1332,
+            "gamedev": 1265,
+            "svg": 1330
+          },
+          "name": "hampshire"
+        },
+        {
+          "rank": 28,
           "rawName": "claude-sonnet-5-5",
           "score": 1363,
           "winRate": 52.7,
-          "battles": 5518,
-          "avgCostUsd": 0.3743,
+          "battles": 5521,
+          "avgCostUsd": 0.3742,
           "suites": {
             "website": 1363,
             "uicomponent": 1367,
@@ -35497,32 +35524,16 @@
           "cost": 1.1724037547535622
         },
         {
-          "rank": 28,
-          "rawName": "hampshire",
-          "score": 1363,
-          "winRate": 52.5,
-          "battles": 20703,
-          "avgCostUsd": 0.0356,
-          "suites": {
-            "website": 1363,
-            "uicomponent": 1326,
-            "dataviz": 1332,
-            "gamedev": 1265,
-            "svg": 1330
-          },
-          "name": "hampshire"
-        },
-        {
           "rank": 31,
           "rawName": "ergo-1.0",
           "score": 1361,
-          "winRate": 51.1,
-          "battles": 2663,
+          "winRate": 51.2,
+          "battles": 2665,
           "avgCostUsd": 0.1246,
           "suites": {
             "website": 1361,
             "uicomponent": 1301,
-            "gamedev": 1278
+            "gamedev": 1279
           },
           "name": "Amazon Ergo",
           "creator": "Amazon",
@@ -35535,7 +35546,7 @@
           "rawName": "gpt-6.1-sol",
           "score": 1361,
           "winRate": 52.3,
-          "battles": 6551,
+          "battles": 6553,
           "avgCostUsd": 0.1602,
           "suites": {
             "website": 1361,
@@ -35606,7 +35617,7 @@
             "website": 1356,
             "uicomponent": 1290,
             "dataviz": 1340,
-            "gamedev": 1213,
+            "gamedev": 1214,
             "svg": 1287
           },
           "name": "muse-spark-open"
@@ -35616,8 +35627,8 @@
           "rawName": "claude-opus-5",
           "score": 1355,
           "winRate": 55.6,
-          "battles": 12791,
-          "avgCostUsd": 0.7396,
+          "battles": 12792,
+          "avgCostUsd": 0.7395,
           "suites": {
             "website": 1355,
             "uicomponent": 1325,
@@ -35638,7 +35649,7 @@
             "website": 1354,
             "uicomponent": 1319,
             "dataviz": 1282,
-            "gamedev": 1296,
+            "gamedev": 1295,
             "svg": 1374
           },
           "name": "Gemini 4 Hydrogen (xhigh)",
@@ -35717,7 +35728,7 @@
           "rawName": "deepseek-v4-1-flash-1017",
           "score": 1340,
           "winRate": 50.7,
-          "battles": 4987,
+          "battles": 4989,
           "avgCostUsd": 0.0377,
           "suites": {
             "website": 1340,
@@ -35766,22 +35777,6 @@
         },
         {
           "rank": 45,
-          "rawName": "gemini-3.8-flash",
-          "score": 1339,
-          "winRate": 49.4,
-          "battles": 27110,
-          "avgCostUsd": 0.0833,
-          "suites": {
-            "website": 1339,
-            "uicomponent": 1293,
-            "dataviz": 1266,
-            "gamedev": 1249,
-            "svg": 1334
-          },
-          "name": "gemini-3.8-flash"
-        },
-        {
-          "rank": 45,
           "rawName": "gpt-6-sol",
           "score": 1339,
           "winRate": 51.6,
@@ -35813,6 +35808,22 @@
           "name": "colorado"
         },
         {
+          "rank": 45,
+          "rawName": "gemini-3.8-flash",
+          "score": 1339,
+          "winRate": 49.4,
+          "battles": 27110,
+          "avgCostUsd": 0.0833,
+          "suites": {
+            "website": 1339,
+            "uicomponent": 1293,
+            "dataviz": 1266,
+            "gamedev": 1249,
+            "svg": 1334
+          },
+          "name": "gemini-3.8-flash"
+        },
+        {
           "rank": 49,
           "rawName": "claude-fable-5",
           "score": 1338,
@@ -35833,13 +35844,13 @@
           "rawName": "gpt-6.1-terra",
           "score": 1338,
           "winRate": 51.4,
-          "battles": 5041,
+          "battles": 5043,
           "avgCostUsd": 0.056,
           "suites": {
             "website": 1338,
             "uicomponent": 1274,
             "dataviz": 1183,
-            "gamedev": 1286,
+            "gamedev": 1285,
             "svg": 1359
           },
           "name": "GPT-6.1 Terra (max)",
@@ -35944,23 +35955,7 @@
           "name": "claude-sonnet-4-6"
         },
         {
-          "rank": 56,
-          "rawName": "snowhare",
-          "score": 1326,
-          "winRate": 49.9,
-          "battles": 3628,
-          "avgCostUsd": 0.0283,
-          "suites": {
-            "website": 1326,
-            "uicomponent": 1267,
-            "dataviz": 1233,
-            "gamedev": 1265,
-            "svg": 1333
-          },
-          "name": "snowhare"
-        },
-        {
-          "rank": 58,
+          "rank": 57,
           "rawName": "glm-5.2",
           "score": 1325,
           "winRate": 49.7,
@@ -35974,6 +35969,22 @@
             "svg": 1245
           },
           "name": "glm-5.2"
+        },
+        {
+          "rank": 57,
+          "rawName": "snowhare",
+          "score": 1325,
+          "winRate": 49.9,
+          "battles": 3630,
+          "avgCostUsd": 0.0283,
+          "suites": {
+            "website": 1325,
+            "uicomponent": 1267,
+            "dataviz": 1233,
+            "gamedev": 1265,
+            "svg": 1334
+          },
+          "name": "snowhare"
         },
         {
           "rank": 59,
@@ -36007,24 +36018,11 @@
           "name": "yoda"
         },
         {
-          "rank": 60,
-          "rawName": "hy4.1-flash",
-          "score": 1320,
-          "winRate": 46.6,
-          "battles": 534,
-          "avgCostUsd": 0.0079,
-          "suites": {
-            "website": 1320,
-            "gamedev": 1206
-          },
-          "name": "hy4.1-flash"
-        },
-        {
-          "rank": 62,
+          "rank": 61,
           "rawName": "qwen3.8-max-preview",
           "score": 1319,
           "winRate": 50.6,
-          "battles": 7268,
+          "battles": 7273,
           "avgCostUsd": 0.2018,
           "suites": {
             "website": 1319,
@@ -36035,7 +36033,20 @@
           "name": "qwen3.8-max-preview"
         },
         {
-          "rank": 63,
+          "rank": 62,
+          "rawName": "hy4.1-flash",
+          "score": 1318,
+          "winRate": 46.5,
+          "battles": 538,
+          "avgCostUsd": 0.0079,
+          "suites": {
+            "website": 1318,
+            "gamedev": 1206
+          },
+          "name": "hy4.1-flash"
+        },
+        {
+          "rank": 62,
           "rawName": "deca-2.6-ultra",
           "score": 1318,
           "winRate": 49.7,
@@ -36060,7 +36071,7 @@
             "uicomponent": 1251,
             "dataviz": 1269,
             "gamedev": 1202,
-            "svg": 1257
+            "svg": 1258
           },
           "name": "qwen3.7-max"
         },
@@ -36068,8 +36079,8 @@
           "rank": 64,
           "rawName": "inkling-2-mini",
           "score": 1317,
-          "winRate": 48.5,
-          "battles": 2013,
+          "winRate": 48.4,
+          "battles": 2015,
           "avgCostUsd": 0.0317,
           "suites": {
             "website": 1317,
@@ -36166,8 +36177,8 @@
             "website": 1313,
             "uicomponent": 1268,
             "dataviz": 1257,
-            "gamedev": 1209,
-            "svg": 1271
+            "gamedev": 1210,
+            "svg": 1272
           },
           "name": "evergreen"
         },
@@ -36176,7 +36187,7 @@
           "rawName": "qwen3.7-plus",
           "score": 1313,
           "winRate": 50.4,
-          "battles": 11629,
+          "battles": 11630,
           "avgCostUsd": 0.0565,
           "suites": {
             "website": 1313,
@@ -36231,7 +36242,7 @@
             "uicomponent": 1245,
             "dataviz": 1240,
             "gamedev": 1190,
-            "svg": 1221
+            "svg": 1222
           },
           "name": "kimi-k2.6"
         },
@@ -36256,8 +36267,8 @@
           "rawName": "gemini-3.5-flash",
           "score": 1308,
           "winRate": 53.8,
-          "battles": 22744,
-          "avgCostUsd": 0.1669,
+          "battles": 22745,
+          "avgCostUsd": 0.167,
           "suites": {
             "website": 1308,
             "uicomponent": 1256,
@@ -36333,6 +36344,25 @@
         },
         {
           "rank": 80,
+          "rawName": "hy4",
+          "score": 1303,
+          "winRate": 47.5,
+          "battles": 3014,
+          "avgCostUsd": 0.0532,
+          "suites": {
+            "website": 1303,
+            "uicomponent": 1209,
+            "dataviz": 1223,
+            "gamedev": 1222
+          },
+          "name": "Tencent Hy4",
+          "creator": "Tencent",
+          "modelId": "d274918e-ea82-4951-8b37-8ed9ab898dbc",
+          "matchKind": "family",
+          "cost": 1.1883478037488475
+        },
+        {
+          "rank": 80,
           "rawName": "claude-haiku-5-5",
           "score": 1303,
           "winRate": 48.1,
@@ -36368,25 +36398,6 @@
           "modelId": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
           "matchKind": "family",
           "cost": 9.249239360563449
-        },
-        {
-          "rank": 80,
-          "rawName": "hy4",
-          "score": 1303,
-          "winRate": 47.5,
-          "battles": 3014,
-          "avgCostUsd": 0.0532,
-          "suites": {
-            "website": 1303,
-            "uicomponent": 1209,
-            "dataviz": 1223,
-            "gamedev": 1222
-          },
-          "name": "Tencent Hy4",
-          "creator": "Tencent",
-          "modelId": "d274918e-ea82-4951-8b37-8ed9ab898dbc",
-          "matchKind": "family",
-          "cost": 1.1883478037488475
         },
         {
           "rank": 84,
@@ -36425,14 +36436,14 @@
           "rawName": "gpt-5.5",
           "score": 1298,
           "winRate": 51.7,
-          "battles": 22505,
+          "battles": 22507,
           "avgCostUsd": 0.4519,
           "suites": {
             "website": 1298,
             "uicomponent": 1240,
             "dataviz": 1253,
             "gamedev": 1234,
-            "svg": 1274
+            "svg": 1275
           },
           "name": "gpt-5.5"
         },
@@ -36462,7 +36473,7 @@
           "suites": {
             "website": 1296,
             "uicomponent": 1291,
-            "gamedev": 1200
+            "gamedev": 1199
           },
           "name": "Qwen4 35B A3B (xhigh)",
           "creator": "Alibaba",
@@ -36589,20 +36600,6 @@
         },
         {
           "rank": 96,
-          "rawName": "hy4-direct",
-          "score": 1285,
-          "winRate": 44.5,
-          "battles": 1969,
-          "avgCostUsd": 0.0604,
-          "suites": {
-            "website": 1285,
-            "uicomponent": 1225,
-            "gamedev": 1205
-          },
-          "name": "hy4-direct"
-        },
-        {
-          "rank": 96,
           "rawName": "beam-1.0",
           "score": 1285,
           "winRate": 45.4,
@@ -36616,6 +36613,20 @@
             "svg": 1197
           },
           "name": "beam-1.0"
+        },
+        {
+          "rank": 96,
+          "rawName": "hy4-direct",
+          "score": 1285,
+          "winRate": 44.5,
+          "battles": 1969,
+          "avgCostUsd": 0.0604,
+          "suites": {
+            "website": 1285,
+            "uicomponent": 1225,
+            "gamedev": 1204
+          },
+          "name": "hy4-direct"
         },
         {
           "rank": 98,
@@ -36638,7 +36649,7 @@
           "rawName": "qwen3.6-plus",
           "score": 1283,
           "winRate": 49.5,
-          "battles": 21206,
+          "battles": 21207,
           "avgCostUsd": 0.0524,
           "suites": {
             "website": 1283,
@@ -36661,7 +36672,7 @@
             "uicomponent": 1211,
             "dataviz": 1197,
             "gamedev": 1155,
-            "svg": 1215
+            "svg": 1216
           },
           "name": "mercury-3"
         },
@@ -36723,7 +36734,7 @@
           "suites": {
             "website": 1273,
             "uicomponent": 1232,
-            "gamedev": 1163
+            "gamedev": 1162
           },
           "name": "Tencent Hy4 Flash",
           "creator": "Tencent",
@@ -36767,9 +36778,9 @@
           "rank": 107,
           "rawName": "hy4-flash-direct",
           "score": 1268,
-          "winRate": 41.5,
-          "battles": 1187,
-          "avgCostUsd": 0.0065,
+          "winRate": 41.6,
+          "battles": 1191,
+          "avgCostUsd": 0.0066,
           "suites": {
             "website": 1268,
             "uicomponent": 1210,
@@ -37017,7 +37028,7 @@
             "uicomponent": 1131,
             "dataviz": 1189,
             "gamedev": 1077,
-            "svg": 1127
+            "svg": 1128
           },
           "name": "claude-3.7-sonnet"
         },
@@ -37175,7 +37186,7 @@
             "uicomponent": 1181,
             "dataviz": 1123,
             "gamedev": 1055,
-            "svg": 1160
+            "svg": 1161
           },
           "name": "muse-glimmer-30b"
         },
@@ -37319,7 +37330,7 @@
             "uicomponent": 1143,
             "dataviz": 1158,
             "gamedev": 1110,
-            "svg": 1193
+            "svg": 1194
           },
           "name": "claude-opus-4-1-20250805-thinking"
         },
@@ -37382,7 +37393,7 @@
             "uicomponent": 1133,
             "dataviz": 1198,
             "gamedev": 1092,
-            "svg": 1158
+            "svg": 1159
           },
           "name": "gpt-5.1-low"
         },
@@ -37513,26 +37524,6 @@
         },
         {
           "rank": 153,
-          "rawName": "nemotron-3.5-super-vl",
-          "score": 1205,
-          "winRate": 34,
-          "battles": 3447,
-          "avgCostUsd": 0.0069,
-          "suites": {
-            "website": 1205,
-            "uicomponent": 1131,
-            "dataviz": 1100,
-            "gamedev": 1040,
-            "svg": 1114
-          },
-          "name": "Nemotron 3.5 Super VL",
-          "creator": "NVIDIA",
-          "modelId": "e2c0623e-c855-4a61-bb66-be1f1ed43234",
-          "matchKind": "family",
-          "cost": 0.7025239523397507
-        },
-        {
-          "rank": 153,
           "rawName": "flint",
           "score": 1205,
           "winRate": 35.9,
@@ -37544,6 +37535,26 @@
             "gamedev": 1027
           },
           "name": "flint"
+        },
+        {
+          "rank": 153,
+          "rawName": "nemotron-3.5-super-vl",
+          "score": 1205,
+          "winRate": 34.1,
+          "battles": 3450,
+          "avgCostUsd": 0.0069,
+          "suites": {
+            "website": 1205,
+            "uicomponent": 1131,
+            "dataviz": 1100,
+            "gamedev": 1041,
+            "svg": 1115
+          },
+          "name": "Nemotron 3.5 Super VL",
+          "creator": "NVIDIA",
+          "modelId": "e2c0623e-c855-4a61-bb66-be1f1ed43234",
+          "matchKind": "family",
+          "cost": 0.7025239523397507
         },
         {
           "rank": 157,
@@ -37806,7 +37817,7 @@
             "uicomponent": 1084,
             "dataviz": 1122,
             "gamedev": 1067,
-            "svg": 1131
+            "svg": 1132
           },
           "name": "gpt-5-mini"
         },
@@ -37854,7 +37865,7 @@
             "uicomponent": 1071,
             "dataviz": 1083,
             "gamedev": 986,
-            "svg": 1016
+            "svg": 1017
           },
           "name": "deepseek-chat"
         },
@@ -37870,7 +37881,7 @@
             "uicomponent": 1056,
             "dataviz": 1091,
             "gamedev": 1032,
-            "svg": 1051
+            "svg": 1052
           },
           "name": "qwen3-max"
         },
@@ -37886,7 +37897,7 @@
             "uicomponent": 1070,
             "dataviz": 1128,
             "gamedev": 1002,
-            "svg": 1061
+            "svg": 1062
           },
           "name": "gemini-2.5-flash-preview-09-2025"
         },
@@ -38066,19 +38077,6 @@
         },
         {
           "rank": 191,
-          "rawName": "ministral-14b-2512",
-          "score": 1121,
-          "winRate": 44.7,
-          "battles": 1972,
-          "avgCostUsd": null,
-          "suites": {
-            "website": 1121,
-            "gamedev": 974
-          },
-          "name": "ministral-14b-2512"
-        },
-        {
-          "rank": 191,
           "rawName": "gemini-3.1-flash-lite-preview",
           "score": 1121,
           "winRate": 36.4,
@@ -38092,6 +38090,19 @@
             "svg": 1093
           },
           "name": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "rank": 191,
+          "rawName": "ministral-14b-2512",
+          "score": 1121,
+          "winRate": 44.7,
+          "battles": 1972,
+          "avgCostUsd": null,
+          "suites": {
+            "website": 1121,
+            "gamedev": 974
+          },
+          "name": "ministral-14b-2512"
         },
         {
           "rank": 193,
@@ -41284,8 +41295,8 @@
           [
             "beam-1.0",
             1135,
-            1851,
-            36.6,
+            1852,
+            36.7,
             0.0206
           ],
           [
@@ -41396,9 +41407,9 @@
           [
             "claude-opus-5-5",
             1406,
-            3387,
+            3390,
             65.2,
-            0.9086
+            0.9082
           ],
           [
             "claude-opus-5-6-max",
@@ -41452,16 +41463,16 @@
           [
             "claude-sonnet-5-5",
             1396,
-            3370,
+            3375,
             63.9,
-            0.6069
+            0.6064
           ],
           [
             "claude-sonnet-5-6",
-            1424,
-            971,
-            64.1,
-            0.3486
+            1425,
+            979,
+            64.2,
+            0.3504
           ],
           [
             "coconut",
@@ -41599,7 +41610,7 @@
           [
             "deepseek-v4-1-flash-1017",
             1227,
-            3194,
+            3199,
             45.5,
             0.0326
           ],
@@ -41647,8 +41658,8 @@
           ],
           [
             "ergo-1.0",
-            1278,
-            1334,
+            1279,
+            1336,
             50.5,
             0.1522
           ],
@@ -41661,7 +41672,7 @@
           ],
           [
             "evergreen",
-            1209,
+            1210,
             6140,
             47.4,
             0.0982
@@ -41760,30 +41771,30 @@
           [
             "gemini-4-argon",
             1316,
-            5354,
+            5356,
             53,
             0.243
           ],
           [
             "gemini-4-carbon",
             1368,
-            1554,
+            1557,
             63.3,
             0.3578
           ],
           [
             "gemini-4-hydrogen",
-            1296,
-            3111,
+            1295,
+            3113,
             50.7,
             0.1898
           ],
           [
             "gemini-4-neon",
             1374,
-            2128,
-            64.4,
-            0.4996
+            2131,
+            64.3,
+            0.4997
           ],
           [
             "gemini-helium",
@@ -41998,14 +42009,14 @@
           [
             "gpt-5.6-sol",
             1262,
-            6425,
+            6430,
             56.4,
-            0.3603
+            0.3602
           ],
           [
             "gpt-5.6-sol-xhigh",
             1319,
-            3463,
+            3466,
             60.1,
             0.8719
           ],
@@ -42019,9 +42030,9 @@
           [
             "gpt-6-astra",
             1420,
-            4936,
+            4938,
             69.6,
-            1.7372
+            1.7368
           ],
           [
             "gpt-6-astra-max",
@@ -42033,30 +42044,30 @@
           [
             "gpt-6-luna",
             1198,
-            3172,
+            3175,
             44.8,
             0.0059
           ],
           [
             "gpt-6-sol",
             1269,
-            3753,
+            3759,
             52.7,
             0.1307
           ],
           [
             "gpt-6.1-sol",
             1358,
-            5181,
+            5187,
             58.7,
-            0.1674
+            0.1677
           ],
           [
             "gpt-6.1-terra",
-            1286,
-            5154,
+            1285,
+            5157,
             51.4,
-            0.0575
+            0.0574
           ],
           [
             "gpt-6.2-astra",
@@ -42068,16 +42079,16 @@
           [
             "gpt-6.2-sol",
             1407,
-            1921,
+            1925,
             66.8,
-            0.2361
+            0.2362
           ],
           [
             "gpt-6.3-astra-max",
             1618,
-            1206,
+            1207,
             85.9,
-            3.2839
+            3.284
           ],
           [
             "gpt-o3",
@@ -42103,7 +42114,7 @@
           [
             "grogu",
             1232,
-            8909,
+            8910,
             52.2,
             0.1379
           ],
@@ -42215,7 +42226,7 @@
           [
             "hy3-direct",
             1148,
-            4169,
+            4171,
             40.1,
             0.0144
           ],
@@ -42228,29 +42239,29 @@
           ],
           [
             "hy4-direct",
-            1205,
-            1045,
+            1204,
+            1047,
             41.4,
-            0.0643
+            0.0644
           ],
           [
             "hy4-flash",
-            1163,
-            1773,
-            38.9,
+            1162,
+            1775,
+            38.8,
             0.0047
           ],
           [
             "hy4-flash-direct",
             1158,
-            1299,
+            1304,
             36.6,
             0.0077
           ],
           [
             "hy4.1-flash",
             1206,
-            670,
+            673,
             40.9,
             0.0085
           ],
@@ -42264,15 +42275,15 @@
           [
             "inkling",
             1105,
-            4280,
+            4282,
             36.7,
             0.0424
           ],
           [
             "inkling-2-mini",
             1248,
-            1640,
-            47.1,
+            1642,
+            47,
             0.0364
           ],
           [
@@ -42327,14 +42338,14 @@
           [
             "kimi-k3.1-pro",
             1348,
-            3658,
+            3660,
             60.2,
-            0.4888
+            0.4887
           ],
           [
             "kimi-k3.2-flash",
             1282,
-            574,
+            585,
             49.1,
             0.116
           ],
@@ -42439,9 +42450,9 @@
           [
             "minimax-m4-highspeed",
             1266,
-            1061,
+            1062,
             47.9,
-            1.1077
+            1.1076
           ],
           [
             "ministral-14b-2512",
@@ -42543,7 +42554,7 @@
           ],
           [
             "muse-ember-1.1",
-            1358,
+            1357,
             1162,
             60.8,
             0.0293
@@ -42558,7 +42569,7 @@
           [
             "muse-glimmer-30b",
             1055,
-            2002,
+            2004,
             26.9,
             0.0102
           ],
@@ -42579,23 +42590,23 @@
           [
             "muse-spark-1.3-max",
             1297,
-            9597,
+            9599,
             55.5,
             0.1954
           ],
           [
             "muse-spark-open",
-            1213,
-            1983,
-            44.9,
+            1214,
+            1985,
+            45,
             0.0767
           ],
           [
             "muse-wonder-1.0",
             1363,
-            3379,
+            3382,
             61.3,
-            0.5644
+            0.5642
           ],
           [
             "nemotron-3-ultra-550b-a55b",
@@ -42606,9 +42617,9 @@
           ],
           [
             "nemotron-3.5-super-vl",
-            1040,
-            2166,
-            25.8,
+            1041,
+            2172,
+            25.9,
             0.0058
           ],
           [
@@ -42621,7 +42632,7 @@
           [
             "notebook",
             1228,
-            5878,
+            5879,
             47,
             0.0296
           ],
@@ -42725,10 +42736,10 @@
           ],
           [
             "qwen4-35b-a3b",
-            1200,
-            1320,
-            42,
-            0.009
+            1199,
+            1322,
+            41.9,
+            0.0091
           ],
           [
             "radon",
@@ -42754,7 +42765,7 @@
           [
             "snowhare",
             1265,
-            3416,
+            3420,
             52.2,
             0.0321
           ],
@@ -42817,9 +42828,9 @@
           [
             "washington",
             1354,
-            1781,
+            1783,
             58.1,
-            0.2957
+            0.2958
           ],
           [
             "yoda",
@@ -42874,7 +42885,7 @@
           ],
           [
             "claude-3.7-sonnet",
-            1127,
+            1128,
             1844,
             52,
             null
@@ -42930,7 +42941,7 @@
           ],
           [
             "claude-opus-4-1-20250805-thinking",
-            1193,
+            1194,
             1519,
             60.8,
             null
@@ -43063,7 +43074,7 @@
           ],
           [
             "deepseek-chat",
-            1016,
+            1017,
             1698,
             38.8,
             null
@@ -43140,7 +43151,7 @@
           ],
           [
             "evergreen",
-            1271,
+            1272,
             2372,
             49,
             0.0453
@@ -43154,7 +43165,7 @@
           ],
           [
             "gemini-2.5-flash-preview-09-2025",
-            1061,
+            1062,
             1778,
             43.3,
             null
@@ -43301,7 +43312,7 @@
           ],
           [
             "gpt-5-mini",
-            1131,
+            1132,
             4680,
             45.8,
             null
@@ -43322,7 +43333,7 @@
           ],
           [
             "gpt-5.1-low",
-            1158,
+            1159,
             3017,
             55.7,
             null
@@ -43364,7 +43375,7 @@
           ],
           [
             "gpt-5.5",
-            1274,
+            1275,
             3700,
             54,
             0.1266
@@ -43588,7 +43599,7 @@
           ],
           [
             "kimi-k2.6",
-            1221,
+            1222,
             3536,
             51.2,
             0.0227
@@ -43630,7 +43641,7 @@
           ],
           [
             "mercury-3",
-            1215,
+            1216,
             797,
             42.4,
             0.0089
@@ -43714,7 +43725,7 @@
           ],
           [
             "muse-glimmer-30b",
-            1160,
+            1161,
             608,
             31.6,
             0.0048
@@ -43729,7 +43740,7 @@
           [
             "muse-spark-1.3",
             1333,
-            2393,
+            2394,
             53.4,
             0.0531
           ],
@@ -43763,7 +43774,7 @@
           ],
           [
             "nemotron-3.5-super-vl",
-            1114,
+            1115,
             658,
             25.4,
             0.0037
@@ -43798,7 +43809,7 @@
           ],
           [
             "qwen3-max",
-            1051,
+            1052,
             4170,
             37.2,
             null
@@ -43826,7 +43837,7 @@
           ],
           [
             "qwen3.7-max",
-            1257,
+            1258,
             4165,
             54.4,
             0.0529
@@ -43861,7 +43872,7 @@
           ],
           [
             "recraftv4_vector",
-            1260,
+            1261,
             8408,
             60,
             0.08
@@ -43882,10 +43893,10 @@
           ],
           [
             "snowhare",
-            1333,
-            893,
-            53.3,
-            0.0089
+            1334,
+            895,
+            53.4,
+            0.009
           ],
           [
             "step-3.7-flash",
@@ -57872,7 +57883,12 @@
           "last": 23,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 11
+          "ci": 11,
+          "votes": 8141,
+          "range": [
+            21,
+            24
+          ]
         },
         "i2v": {
           "rank": 21,
@@ -57903,7 +57919,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1118.92,
+        "t2vElo": 1118.74,
         "i2vElo": 1112,
         "vidEditElo": 1075.53
       },
@@ -57978,7 +57994,12 @@
           "last": 16,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 11
+          "ci": 11,
+          "votes": 10199,
+          "range": [
+            11,
+            18
+          ]
         },
         "i2v": {
           "rank": 14,
@@ -57997,7 +58018,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1146.1,
+        "t2vElo": 1145.6,
         "i2vElo": 1126.95
       },
       "releaseDate": "2026-10-13",
@@ -58031,7 +58052,12 @@
           "last": 26,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 11
+          "ci": 11,
+          "votes": 9051,
+          "range": [
+            26,
+            26
+          ]
         },
         "i2v": {
           "rank": 23,
@@ -58050,7 +58076,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1067.89,
+        "t2vElo": 1066.46,
         "i2vElo": 1098.65
       },
       "releaseDate": "2026-08-22",
@@ -58458,14 +58484,19 @@
           "last": 45,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 14
+          "ci": 14,
+          "votes": 8103,
+          "range": [
+            44,
+            45
+          ]
         }
       },
       "mediaRaw": {
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 824.48
+        "t2vElo": 824.21
       },
       "releaseDate": "2026-09-15",
       "cost": 0.22416667,
@@ -58498,7 +58529,12 @@
           "last": 44,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 13
+          "ci": 13,
+          "votes": 8356,
+          "range": [
+            44,
+            45
+          ]
         },
         "i2v": {
           "rank": 46,
@@ -58517,7 +58553,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 828.29,
+        "t2vElo": 828.89,
         "i2vElo": 826.02
       },
       "releaseDate": "2026-03-05",
@@ -58551,7 +58587,12 @@
           "last": 42,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 12
+          "ci": 12,
+          "votes": 8584,
+          "range": [
+            42,
+            42
+          ]
         },
         "i2v": {
           "rank": 44,
@@ -58570,7 +58611,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 900.19,
+        "t2vElo": 899.45,
         "i2vElo": 893.63
       },
       "releaseDate": "2026-02-09",
@@ -58606,7 +58647,12 @@
           "last": 2,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 13
+          "ci": 13,
+          "votes": 6424,
+          "range": [
+            1,
+            2
+          ]
         },
         "i2v": {
           "rank": 4,
@@ -58637,7 +58683,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1261.5,
+        "t2vElo": 1261.53,
         "i2vElo": 1184.71,
         "vidEditElo": 1255.78
       },
@@ -58670,14 +58716,19 @@
           "last": 6,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 12
+          "ci": 12,
+          "votes": 7571,
+          "range": [
+            6,
+            8
+          ]
         }
       },
       "mediaRaw": {
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1174.12
+        "t2vElo": 1174.9
       },
       "releaseDate": "2026-12-08",
       "cost": 0.4,
@@ -58712,7 +58763,12 @@
           "last": 9,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 11
+          "ci": 11,
+          "votes": 11275,
+          "range": [
+            8,
+            11
+          ]
         },
         "i2v": {
           "rank": 13,
@@ -58743,7 +58799,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1161.63,
+        "t2vElo": 1160.99,
         "i2vElo": 1131.2,
         "vidEditElo": 1154.94
       },
@@ -58778,7 +58834,12 @@
           "last": 14,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 12
+          "ci": 12,
+          "votes": 7405,
+          "range": [
+            10,
+            17
+          ]
         },
         "i2v": {
           "rank": 7,
@@ -58797,7 +58858,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1148.73,
+        "t2vElo": 1148.67,
         "i2vElo": 1155.93
       },
       "releaseDate": "2026-11-24",
@@ -58831,7 +58892,12 @@
           "last": 38,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 12
+          "ci": 12,
+          "votes": 8259,
+          "range": [
+            36,
+            38
+          ]
         },
         "i2v": {
           "rank": 38,
@@ -58850,7 +58916,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 949.9,
+        "t2vElo": 948.66,
         "i2vElo": 932.82
       },
       "releaseDate": "2026-03-31",
@@ -58884,7 +58950,12 @@
           "last": 43,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 12
+          "ci": 12,
+          "votes": 8631,
+          "range": [
+            43,
+            43
+          ]
         },
         "i2v": {
           "rank": 45,
@@ -58903,7 +58974,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 877.67,
+        "t2vElo": 876.77,
         "i2vElo": 836.44
       },
       "releaseDate": "2026-03-05",
@@ -58937,7 +59008,12 @@
           "last": 21,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 12
+          "ci": 12,
+          "votes": 7098,
+          "range": [
+            20,
+            24
+          ]
         },
         "i2v": {
           "rank": 19,
@@ -58956,7 +59032,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1123.71,
+        "t2vElo": 1123.52,
         "i2vElo": 1114.5
       },
       "releaseDate": "2026-09-17",
@@ -59033,7 +59109,12 @@
           "last": 35,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 13
+          "ci": 13,
+          "votes": 5589,
+          "range": [
+            35,
+            36
+          ]
         },
         "i2v": {
           "rank": 39,
@@ -59052,7 +59133,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 973.06,
+        "t2vElo": 972.5,
         "i2vElo": 927.4
       },
       "releaseDate": "2026-03-23",
@@ -59073,7 +59154,7 @@
       "isReasoning": false,
       "isOpenWeights": false,
       "mediaScores": {
-        "t2v": 72.73,
+        "t2v": 68.18,
         "i2v": 48.89,
         "vidEdit": 68.75
       },
@@ -59084,11 +59165,16 @@
       },
       "mediaStats": {
         "t2v": {
-          "rank": 13,
-          "last": 13,
+          "rank": 15,
+          "last": 15,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 11
+          "ci": 11,
+          "votes": 8685,
+          "range": [
+            10,
+            17
+          ]
         },
         "i2v": {
           "rank": 24,
@@ -59119,13 +59205,13 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1149.07,
+        "t2vElo": 1148.12,
         "i2vElo": 1081.55,
         "vidEditElo": 1177.6
       },
       "releaseDate": "2026-11-05",
       "cost": 0.52166667,
-      "intelligenceIndex": 72.73
+      "intelligenceIndex": 68.18
     },
     {
       "id": "vid:332b987c-6a2a-4c65-a67c-d75724e6256f",
@@ -59255,7 +59341,12 @@
           "last": 37,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 12
+          "ci": 12,
+          "votes": 9309,
+          "range": [
+            36,
+            38
+          ]
         },
         "i2v": {
           "rank": 40,
@@ -59274,7 +59365,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 950.47,
+        "t2vElo": 950.09,
         "i2vElo": 927.04
       },
       "releaseDate": "2026-01-30",
@@ -59308,7 +59399,12 @@
           "last": 41,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 12
+          "ci": 12,
+          "votes": 9000,
+          "range": [
+            39,
+            41
+          ]
         },
         "i2v": {
           "rank": 41,
@@ -59327,7 +59423,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 927.91,
+        "t2vElo": 926.74,
         "i2vElo": 924.75
       },
       "releaseDate": "2026-01-30",
@@ -59361,7 +59457,12 @@
           "last": 29,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 13
+          "ci": 13,
+          "votes": 5411,
+          "range": [
+            27,
+            30
+          ]
         },
         "i2v": {
           "rank": 28,
@@ -59380,7 +59481,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1043.03,
+        "t2vElo": 1043.23,
         "i2vElo": 1048.96
       },
       "releaseDate": "2026-10-22",
@@ -59414,7 +59515,12 @@
           "last": 39,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 12
+          "ci": 12,
+          "votes": 8191,
+          "range": [
+            39,
+            41
+          ]
         },
         "i2v": {
           "rank": 43,
@@ -59433,7 +59539,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 932.82,
+        "t2vElo": 933.9,
         "i2vElo": 912.4
       },
       "releaseDate": "2026-08-11",
@@ -59469,7 +59575,12 @@
           "last": 32,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 11
+          "ci": 11,
+          "votes": 8662,
+          "range": [
+            32,
+            32
+          ]
         },
         "i2v": {
           "rank": 34,
@@ -59495,7 +59606,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1011.92,
+        "t2vElo": 1012.56,
         "i2vElo": 1001.68,
         "vidEditElo": 1000
       },
@@ -59530,7 +59641,12 @@
           "last": 34,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 11
+          "ci": 11,
+          "votes": 11346,
+          "range": [
+            34,
+            34
+          ]
         },
         "i2v": {
           "rank": 36,
@@ -59549,7 +59665,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 987.05,
+        "t2vElo": 986.83,
         "i2vElo": 990.4
       },
       "releaseDate": "2026-08-26",
@@ -59583,7 +59699,12 @@
           "last": 4,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 13
+          "ci": 13,
+          "votes": 6079,
+          "range": [
+            4,
+            5
+          ]
         },
         "i2v": {
           "rank": 3,
@@ -59602,7 +59723,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1208.04,
+        "t2vElo": 1207.34,
         "i2vElo": 1186.38
       },
       "releaseDate": "2026-12-15",
@@ -59636,7 +59757,12 @@
           "last": 12,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 12
+          "ci": 12,
+          "votes": 7581,
+          "range": [
+            10,
+            17
+          ]
         },
         "i2v": {
           "rank": 26,
@@ -59655,7 +59781,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1149.9,
+        "t2vElo": 1150.46,
         "i2vElo": 1064.82
       },
       "releaseDate": "2026-10-19",
@@ -59691,7 +59817,12 @@
           "last": 10,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 12
+          "ci": 11,
+          "votes": 7877,
+          "range": [
+            9,
+            15
+          ]
         },
         "i2v": {
           "rank": 18,
@@ -59722,7 +59853,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1156.51,
+        "t2vElo": 1155.29,
         "i2vElo": 1120.35,
         "vidEditElo": 1164.58
       },
@@ -59757,7 +59888,12 @@
           "last": 24,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 13
+          "ci": 13,
+          "votes": 5193,
+          "range": [
+            21,
+            24
+          ]
         },
         "i2v": {
           "rank": 15,
@@ -59776,7 +59912,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1117.38,
+        "t2vElo": 1118.34,
         "i2vElo": 1126.88
       },
       "releaseDate": "2026-11-12",
@@ -59797,29 +59933,34 @@
       "isReasoning": false,
       "isOpenWeights": false,
       "mediaScores": {
-        "t2v": 34.09
+        "t2v": 31.82
       },
       "mediaCosts": {
         "t2v": 0.75
       },
       "mediaStats": {
         "t2v": {
-          "rank": 30,
-          "last": 30,
+          "rank": 31,
+          "last": 31,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 11
+          "ci": 11,
+          "votes": 9773,
+          "range": [
+            30,
+            31
+          ]
         }
       },
       "mediaRaw": {
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1030.65
+        "t2vElo": 1029.47
       },
       "releaseDate": "2026-06-12",
       "cost": 0.75,
-      "intelligenceIndex": 34.09
+      "intelligenceIndex": 31.82
     },
     {
       "id": "vid:91ad83d7-be21-4595-952a-2eefee3360e5",
@@ -59850,7 +59991,12 @@
           "last": 22,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 11
+          "ci": 10,
+          "votes": 11570,
+          "range": [
+            21,
+            24
+          ]
         },
         "i2v": {
           "rank": 29,
@@ -59881,7 +60027,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1119.35,
+        "t2vElo": 1119.72,
         "i2vElo": 1042.57,
         "vidEditElo": 1155.69
       },
@@ -59903,7 +60049,7 @@
       "isReasoning": false,
       "isOpenWeights": false,
       "mediaScores": {
-        "t2v": 68.18,
+        "t2v": 72.73,
         "i2v": 57.78
       },
       "mediaCosts": {
@@ -59912,11 +60058,16 @@
       },
       "mediaStats": {
         "t2v": {
-          "rank": 15,
-          "last": 15,
+          "rank": 13,
+          "last": 13,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 12
+          "ci": 12,
+          "votes": 7525,
+          "range": [
+            10,
+            17
+          ]
         },
         "i2v": {
           "rank": 20,
@@ -59935,12 +60086,12 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1148.59,
+        "t2vElo": 1149.83,
         "i2vElo": 1113.75
       },
       "releaseDate": "2026-08-26",
       "cost": 0.8,
-      "intelligenceIndex": 68.18
+      "intelligenceIndex": 72.73
     },
     {
       "id": "vid:d149ad95-b3b2-4d23-8611-07a84c1a0e7f",
@@ -60017,7 +60168,12 @@
           "last": 40,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 12
+          "ci": 12,
+          "votes": 8049,
+          "range": [
+            39,
+            41
+          ]
         },
         "i2v": {
           "rank": 42,
@@ -60036,7 +60192,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 931.39,
+        "t2vElo": 931.45,
         "i2vElo": 913.97
       },
       "releaseDate": "2026-08-11",
@@ -60070,7 +60226,12 @@
           "last": 28,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 11
+          "ci": 11,
+          "votes": 10535,
+          "range": [
+            27,
+            29
+          ]
         },
         "i2v": {
           "rank": 31,
@@ -60089,7 +60250,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1044.43,
+        "t2vElo": 1043.89,
         "i2vElo": 1033.17
       },
       "releaseDate": "2026-06-22",
@@ -60125,7 +60286,12 @@
           "last": 5,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 14
+          "ci": 14,
+          "votes": 4485,
+          "range": [
+            4,
+            5
+          ]
         },
         "i2v": {
           "rank": 5,
@@ -60156,7 +60322,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1197.46,
+        "t2vElo": 1195.37,
         "i2vElo": 1183.75,
         "vidEditElo": 1244.12
       },
@@ -60193,7 +60359,12 @@
           "last": 8,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 11
+          "ci": 11,
+          "votes": 11122,
+          "range": [
+            6,
+            9
+          ]
         },
         "i2v": {
           "rank": 22,
@@ -60224,7 +60395,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1168.24,
+        "t2vElo": 1169.46,
         "i2vElo": 1106.56,
         "vidEditElo": 1217.95
       },
@@ -60259,7 +60430,12 @@
           "last": 17,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 13
+          "ci": 12,
+          "votes": 5841,
+          "range": [
+            11,
+            19
+          ]
         },
         "i2v": {
           "rank": 12,
@@ -60278,7 +60454,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1143.37,
+        "t2vElo": 1144.06,
         "i2vElo": 1133.55
       },
       "releaseDate": "2026-10-15",
@@ -60314,7 +60490,12 @@
           "last": 25,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 14
+          "ci": 14,
+          "votes": 4014,
+          "range": [
+            25,
+            25
+          ]
         },
         "i2v": {
           "rank": 27,
@@ -60345,7 +60526,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1097.13,
+        "t2vElo": 1097.08,
         "i2vElo": 1062.29,
         "vidEditElo": 1167.18
       },
@@ -60367,7 +60548,7 @@
       "isReasoning": false,
       "isOpenWeights": false,
       "mediaScores": {
-        "t2v": 59.09,
+        "t2v": 56.82,
         "i2v": 46.67
       },
       "mediaCosts": {
@@ -60376,11 +60557,16 @@
       },
       "mediaStats": {
         "t2v": {
-          "rank": 19,
-          "last": 19,
+          "rank": 20,
+          "last": 20,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 11
+          "ci": 11,
+          "votes": 10195,
+          "range": [
+            17,
+            21
+          ]
         },
         "i2v": {
           "rank": 25,
@@ -60399,12 +60585,12 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1135.29,
+        "t2vElo": 1134.64,
         "i2vElo": 1067.67
       },
       "releaseDate": "2026-07-23",
       "cost": 1.2,
-      "intelligenceIndex": 59.09
+      "intelligenceIndex": 56.82
     },
     {
       "id": "vid:a4dc21f8-7a35-497e-90a4-4c9a1593c8ca",
@@ -60420,7 +60606,7 @@
       "isReasoning": false,
       "isOpenWeights": false,
       "mediaScores": {
-        "t2v": 31.82,
+        "t2v": 34.09,
         "i2v": 28.89,
         "vidEdit": 31.25
       },
@@ -60431,11 +60617,16 @@
       },
       "mediaStats": {
         "t2v": {
-          "rank": 31,
-          "last": 31,
+          "rank": 30,
+          "last": 30,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 11
+          "ci": 11,
+          "votes": 8927,
+          "range": [
+            29,
+            31
+          ]
         },
         "i2v": {
           "rank": 33,
@@ -60466,13 +60657,13 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1029.39,
+        "t2vElo": 1029.66,
         "i2vElo": 1012.71,
         "vidEditElo": 1098.09
       },
       "releaseDate": "2026-04-07",
       "cost": 1.2,
-      "intelligenceIndex": 31.82
+      "intelligenceIndex": 34.09
     },
     {
       "id": "vid:24560c8e-f93a-4e8b-b58c-fe9f3590294d",
@@ -60501,7 +60692,12 @@
           "last": 1,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 15
+          "ci": 14,
+          "votes": 4963,
+          "range": [
+            1,
+            2
+          ]
         },
         "i2v": {
           "rank": 1,
@@ -60520,7 +60716,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1269.37,
+        "t2vElo": 1270.34,
         "i2vElo": 1245.9
       },
       "releaseDate": "2026-12-14",
@@ -60554,7 +60750,12 @@
           "last": 27,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 11
+          "ci": 11,
+          "votes": 9096,
+          "range": [
+            27,
+            29
+          ]
         },
         "i2v": {
           "rank": 30,
@@ -60573,7 +60774,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1048.6,
+        "t2vElo": 1048.67,
         "i2vElo": 1041.13
       },
       "releaseDate": "2026-05-30",
@@ -60680,7 +60881,7 @@
       "isReasoning": false,
       "isOpenWeights": false,
       "mediaScores": {
-        "t2v": 56.82,
+        "t2v": 59.09,
         "i2v": 64.44
       },
       "mediaCosts": {
@@ -60689,11 +60890,16 @@
       },
       "mediaStats": {
         "t2v": {
-          "rank": 20,
-          "last": 20,
+          "rank": 19,
+          "last": 19,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 11
+          "ci": 11,
+          "votes": 8546,
+          "range": [
+            16,
+            21
+          ]
         },
         "i2v": {
           "rank": 17,
@@ -60712,12 +60918,12 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1134.41,
+        "t2vElo": 1135.18,
         "i2vElo": 1121.65
       },
       "releaseDate": "2026-03-18",
       "cost": 1.75,
-      "intelligenceIndex": 56.82
+      "intelligenceIndex": 59.09
     },
     {
       "id": "vid:b8289cfd-3843-4d4c-a3fb-ec5ae5e752e0",
@@ -60748,7 +60954,12 @@
           "last": 18,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 11
+          "ci": 11,
+          "votes": 10244,
+          "range": [
+            17,
+            20
+          ]
         },
         "i2v": {
           "rank": 10,
@@ -60779,7 +60990,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1135.86,
+        "t2vElo": 1135.23,
         "i2vElo": 1139.25,
         "vidEditElo": 1065.19
       },
@@ -60814,7 +61025,12 @@
           "last": 36,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 12
+          "ci": 12,
+          "votes": 8394,
+          "range": [
+            35,
+            37
+          ]
         },
         "i2v": {
           "rank": 37,
@@ -60833,7 +61049,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 961.94,
+        "t2vElo": 960.01,
         "i2vElo": 947.95
       },
       "releaseDate": "2026-01-30",
@@ -60869,7 +61085,12 @@
           "last": 11,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 11
+          "ci": 11,
+          "votes": 11156,
+          "range": [
+            10,
+            16
+          ]
         },
         "i2v": {
           "rank": 6,
@@ -60900,7 +61121,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1151.6,
+        "t2vElo": 1151.85,
         "i2vElo": 1157.67,
         "vidEditElo": 1168.03
       },
@@ -60937,7 +61158,12 @@
           "last": 3,
           "count": 45,
           "version": "AA-Video-T2V v2.1",
-          "ci": 14
+          "ci": 14,
+          "votes": 4602,
+          "range": [
+            3,
+            3
+          ]
         },
         "i2v": {
           "rank": 2,
@@ -60968,7 +61194,7 @@
         "kind": "video",
         "unitZh": "每 5 秒视频",
         "unitEn": "/ 5s clip",
-        "t2vElo": 1237.69,
+        "t2vElo": 1236.36,
         "i2vElo": 1216.72,
         "vidEditElo": 1218.08
       },
@@ -60990,6 +61216,32 @@
       "mediaTask": "tts",
       "score": 100,
       "cost": 0.02759
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "score",
+      "tab": "media",
+      "id": "vid:f1da1147-517d-431a-8d98-886d71546d66",
+      "name": "MiniMax H3 Max",
+      "creator": "Fal",
+      "mediaKind": "video",
+      "mediaTask": "t2v",
+      "oldScore": 68.2,
+      "score": 72.7,
+      "delta": 4.5
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "score",
+      "tab": "media",
+      "id": "vid:939dcfbc-2322-4224-bfdb-5395c4046b6c",
+      "name": "Gemini Omni Flash 1.2",
+      "creator": "Google",
+      "mediaKind": "video",
+      "mediaTask": "t2v",
+      "oldScore": 72.7,
+      "score": 68.2,
+      "delta": -4.5
     },
     {
       "date": "2026-12-29",
@@ -61180,28 +61432,6 @@
       "oldCost": 0.8081,
       "cost": 1.2552,
       "pct": 55
-    },
-    {
-      "date": "2026-12-28",
-      "kind": "price-up",
-      "tab": "models",
-      "id": "7658b3fe-bf11-42c1-a82b-05166eae1755",
-      "name": "Ling 3.2 Flash",
-      "creator": "InclusionAI",
-      "oldCost": 4.0609,
-      "cost": 6.2545,
-      "pct": 54
-    },
-    {
-      "date": "2026-12-28",
-      "kind": "price-up",
-      "tab": "cyber",
-      "id": "19496b81-9f41-4214-a77a-1df803b3c5ae",
-      "name": "GLM-5.3-Flash (max)",
-      "creator": "Z.ai",
-      "oldCost": 0.3556,
-      "cost": 0.5403,
-      "pct": 52
     }
   ]
 }
